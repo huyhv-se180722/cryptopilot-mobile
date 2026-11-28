@@ -253,6 +253,54 @@ void main() {
       expect(read().shown.single.version, 2);
     });
 
+    test(
+      'the answer to an earlier move does not show over a later one',
+      () async {
+        final layout = api.addLayout(pairId);
+        final saved = api.addDrawing(layout.id, line());
+        final board = await start();
+        final second = api.holdUpdates[2] = Completer<void>();
+        board
+          ..moved(saved.id, [at(2, '101'), at(4, '111')])
+          ..moved(saved.id, [at(2, '102'), at(4, '112')]);
+        await pumpEventQueue();
+        // The first write came back (v1); the second one is still under way.
+        expect(api.calls.where((c) => c.startsWith('update')), [
+          'update ${saved.id} v0',
+          'update ${saved.id} v1',
+        ]);
+        expect(read().shown.single.points.first.price, '102');
+        expect(read().shown.single.version, 1);
+
+        second.complete();
+        await pumpEventQueue();
+        expect(read().shown.single.points.first.price, '102');
+        expect(read().shown.single.version, 2);
+      },
+    );
+
+    test('a write still under way is sent when the chart is left', () async {
+      final layout = api.addLayout(pairId);
+      final saved = api.addDrawing(layout.id, line());
+      final board = await start();
+      api.holdCreates = Completer<void>();
+      board
+        ..placed(line(a: '90'))
+        ..moved(saved.id, [at(2, '101'), at(4, '111')]);
+      await pumpEventQueue();
+      keep.close();
+      await pumpEventQueue();
+      expect(container.exists(drawingBoardProvider(pairId)), isTrue);
+
+      api.holdCreates!.complete();
+      await pumpEventQueue();
+      expect(api.calls, contains('update ${saved.id} v0'));
+      expect(api.drawingRows[layout.id], hasLength(2));
+      expect(api.drawingRows[layout.id]!.first.points.first.price, '101');
+      // Once nothing is under way the board goes, as before.
+      expect(container.exists(drawingBoardProvider(pairId)), isFalse);
+    });
+
     test('a failed write takes its change back and says so', () async {
       final layout = api.addLayout(pairId);
       final saved = api.addDrawing(layout.id, line());

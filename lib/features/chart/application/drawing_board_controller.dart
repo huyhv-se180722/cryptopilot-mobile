@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show KeepAliveLink;
 
 import '../../../core/errors/api_failure.dart';
 import '../../../core/settings/settings.dart';
@@ -201,6 +202,11 @@ class DrawingBoardController extends Notifier<DrawingBoardState> {
   final _histories = <String, DrawingHistory>{};
   Future<void> _queue = Future.value();
   Future<ChartLayout>? _opening;
+
+  /// Steps of [_queue] not yet done; while there are some the board stays
+  /// alive, so leaving the chart never drops a write still under way.
+  int _pending = 0;
+  KeepAliveLink? _alive;
 
   ChartDrawingApi get _api => ref.read(chartDrawingApiProvider);
   SettingsStore get _settings => ref.read(settingsStoreProvider);
@@ -460,47 +466,41 @@ class DrawingBoardController extends Notifier<DrawingBoardState> {
 
   Future<void> redo() => _replay(undo: false);
 
-  Future<void> _replay({required bool undo}) {
-    final step = _queue.then((_) async {
-      final layoutId = state.activeId;
-      if (layoutId == null || !ref.mounted) return;
-      final history = _historyOf(layoutId);
-      final entry = undo ? history.takeUndo() : history.takeRedo();
-      if (entry == null) return;
-      void done(HistoryEntry next) =>
-          undo ? history.undone(next) : history.redone(next);
-      try {
-        final removing = (entry is CreatedEntry) == undo;
-        switch (entry) {
-          case UpdatedEntry(:final id, :final before, :final after):
-            await _put(id, undo ? before : after);
-            done(entry);
-          case CreatedEntry(:final drawing) || RemovedEntry(:final drawing)
-              when removing:
-            _drop(drawing.id);
-            await _api.remove(drawing.id);
-            done(entry);
-          case CreatedEntry(:final drawing) || RemovedEntry(:final drawing):
-            final back = await _api.create(
-              layoutId,
-              DrawingDraft(type: drawing.type, change: drawing.change),
-            );
-            _add(back);
-            history.rename(drawing, back);
-            done(
-              entry is CreatedEntry ? CreatedEntry(back) : RemovedEntry(back),
-            );
-        }
-      } on ApiFailure catch (failure) {
-        // Not saved: the step stays where it was, to be tried again.
-        history.putBack(undo: undo, entry: entry);
-        await _failed(failure, layoutId);
+  Future<void> _replay({required bool undo}) => _enqueue(() async {
+    final layoutId = state.activeId;
+    if (layoutId == null || !ref.mounted) return;
+    final history = _historyOf(layoutId);
+    final entry = undo ? history.takeUndo() : history.takeRedo();
+    if (entry == null) return;
+    void done(HistoryEntry next) =>
+        undo ? history.undone(next) : history.redone(next);
+    try {
+      final removing = (entry is CreatedEntry) == undo;
+      switch (entry) {
+        case UpdatedEntry(:final id, :final before, :final after):
+          await _put(id, undo ? before : after);
+          done(entry);
+        case CreatedEntry(:final drawing) || RemovedEntry(:final drawing)
+            when removing:
+          _drop(drawing.id);
+          await _api.remove(drawing.id);
+          done(entry);
+        case CreatedEntry(:final drawing) || RemovedEntry(:final drawing):
+          final back = await _api.create(
+            layoutId,
+            DrawingDraft(type: drawing.type, change: drawing.change),
+          );
+          _add(back);
+          history.rename(drawing, back);
+          done(entry is CreatedEntry ? CreatedEntry(back) : RemovedEntry(back));
       }
-      _syncStacks();
-    });
-    _queue = step.catchError((Object _) {});
-    return step;
-  }
+    } on ApiFailure catch (failure) {
+      // Not saved: the step stays where it was, to be tried again.
+      history.putBack(undo: undo, entry: entry);
+      await _failed(failure, layoutId);
+    }
+    _syncStacks();
+  });
 
   // ---- Writes --------------------------------------------------------
 
@@ -533,6 +533,24 @@ class DrawingBoardController extends Notifier<DrawingBoardState> {
     );
   }
 
+  /// The server's copy after a write of [sent]. A change made here since
+  /// then stays on screen with the new version: it is the next write.
+  void _settle(ChartDrawing saved, DrawingChange sent) {
+    if (!ref.mounted) return;
+    final shown = _find(saved.id);
+    _replace(
+      shown != null && shown.change != sent
+          ? ChartDrawing(
+              id: shown.id,
+              layoutId: shown.layoutId,
+              type: shown.type,
+              change: shown.change,
+              version: saved.version,
+            )
+          : saved,
+    );
+  }
+
   void _add(ChartDrawing drawing) {
     if (!ref.mounted || state.activeId != drawing.layoutId) return;
     state = state.copyWith(drawings: [...state.shown, drawing]);
@@ -558,7 +576,7 @@ class DrawingBoardController extends Notifier<DrawingBoardState> {
       _find(id)?.version ?? current.version,
       change,
     );
-    if (ref.mounted) _replace(saved);
+    _settle(saved, change);
   }
 
   Future<void> _create(DrawingDraft draft) => _write(() async {
@@ -583,7 +601,7 @@ class DrawingBoardController extends Notifier<DrawingBoardState> {
             _find(id)?.version ?? previous.version,
             after,
           );
-          if (ref.mounted) _replace(saved);
+          _settle(saved, after);
         },
         undo: () {
           if (_find(id) != null) _replace(previous);
@@ -616,7 +634,7 @@ class DrawingBoardController extends Notifier<DrawingBoardState> {
   /// back with [undo], reads the drawings again and raises a notice.
   Future<void> _write(Future<void> Function() write, {void Function()? undo}) {
     final layoutId = state.activeId;
-    final next = _queue.then((_) async {
+    return _enqueue(() async {
       try {
         await write();
       } on ApiFailure catch (failure) {
@@ -625,8 +643,20 @@ class DrawingBoardController extends Notifier<DrawingBoardState> {
         await _failed(failure, layoutId ?? state.activeId);
       }
     });
+  }
+
+  /// Runs [step] after the steps before it, keeping the board alive until
+  /// the last one is done.
+  Future<void> _enqueue(Future<void> Function() step) {
+    if (_pending++ == 0) _alive = ref.keepAlive();
+    final next = _queue.then((_) => step());
     _queue = next.catchError((Object _) {});
-    return next;
+    return next.whenComplete(() {
+      if (--_pending == 0) {
+        _alive?.close();
+        _alive = null;
+      }
+    });
   }
 
   Future<void> _failed(ApiFailure failure, String? layoutId) async {
