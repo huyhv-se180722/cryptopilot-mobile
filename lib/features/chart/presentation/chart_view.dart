@@ -177,17 +177,19 @@ class _ChartViewState extends ConsumerState<ChartView> {
       // Before the candles of the new timeframe go to the page.
       unawaited(_surface.setTimeOffset(_offset.inSeconds));
       unawaited(_surface.setBarSeconds(widget.candleKey.tf.step.inSeconds));
+    } else if (!_sameSet(old.indicators, widget.indicators) &&
+        candles != null) {
+      // New candles carry their own indicators; the same ones get the set.
+      unawaited(
+        _surface.setIndicators(indicatorPayload(candles, widget.indicators)),
+      );
     }
+    // The drawings are their own matter, with or without new candles.
     final pairId = widget.drawingPairId;
     if (pairId == null) {
       if (old.drawingPairId != null) _pushLayer(DrawingLayerState.none);
     } else if (old.drawingPairId != pairId || old.editable != widget.editable) {
       _pushBoard(ref.read(drawingBoardProvider(pairId)));
-    } else if (!_sameSet(old.indicators, widget.indicators) &&
-        candles != null) {
-      unawaited(
-        _surface.setIndicators(indicatorPayload(candles, widget.indicators)),
-      );
     }
   }
 
