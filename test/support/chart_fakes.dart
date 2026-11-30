@@ -170,6 +170,11 @@ class FakeChartDrawingApi implements ChartDrawingApi {
   /// Holds each create until completed, to test two quick drawings.
   Completer<void>? holdCreates;
 
+  /// Holds the n-th update (1-based) until its completer completes, to see
+  /// the board between two writes.
+  final Map<int, Completer<void>> holdUpdates = {};
+  int _updates = 0;
+
   static ApiFailure problem(String code, {int status = 409}) => ProblemFailure(
     ApiProblem(status: status, code: code, messageCode: 'MSG43'),
   );
@@ -284,6 +289,7 @@ class FakeChartDrawingApi implements ChartDrawingApi {
     DrawingChange change,
   ) async {
     _write('update $id v$version');
+    await holdUpdates[++_updates]?.future;
     for (final list in drawingRows.values) {
       final i = list.indexWhere((d) => d.id == id);
       if (i < 0) continue;
