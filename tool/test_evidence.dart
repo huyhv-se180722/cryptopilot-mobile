@@ -1,7 +1,7 @@
 // T-154 (D-165): runs the gates of the mobile app and keeps the evidence.
 //
 //   dart run tool/test_evidence.dart [--out DIR] [--concurrency N]
-//       [--min-coverage 87] [--min-data-coverage 80] [--data-gate report|enforce]
+//       [--min-coverage 87] [--min-data-coverage 80] [--data-gate enforce|report]
 //
 // Same command on the CI and on a laptop, from the repository root. It runs
 // format, analyze and every test with coverage, and writes
@@ -238,7 +238,7 @@ class _Options {
       minCoverage: double.tryParse(value('--min-coverage') ?? '') ?? 87,
       minDataCoverage:
           double.tryParse(value('--min-data-coverage') ?? '') ?? 80,
-      enforceDataGate: value('--data-gate') == 'enforce',
+      enforceDataGate: value('--data-gate') != 'report',
     );
   }
 
