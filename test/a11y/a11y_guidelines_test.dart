@@ -16,16 +16,16 @@ import '../support/fakes.dart';
 
 const _screens = {
   'SCR-04 sign in': '/login',
-  'SCR-06 forgot password': '/forgot-password',
+  'SCR-05 forgot password': '/forgot-password',
   'SCR-08 home': '/home',
   'SCR-09 markets': '/markets',
   'Trade': '/trade',
   'Assets': '/assets',
   'SCR-13 alerts': '/alerts',
-  'SCR-18 plans': '/plans',
+  'SCR-16 plans': '/plans',
   'SCR-15 notifications': '/notifications',
   'Academy': '/academy',
-  'SCR-21 account': '/account',
+  'SCR-07 account': '/account',
   'Community': '/community',
   'SCR-29 AI assistant': '/ai',
 };
@@ -88,7 +88,7 @@ const Map<String, String> _known = {
       'a 24 dp checkbox in the header without a label',
   'SCR-04 sign in · dark · text contrast':
       'white on the dark primary #3B82F6 is 3.68:1 on \'Sign in\' (AA needs 4.5:1)',
-  'SCR-06 forgot password · dark · text contrast':
+  'SCR-05 forgot password · dark · text contrast':
       'white on the dark primary #3B82F6 is 3.68:1 on \'Send reset link\' (AA needs 4.5:1)',
 };
 
