@@ -16,6 +16,7 @@ import '../../market/presentation/market_widgets.dart';
 import '../application/member_controllers.dart';
 import '../domain/community.dart';
 import 'community_widgets.dart';
+import 'edit_profile_screen.dart';
 
 /// A member page (A-66, T-136): head, follow and block, the coins they
 /// post about, and their posts, comments and reactions.
@@ -318,6 +319,19 @@ class _Head extends ConsumerWidget {
                             onPressed: onFollow,
                             child: Text(l.memberFollow),
                           ),
+                  if (p.me)
+                    OutlinedButton(
+                      key: const Key('member-edit-profile'),
+                      onPressed: () async {
+                        final saved = await context.push<bool>(
+                          editProfileLocation,
+                        );
+                        if (saved == true) {
+                          await ref.read(memberProvider(id).notifier).load();
+                        }
+                      },
+                      child: Text(l.memberEditProfile),
+                    ),
                   if (p.blockedByMe)
                     OutlinedButton(
                       key: const Key('member-unblock'),

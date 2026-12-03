@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/community/application/member_controllers.dart';
 import '../../features/community/presentation/community_screen.dart';
 import '../../features/community/presentation/composer_screen.dart';
+import '../../features/community/presentation/edit_profile_screen.dart';
 import '../../features/community/presentation/member_screen.dart';
 import '../../features/community/presentation/post_screen.dart';
 import '../../features/ai/application/ai_chat_controller.dart';
@@ -191,6 +192,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const CommunityScreen(),
       ),
       // Member pages and people (A-66, T-136), before the post's path.
+      // Edit profile of the caller's member page (D-99).
+      GoRoute(
+        path: editProfileLocation,
+        builder: (_, _) => const EditProfileScreen(),
+      ),
       GoRoute(
         path: '/community/blocks',
         builder: (_, _) =>

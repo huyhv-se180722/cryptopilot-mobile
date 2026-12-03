@@ -739,3 +739,106 @@ CommunityPage<MemberComment> decodeMemberCommentPage(Object? body) =>
 
 CommunityPage<Author> decodeAuthorPage(Object? body) =>
     _page(body, decodeAuthor);
+
+// The member page of the caller (D-99): My Page and Edit profile.
+
+/// The member page part of `GET /me/profile`: what Edit profile starts
+/// from. The image keys, sent back unchanged, keep the current images.
+@immutable
+class OwnPageProfile {
+  const OwnPageProfile({
+    this.displayName,
+    this.bio,
+    this.websiteUrl,
+    this.avatarUrl,
+    this.bannerUrl,
+    this.avatarPublicId,
+    this.bannerPublicId,
+  });
+
+  final String? displayName;
+  final String? bio;
+  final String? websiteUrl;
+  final String? avatarUrl;
+  final String? bannerUrl;
+  final String? avatarPublicId;
+  final String? bannerPublicId;
+}
+
+OwnPageProfile decodeOwnPageProfile(Object? body) {
+  final json = asJsonObject(body, 'profile');
+  return OwnPageProfile(
+    displayName: readOptionalString(json, 'displayName'),
+    bio: readOptionalString(json, 'bio'),
+    websiteUrl: readOptionalString(json, 'websiteUrl'),
+    avatarUrl: readOptionalString(json, 'avatarUrl'),
+    bannerUrl: readOptionalString(json, 'bannerUrl'),
+    avatarPublicId: readOptionalString(json, 'avatarPublicId'),
+    bannerPublicId: readOptionalString(json, 'bannerPublicId'),
+  );
+}
+
+/// What `PUT /me/community-profile` takes: a replacement, every field sent;
+/// null clears it (no avatar, the default banner).
+@immutable
+class PageProfileUpdate {
+  const PageProfileUpdate({
+    this.bio,
+    this.websiteUrl,
+    this.avatarPublicId,
+    this.bannerPublicId,
+  });
+
+  /// Up to [bioMax] characters.
+  final String? bio;
+
+  /// One `https://` address of up to [linkMax] characters.
+  final String? websiteUrl;
+  final String? avatarPublicId;
+  final String? bannerPublicId;
+
+  static const bioMax = 300;
+  static const linkMax = 200;
+
+  /// The link rule of the server (`\s*|https://\S+`).
+  static bool linkValid(String link) {
+    final trimmed = link.trim();
+    return trimmed.isEmpty ||
+        (trimmed.length <= linkMax &&
+            RegExp(r'^https://\S+$').hasMatch(trimmed));
+  }
+
+  Map<String, Object?> toJson() => {
+    'bio': bio,
+    'websiteUrl': websiteUrl,
+    'avatarPublicId': avatarPublicId,
+    'bannerPublicId': bannerPublicId,
+  };
+}
+
+/// The signed form of `POST /me/profile-images/upload-signature`, in the
+/// shape the storage upload takes: an image, never overwriting.
+UploadForm decodeProfileImageForm(Object? body) {
+  final json = asJsonObject(body, 'profile image form');
+  final url = readString(json, 'uploadUrl');
+  if (!url.startsWith('https://')) {
+    throw const DecodeException('uploadUrl must be https');
+  }
+  return UploadForm(
+    uploadUrl: url,
+    apiKey: readString(json, 'apiKey'),
+    timestamp: _int(json, 'timestamp'),
+    signature: readString(json, 'signature'),
+    publicId: readString(json, 'publicId'),
+    allowedFormats: [
+      for (final f in _list(json, 'allowedFormats'))
+        switch (f) {
+          final String format => format.toLowerCase(),
+          _ => throw const DecodeException('allowedFormats holds a non-string'),
+        },
+    ],
+    overwrite: false,
+    kind: MediaKind.image,
+    maxBytes: _int(json, 'maxBytes'),
+  );
+}

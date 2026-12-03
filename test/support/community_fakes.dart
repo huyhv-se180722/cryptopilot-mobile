@@ -356,6 +356,49 @@ class FakeCommunityApi implements CommunityApi {
     const Author(userId: 'u-Bao', displayName: 'Bao'),
   ];
 
+  /// `GET /me/profile`, its member page part.
+  OwnPageProfile ownPage = const OwnPageProfile(
+    displayName: 'Me',
+    bio: 'Swing trader',
+    websiteUrl: 'https://x.com/me',
+    avatarPublicId: 'avatars/u-me/a1',
+    avatarUrl: 'https://res.cloudinary.com/x/image/upload/a1.png',
+  );
+  final List<PageProfileUpdate> pageUpdates = [];
+  int profileImageMaxBytes = 5 * 1024 * 1024;
+
+  @override
+  Future<OwnPageProfile> ownPageProfile() async {
+    calls.add('own profile');
+    _maybeFail('own profile');
+    return ownPage;
+  }
+
+  @override
+  Future<UploadForm> profileImageForm() async {
+    calls.add('profile image form');
+    _maybeFail('profile image form');
+    _uploads++;
+    return UploadForm(
+      uploadUrl: 'https://storage.test/upload',
+      apiKey: 'key',
+      timestamp: 1763600000,
+      signature: 'sig',
+      publicId: 'avatars/u-me/p$_uploads',
+      allowedFormats: const ['jpg', 'png', 'webp'],
+      overwrite: false,
+      kind: MediaKind.image,
+      maxBytes: profileImageMaxBytes,
+    );
+  }
+
+  @override
+  Future<void> savePageProfile(PageProfileUpdate update) async {
+    calls.add('save profile');
+    _maybeFail('save profile');
+    pageUpdates.add(update);
+  }
+
   @override
   Future<MemberProfile> member(String id) async {
     calls.add('member $id');

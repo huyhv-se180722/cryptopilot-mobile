@@ -3854,4 +3854,58 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get drawingLayoutFailed => 'Không lưu được bản này. Hãy thử lại.';
+
+  @override
+  String get communityMyPage => 'Trang của tôi';
+
+  @override
+  String get memberEditProfile => 'Sửa hồ sơ';
+
+  @override
+  String get profileEditHint => 'Những gì cộng đồng thấy trên trang của bạn.';
+
+  @override
+  String get profileAvatar => 'Ảnh đại diện';
+
+  @override
+  String get profileBanner => 'Ảnh bìa';
+
+  @override
+  String get profileBio => 'Giới thiệu';
+
+  @override
+  String get profileBioHint => 'Vài dòng về bạn và cách bạn giao dịch';
+
+  @override
+  String get profileLink => 'Liên kết';
+
+  @override
+  String get profileLinkInvalid => 'Nhập một liên kết bắt đầu bằng https://';
+
+  @override
+  String get profileUpload => 'Tải lên';
+
+  @override
+  String get profileChange => 'Đổi';
+
+  @override
+  String get profileRemove => 'Gỡ';
+
+  @override
+  String profileUploading(int percent) {
+    return 'Đang tải lên… $percent%';
+  }
+
+  @override
+  String get profileImageFormats => 'JPG, PNG hoặc WEBP.';
+
+  @override
+  String get profileNameOnWeb =>
+      'Tên hiển thị được đổi trong Cài đặt hồ sơ trên web.';
+
+  @override
+  String get profileSave => 'Lưu';
+
+  @override
+  String get profileSaved => 'Đã lưu hồ sơ.';
 }

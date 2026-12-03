@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/auth/session_controller.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
@@ -70,6 +71,7 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
     final l = AppLocalizations.of(context);
     final state = ref.watch(feedProvider);
     final filter = state.filter;
+    final me = ref.watch(myUserIdProvider);
     return DefaultTabController(
       length: FeedTab.values.length,
       initialIndex: filter.tab.index,
@@ -101,6 +103,14 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
                 }
               },
             ),
+            // My Page (D-99), as on the web's community bar.
+            if (me != null)
+              IconButton(
+                key: const Key('community-my-page'),
+                tooltip: l.communityMyPage,
+                icon: const Icon(Icons.account_circle_outlined),
+                onPressed: () => unawaited(context.push(memberLocation(me))),
+              ),
             IconButton(
               key: const Key('community-new-post'),
               tooltip: l.composerNew,

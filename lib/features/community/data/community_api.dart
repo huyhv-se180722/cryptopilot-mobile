@@ -137,6 +137,16 @@ abstract interface class CommunityApi {
 
   /// At most ten members whose name holds [query] (1 to 50 characters).
   Future<List<Author>> searchMembers(String query);
+
+  /// `GET /me/profile`, its member page part (D-99).
+  Future<OwnPageProfile> ownPageProfile();
+
+  /// `POST /me/profile-images/upload-signature`: a form for one avatar or
+  /// banner, posted with [upload].
+  Future<UploadForm> profileImageForm();
+
+  /// `PUT /me/community-profile` (MSG14); 400 MSG01 or MSG32.
+  Future<void> savePageProfile(PageProfileUpdate update);
 }
 
 class DioCommunityApi implements CommunityApi {
@@ -431,6 +441,22 @@ class DioCommunityApi implements CommunityApi {
   Future<List<Author>> searchMembers(String query) => apiCall(
     () => _dio.get<Object?>('community/members', queryParameters: {'q': query}),
     (body) => decodeList(body, decodeAuthor),
+  );
+
+  @override
+  Future<OwnPageProfile> ownPageProfile() =>
+      apiCall(() => _dio.get<Object?>('me/profile'), decodeOwnPageProfile);
+
+  @override
+  Future<UploadForm> profileImageForm() => apiCall(
+    () => _dio.post<Object?>('me/profile-images/upload-signature'),
+    decodeProfileImageForm,
+  );
+
+  @override
+  Future<void> savePageProfile(PageProfileUpdate update) => apiCall(
+    () => _dio.put<Object?>('me/community-profile', data: update.toJson()),
+    (_) {},
   );
 }
 

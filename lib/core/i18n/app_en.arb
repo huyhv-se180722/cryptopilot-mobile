@@ -2441,5 +2441,29 @@
   "drawingRemoveCopyConfirm": "Remove copy",
   "drawingCopyLimit": "A pair holds at most 10 copies.",
   "drawingLayoutLimit": "This pair already holds the most copies allowed (10). Remove one to add another.",
-  "drawingLayoutFailed": "The copy could not be saved. Try again."
+  "drawingLayoutFailed": "The copy could not be saved. Try again.",
+  "communityMyPage": "My Page",
+  "memberEditProfile": "Edit profile",
+  "profileEditHint": "What the community sees on your page.",
+  "profileAvatar": "Avatar",
+  "profileBanner": "Banner",
+  "profileBio": "Bio",
+  "profileBioHint": "A few words about you and how you trade",
+  "profileLink": "Link",
+  "profileLinkInvalid": "Enter one link starting with https://",
+  "profileUpload": "Upload",
+  "profileChange": "Change",
+  "profileRemove": "Remove",
+  "profileUploading": "Uploading… {percent}%",
+  "profileImageFormats": "JPG, PNG or WEBP.",
+  "profileNameOnWeb": "Your display name is changed in Profile settings on the web.",
+  "profileSave": "Save",
+  "profileSaved": "Profile saved.",
+  "@profileUploading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
 }

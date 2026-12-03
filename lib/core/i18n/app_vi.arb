@@ -1131,5 +1131,22 @@
   "drawingRemoveCopyConfirm": "Xóa bản",
   "drawingCopyLimit": "Mỗi cặp có tối đa 10 bản.",
   "drawingLayoutLimit": "Cặp này đã đạt số bản tối đa (10). Xóa bớt một bản để thêm bản khác.",
-  "drawingLayoutFailed": "Không lưu được bản này. Hãy thử lại."
+  "drawingLayoutFailed": "Không lưu được bản này. Hãy thử lại.",
+  "communityMyPage": "Trang của tôi",
+  "memberEditProfile": "Sửa hồ sơ",
+  "profileEditHint": "Những gì cộng đồng thấy trên trang của bạn.",
+  "profileAvatar": "Ảnh đại diện",
+  "profileBanner": "Ảnh bìa",
+  "profileBio": "Giới thiệu",
+  "profileBioHint": "Vài dòng về bạn và cách bạn giao dịch",
+  "profileLink": "Liên kết",
+  "profileLinkInvalid": "Nhập một liên kết bắt đầu bằng https://",
+  "profileUpload": "Tải lên",
+  "profileChange": "Đổi",
+  "profileRemove": "Gỡ",
+  "profileUploading": "Đang tải lên… {percent}%",
+  "profileImageFormats": "JPG, PNG hoặc WEBP.",
+  "profileNameOnWeb": "Tên hiển thị được đổi trong Cài đặt hồ sơ trên web.",
+  "profileSave": "Lưu",
+  "profileSaved": "Đã lưu hồ sơ."
 }
