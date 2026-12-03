@@ -1,5 +1,8 @@
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Device settings (never tokens): `shared_preferences` (D-141).
@@ -60,4 +63,54 @@ class ThemeModeController extends Notifier<ThemeMode> {
     state = mode;
     await ref.read(settingsStoreProvider).write(_key, mode.name);
   }
+}
+
+/// The languages of the copy (English is the template, Vietnamese since
+/// 2026-12-03); a null locale follows the device.
+const appLanguages = ['en', 'vi'];
+
+final appLocaleProvider = NotifierProvider<AppLocaleController, Locale?>(
+  AppLocaleController.new,
+);
+
+/// System, English or Vietnamese, remembered on the device. Dates follow the
+/// language through [Intl.defaultLocale].
+class AppLocaleController extends Notifier<Locale?> {
+  static const _key = 'app_language';
+
+  @override
+  Locale? build() {
+    _load();
+    _applyIntl(null);
+    return null;
+  }
+
+  Future<void> _load() async {
+    final saved = await ref.read(settingsStoreProvider).read(_key);
+    if (saved == null || !appLanguages.contains(saved) || !ref.mounted) {
+      return;
+    }
+    final locale = Locale(saved);
+    _applyIntl(locale);
+    state = locale;
+  }
+
+  Future<void> select(Locale? locale) async {
+    _applyIntl(locale);
+    state = locale;
+    await ref
+        .read(settingsStoreProvider)
+        .write(_key, locale?.languageCode ?? 'system');
+  }
+
+  /// The language the copy is shown in: [locale], else the device's when it
+  /// is one of [appLanguages], else English.
+  static String resolve(Locale? locale) {
+    final code =
+        locale?.languageCode ?? PlatformDispatcher.instance.locale.languageCode;
+    return appLanguages.contains(code) ? code : 'en';
+  }
+
+  static void _applyIntl(Locale? locale) =>
+      Intl.defaultLocale = resolve(locale);
 }

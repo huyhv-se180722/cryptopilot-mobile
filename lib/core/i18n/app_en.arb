@@ -54,7 +54,13 @@
   },
   "msg41": "No results found.",
   "msg32": "File type or size is not supported (maximum {size}).",
-  "@msg32": {"placeholders": {"size": {"type": "String"}}},
+  "@msg32": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "msg33": "Your post has been published.",
   "msg34": "Thank you, your report has been submitted.",
   "msg42": "Information on CryptoPilot is for reference and education only and is not investment advice.",
@@ -149,6 +155,10 @@
   "themeSystem": "System",
   "themeLight": "Light",
   "themeDark": "Dark",
+  "accountLanguage": "Language",
+  "languageSystem": "System",
+  "languageEnglish": "English",
+  "languageVietnamese": "Tiếng Việt",
   "accountOnWeb": "On the website",
   "accountProfileLink": "Profile and security",
   "accountSubscriptionLink": "Subscription",
@@ -169,11 +179,29 @@
   "coinsGainers": "Gainers",
   "coinsLosers": "Losers",
   "coinsCap": "Mkt cap {cap}",
-  "@coinsCap": {"placeholders": {"cap": {"type": "String"}}},
+  "@coinsCap": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
   "coins7d": "7d {change}",
-  "@coins7d": {"placeholders": {"change": {"type": "String"}}},
+  "@coins7d": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
   "coinsChart": "{symbol} over the last 7 days",
-  "@coinsChart": {"placeholders": {"symbol": {"type": "String"}}},
+  "@coinsChart": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
   "coinsSource": "Prices: live tickers · Market cap and supply: CoinPaprika",
   "marketSearch": "Search pair or coin",
   "overviewMarketCap": "Market Cap",
@@ -185,7 +213,16 @@
   "overviewSeasonBitcoin": "Bitcoin",
   "overviewSeasonAltcoin": "Altcoin",
   "overviewSeasonHint": "{count} listed altcoins against Bitcoin over {days} days; 75 or more is an altcoin season",
-  "@overviewSeasonHint": {"placeholders": {"count": {"type": "int"}, "days": {"type": "int"}}},
+  "@overviewSeasonHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "overviewOpenInterestHint": "Listed Futures pairs together",
   "overviewSourcePaprika": "Market cap and volume: CoinPaprika",
   "overviewSourceFearGreed": "Fear & Greed: alternative.me",
@@ -567,7 +604,13 @@
   "communityUnsave": "Remove from saved",
   "communityComments": "Comments",
   "communityCommentsCount": "Comments ({n})",
-  "@communityCommentsCount": {"placeholders": {"n": {"type": "int"}}},
+  "@communityCommentsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "communityBullish": "Bullish",
   "communityBearish": "Bearish",
   "communityVoteBullish": "Vote bullish",
@@ -587,7 +630,13 @@
   "communitySendReply": "Reply",
   "communityReply": "Reply",
   "communityReplyingTo": "Replying to {name}",
-  "@communityReplyingTo": {"placeholders": {"name": {"type": "String"}}},
+  "@communityReplyingTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "communityCancelReply": "Cancel reply",
   "communityCommentDeleted": "Comment deleted",
   "communityCommentDeleteTitle": "Delete this comment?",
@@ -620,7 +669,13 @@
   "composerCoins": "Coins (up to 5)",
   "composerAddCoin": "Add a coin",
   "composerRemoveCoin": "Remove {coin}",
-  "@composerRemoveCoin": {"placeholders": {"coin": {"type": "String"}}},
+  "@composerRemoveCoin": {
+    "placeholders": {
+      "coin": {
+        "type": "String"
+      }
+    }
+  },
   "composerMarket": "Market",
   "composerNoMarket": "None",
   "composerStance": "Your stance",
@@ -629,33 +684,81 @@
   "composerAddImages": "Add images",
   "composerAddVideo": "Add video",
   "composerUploading": "Uploading {percent}%",
-  "@composerUploading": {"placeholders": {"percent": {"type": "int"}}},
+  "@composerUploading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "composerRemove": "Remove",
   "composerFieldInvalid": "Check this field.",
   "composerSaved": "Your changes are saved.",
   "memberFollow": "Follow",
   "memberFollowingButton": "Following",
   "memberBlock": "Block {name}",
-  "@memberBlock": {"placeholders": {"name": {"type": "String"}}},
+  "@memberBlock": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "memberUnblock": "Unblock",
   "memberBlockTitle": "Block {name}?",
-  "@memberBlockTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@memberBlockTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "memberBlockBody": "You will no longer see their posts and comments, and they will not see yours.",
   "memberBlocked": "{name} is blocked. You no longer see their posts and comments.",
-  "@memberBlocked": {"placeholders": {"name": {"type": "String"}}},
+  "@memberBlocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "memberUnblocked": "{name} is no longer blocked.",
-  "@memberUnblocked": {"placeholders": {"name": {"type": "String"}}},
+  "@memberUnblocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "memberJoined": "Joined {date}",
-  "@memberJoined": {"placeholders": {"date": {"type": "String"}}},
+  "@memberJoined": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "memberPosts": "Posts",
   "memberLikes": "Likes received",
   "memberFollowers": "Followers",
   "memberFollowing": "Following",
   "memberYou": "You",
   "memberInfluence": "{score} Influence Score",
-  "@memberInfluence": {"placeholders": {"score": {"type": "String"}}},
+  "@memberInfluence": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
   "memberDepth": "{score} Analytical Depth",
-  "@memberDepth": {"placeholders": {"score": {"type": "String"}}},
+  "@memberDepth": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
   "memberCoins": "Coins they post about",
   "memberTabPosts": "Posts",
   "memberTabComments": "Comments",
@@ -664,7 +767,13 @@
   "memberEmptyComments": "No comments yet.",
   "memberEmptyReactions": "No reactions yet.",
   "memberCommentedOn": "Commented on {title}",
-  "@memberCommentedOn": {"placeholders": {"title": {"type": "String"}}},
+  "@memberCommentedOn": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "memberBlockedList": "Blocked members",
   "memberNoPeople": "No one here yet.",
   "memberMore": "More actions",
@@ -672,14 +781,30 @@
   "memberMentionSearch": "Search members",
   "memberMentionNone": "No member matches.",
   "communityLikesCount": "{n} likes",
-  "@communityLikesCount": {"placeholders": {"n": {"type": "String"}}},
+  "@communityLikesCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "communityCommentsShort": "{n} comments",
-  "@communityCommentsShort": {"placeholders": {"n": {"type": "String"}}},
+  "@communityCommentsShort": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "aiStyleChip": "Style: {style} · {risk}",
   "@aiStyleChip": {
     "placeholders": {
-      "style": {"type": "String"},
-      "risk": {"type": "String"}
+      "style": {
+        "type": "String"
+      },
+      "risk": {
+        "type": "String"
+      }
     }
   },
   "aiStyleNotSet": "Set your trading style",
@@ -847,7 +972,13 @@
   "journalReplaceImage": "Replace image",
   "journalRemoveImage": "Remove image",
   "journalUploading": "Uploading {percent}%",
-  "@journalUploading": {"placeholders": {"percent": {"type": "int"}}},
+  "@journalUploading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "journalEditOnWeb": "Edit on the web",
   "journalDelete": "Delete",
   "journalDeleteTitle": "Delete this trade?",
@@ -2128,7 +2259,13 @@
   "mktBookPaused": "Paused: the order book and trades return when exchange data is back.",
   "drawingOpenChart": "Draw on the chart",
   "drawingChartTitle": "{symbol} chart",
-  "@drawingChartTitle": {"placeholders": {"symbol": {"type": "String"}}},
+  "@drawingChartTitle": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
   "drawingTools": "Drawing tools",
   "drawingGroupLines": "Lines",
   "drawingGroupFibonacci": "Fibonacci",
@@ -2166,7 +2303,13 @@
   "drawingToolElliottDoubleCombo": "Elliott double combo wave (WXY)",
   "drawingToolElliottTripleCombo": "Elliott triple combo wave (WXYXZ)",
   "drawingPlaceHint": "{tool}: touch where each point goes and lift your finger.",
-  "@drawingPlaceHint": {"placeholders": {"tool": {"type": "String"}}},
+  "@drawingPlaceHint": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
   "drawingCancel": "Cancel",
   "drawingUndo": "Undo",
   "drawingRedo": "Redo",
@@ -2176,17 +2319,38 @@
   "drawingLockAll": "Lock all drawings",
   "drawingHideAll": "Hide all drawings",
   "drawingShowHidden": "Show {count} hidden drawings",
-  "@drawingShowHidden": {"placeholders": {"count": {"type": "int"}}},
+  "@drawingShowHidden": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "drawingRemoveAll": "Remove all drawings",
   "drawingRemoveAllTitle": "Remove all drawings?",
   "drawingRemoveAllBody": "Every drawing of \"{layout}\" on {symbol} is removed, locked ones included, from both the Spot and the Futures chart. This cannot be undone.",
-  "@drawingRemoveAllBody": {"placeholders": {"layout": {"type": "String"}, "symbol": {"type": "String"}}},
+  "@drawingRemoveAllBody": {
+    "placeholders": {
+      "layout": {
+        "type": "String"
+      },
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
   "drawingRemoveAllConfirm": "Remove all",
   "drawingSelected": "Selected drawing",
   "drawingColor": "Colour",
   "drawingWidth": "Line width",
   "drawingWidthOption": "{width} px",
-  "@drawingWidthOption": {"placeholders": {"width": {"type": "int"}}},
+  "@drawingWidthOption": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      }
+    }
+  },
   "drawingLineStyle": "Line style",
   "drawingLineSolid": "Solid",
   "drawingLineDashed": "Dashed",
@@ -2197,7 +2361,13 @@
   "drawingHide": "Hide",
   "drawingRemove": "Remove",
   "drawingSettingsTitle": "{tool} settings",
-  "@drawingSettingsTitle": {"placeholders": {"tool": {"type": "String"}}},
+  "@drawingSettingsTitle": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
   "drawingFill": "Fill",
   "drawingExtendLeft": "Extend left",
   "drawingExtendRight": "Extend right",
@@ -2205,7 +2375,13 @@
   "drawingTextPlaceholder": "Your note",
   "drawingFontSize": "Font size",
   "drawingPointPrice": "Point {n} price",
-  "@drawingPointPrice": {"placeholders": {"n": {"type": "int"}}},
+  "@drawingPointPrice": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "drawingEntryPrice": "Entry price",
   "drawingStopPrice": "Stop price",
   "drawingTargetPrice": "Target price",
@@ -2218,20 +2394,50 @@
   "drawingLimitReached": "This copy already holds the most drawings allowed (200). Remove one to add another.",
   "drawingLoadFailed": "The drawings could not be loaded.",
   "drawingCopies": "Chart copies of {symbol}",
-  "@drawingCopies": {"placeholders": {"symbol": {"type": "String"}}},
+  "@drawingCopies": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
   "drawingCopyName": "Copy {n}",
-  "@drawingCopyName": {"placeholders": {"n": {"type": "int"}}},
+  "@drawingCopyName": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "drawingCopyCount": "{count} drawings",
-  "@drawingCopyCount": {"placeholders": {"count": {"type": "int"}}},
+  "@drawingCopyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "drawingNewCopy": "New copy",
   "drawingDuplicate": "Duplicate this copy",
   "drawingRename": "Rename",
   "drawingNameLabel": "Name of the copy",
   "drawingRemoveCopy": "Remove this copy",
   "drawingRemoveCopyTitle": "Remove \"{name}\"?",
-  "@drawingRemoveCopyTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@drawingRemoveCopyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "drawingRemoveCopyBody": "The copy and its {count} drawings are removed from both the Spot and the Futures chart. This cannot be undone.",
-  "@drawingRemoveCopyBody": {"placeholders": {"count": {"type": "int"}}},
+  "@drawingRemoveCopyBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "drawingRemoveCopyConfirm": "Remove copy",
   "drawingCopyLimit": "A pair holds at most 10 copies.",
   "drawingLayoutLimit": "This pair already holds the most copies allowed (10). Remove one to add another.",

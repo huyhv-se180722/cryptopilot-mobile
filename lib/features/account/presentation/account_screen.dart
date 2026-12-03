@@ -138,6 +138,24 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                 ref.read(themeModeProvider.notifier).select(selection.first),
           ),
           const SizedBox(height: 16),
+          _Section(title: l.accountLanguage),
+          const SizedBox(height: 8),
+          SegmentedButton<String>(
+            key: const Key('account-language'),
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(value: 'system', label: Text(l.languageSystem)),
+              ButtonSegment(value: 'en', label: Text(l.languageEnglish)),
+              ButtonSegment(value: 'vi', label: Text(l.languageVietnamese)),
+            ],
+            selected: {ref.watch(appLocaleProvider)?.languageCode ?? 'system'},
+            onSelectionChanged: (selection) => ref
+                .read(appLocaleProvider.notifier)
+                .select(
+                  selection.first == 'system' ? null : Locale(selection.first),
+                ),
+          ),
+          const SizedBox(height: 16),
           // Each group under its own heading (T-151, inventory k02).
           _Section(title: l.accountDemoTrading),
           SwitchListTile(

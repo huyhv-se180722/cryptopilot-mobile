@@ -102,7 +102,7 @@ String messageText(
 String _since(AppLocalizations l, String? since) {
   final at = since == null ? null : DateTime.tryParse(since);
   if (at == null) return l.errorUnknownReference;
-  return DateFormat('d MMM HH:mm', 'en_US').format(at.toLocal());
+  return DateFormat('d MMM HH:mm').format(at.toLocal());
 }
 
 String _state(AppLocalizations l, String? state) =>

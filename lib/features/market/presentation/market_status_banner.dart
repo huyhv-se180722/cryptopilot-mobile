@@ -22,7 +22,7 @@ String marketTime(DateTime? at, {DateTime? now}) {
       local.year == today.year &&
       local.month == today.month &&
       local.day == today.day;
-  return DateFormat(sameDay ? 'HH:mm' : 'd MMM HH:mm', 'en').format(local);
+  return DateFormat(sameDay ? 'HH:mm' : 'd MMM HH:mm').format(local);
 }
 
 /// Why [symbol] of [health]'s market cannot be traded now, or null (I7):

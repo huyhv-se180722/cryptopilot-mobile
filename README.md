@@ -51,7 +51,7 @@ flutter pub get
 flutter run
 ```
 
-`flutter run` (or any build) also generates `lib/core/i18n/app_localizations*.dart` from the ARB file.
+`flutter run` (or any build) also generates `lib/core/i18n/app_localizations*.dart` from the ARB files.
 
 ### Configuration
 
@@ -89,7 +89,7 @@ lib/
     auth/  http/  realtime/  session, dio client and interceptors, STOMP hub
     router/                  go_router routes and the bottom navigation
     theme/  widgets/         design tokens (light and dark) and shared widgets
-    i18n/                    app_en.arb (all UI copy) and generated localizations
+    i18n/                    app_en.arb, app_vi.arb (all UI copy) and generated localizations
     format/  json/  errors/  number formats, JSON reading helpers, API failures
     config/  settings/  state/  media/  web/
   features/<feature>/        one folder per feature
@@ -118,7 +118,9 @@ assets/                      brand images, chart page (Lightweight Charts; drawi
   class; actions across features meet in `main.dart` or the router.
 - **Only real contracts:** no invented endpoint, field or status; the backend `develop` branch is the reference.
 - **Session:** access token in memory, refresh token in secure storage, one shared refresh.
-- **UI:** every user-facing string goes in `lib/core/i18n/app_en.arb` (English); dates and chart
+- **UI:** every user-facing string goes in `lib/core/i18n/app_en.arb` (English) and
+  `app_vi.arb` (Vietnamese; `test/features/language_test.dart` fails on a missing key); the
+  language is System, English or Vietnamese under Account › Language; dates and chart
   axes use the app locale, not the device's; up is green and down is red, always with a sign;
   every screen works at **360 dp** wide, in light and dark themes.
 - **New libraries** need the team's agreement before they are added.

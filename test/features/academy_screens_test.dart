@@ -498,6 +498,9 @@ void main() {
         200,
         scrollable: find.byType(Scrollable).last,
       );
+      // The Language row (2026-12-03) leaves the item at the bottom edge.
+      await tester.drag(find.byType(Scrollable).last, const Offset(0, -200));
+      await frames(tester);
       await tester.tap(find.byKey(const Key('open-academy')));
       await frames(tester);
       expect(find.byType(AcademyScreen), findsOneWidget);

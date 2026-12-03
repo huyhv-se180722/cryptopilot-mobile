@@ -235,7 +235,7 @@ class _AiAnswerState extends ConsumerState<AiAnswer> {
                     '[${source.ref}] ${source.headline ?? source.url}',
                     ?source.outlet,
                     if (source.publishedAt case final at?)
-                      DateFormat('d MMM yyyy', 'en').format(at.toLocal()),
+                      DateFormat('d MMM yyyy').format(at.toLocal()),
                   ].join(' · '),
                   style: text.bodySmall?.copyWith(color: cp.primary),
                   maxLines: 2,

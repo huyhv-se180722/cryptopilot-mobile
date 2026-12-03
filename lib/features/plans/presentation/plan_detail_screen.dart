@@ -31,7 +31,7 @@ String distanceText(String? level, String? from) {
 }
 
 String _time(DateTime at) =>
-    DateFormat('d MMM yyyy HH:mm', 'en').format(at.toLocal());
+    DateFormat('d MMM yyyy HH:mm').format(at.toLocal());
 
 /// SCR-18 Trading Plan Detail (SRS 3.5.3): the plan inputs, the snapshot,
 /// the warnings and the status history; once executed the simulated
