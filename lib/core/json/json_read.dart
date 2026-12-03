@@ -41,3 +41,7 @@ DateTime readInstant(Map<String, Object?> json, String key) {
   if (parsed == null) throw DecodeException('$key is not an instant');
   return parsed.toUtc();
 }
+
+/// An instant that may be absent or null.
+DateTime? readOptionalInstant(Map<String, Object?> json, String key) =>
+    json[key] == null ? null : readInstant(json, key);

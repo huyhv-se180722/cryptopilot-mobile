@@ -1679,6 +1679,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journalManual => 'Manual';
 
   @override
+  String get journalDemoOrder => 'Demo order';
+
+  @override
   String get journalPeriod => 'Period';
 
   @override
@@ -2773,6 +2776,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get assetsTradeDemo => 'Trade (demo)';
 
   @override
+  String get planManageOnTrade => 'Manage on Trade';
+
+  @override
   String get assetsSevenDay => '7-day change';
 
   @override
@@ -3406,6 +3412,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get msg64 => 'This account status change is not allowed.';
+
+  @override
+  String get msg58 =>
+      'This pair is already in use on your demo account: close its open position or orders, or end the other plan on it, then activate again.';
 
   @override
   String get mktSpot => 'Spot';

@@ -3124,6 +3124,12 @@ abstract class AppLocalizations {
   /// **'Manual'**
   String get journalManual;
 
+  /// No description provided for @journalDemoOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo order'**
+  String get journalDemoOrder;
+
   /// No description provided for @journalPeriod.
   ///
   /// In en, this message translates to:
@@ -4990,6 +4996,12 @@ abstract class AppLocalizations {
   /// **'Trade (demo)'**
   String get assetsTradeDemo;
 
+  /// No description provided for @planManageOnTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage on Trade'**
+  String get planManageOnTrade;
+
   /// No description provided for @assetsSevenDay.
   ///
   /// In en, this message translates to:
@@ -6087,6 +6099,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This account status change is not allowed.'**
   String get msg64;
+
+  /// No description provided for @msg58.
+  ///
+  /// In en, this message translates to:
+  /// **'This pair is already in use on your demo account: close its open position or orders, or end the other plan on it, then activate again.'**
+  String get msg58;
 
   /// No description provided for @mktSpot.
   ///

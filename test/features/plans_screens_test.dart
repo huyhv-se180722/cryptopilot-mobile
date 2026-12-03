@@ -216,6 +216,25 @@ void main() {
       expect(find.byKey(const Key('plan-set-levels')), findsOneWidget);
       expect(find.byKey(const Key('plan-close')), findsOneWidget);
       expect(find.byKey(const Key('plan-activate')), findsNothing);
+      // A plan carried out before RF-33 has no demo position to manage.
+      expect(find.byKey(const Key('plan-manage-on-trade')), findsNothing);
+      await unmount(tester);
+    });
+
+    testWidgets('a position on the demo account opens Trade on its pair '
+        '(RF-33)', (tester) async {
+      details.plans['p3'] = planDetailOf(
+        'p3',
+        position: positionOf(onDemoAccount: true),
+      );
+      await open(tester, '/plan/p3');
+      final manage = find.byKey(const Key('plan-manage-on-trade'));
+      expect(manage, findsOneWidget);
+      expect(find.text('Manage on Trade'), findsOneWidget);
+      await tester.tap(manage);
+      await frames(tester);
+      final router = containerOf(tester).read(appRouterProvider);
+      expect(router.routeInformationProvider.value.uri.path, '/trade');
       await unmount(tester);
     });
 

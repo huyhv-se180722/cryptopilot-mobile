@@ -5,10 +5,12 @@ import '../../market/domain/market.dart';
 import '../../plans/domain/plan.dart';
 import '../../plans/domain/plan_detail.dart';
 
-/// Where a trade comes from (BR-41): a plan's simulated position, or one
-/// recorded by hand (SCR-22, on the web).
+/// Where a trade comes from (BR-41): a plan's order, a paper order placed
+/// directly (DEMO_ORDER, backend #120), or one recorded by hand (SCR-22, on
+/// the web).
 enum TradeSource {
   simulated('SIMULATED'),
+  demoOrder('DEMO_ORDER'),
   manual('MANUAL');
 
   const TradeSource(this.wire);

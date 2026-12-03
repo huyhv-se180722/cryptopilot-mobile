@@ -14,6 +14,7 @@ import '../../../core/web/web_links.dart';
 import '../../market/data/market_repository.dart';
 import '../../market/domain/market.dart';
 import '../../market/presentation/market_status_banner.dart';
+import '../../paper/presentation/trade_entry.dart';
 import '../application/plan_detail_controller.dart';
 import '../domain/plan.dart';
 import '../domain/plan_detail.dart';
@@ -245,6 +246,17 @@ class _PositionCard extends ConsumerWidget {
             Text(
               l.planUnrealizedHint,
               style: text.bodySmall?.copyWith(color: cp.muted),
+            ),
+          // RF-33: the position is the demo account's, also on Trade (web).
+          if (position.open && position.onDemoAccount && pair != null)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: const Key('plan-manage-on-trade'),
+                onPressed: () => openTrade(context, ref, pair),
+                icon: const Icon(Icons.swap_horiz, size: 18),
+                label: Text(l.planManageOnTrade),
+              ),
             ),
           const Divider(height: 20),
           FactRow(l.planEntryFill, Text(price(position.fillPrice))),
@@ -681,7 +693,7 @@ class _ActionBar extends ConsumerWidget {
     final controller = ref.read(planDetailControllerProvider(plan.id).notifier);
     // D-159: while the plan's market is closed a plan is not activated, an
     // active one not cancelled and a position neither changed nor closed (as
-    // on the web); a draft stays cancellable. The backend answers MSG57.
+    // on the web); a draft stays cancellable. The backend answers MSG63.
     final closed = watchTradingBlock(ref, l, plan.market, null);
     final paused = closed != null;
     final buttons = <Widget>[

@@ -822,6 +822,7 @@
   "journalClosed": "Closed",
   "journalSimulated": "Simulated",
   "journalManual": "Manual",
+  "journalDemoOrder": "Demo order",
   "journalPeriod": "Period",
   "journalMarket": "Market",
   "journalSource": "Source",
@@ -1550,6 +1551,7 @@
   "assetsTransfer": "Transfer",
   "assetsHistory": "History",
   "assetsTradeDemo": "Trade (demo)",
+  "planManageOnTrade": "Manage on Trade",
   "assetsSevenDay": "7-day change",
   "assetsActionTrade": "Trade",
   "assetsActionPnl": "PnL",
@@ -1998,6 +2000,7 @@
     }
   },
   "msg64": "This account status change is not allowed.",
+  "msg58": "This pair is already in use on your demo account: close its open position or orders, or end the other plan on it, then activate again.",
   "mktSpot": "Spot",
   "mktFutures": "Futures",
   "mktPausedTitle": "{market} trading is paused",

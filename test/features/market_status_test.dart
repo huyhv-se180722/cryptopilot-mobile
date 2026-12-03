@@ -194,6 +194,11 @@ void main() {
       ),
       'This account status change is not allowed.',
     );
+    expect(
+      failureText(l, problem(409, 'PLAN_SYMBOL_IN_USE', 'MSG58')),
+      'This pair is already in use on your demo account: close its open '
+      'position or orders, or end the other plan on it, then activate again.',
+    );
   });
 
   group('the Trade tab while Spot is paused (T-146)', () {

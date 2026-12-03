@@ -85,7 +85,7 @@ class MarketHealth {
   });
 
   /// Until the first answer, and when none can be read, a market counts as
-  /// live: the backend is what refuses trading (MSG57).
+  /// live: the backend is what refuses trading (MSG63).
   const MarketHealth.live(Market market) : this(market: market);
 
   final Market market;

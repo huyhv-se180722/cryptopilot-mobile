@@ -90,6 +90,10 @@ String messageText(
       );
     case 'MSG64':
       return l.msg64;
+    // PLAN_SYMBOL_IN_USE (RF-33): activating a Futures plan on a pair the
+    // one-way demo account already holds or another plan uses.
+    case 'MSG58':
+      return l.msg58;
     default:
       return l.msg43(traceId ?? l.errorUnknownReference);
   }

@@ -45,6 +45,8 @@ void main() {
     expect(lines[1].type, IncomeType.transfer);
     expect(lines[2].type, isNull);
     expect(lines[2].typeWire, 'SOMETHING_NEW');
+    // A wallet reset (backend #120) has its own type.
+    expect(IncomeType.decode('RESET'), IncomeType.reset);
     expect(
       () => decodeIncome({'incomeType': 'X', 'time': 'x'}),
       throwsA(isA<DecodeException>()),

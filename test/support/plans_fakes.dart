@@ -14,8 +14,10 @@ PlanPosition positionOf({
   String? unrealizedPnl = '6.150000000000',
   String? netPnl,
   CloseReason? closeReason,
+  bool onDemoAccount = false,
 }) => PlanPosition(
   status: status,
+  onDemoAccount: onDemoAccount,
   fillPrice: '66800.000000000000',
   quantity: '0.015000000000',
   entryTime: now.subtract(const Duration(hours: 2)),

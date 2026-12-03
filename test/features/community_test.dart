@@ -41,6 +41,7 @@ Map<String, Object?> summaryJson({
   'savedByMe': false,
   'createdAt': '2026-11-20T01:00:00Z',
   'updatedAt': '2026-11-20T01:05:00Z',
+  'editedAt': '2026-11-20T01:05:00Z',
 };
 
 Map<String, Object?> detailJson() {
@@ -110,6 +111,22 @@ void main() {
       expect(post.likedByMe, isTrue);
       expect(post.mine, isFalse);
       expect(post.edited, isTrue);
+    });
+
+    test('edited reads editedAt: a hide or restore moves only updatedAt', () {
+      final moderated = decodePost({
+        ...summaryJson(),
+        'updatedAt': '2026-11-21T09:00:00Z',
+        'editedAt': null,
+      });
+      expect(moderated.edited, isFalse);
+      final absent = Map<String, Object?>.of(summaryJson())..remove('editedAt');
+      expect(decodePost(absent).edited, isFalse);
+      final quick = decodePost({
+        ...summaryJson(),
+        'editedAt': '2026-11-20T01:00:30Z',
+      });
+      expect(quick.edited, isFalse);
     });
 
     test('the detail: the whole content, every medium and mine', () {

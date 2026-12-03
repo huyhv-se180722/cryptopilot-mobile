@@ -145,6 +145,7 @@ class Post {
     required this.mine,
     required this.createdAt,
     required this.updatedAt,
+    this.editedAt,
     this.market,
     this.officialCategory,
     this.sentiment,
@@ -178,10 +179,17 @@ class Post {
   /// False on a feed card (the summary does not say).
   final bool mine;
   final DateTime createdAt;
+
+  /// When it was last changed, by its author or by moderation.
   final DateTime updatedAt;
 
-  /// Edited when its last change is a minute past its creation (web).
-  bool get edited => updatedAt.difference(createdAt).inSeconds > 60;
+  /// When its author last saved an edit; null if never (backend #121).
+  final DateTime? editedAt;
+
+  /// Edited when its author's last edit is a minute past its creation (web).
+  /// Not [updatedAt], which a hide or restore also moves.
+  bool get edited =>
+      editedAt != null && editedAt!.difference(createdAt).inSeconds > 60;
 
   Post copyWith({
     bool? likedByMe,
@@ -212,6 +220,7 @@ class Post {
     mine: mine,
     createdAt: createdAt,
     updatedAt: updatedAt,
+    editedAt: editedAt,
   );
 }
 
@@ -395,6 +404,7 @@ Post decodePost(Object? body) {
     mine: detail && readBool(json, 'mine'),
     createdAt: readInstant(json, 'createdAt'),
     updatedAt: readInstant(json, 'updatedAt'),
+    editedAt: readOptionalInstant(json, 'editedAt'),
   );
 }
 
