@@ -216,6 +216,34 @@ void main() {
     await unmount(tester);
   });
 
+  testWidgets('the slider follows a size typed (device check finding): its '
+      'share of the smaller Max, in the coin or in USDT', (tester) async {
+    double share() =>
+        tester.widget<Slider>(find.byKey(const Key('futures-share'))).value;
+
+    await open(tester);
+    // A Limit's Max waits for its price.
+    await type(tester, 'price', '76000');
+    await type(tester, 'size', '0.6');
+    await frames(tester);
+    // 0.6 of the Short's 1.2 BTC.
+    expect(share(), 50);
+    await type(tester, 'size', '');
+    await frames(tester);
+    expect(share(), 0);
+    await type(tester, 'size', '5');
+    await frames(tester);
+    expect(share(), 100);
+
+    await tester.tap(find.byKey(const Key('futures-size-usdt')));
+    await frames(tester);
+    await type(tester, 'size', '22500');
+    await frames(tester);
+    // 22,500 of the Short's 90,000 USDT.
+    expect(share(), 25);
+    await unmount(tester);
+  });
+
   testWidgets('a position shows its leverage, PnL with ROE and its TP / SL', (
     tester,
   ) async {

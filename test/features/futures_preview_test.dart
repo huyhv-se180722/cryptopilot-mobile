@@ -183,8 +183,12 @@ void main() {
       ..setSizeInUsdt(false)
       ..useShare(25, max);
     expect(f().size, '0.3');
+    // The reverse, for the slider to follow a size typed.
+    expect(c.shareOf(max), 25);
+    expect(c.shareOf(null), 0);
     c.useShare(0, max);
     expect(f().size, isEmpty);
+    expect(c.shareOf(max), 0);
     await unmount(tester);
   });
 }

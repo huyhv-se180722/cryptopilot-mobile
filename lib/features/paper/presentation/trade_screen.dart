@@ -448,9 +448,7 @@ class _SpotForm extends ConsumerWidget {
             ),
           if (available != null) ...[
             _ShareSlider(
-              key: ValueKey(
-                'trade-share-${state.side.wire}-${state.kind.name}',
-              ),
+              share: controller.shareOf(available),
               onChanged: (share) =>
                   controller.useShare(share, available: available),
             ),
@@ -522,31 +520,23 @@ class _SpotForm extends ConsumerWidget {
   }
 }
 
-/// 0, 25, 50, 75 or 100 % of what is available.
-class _ShareSlider extends StatefulWidget {
-  const _ShareSlider({required this.onChanged, super.key});
+/// 0, 25, 50, 75 or 100 % of what is available. It stands at the [share]
+/// the form holds, so an amount typed moves it too (device check finding).
+class _ShareSlider extends StatelessWidget {
+  const _ShareSlider({required this.share, required this.onChanged});
 
+  final double share;
   final ValueChanged<double> onChanged;
-
-  @override
-  State<_ShareSlider> createState() => _ShareSliderState();
-}
-
-class _ShareSliderState extends State<_ShareSlider> {
-  double _share = 0;
 
   @override
   Widget build(BuildContext context) => Slider(
     key: const Key('trade-share'),
     // Compact, its ends on the 0 % and 100 % marks below.
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-    value: _share,
+    value: share,
     divisions: 4,
-    label: '${(_share * 100).round()}%',
-    onChanged: (share) {
-      setState(() => _share = share);
-      widget.onChanged(share);
-    },
+    label: '${(share * 100).round()}%',
+    onChanged: onChanged,
   );
 }
 
