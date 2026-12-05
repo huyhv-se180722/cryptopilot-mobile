@@ -22,13 +22,13 @@ String marketTime(DateTime? at, {DateTime? now}) {
       local.year == today.year &&
       local.month == today.month &&
       local.day == today.day;
-  return DateFormat(sameDay ? 'HH:mm' : 'd MMM HH:mm', 'en').format(local);
+  return DateFormat(sameDay ? 'HH:mm' : 'd MMM HH:mm').format(local);
 }
 
 /// Why [symbol] of [health]'s market cannot be traded now, or null (I7):
 /// the market is closed, or the pair's own data is lost while it is open
 /// (E5). The order forms show it and keep their button off; the backend is
-/// still the real gate (MSG57).
+/// still the real gate (MSG63).
 String? tradingBlockText(
   AppLocalizations l,
   MarketHealth health,

@@ -150,6 +150,7 @@ class PlanPosition {
     this.levelChanges = const [],
     this.breakevenPrice,
     this.levelWarnings = const [],
+    this.onDemoAccount = false,
   });
 
   final PositionState status;
@@ -176,6 +177,10 @@ class PlanPosition {
   final List<LevelChange> levelChanges;
   final String? breakevenPrice;
   final List<PlanWarning> levelWarnings;
+
+  /// The plan was carried out with paper orders (RF-33, backend #120): the
+  /// position is held on the demo account too, and Trade shows it.
+  final bool onDemoAccount;
 
   bool get open => status == PositionState.open;
 }
@@ -408,6 +413,7 @@ PlanPosition decodePlanPosition(Object? body) {
       for (final warning in _listOf(json, 'levelWarnings'))
         decodePlanWarning(warning),
     ],
+    onDemoAccount: _flag(json, 'onDemoAccount'),
   );
 }
 

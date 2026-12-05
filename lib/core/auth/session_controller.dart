@@ -33,9 +33,12 @@ class SignedOut extends SessionState {
 }
 
 class SignedIn extends SessionState {
-  const SignedIn(this.role);
+  const SignedIn(this.role, {this.userId});
 
   final UserRole role;
+
+  /// The account id of the access token; null when it cannot be read.
+  final String? userId;
 }
 
 final tokenStoreProvider = Provider<TokenStore>((ref) => SecureTokenStore());
@@ -52,6 +55,14 @@ final clockProvider = Provider<DateTime Function()>(
 
 final sessionControllerProvider =
     NotifierProvider<SessionController, SessionState>(SessionController.new);
+
+/// The signed-in account's id (My Page, D-99); null when signed out.
+final myUserIdProvider = Provider<String?>(
+  (ref) => switch (ref.watch(sessionControllerProvider)) {
+    SignedIn(:final userId) => userId,
+    _ => null,
+  },
+);
 
 /// Owns the token pair. One refresh at a time (two refreshes with the same
 /// token read as reuse and revoke the whole session, TD 7.15), a refresh about
@@ -179,7 +190,7 @@ class SessionController extends Notifier<SessionState> {
   Future<void> _keep(Session session) async {
     _session = session;
     await _store.write(session);
-    state = SignedIn(session.role);
+    state = SignedIn(session.role, userId: tokenSubject(session.accessToken));
   }
 
   Future<void> _end({required bool expired}) async {

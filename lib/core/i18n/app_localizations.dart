@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
+import 'app_localizations_vi.dart';
 
 // ignore_for_file: type=lint
 
@@ -92,7 +93,10 @@ abstract class AppLocalizations {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('vi'),
+  ];
 
   /// No description provided for @productName.
   ///
@@ -651,6 +655,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dark'**
   String get themeDark;
+
+  /// No description provided for @accountLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get accountLanguage;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get languageSystem;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageVietnamese.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiếng Việt'**
+  String get languageVietnamese;
 
   /// No description provided for @accountOnWeb.
   ///
@@ -3124,6 +3152,12 @@ abstract class AppLocalizations {
   /// **'Manual'**
   String get journalManual;
 
+  /// No description provided for @journalDemoOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo order'**
+  String get journalDemoOrder;
+
   /// No description provided for @journalPeriod.
   ///
   /// In en, this message translates to:
@@ -4990,6 +5024,12 @@ abstract class AppLocalizations {
   /// **'Trade (demo)'**
   String get assetsTradeDemo;
 
+  /// No description provided for @planManageOnTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage on Trade'**
+  String get planManageOnTrade;
+
   /// No description provided for @assetsSevenDay.
   ///
   /// In en, this message translates to:
@@ -6088,6 +6128,12 @@ abstract class AppLocalizations {
   /// **'This account status change is not allowed.'**
   String get msg64;
 
+  /// No description provided for @msg58.
+  ///
+  /// In en, this message translates to:
+  /// **'This pair is already in use on your demo account: close its open position or orders, or end the other plan on it, then activate again.'**
+  String get msg58;
+
   /// No description provided for @mktSpot.
   ///
   /// In en, this message translates to:
@@ -6843,6 +6889,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The copy could not be saved. Try again.'**
   String get drawingLayoutFailed;
+
+  /// No description provided for @communityMyPage.
+  ///
+  /// In en, this message translates to:
+  /// **'My Page'**
+  String get communityMyPage;
+
+  /// No description provided for @memberEditProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get memberEditProfile;
+
+  /// No description provided for @profileEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What the community sees on your page.'**
+  String get profileEditHint;
+
+  /// No description provided for @profileAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar'**
+  String get profileAvatar;
+
+  /// No description provided for @profileBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Banner'**
+  String get profileBanner;
+
+  /// No description provided for @profileBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio'**
+  String get profileBio;
+
+  /// No description provided for @profileBioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A few words about you and how you trade'**
+  String get profileBioHint;
+
+  /// No description provided for @profileLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get profileLink;
+
+  /// No description provided for @profileLinkInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter one link starting with https://'**
+  String get profileLinkInvalid;
+
+  /// No description provided for @profileUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get profileUpload;
+
+  /// No description provided for @profileChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get profileChange;
+
+  /// No description provided for @profileRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get profileRemove;
+
+  /// No description provided for @profileUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading… {percent}%'**
+  String profileUploading(int percent);
+
+  /// No description provided for @profileImageFormats.
+  ///
+  /// In en, this message translates to:
+  /// **'JPG, PNG or WEBP.'**
+  String get profileImageFormats;
+
+  /// No description provided for @profileNameOnWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Your display name is changed in Profile settings on the web.'**
+  String get profileNameOnWeb;
+
+  /// No description provided for @profileSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get profileSave;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved.'**
+  String get profileSaved;
 }
 
 class _AppLocalizationsDelegate
@@ -6856,7 +7004,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+      <String>['en', 'vi'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -6867,6 +7015,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'en':
       return AppLocalizationsEn();
+    case 'vi':
+      return AppLocalizationsVi();
   }
 
   throw FlutterError(

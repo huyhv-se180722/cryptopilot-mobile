@@ -163,6 +163,13 @@ void main() {
       expect(position.liquidationPrice, '60150.000000000000');
       expect(position.levelChanges.single.newStopLoss, '66000.000000000000');
       expect(position.breakevenPrice, '66870.000000000000');
+      expect(position.onDemoAccount, isFalse);
+      expect(
+        decodePlanDetail(
+          planJson(position: {...positionJson(), 'onDemoAccount': true}),
+        ).position!.onDemoAccount,
+        isTrue,
+      );
     });
 
     test('a closed position carries how it ended', () {
@@ -279,6 +286,10 @@ void main() {
           {'id': 's1', 'name': 'Breakout'},
         ]).single.name,
         'Breakout',
+      );
+      expect(
+        decodeJournalEntry(journalJson(source: 'DEMO_ORDER')).source,
+        TradeSource.demoOrder,
       );
       expect(
         () => decodeJournalEntry(journalJson(source: 'COPY')),

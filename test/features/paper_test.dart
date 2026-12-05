@@ -132,6 +132,21 @@ void main() {
       });
       expect(ledger.type, LedgerType.transfer);
       expect(ledger.amount, '-50');
+      // A wallet reset made on the web (backend #120) keeps the list readable.
+      expect(
+        decodeLedgerEntry({
+          'entryId': 'r',
+          'wallet': 'SPOT',
+          'asset': 'USDT',
+          'type': 'RESET',
+          'amount': '120',
+          'balanceAfter': '10000',
+          'refType': 'RESET',
+          'refId': 'x',
+          'createdAt': '2026-12-01T02:00:00Z',
+        }).type,
+        LedgerType.reset,
+      );
 
       final transfer = decodeTransfer({
         'transferId': 't',

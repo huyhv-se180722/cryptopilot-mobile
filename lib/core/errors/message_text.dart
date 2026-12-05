@@ -90,6 +90,10 @@ String messageText(
       );
     case 'MSG64':
       return l.msg64;
+    // PLAN_SYMBOL_IN_USE (RF-33): activating a Futures plan on a pair the
+    // one-way demo account already holds or another plan uses.
+    case 'MSG58':
+      return l.msg58;
     default:
       return l.msg43(traceId ?? l.errorUnknownReference);
   }
@@ -98,7 +102,7 @@ String messageText(
 String _since(AppLocalizations l, String? since) {
   final at = since == null ? null : DateTime.tryParse(since);
   if (at == null) return l.errorUnknownReference;
-  return DateFormat('d MMM HH:mm', 'en_US').format(at.toLocal());
+  return DateFormat('d MMM HH:mm').format(at.toLocal());
 }
 
 String _state(AppLocalizations l, String? state) =>

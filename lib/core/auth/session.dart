@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../json/json_read.dart';
 
 enum UserRole { trader, admin }
@@ -57,4 +59,22 @@ class StoredSession {
   final String refreshToken;
   final DateTime refreshTokenExpiresAt;
   final UserRole role;
+}
+
+/// The `sub` claim of an access token, the caller's account id (the web reads
+/// it the same way); null when the token is not a readable JWT.
+String? tokenSubject(String accessToken) {
+  final parts = accessToken.split('.');
+  if (parts.length != 3) return null;
+  try {
+    final payload = jsonDecode(
+      utf8.decode(base64Url.decode(base64Url.normalize(parts[1]))),
+    );
+    return switch (payload) {
+      {'sub': final String sub} when sub.isNotEmpty => sub,
+      _ => null,
+    };
+  } on FormatException {
+    return null;
+  }
 }

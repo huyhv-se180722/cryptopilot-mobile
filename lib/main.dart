@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 import 'app.dart';
 import 'features/ai/presentation/ai_conversations_screen.dart';
@@ -13,7 +14,10 @@ import 'features/notifications/domain/notification.dart';
 import 'features/paper/presentation/trade_entry.dart';
 import 'features/watchlist/presentation/watchlist_view.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Month and weekday names of every language the app speaks.
+  await initializeDateFormatting();
   // Third-party notices shown by Account › Open-source licenses; the chart
   // library's attribution is a licence condition (ADR-012 item 7).
   LicenseRegistry.addLicense(() async* {

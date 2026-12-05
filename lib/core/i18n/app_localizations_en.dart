@@ -316,6 +316,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeDark => 'Dark';
 
   @override
+  String get accountLanguage => 'Language';
+
+  @override
+  String get languageSystem => 'System';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageVietnamese => 'Tiếng Việt';
+
+  @override
   String get accountOnWeb => 'On the website';
 
   @override
@@ -1679,6 +1691,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journalManual => 'Manual';
 
   @override
+  String get journalDemoOrder => 'Demo order';
+
+  @override
   String get journalPeriod => 'Period';
 
   @override
@@ -2773,6 +2788,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get assetsTradeDemo => 'Trade (demo)';
 
   @override
+  String get planManageOnTrade => 'Manage on Trade';
+
+  @override
   String get assetsSevenDay => '7-day change';
 
   @override
@@ -3408,6 +3426,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get msg64 => 'This account status change is not allowed.';
 
   @override
+  String get msg58 =>
+      'This pair is already in use on your demo account: close its open position or orders, or end the other plan on it, then activate again.';
+
+  @override
   String get mktSpot => 'Spot';
 
   @override
@@ -3843,4 +3865,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get drawingLayoutFailed => 'The copy could not be saved. Try again.';
+
+  @override
+  String get communityMyPage => 'My Page';
+
+  @override
+  String get memberEditProfile => 'Edit profile';
+
+  @override
+  String get profileEditHint => 'What the community sees on your page.';
+
+  @override
+  String get profileAvatar => 'Avatar';
+
+  @override
+  String get profileBanner => 'Banner';
+
+  @override
+  String get profileBio => 'Bio';
+
+  @override
+  String get profileBioHint => 'A few words about you and how you trade';
+
+  @override
+  String get profileLink => 'Link';
+
+  @override
+  String get profileLinkInvalid => 'Enter one link starting with https://';
+
+  @override
+  String get profileUpload => 'Upload';
+
+  @override
+  String get profileChange => 'Change';
+
+  @override
+  String get profileRemove => 'Remove';
+
+  @override
+  String profileUploading(int percent) {
+    return 'Uploading… $percent%';
+  }
+
+  @override
+  String get profileImageFormats => 'JPG, PNG or WEBP.';
+
+  @override
+  String get profileNameOnWeb =>
+      'Your display name is changed in Profile settings on the web.';
+
+  @override
+  String get profileSave => 'Save';
+
+  @override
+  String get profileSaved => 'Profile saved.';
 }
