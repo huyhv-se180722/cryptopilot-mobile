@@ -589,13 +589,18 @@ class _Form extends ConsumerWidget {
                     isExpanded: true,
                     value: state.kind,
                     onChanged: (kind) => c.selectKind(kind!),
-                    // The chosen kind drawn as the time in force beside it,
-                    // so both sit on one line in the 48 dp box (T-155).
+                    // The chosen kind drawn as the time in force beside it, on
+                    // one line cut with an ellipsis: a long kind or a large
+                    // font wrapped to two lines off the line of GTC (T-155).
                     selectedItemBuilder: (_) => [
                       for (final kind in FuturesKind.values)
                         Align(
                           alignment: AlignmentDirectional.centerStart,
-                          child: Text(kindLabel(kind)),
+                          child: Text(
+                            kindLabel(kind),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                     ],
                     items: [
@@ -617,7 +622,11 @@ class _Form extends ConsumerWidget {
                       for (final tif in FuturesTimeInForce.values)
                         Align(
                           alignment: AlignmentDirectional.centerStart,
-                          child: Text(tif.wire),
+                          child: Text(
+                            tif.wire,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                     ],
                     items: [
