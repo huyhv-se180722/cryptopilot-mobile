@@ -154,6 +154,12 @@ void main() {
       tester,
     ) async {
       await open(tester, '/assets');
+      // The 48 dp header (T-155) leaves the row below the fold.
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('trade-BTC')),
+        100,
+        scrollable: find.byType(Scrollable).last,
+      );
       await tester.tap(find.byKey(const Key('trade-BTC')));
       await frames(tester);
       expect(find.byType(TradeScreen), findsOneWidget);

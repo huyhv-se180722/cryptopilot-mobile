@@ -11,6 +11,7 @@ class CpColors extends ThemeExtension<CpColors> {
     required this.text,
     required this.muted,
     required this.primary,
+    required this.onPrimary,
     required this.positive,
     required this.negative,
     required this.onPositive,
@@ -27,6 +28,7 @@ class CpColors extends ThemeExtension<CpColors> {
     text: Color(0xFF17212F),
     muted: Color(0xFF526175),
     primary: Color(0xFF2563EB),
+    onPrimary: Color(0xFFFFFFFF),
     positive: Color(0xFF087F5B),
     negative: Color(0xFFC52D3A),
     onPositive: Color(0xFFFFFFFF),
@@ -43,6 +45,7 @@ class CpColors extends ThemeExtension<CpColors> {
     text: Color(0xFFF9FAFB),
     muted: Color(0xFF9CA3AF),
     primary: Color(0xFF3B82F6),
+    onPrimary: Color(0xFF030712),
     positive: Color(0xFF10B981),
     negative: Color(0xFFF43F5E),
     onPositive: Color(0xFF030712),
@@ -58,6 +61,11 @@ class CpColors extends ThemeExtension<CpColors> {
   final Color text;
   final Color muted;
   final Color primary;
+
+  /// Text and icons on a [primary] fill: white on the light-theme blue,
+  /// near-black on the brighter dark-theme one, each at least 4.5:1, as
+  /// [onPositive] (T-155: white on #3B82F6 was 3.68:1).
+  final Color onPrimary;
 
   /// Up, gains (shown with a sign as well, never by colour alone).
   final Color positive;
@@ -82,6 +90,7 @@ class CpColors extends ThemeExtension<CpColors> {
     Color? text,
     Color? muted,
     Color? primary,
+    Color? onPrimary,
     Color? positive,
     Color? negative,
     Color? onPositive,
@@ -96,6 +105,7 @@ class CpColors extends ThemeExtension<CpColors> {
     text: text ?? this.text,
     muted: muted ?? this.muted,
     primary: primary ?? this.primary,
+    onPrimary: onPrimary ?? this.onPrimary,
     positive: positive ?? this.positive,
     negative: negative ?? this.negative,
     onPositive: onPositive ?? this.onPositive,
@@ -115,6 +125,7 @@ class CpColors extends ThemeExtension<CpColors> {
       text: Color.lerp(text, other.text, t)!,
       muted: Color.lerp(muted, other.muted, t)!,
       primary: Color.lerp(primary, other.primary, t)!,
+      onPrimary: Color.lerp(onPrimary, other.onPrimary, t)!,
       positive: Color.lerp(positive, other.positive, t)!,
       negative: Color.lerp(negative, other.negative, t)!,
       onPositive: Color.lerp(onPositive, other.onPositive, t)!,

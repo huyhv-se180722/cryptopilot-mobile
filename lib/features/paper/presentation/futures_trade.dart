@@ -576,7 +576,6 @@ class _Form extends ConsumerWidget {
                 Expanded(
                   child: DropdownButton<FuturesKind>(
                     key: const Key('futures-kind'),
-                    isDense: true,
                     isExpanded: true,
                     value: state.kind,
                     onChanged: (kind) => c.selectKind(kind!),
@@ -603,7 +602,6 @@ class _Form extends ConsumerWidget {
                   const SizedBox(width: 6),
                   DropdownButton<FuturesTimeInForce>(
                     key: const Key('futures-tif'),
-                    isDense: true,
                     value: state.timeInForce,
                     onChanged: (tif) => c.setTimeInForce(tif!),
                     selectedItemBuilder: (_) => [
@@ -859,7 +857,7 @@ class _SideAction extends StatelessWidget {
           FilledButton(
             key: Key('futures-${side.wire}'),
             style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(40),
+              minimumSize: const Size.fromHeight(48),
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               backgroundColor: buy ? context.cp.positive : context.cp.negative,
               foregroundColor: buy
@@ -1062,10 +1060,12 @@ class _InputState extends State<_Input> {
       suffixIcon: _stepButton(up: true),
       prefixIconConstraints: _stepBox,
       suffixIconConstraints: _stepBox,
+      constraints: const BoxConstraints(minHeight: 48),
     ),
   );
 
-  static const _stepBox = BoxConstraints(minWidth: 32, minHeight: 32);
+  // −/+ and the field 48 dp high, whole tap targets (T-155; were 40).
+  static const _stepBox = BoxConstraints(minWidth: 48, minHeight: 48);
 
   Widget? _stepButton({required bool up}) {
     final onStep = widget.onStep;
@@ -1075,7 +1075,6 @@ class _InputState extends State<_Input> {
     return IconButton(
       key: Key('futures-$name-${widget.stepKey}'),
       tooltip: up ? l.futStepUp : l.futStepDown,
-      visualDensity: VisualDensity.compact,
       padding: EdgeInsets.zero,
       constraints: _stepBox,
       iconSize: 18,

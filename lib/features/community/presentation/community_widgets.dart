@@ -117,35 +117,39 @@ class AuthorLine extends ConsumerWidget {
             key: Key('author-${author.userId}'),
             borderRadius: BorderRadius.circular(8),
             onTap: () => context.push(memberLocation(author.userId)),
-            child: Row(
-              children: [
-                MemberAvatar(author: author, size: avatar),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Flexible(
-                            child: Text(
-                              author.displayName ?? l.communityUnknownAuthor,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: Theme.of(context).textTheme.labelLarge,
+            // 48 dp high, a whole tap target (T-155).
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Row(
+                children: [
+                  MemberAvatar(author: author, size: avatar),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                author.displayName ?? l.communityUnknownAuthor,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.labelLarge,
+                              ),
                             ),
-                          ),
-                          if (official) ...[
-                            const SizedBox(width: 6),
-                            OfficialBadge(label: l.communityOfficial),
+                            if (official) ...[
+                              const SizedBox(width: 6),
+                              OfficialBadge(label: l.communityOfficial),
+                            ],
                           ],
-                        ],
-                      ),
-                      Text(when, style: small?.copyWith(color: cp.muted)),
-                    ],
+                        ),
+                        Text(when, style: small?.copyWith(color: cp.muted)),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
