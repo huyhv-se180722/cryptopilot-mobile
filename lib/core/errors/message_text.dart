@@ -22,6 +22,10 @@ String messageText(
       return l.msg02;
     case 'MSG03':
       return l.msg03;
+    case 'MSG04':
+      return l.msg04;
+    case 'MSG05':
+      return l.msg05(arg(0));
     case 'MSG07':
       return l.msg07;
     case 'MSG08':
@@ -38,6 +42,10 @@ String messageText(
       return l.msg13;
     case 'MSG14':
       return l.msg14;
+    case 'MSG46':
+      return l.msg46(waitText(l, int.tryParse(arg(0)) ?? 60));
+    case 'MSG48':
+      return l.msg48;
     case 'MSG15':
       return l.msg15(field ?? '', arg(0), arg(1));
     case 'MSG16':
@@ -93,6 +101,14 @@ String messageText(
     default:
       return l.msg43(traceId ?? l.errorUnknownReference);
   }
+}
+
+/// A wait of [seconds] in words, rounded up to the unit that reads best:
+/// "45 seconds", "3 minutes", "2 hours" (MSG46's `{time}`).
+String waitText(AppLocalizations l, int seconds) {
+  if (seconds < 120) return l.waitSeconds(seconds < 1 ? 1 : seconds);
+  if (seconds < 7200) return l.waitMinutes((seconds + 59) ~/ 60);
+  return l.waitHours((seconds + 3599) ~/ 3600);
 }
 
 String _since(AppLocalizations l, String? since) {

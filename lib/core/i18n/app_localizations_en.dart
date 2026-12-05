@@ -39,6 +39,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Password must be 8-64 characters and include uppercase, lowercase letters and a digit.';
 
   @override
+  String get msg04 => 'This email is already registered.';
+
+  @override
+  String msg05(String email) {
+    return 'Account created. Please check $email to verify your account.';
+  }
+
+  @override
   String get msg07 => 'This link is invalid or has expired.';
 
   @override
@@ -66,6 +74,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get msg14 => 'Saved successfully.';
+
+  @override
+  String msg46(String time) {
+    return 'Please wait $time before requesting another verification email.';
+  }
+
+  @override
+  String get msg48 =>
+      'The Aggressive profile allows higher risk per trade and higher leverage and can lead to large losses. Continue?';
 
   @override
   String msg15(String field, String min, String max) {
@@ -173,8 +190,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authCreateAccountLink => 'Create a free account';
 
   @override
-  String get authCreateAccountHint =>
-      'Accounts are created on the CryptoPilot website.';
+  String get authRegisterTitle => 'Create your account';
+
+  @override
+  String get authRegisterSubtitle => 'Free forever. No credit card required.';
+
+  @override
+  String get authDisplayNameLabel => 'Display name';
+
+  @override
+  String get authDisplayNameField => 'display name';
+
+  @override
+  String get authDisclaimerConsent =>
+      'I understand that CryptoPilot provides trading decision support only and does not execute trades or provide financial advice.';
+
+  @override
+  String get authDisclaimerField => 'confirmation';
+
+  @override
+  String get authRegisterSubmit => 'Create free account';
+
+  @override
+  String get authHaveAccount => 'Already have an account?';
+
+  @override
+  String get authSignInLink => 'Sign in';
+
+  @override
+  String get authCheckMailTitle => 'Check your mailbox';
+
+  @override
+  String authCheckMailBody(String email) {
+    return 'The verification link was sent to $email. It is valid for 24 hours.';
+  }
+
+  @override
+  String get authCheckMailHint =>
+      'Open the link in the email on any device, then sign in here.';
+
+  @override
+  String get authGoToSignIn => 'Go to sign in';
 
   @override
   String get authResendVerification => 'Resend verification email';
@@ -186,6 +242,39 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String authResendIn(int seconds) {
     return 'Resend in ${seconds}s';
+  }
+
+  @override
+  String waitSeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seconds',
+      one: '1 second',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String waitMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String waitHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -314,6 +403,173 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeDark => 'Dark';
+
+  @override
+  String get profileTitle => 'Profile and security';
+
+  @override
+  String get profileTabProfile => 'Profile';
+
+  @override
+  String get profileTabSecurity => 'Security';
+
+  @override
+  String get profileIdentityTitle => 'Account';
+
+  @override
+  String get profileEmailHint => 'The sign-in email cannot be changed here.';
+
+  @override
+  String get profileDefaultsTitle => 'Trading defaults';
+
+  @override
+  String get profileDefaultsHint =>
+      'Default capital and risk % pre-fill new trading plans.';
+
+  @override
+  String get profileCapitalLabel => 'Default capital (USDT)';
+
+  @override
+  String get profileCapitalField => 'Default capital';
+
+  @override
+  String get profileRiskPercentLabel => 'Default risk per trade (%)';
+
+  @override
+  String get profileRiskPercentField => 'Default risk per trade';
+
+  @override
+  String get profileRiskPercentHint =>
+      'Between 0.1 and 10 %. Empty uses the risk profile value.';
+
+  @override
+  String get profileStyleLabel => 'Trading style';
+
+  @override
+  String get profileStyleHint =>
+      'Selects the setup score preset of the analysis screens.';
+
+  @override
+  String get profileStyleNone => 'Not set';
+
+  @override
+  String get profileStyleScalping => 'Scalping';
+
+  @override
+  String get profileStyleDay => 'Day trading';
+
+  @override
+  String get profileStyleSwing => 'Swing';
+
+  @override
+  String get profileStylePosition => 'Position';
+
+  @override
+  String get profileSave => 'Save changes';
+
+  @override
+  String get profileRiskTitle => 'Risk profile';
+
+  @override
+  String get profileRiskHint =>
+      'Used for money management and plan warnings only, never for the setup score.';
+
+  @override
+  String get profileRiskCurrent => 'Current profile';
+
+  @override
+  String get profileRiskConservative => 'Conservative';
+
+  @override
+  String get profileRiskBalanced => 'Balanced';
+
+  @override
+  String get profileRiskAggressive => 'Aggressive';
+
+  @override
+  String get profileRiskPerTrade => 'Risk per trade';
+
+  @override
+  String get profileMaxLeverage => 'Max futures leverage';
+
+  @override
+  String get profileMaxOpenRisk => 'Max total open risk';
+
+  @override
+  String get profileRiskSave => 'Save risk profile';
+
+  @override
+  String get profileRiskConfirmTitle => 'Aggressive risk profile';
+
+  @override
+  String get profileRiskConfirmAction => 'Use Aggressive';
+
+  @override
+  String get profileQuestionnaireOpen => 'Take the risk questionnaire';
+
+  @override
+  String get profileQuestionnaireTitle => 'Risk questionnaire';
+
+  @override
+  String get profileQuestionnaireIntro =>
+      'Six questions on your capacity to bear losses and your attitude to risk. The result is a suggestion only; nothing is saved.';
+
+  @override
+  String get profileGroupCapacity => 'Capacity for loss';
+
+  @override
+  String get profileGroupAttitude => 'Attitude to risk';
+
+  @override
+  String get profileQuestionnaireAnswerAll =>
+      'Answer every question to see a suggestion.';
+
+  @override
+  String get profileQuestionnaireSubmit => 'See suggestion';
+
+  @override
+  String get profileQuestionnaireRetake => 'Answer again';
+
+  @override
+  String get profileSuggestionTitle => 'Suggested profile';
+
+  @override
+  String get profileSuggestionUse => 'Select this profile';
+
+  @override
+  String get profileSuggestionNote =>
+      'The profile changes only after you select it and save the risk profile.';
+
+  @override
+  String get profileSecurityTitle => 'Change password';
+
+  @override
+  String get profileSecuritySubtitle =>
+      'After the change, every other signed-in session is signed out.';
+
+  @override
+  String get profileCurrentPasswordLabel => 'Current password';
+
+  @override
+  String get profileCurrentPasswordField => 'current password';
+
+  @override
+  String get profilePasswordSave => 'Change password';
+
+  @override
+  String profileSuggestionScores(int capacity, int attitude) {
+    return 'Capacity score $capacity · Attitude score $attitude';
+  }
+
+  @override
+  String profileLeverageValue(int value) {
+    return '${value}x';
+  }
+
+  @override
+  String profilePercentValue(String value) {
+    return '$value %';
+  }
 
   @override
   String get accountOnWeb => 'On the website';

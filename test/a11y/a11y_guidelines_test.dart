@@ -17,6 +17,7 @@ import '../support/fakes.dart';
 const _screens = {
   'SCR-04 sign in': '/login',
   'SCR-05 forgot password': '/forgot-password',
+  'SCR-02 register': '/register',
   'SCR-08 home': '/home',
   'SCR-09 markets': '/markets',
   'Trade': '/trade',
@@ -26,11 +27,12 @@ const _screens = {
   'SCR-15 notifications': '/notifications',
   'Academy': '/academy',
   'SCR-07 account': '/account',
+  'SCR-07 profile': '/profile',
   'Community': '/community',
   'SCR-29 AI assistant': '/ai',
 };
 
-const _signedOut = {'/login', '/forgot-password'};
+const _signedOut = {'/login', '/forgot-password', '/register'};
 
 final _guidelines = <String, AccessibilityGuideline>{
   'tap target 48 dp (Android)': androidTapTargetGuideline,

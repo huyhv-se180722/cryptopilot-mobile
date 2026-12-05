@@ -120,6 +120,29 @@ class FakeAuthApi implements AuthApi {
   Object? forgotError;
   Object? resendError;
 
+  /// Each registration as sent: email, display name, password, confirm,
+  /// disclaimer.
+  final List<(String, String, String, String, bool)> registered = [];
+  Object? registerError;
+
+  @override
+  Future<void> register({
+    required String email,
+    required String displayName,
+    required String password,
+    required String confirmPassword,
+    required bool acceptsDisclaimer,
+  }) async {
+    registered.add((
+      email,
+      displayName,
+      password,
+      confirmPassword,
+      acceptsDisclaimer,
+    ));
+    if (registerError case final error?) throw error;
+  }
+
   @override
   Future<Session> login({
     required String email,
@@ -149,6 +172,44 @@ class FakeAuthApi implements AuthApi {
   }) => onReset();
 }
 
+class FakePasswordApi implements PasswordApi {
+  /// Each change as sent: current, new, confirm.
+  final List<(String, String, String)> changes = [];
+  Object? error;
+
+  @override
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+    required String confirmPassword,
+  }) async {
+    changes.add((currentPassword, newPassword, confirmPassword));
+    if (error case final error?) throw error;
+  }
+}
+
+/// BR-66 version 1 limits of [profile].
+RiskProfileParams riskParamsOf(RiskProfile profile) => switch (profile) {
+  RiskProfile.conservative => const RiskProfileParams(
+    riskProfile: RiskProfile.conservative,
+    riskPerTradePercent: '0.50',
+    maxFuturesLeverage: 3,
+    maxTotalOpenRiskPercent: '2.00',
+  ),
+  RiskProfile.balanced => const RiskProfileParams(
+    riskProfile: RiskProfile.balanced,
+    riskPerTradePercent: '1.00',
+    maxFuturesLeverage: 5,
+    maxTotalOpenRiskPercent: '4.00',
+  ),
+  RiskProfile.aggressive => const RiskProfileParams(
+    riskProfile: RiskProfile.aggressive,
+    riskPerTradePercent: '2.00',
+    maxFuturesLeverage: 10,
+    maxTotalOpenRiskPercent: '6.00',
+  ),
+};
+
 class FakeProfileApi implements ProfileApi {
   Profile current = const Profile(
     email: 'trader@cryptopilot.invalid',
@@ -157,15 +218,106 @@ class FakeProfileApi implements ProfileApi {
     notifyPush: false,
     tradingStyle: TradingStyle.swing,
     riskProfile: RiskProfile.balanced,
+    defaultCapital: '1000',
+    defaultRiskPercent: '1',
   );
   final List<(bool, bool)> saved = [];
+  final List<ProfileUpdate> updates = [];
+
+  /// Each risk profile choice: profile, confirmAggressive.
+  final List<(RiskProfile, bool)> chosen = [];
+  final List<Map<String, String>> answered = [];
+  List<RiskQuestion> questions = const [
+    RiskQuestion(
+      code: 'Q1',
+      group: QuestionGroup.capacity,
+      text: 'How much of your savings is this capital?',
+      options: [
+        RiskAnswerOption(code: 'A', text: 'Less than 10%'),
+        RiskAnswerOption(code: 'B', text: 'More than half'),
+      ],
+    ),
+    RiskQuestion(
+      code: 'Q4',
+      group: QuestionGroup.attitude,
+      text: 'Your position falls 20%. You…',
+      options: [
+        RiskAnswerOption(code: 'A', text: 'Sell everything'),
+        RiskAnswerOption(code: 'B', text: 'Hold'),
+      ],
+    ),
+  ];
+  RiskSuggestion suggestion = const RiskSuggestion(
+    capacityScore: 7,
+    attitudeScore: 5,
+    suggestedProfile: RiskProfile.aggressive,
+  );
   Object? saveError;
   Object? loadError;
+  Object? updateError;
+  Object? riskLoadError;
+  Object? chooseError;
+  Object? questionnaireError;
+  Object? suggestError;
 
   @override
   Future<Profile> profile() async {
     if (loadError case final error?) throw error;
     return current;
+  }
+
+  @override
+  Future<void> updateProfile(ProfileUpdate update) async {
+    updates.add(update);
+    if (updateError case final error?) throw error;
+    current = Profile(
+      email: current.email,
+      displayName: update.displayName,
+      notifyEmail: current.notifyEmail,
+      notifyPush: current.notifyPush,
+      riskProfile: current.riskProfile,
+      tradingStyle: update.tradingStyle,
+      defaultCapital: update.defaultCapital,
+      defaultRiskPercent: update.defaultRiskPercent,
+    );
+  }
+
+  @override
+  Future<RiskProfileParams> riskProfile() async {
+    if (riskLoadError case final error?) throw error;
+    return riskParamsOf(current.riskProfile);
+  }
+
+  @override
+  Future<void> chooseRiskProfile(
+    RiskProfile riskProfile, {
+    required bool confirmAggressive,
+  }) async {
+    chosen.add((riskProfile, confirmAggressive));
+    if (chooseError case final error?) throw error;
+    current = Profile(
+      email: current.email,
+      displayName: current.displayName,
+      notifyEmail: current.notifyEmail,
+      notifyPush: current.notifyPush,
+      riskProfile: riskProfile,
+      tradingStyle: current.tradingStyle,
+      defaultCapital: current.defaultCapital,
+      defaultRiskPercent: current.defaultRiskPercent,
+    );
+  }
+
+  @override
+  Future<List<RiskQuestion>> questionnaire() async {
+    if (questionnaireError case final error?) throw error;
+    return questions;
+  }
+
+  @override
+  Future<RiskSuggestion> suggest(Map<String, String> answers) async {
+    answered.add(answers);
+    if (suggestError case final error?) throw error;
+    return suggestion;
   }
 
   @override
@@ -199,6 +351,7 @@ List<Override> baseOverrides({
   required TokenStore store,
   required AuthTokenApi tokens,
   AuthApi? auth,
+  PasswordApi? password,
   ProfileApi? profile,
   WebLinks? web,
   FakeTransport? transport,
@@ -229,6 +382,7 @@ List<Override> baseOverrides({
   clockProvider.overrideWithValue(clock ?? () => now),
   settingsStoreProvider.overrideWithValue(settings ?? MemorySettingsStore()),
   authApiProvider.overrideWithValue(auth ?? FakeAuthApi()),
+  passwordApiProvider.overrideWithValue(password ?? FakePasswordApi()),
   profileApiProvider.overrideWithValue(profile ?? FakeProfileApi()),
   webLinksProvider.overrideWithValue(web ?? FakeWebLinks()),
   realtimeTransportProvider.overrideWithValue(transport ?? FakeTransport()),

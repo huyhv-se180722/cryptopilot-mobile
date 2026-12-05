@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,9 +13,10 @@ import '../../paper/application/trade_controller.dart';
 import '../application/account_controller.dart';
 import '../domain/profile.dart';
 
-/// The account screen of A-59 (PENDING): who is signed in, the e-mail and push
-/// switches of the SCR-07 Notifications tab, appearance, links to the web
-/// screens, the disclaimer and Log out. The profile and its saving are
+/// The account screen of A-59 (PENDING): who is signed in, the way into
+/// SCR-07 Profile and security (T-156), the e-mail and push switches of the
+/// SCR-07 Notifications tab, appearance, links to the web screens, the
+/// disclaimer and Log out. The profile and its saving are
 /// [AccountController]'s.
 class AccountScreen extends ConsumerStatefulWidget {
   const AccountScreen({super.key});
@@ -99,6 +102,20 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
               padding: EdgeInsets.all(16),
               child: Center(child: CircularProgressIndicator()),
             ),
+          ListTile(
+            key: const Key('open-profile'),
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.person_outline),
+            title: Text(l.accountProfileLink),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () async {
+              await context.push('/profile');
+              // The name may have changed there.
+              if (mounted) {
+                unawaited(ref.read(accountControllerProvider.notifier).load());
+              }
+            },
+          ),
           const SizedBox(height: 16),
           _Section(title: l.accountNotifications),
           Text(l.accountNotificationsHint, style: text.bodySmall),
@@ -168,13 +185,6 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
           ),
           const SizedBox(height: 8),
           _Section(title: l.accountOnWeb),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.person_outline),
-            title: Text(l.accountProfileLink),
-            trailing: const Icon(Icons.open_in_new, size: 18),
-            onTap: () => web.open('/profile'),
-          ),
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.workspace_premium_outlined),

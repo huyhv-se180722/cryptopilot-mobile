@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
-import '../../../core/web/web_links.dart';
 import '../application/login_controller.dart';
 import 'auth_scaffold.dart';
 import 'password_field.dart';
@@ -137,16 +136,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             ),
             const SizedBox(height: 24),
             Text(l.authNoAccount, textAlign: TextAlign.center),
-            TextButton.icon(
-              onPressed: () => ref.read(webLinksProvider).open('/register'),
-              iconAlignment: IconAlignment.end,
-              icon: const Icon(Icons.open_in_new, size: 18),
-              label: Text(l.authCreateAccountLink),
-            ),
-            Text(
-              l.authCreateAccountHint,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall,
+            TextButton(
+              key: const Key('open-register'),
+              onPressed: () => context.push('/register'),
+              child: Text(l.authCreateAccountLink),
             ),
           ],
         ),

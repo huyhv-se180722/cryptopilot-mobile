@@ -1,3 +1,5 @@
+import 'package:decimal/decimal.dart';
+
 import '../../../core/json/json_read.dart';
 
 /// The trading style of the profile; the AI assistant explains things for
@@ -13,7 +15,7 @@ enum TradingStyle {
   final String wire;
 }
 
-/// The risk profile of the profile (CONSERVATIVE until changed).
+/// The risk profile of the profile (CONSERVATIVE until changed, BR-66).
 enum RiskProfile {
   conservative('CONSERVATIVE'),
   balanced('BALANCED'),
@@ -24,6 +26,9 @@ enum RiskProfile {
   final String wire;
 }
 
+/// The Profile and Notifications tabs of SCR-07 (`GET /me/profile`). The
+/// trading defaults are decimal strings, null until set; they pre-fill new
+/// trading plans.
 class Profile {
   const Profile({
     required this.email,
@@ -32,6 +37,8 @@ class Profile {
     required this.notifyPush,
     required this.riskProfile,
     this.tradingStyle,
+    this.defaultCapital,
+    this.defaultRiskPercent,
   });
 
   final String email;
@@ -40,6 +47,8 @@ class Profile {
   final bool notifyPush;
   final TradingStyle? tradingStyle;
   final RiskProfile riskProfile;
+  final String? defaultCapital;
+  final String? defaultRiskPercent;
 
   Profile copyWith({bool? notifyEmail, bool? notifyPush}) => Profile(
     email: email,
@@ -48,7 +57,91 @@ class Profile {
     notifyPush: notifyPush ?? this.notifyPush,
     tradingStyle: tradingStyle,
     riskProfile: riskProfile,
+    defaultCapital: defaultCapital,
+    defaultRiskPercent: defaultRiskPercent,
   );
+}
+
+/// What `PUT /me/profile` replaces: every field is sent, an empty one as
+/// null, which clears it (UC-06).
+class ProfileUpdate {
+  const ProfileUpdate({
+    required this.displayName,
+    this.defaultCapital,
+    this.defaultRiskPercent,
+    this.tradingStyle,
+  });
+
+  final String displayName;
+  final String? defaultCapital;
+  final String? defaultRiskPercent;
+  final TradingStyle? tradingStyle;
+
+  Map<String, Object?> toJson() => {
+    'displayName': displayName,
+    'defaultCapital': defaultCapital,
+    'defaultRiskPercent': defaultRiskPercent,
+    'tradingStyle': tradingStyle?.wire,
+  };
+}
+
+/// The risk profile and the limits it sets (BR-66, `GET /me/risk-profile`).
+class RiskProfileParams {
+  const RiskProfileParams({
+    required this.riskProfile,
+    required this.riskPerTradePercent,
+    required this.maxFuturesLeverage,
+    required this.maxTotalOpenRiskPercent,
+  });
+
+  final RiskProfile riskProfile;
+  final String riskPerTradePercent;
+  final int maxFuturesLeverage;
+  final String maxTotalOpenRiskPercent;
+}
+
+/// The two groups of the risk questionnaire (BR-67).
+enum QuestionGroup {
+  capacity('CAPACITY'),
+  attitude('ATTITUDE');
+
+  const QuestionGroup(this.wire);
+
+  final String wire;
+}
+
+class RiskAnswerOption {
+  const RiskAnswerOption({required this.code, required this.text});
+
+  final String code;
+  final String text;
+}
+
+class RiskQuestion {
+  const RiskQuestion({
+    required this.code,
+    required this.group,
+    required this.text,
+    required this.options,
+  });
+
+  final String code;
+  final QuestionGroup group;
+  final String text;
+  final List<RiskAnswerOption> options;
+}
+
+/// The profile the questionnaire suggests; nothing is saved (BR-67).
+class RiskSuggestion {
+  const RiskSuggestion({
+    required this.capacityScore,
+    required this.attitudeScore,
+    required this.suggestedProfile,
+  });
+
+  final int capacityScore;
+  final int attitudeScore;
+  final RiskProfile suggestedProfile;
 }
 
 T _enum<T extends Enum>(List<T> values, String wire, String Function(T) of) {
@@ -57,6 +150,26 @@ T _enum<T extends Enum>(List<T> values, String wire, String Function(T) of) {
   }
   throw DecodeException('unknown value $wire');
 }
+
+String _decimal(Map<String, Object?> json, String key) {
+  final text = readString(json, key);
+  if (Decimal.tryParse(text) == null) {
+    throw DecodeException('$key is not a decimal');
+  }
+  return text;
+}
+
+String? _optionalDecimal(Map<String, Object?> json, String key) =>
+    json[key] == null ? null : _decimal(json, key);
+
+int _int(Map<String, Object?> json, String key) {
+  final value = json[key];
+  if (value is int) return value;
+  throw DecodeException('$key is not a whole number');
+}
+
+RiskProfile _riskProfile(Map<String, Object?> json, String key) =>
+    _enum(RiskProfile.values, readString(json, key), (r) => r.wire);
 
 Profile decodeProfile(Object? body) {
   final json = asJsonObject(body, 'profile');
@@ -69,10 +182,63 @@ Profile decodeProfile(Object? body) {
     tradingStyle: style == null
         ? null
         : _enum(TradingStyle.values, style, (s) => s.wire),
-    riskProfile: _enum(
-      RiskProfile.values,
-      readString(json, 'riskProfile'),
-      (r) => r.wire,
-    ),
+    riskProfile: _riskProfile(json, 'riskProfile'),
+    defaultCapital: _optionalDecimal(json, 'defaultCapital'),
+    defaultRiskPercent: _optionalDecimal(json, 'defaultRiskPercent'),
+  );
+}
+
+RiskProfileParams decodeRiskProfile(Object? body) {
+  final json = asJsonObject(body, 'risk profile');
+  return RiskProfileParams(
+    riskProfile: _riskProfile(json, 'riskProfile'),
+    riskPerTradePercent: _decimal(json, 'riskPerTradePercent'),
+    maxFuturesLeverage: _int(json, 'maxFuturesLeverage'),
+    maxTotalOpenRiskPercent: _decimal(json, 'maxTotalOpenRiskPercent'),
+  );
+}
+
+List<RiskQuestion> decodeQuestionnaire(Object? body) {
+  final questions = asJsonObject(body, 'questionnaire')['questions'];
+  if (questions is! List || questions.isEmpty) {
+    throw const DecodeException('questions is not a non-empty list');
+  }
+  return [
+    for (final raw in questions)
+      () {
+        final json = asJsonObject(raw, 'question');
+        final options = json['options'];
+        if (options is! List || options.isEmpty) {
+          throw const DecodeException('options is not a non-empty list');
+        }
+        return RiskQuestion(
+          code: readString(json, 'code'),
+          group: _enum(
+            QuestionGroup.values,
+            readString(json, 'group'),
+            (g) => g.wire,
+          ),
+          text: readString(json, 'text'),
+          options: [
+            for (final option in options)
+              () {
+                final value = asJsonObject(option, 'option');
+                return RiskAnswerOption(
+                  code: readString(value, 'code'),
+                  text: readString(value, 'text'),
+                );
+              }(),
+          ],
+        );
+      }(),
+  ];
+}
+
+RiskSuggestion decodeSuggestion(Object? body) {
+  final json = asJsonObject(body, 'suggestion');
+  return RiskSuggestion(
+    capacityScore: _int(json, 'capacityScore'),
+    attitudeScore: _int(json, 'attitudeScore'),
+    suggestedProfile: _riskProfile(json, 'suggestedProfile'),
   );
 }
