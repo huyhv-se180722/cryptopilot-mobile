@@ -87,14 +87,23 @@ void main() {
     profile = FakeProfileApi();
   });
 
+  // T-156 (D-166): the chip opens SCR-07 in the app, no longer the web.
   testWidgets('the style and risk profile the assistant answers for; the '
-      'chip opens the profile on the web', (tester) async {
+      'chip opens SCR-07 and reads the style again on the way back', (
+    tester,
+  ) async {
     profile.current = withStyle(TradingStyle.swing, RiskProfile.balanced);
     await open(tester);
     expect(find.text('Style: Swing · Balanced'), findsOneWidget);
     await tester.tap(find.byKey(const Key('ai-style')));
-    await tester.pump();
-    expect(web.opened, ['/profile']);
+    await frames(tester);
+    expect(find.text('Profile and security'), findsOneWidget);
+    expect(web.opened, isEmpty);
+
+    profile.current = withStyle(TradingStyle.day, RiskProfile.balanced);
+    await tester.pageBack();
+    await frames(tester);
+    expect(find.text('Style: Day trading · Balanced'), findsOneWidget);
     await unmount(tester);
   });
 

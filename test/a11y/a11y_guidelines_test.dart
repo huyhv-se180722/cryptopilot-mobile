@@ -27,6 +27,7 @@ const _screens = {
   'SCR-15 notifications': '/notifications',
   'Academy': '/academy',
   'SCR-07 account': '/account',
+  'SCR-07 profile': '/profile',
   'Community': '/community',
   'SCR-29 AI assistant': '/ai',
 };

@@ -21,10 +21,12 @@ import '../../features/academy/presentation/academy_screen.dart';
 import '../../features/academy/presentation/glossary_screen.dart';
 import '../../features/academy/presentation/lesson_screen.dart';
 import '../../features/account/presentation/account_screen.dart';
+import '../../features/account/presentation/profile_screen.dart';
 import '../../features/alerts/presentation/alerts_screen.dart';
 import '../../features/analysis/presentation/analysis_screen.dart';
 import '../../features/chart/presentation/chart_screen.dart';
 import '../../features/auth/presentation/admin_notice_screen.dart';
+import '../../features/auth/presentation/change_password_form.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
@@ -61,6 +63,10 @@ abstract final class Routes {
   static const assets = '/assets';
   static const assetsHistory = '/assets/history';
   static const account = '/account';
+
+  /// SCR-07 Profile and security (T-156), pushed from the account screen
+  /// and the AI style chip.
+  static const profile = '/profile';
   static const notifications = '/notifications';
 
   /// The Academy (D-155), pushed from Home and the account screen.
@@ -151,6 +157,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const AdminNoticeScreen(),
       ),
       GoRoute(path: Routes.account, builder: (_, _) => const AccountScreen()),
+      // Features meet here: the Security tab is the auth feature's.
+      GoRoute(
+        path: Routes.profile,
+        builder: (_, _) => const ProfileScreen(security: ChangePasswordForm()),
+      ),
       // SCR-13 is pushed from Markets and Home, not a tab (D-142).
       GoRoute(path: Routes.alerts, builder: (_, _) => const AlertsScreen()),
       GoRoute(
