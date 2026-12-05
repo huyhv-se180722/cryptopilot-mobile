@@ -444,6 +444,19 @@ class FuturesFormController extends Notifier<FuturesFormState> {
     edit(FuturesField.size, Decimal.parse(size) > Decimal.zero ? size : '');
   }
 
+  /// Where the slider stands for the size typed, the reverse of [useShare]:
+  /// its share of [max] (the coin or USDT one), 0 to 100.
+  double shareOf(MaxOpen? max) {
+    if (max == null) return 0;
+    final whole = Decimal.tryParse(
+      state.sizeInUsdt ? max.maxNotional : max.maxQuantity,
+    );
+    final size = Decimal.tryParse(state.of(FuturesField.size));
+    if (whole == null || whole <= Decimal.zero || size == null) return 0;
+    if (size <= Decimal.zero) return 0;
+    return ((size / whole).toDouble() * 100).clamp(0, 100);
+  }
+
   /// Checks the order and, for Limit and Market, asks its warnings; true
   /// when it may go (the screen then confirms it).
   Future<bool> review(OrderSide side) async {

@@ -336,6 +336,29 @@ class SpotFormController extends Notifier<SpotFormState> {
     edit(SpotField.amount, _down(amount, pair.stepSize).toString());
   }
 
+  /// Where the slider stands for what is typed, the reverse of [useShare]:
+  /// the share of [available] the order uses, 0 to 1. Nothing typed, or a
+  /// Buy with no price yet, stands at 0.
+  double shareOf(String? available) {
+    final avbl = Decimal.tryParse(available ?? '');
+    if (avbl == null || avbl <= Decimal.zero) return 0;
+    final inputs = state.inputs;
+    final Decimal? used;
+    if (state.kind == SpotKind.market && inputs.byTotal) {
+      used = Decimal.tryParse(inputs.total);
+    } else {
+      final amount = Decimal.tryParse(inputs.amount);
+      final price = state.side == OrderSide.sell
+          ? Decimal.one
+          : Decimal.tryParse(
+              state.kind == SpotKind.market ? (_last ?? '') : inputs.price,
+            );
+      used = amount == null || price == null ? null : amount * price;
+    }
+    if (used == null || used <= Decimal.zero) return 0;
+    return (used / avbl).toDouble().clamp(0, 1);
+  }
+
   void _update(SpotInputs inputs, {Map<SpotField, FieldError>? errors}) {
     state = state.side == OrderSide.buy
         ? state.copyWith(buy: inputs, errors: errors)
