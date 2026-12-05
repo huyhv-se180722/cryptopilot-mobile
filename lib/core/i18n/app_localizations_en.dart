@@ -132,6 +132,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorUnknownReference => '—';
 
   @override
+  String get errorInvalidRequest =>
+      'The server could not accept this request: a value is missing or not valid.';
+
+  @override
+  String get errorDemoFundsShort =>
+      'Not enough available balance on your demo account for this.';
+
+  @override
+  String get msg58 =>
+      'This pair is already in use on your demo account: close its open position or orders, or end the other plan on it, then activate again.';
+
+  @override
   String get statusLocked => 'locked';
 
   @override

@@ -292,6 +292,24 @@ abstract class AppLocalizations {
   /// **'—'**
   String get errorUnknownReference;
 
+  /// No description provided for @errorInvalidRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not accept this request: a value is missing or not valid.'**
+  String get errorInvalidRequest;
+
+  /// No description provided for @errorDemoFundsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough available balance on your demo account for this.'**
+  String get errorDemoFundsShort;
+
+  /// No description provided for @msg58.
+  ///
+  /// In en, this message translates to:
+  /// **'This pair is already in use on your demo account: close its open position or orders, or end the other plan on it, then activate again.'**
+  String get msg58;
+
   /// No description provided for @statusLocked.
   ///
   /// In en, this message translates to:
