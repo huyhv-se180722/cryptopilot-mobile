@@ -369,6 +369,81 @@ void main() {
     await unmount(tester);
   });
 
+  group('the % slider follows the form both ways (device check finding)', () {
+    Finder field(String name) => find.descendant(
+      of: find.byKey(Key('trade-field-$name')),
+      matching: find.byType(TextField),
+    );
+    double share(WidgetTester tester) =>
+        tester.widget<Slider>(find.byKey(const Key('trade-share'))).value;
+
+    testWidgets('an amount typed moves it: its share of what is available, '
+        'empty at 0, past the balance at 100 %; each side keeps its own', (
+      tester,
+    ) async {
+      await open(tester);
+      await tester.enterText(field('price'), '50000');
+      await tester.enterText(field('amount'), '0.1');
+      await tester.pump();
+      // 0.1 × 50,000 of 10,000 USDT.
+      expect(share(tester), 0.5);
+      await tester.enterText(field('amount'), '');
+      await tester.pump();
+      expect(share(tester), 0);
+      await tester.enterText(field('amount'), '1');
+      await tester.pump();
+      expect(share(tester), 1);
+
+      await tester.tap(find.byKey(const Key('trade-side-SELL')));
+      await tester.pump();
+      expect(share(tester), 0);
+      await tester.enterText(field('amount'), '0.025');
+      await tester.pump();
+      // 0.025 of 0.1 BTC.
+      expect(share(tester), 0.25);
+      await tester.tap(find.byKey(const Key('trade-side-BUY')));
+      await tester.pump();
+      expect(share(tester), 1);
+      await unmount(tester);
+    });
+
+    testWidgets('a drag still fills the amount and leaves the price as typed', (
+      tester,
+    ) async {
+      await open(tester);
+      await tester.enterText(field('price'), '50000');
+      await tester.pump();
+      await tester.drag(
+        find.byKey(const Key('trade-share')),
+        const Offset(1000, 0),
+      );
+      await tester.pump();
+      expect(tester.widget<TextField>(field('amount')).controller!.text, '0.2');
+      expect(
+        tester.widget<TextField>(field('price')).controller!.text,
+        '50000',
+      );
+      expect(share(tester), 1);
+      await unmount(tester);
+    });
+
+    testWidgets('Market by total: the total typed of what is available', (
+      tester,
+    ) async {
+      await open(tester);
+      await tester.tap(find.byKey(const Key('trade-kind')));
+      await frames(tester);
+      await tester.tap(find.text('Market').last);
+      await frames(tester);
+      await tester.tap(find.byKey(const Key('trade-by-total')));
+      await tester.pump();
+      await tester.enterText(field('total'), '2500');
+      await tester.pump();
+      expect(share(tester), 0.25);
+      await unmount(tester);
+    });
+  });
+
   testWidgets('/trade?market=futures (a FUTURES notification) opens the '
       'Futures side once; the Trader can switch back', (tester) async {
     await open(tester);

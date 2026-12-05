@@ -282,6 +282,24 @@ void main() {
       ..selectSide(OrderSide.sell)
       ..useShare(0.25, available: '0.10000000');
     expect(state().sell.amount, '0.025');
+    expect(c.shareOf('0.10000000'), 0.25);
+    await unmount(tester);
+  });
+
+  testWidgets('the slider stands at the share the amount typed uses; a '
+      'Market Buy prices it at the last price', (tester) async {
+    final c = await pump(tester);
+    expect(c.shareOf('10000'), 0);
+    c.edit(SpotField.amount, '0.05');
+    // A Limit Buy with no price yet uses nothing.
+    expect(c.shareOf('10000'), 0);
+    c.edit(SpotField.price, '50000');
+    expect(c.shareOf('10000'), 0.25);
+    expect(c.shareOf(null), 0);
+    expect(c.shareOf('0'), 0);
+    c.selectKind(SpotKind.market);
+    // 0.05 × 76,000 of 10,000.
+    expect(c.shareOf('10000'), closeTo(0.38, 1e-9));
     await unmount(tester);
   });
 }

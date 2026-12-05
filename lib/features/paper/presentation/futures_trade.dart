@@ -670,7 +670,7 @@ class _Form extends ConsumerWidget {
               ),
             ),
           _ShareSlider(
-            key: ValueKey('share-${state.placed}-${state.sizeInUsdt}'),
+            share: c.shareOf(preview.sharedMax),
             max: preview.sharedMax,
             onShare: (percent, max) => c.useShare(percent, max),
           ),
@@ -780,35 +780,30 @@ class _Form extends ConsumerWidget {
 }
 
 /// A share of the Max the balance opens (plan 9.2): 0, 25, 50, 75, 100 %.
-class _ShareSlider extends StatefulWidget {
-  const _ShareSlider({required this.max, required this.onShare, super.key});
+/// It stands at the [share] of the size held, so a size typed moves it too
+/// (device check finding).
+class _ShareSlider extends StatelessWidget {
+  const _ShareSlider({
+    required this.share,
+    required this.max,
+    required this.onShare,
+  });
 
+  final double share;
   final MaxOpen? max;
   final void Function(int percent, MaxOpen max) onShare;
 
   @override
-  State<_ShareSlider> createState() => _ShareSliderState();
-}
-
-class _ShareSliderState extends State<_ShareSlider> {
-  double _value = 0;
-
-  @override
   Widget build(BuildContext context) {
-    final max = widget.max;
+    final max = this.max;
     return Slider(
       key: const Key('futures-share'),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      value: _value,
+      value: share,
       max: 100,
       divisions: 4,
-      label: '${_value.round()}%',
-      onChanged: max == null
-          ? null
-          : (v) {
-              setState(() => _value = v);
-              widget.onShare(v.round(), max);
-            },
+      label: '${share.round()}%',
+      onChanged: max == null ? null : (v) => onShare(v.round(), max),
     );
   }
 }
