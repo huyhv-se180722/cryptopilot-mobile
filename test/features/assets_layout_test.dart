@@ -153,6 +153,12 @@ void main() {
       ),
     ];
     await open(tester);
+    // The 48 dp header (T-155) leaves the row below the fold.
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('coin-BTC')),
+      100,
+      scrollable: find.byType(Scrollable).last,
+    );
     final row = find.byKey(const Key('coin-BTC'), skipOffstage: false);
     expect(row, findsOneWidget);
     expect(

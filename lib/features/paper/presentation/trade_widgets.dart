@@ -29,7 +29,8 @@ class TradeMarketTabs extends StatelessWidget {
           borderRadius: BorderRadius.circular(6),
           onTap: on ? null : () => onSelect(value),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+            // 48 dp high, a whole tap target (T-155).
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
             child: Text(
               label,
               style: style?.copyWith(
@@ -81,7 +82,8 @@ class SideToggle extends StatelessWidget {
         borderRadius: BorderRadius.circular(6),
       );
       const text = TextStyle(fontWeight: FontWeight.w700);
-      const size = Size.fromHeight(36);
+      // 48 dp high, a whole tap target (T-155; was 36).
+      const size = Size.fromHeight(48);
       return Expanded(
         // The key on a wrapper: the chosen side is a FilledButton in its
         // colour with the on-colour text (M1), the other a muted text button.
@@ -158,7 +160,8 @@ Widget tradeInputs(BuildContext context, {required Widget child}) {
   );
 }
 
-/// A filled 40 dp box around the order kind and time in force menus.
+/// A filled 48 dp box around the order kind and time in force menus, the
+/// menus filling it as whole tap targets (T-155; was 40 around 24 dp ones).
 class TradeSelectBox extends StatelessWidget {
   const TradeSelectBox({required this.child, super.key});
 
@@ -166,7 +169,7 @@ class TradeSelectBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    height: 40,
+    height: 48,
     padding: const EdgeInsets.symmetric(horizontal: 10),
     decoration: BoxDecoration(
       color: context.cp.raised,
@@ -254,7 +257,8 @@ class TradeListTabs extends StatelessWidget {
     child: InkWell(
       onTap: () => onSelect(i),
       child: Container(
-        padding: const EdgeInsets.fromLTRB(2, 10, 2, 8),
+        // 48 dp high, a whole tap target (T-155; was 40).
+        padding: const EdgeInsets.fromLTRB(2, 14, 2, 12),
         margin: const EdgeInsets.only(right: 18),
         decoration: BoxDecoration(
           border: Border(
@@ -322,31 +326,41 @@ class TradeCheck extends StatelessWidget {
   final bool value;
   final ValueChanged<bool> onChanged;
 
+  /// One labelled node a screen reader reads as a checkbox, 48 dp high so
+  /// it is a whole tap target (T-155: the bare 24 dp box had no label).
   @override
-  Widget build(BuildContext context) => Semantics(
-    checked: value,
-    child: InkWell(
-      borderRadius: BorderRadius.circular(6),
-      onTap: () => onChanged(!value),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SizedBox.square(
-              dimension: 24,
-              child: Checkbox(
-                value: value,
-                visualDensity: VisualDensity.compact,
-                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                onChanged: (v) => onChanged(v ?? false),
+  Widget build(BuildContext context) => MergeSemantics(
+    child: Semantics(
+      checked: value,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(6),
+        onTap: () => onChanged(!value),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox.square(
+                dimension: 24,
+                child: ExcludeSemantics(
+                  child: Checkbox(
+                    value: value,
+                    visualDensity: VisualDensity.compact,
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    onChanged: (v) => onChanged(v ?? false),
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(width: 4),
-            Flexible(
-              child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
-            ),
-          ],
+              const SizedBox(width: 4),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     ),

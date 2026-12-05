@@ -39,57 +39,19 @@ final _guidelines = <String, AccessibilityGuideline>{
   'text contrast': textContrastGuideline,
 };
 
-/// Screen + guideline pairs that do not pass yet (found 2026-11-30 on
-/// `761c586`), with the reason. Fixing them changes the UI, which is outside
-/// T-154: they wait for the FE owner's decision. Remove a line once fixed.
+/// Screen + guideline pairs that do not pass (found 2026-11-30 on `761c586`),
+/// with the reason. T-155 fixed the others; what is left was accepted by the
+/// FE owner. The rest of the Trade form is held at 48 dp by
+/// `test/features/a11y_fixes_test.dart`.
 const Map<String, String> _known = {
-  'SCR-08 home · light · tap target 48 dp (Android)':
-      '\'See all\' links 40 dp high',
-  'SCR-08 home · light · tap target 44 dp (iOS)':
-      '\'See all\' links 40 dp high',
-  'SCR-08 home · dark · tap target 48 dp (Android)':
-      '\'See all\' links 40 dp high',
-  'SCR-08 home · dark · tap target 44 dp (iOS)': '\'See all\' links 40 dp high',
-  'SCR-09 markets · light · tap target 48 dp (Android)':
-      'sortable column headers and list tabs under 48 dp (D-163 list style)',
-  'SCR-09 markets · light · tap target 44 dp (iOS)':
-      'sortable column headers and list tabs under 48 dp (D-163 list style)',
-  'SCR-09 markets · dark · tap target 48 dp (Android)':
-      'sortable column headers and list tabs under 48 dp (D-163 list style)',
-  'SCR-09 markets · dark · tap target 44 dp (iOS)':
-      'sortable column headers and list tabs under 48 dp (D-163 list style)',
   'Trade · light · tap target 48 dp (Android)':
-      'order book rows, order type and TIF menus, Buy/Sell tabs and fields under 48 dp (D-163 Binance layout)',
+      'order book rows (34 dp) and the tick menu: kept dense on D-163, accepted by the FE owner 2026-12-05 (T-155)',
   'Trade · light · tap target 44 dp (iOS)':
-      'order book rows, order type and TIF menus, Buy/Sell tabs and fields under 48 dp (D-163 Binance layout)',
+      'order book rows (34 dp) and the tick menu: kept dense on D-163, accepted by the FE owner 2026-12-05 (T-155)',
   'Trade · dark · tap target 48 dp (Android)':
-      'order book rows, order type and TIF menus, Buy/Sell tabs and fields under 48 dp (D-163 Binance layout)',
+      'order book rows (34 dp) and the tick menu: kept dense on D-163, accepted by the FE owner 2026-12-05 (T-155)',
   'Trade · dark · tap target 44 dp (iOS)':
-      'order book rows, order type and TIF menus, Buy/Sell tabs and fields under 48 dp (D-163 Binance layout)',
-  'Assets · light · tap target 48 dp (Android)':
-      'round actions and coin rows under 48 dp (D-163)',
-  'Assets · light · tap target 44 dp (iOS)':
-      'round actions and coin rows under 48 dp (D-163)',
-  'Assets · dark · tap target 48 dp (Android)':
-      'round actions and coin rows under 48 dp (D-163)',
-  'Assets · dark · tap target 44 dp (iOS)':
-      'round actions and coin rows under 48 dp (D-163)',
-  'Community · light · tap target 48 dp (Android)':
-      'author line of a post card 40 dp high',
-  'Community · light · tap target 44 dp (iOS)':
-      'author line of a post card 40 dp high',
-  'Community · dark · tap target 48 dp (Android)':
-      'author line of a post card 40 dp high',
-  'Community · dark · tap target 44 dp (iOS)':
-      'author line of a post card 40 dp high',
-  'Assets · light · labelled tap targets':
-      'a 24 dp checkbox in the header without a label',
-  'Assets · dark · labelled tap targets':
-      'a 24 dp checkbox in the header without a label',
-  'SCR-04 sign in · dark · text contrast':
-      'white on the dark primary #3B82F6 is 3.68:1 on \'Sign in\' (AA needs 4.5:1)',
-  'SCR-05 forgot password · dark · text contrast':
-      'white on the dark primary #3B82F6 is 3.68:1 on \'Send reset link\' (AA needs 4.5:1)',
+      'order book rows (34 dp) and the tick menu: kept dense on D-163, accepted by the FE owner 2026-12-05 (T-155)',
 };
 
 Future<void> _pump(WidgetTester tester, String route, Brightness b) async {

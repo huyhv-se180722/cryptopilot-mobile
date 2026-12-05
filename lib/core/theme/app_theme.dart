@@ -10,7 +10,7 @@ ThemeData appTheme(Brightness brightness) {
         brightness: brightness,
       ).copyWith(
         primary: cp.primary,
-        onPrimary: Colors.white,
+        onPrimary: cp.onPrimary,
         surface: cp.surface,
         onSurface: cp.text,
         onSurfaceVariant: cp.muted,

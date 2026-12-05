@@ -152,9 +152,10 @@ class _Block extends StatelessWidget {
               if (onSeeAll != null)
                 TextButton(
                   onPressed: onSeeAll,
+                  // 48 dp high, a whole tap target (T-155).
                   style: TextButton.styleFrom(
                     padding: const EdgeInsets.only(left: 8),
-                    visualDensity: VisualDensity.compact,
+                    minimumSize: const Size(48, 48),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
