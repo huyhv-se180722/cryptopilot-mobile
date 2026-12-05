@@ -429,6 +429,49 @@ void main() {
       await unmount(tester);
     });
 
+    testWidgets('a demo order trade (backend #120): listed as Demo order, '
+        'its own filter chip, no delete', (tester) async {
+      journal.entries = [
+        ...journal.entries,
+        journalOf('d1', source: TradeSource.demoOrder, base: 'ETH'),
+      ];
+      await open(tester, '/plans');
+      await tab(tester, 'plans-tab-journal');
+      expect(find.byKey(const Key('journal-row-d1')), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('journal-row-d1')),
+          matching: find.textContaining('Demo order'),
+        ),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.byKey(const Key('journal-filter')));
+      await frames(tester);
+      final demo = find.descendant(
+        of: find.byKey(const Key('journal-filter-sheet')),
+        matching: find.widgetWithText(ChoiceChip, 'Demo order'),
+      );
+      await tester.ensureVisible(demo);
+      await tester.pump();
+      await tester.tap(demo);
+      await tester.pump();
+      await tester.ensureVisible(find.byKey(const Key('journal-filter-apply')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('journal-filter-apply')));
+      await frames(tester);
+      expect(
+        journal.calls.lastWhere((c) => c.startsWith('list')),
+        startsWith('list DEMO_ORDER'),
+      );
+      expect(find.byKey(const Key('journal-row-j1')), findsNothing);
+      await tester.tap(find.byKey(const Key('journal-row-d1')));
+      await frames(tester);
+      expect(find.byType(JournalEntryScreen), findsOneWidget);
+      expect(find.byKey(const Key('journal-menu')), findsNothing);
+      await unmount(tester);
+    });
+
     testWidgets('the filter narrows to one pair of the chosen market', (
       tester,
     ) async {

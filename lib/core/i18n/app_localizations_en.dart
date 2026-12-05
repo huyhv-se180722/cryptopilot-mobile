@@ -1679,6 +1679,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journalManual => 'Manual';
 
   @override
+  String get journalDemoOrder => 'Demo order';
+
+  @override
   String get journalPeriod => 'Period';
 
   @override

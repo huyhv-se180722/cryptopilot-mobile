@@ -3124,6 +3124,12 @@ abstract class AppLocalizations {
   /// **'Manual'**
   String get journalManual;
 
+  /// No description provided for @journalDemoOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo order'**
+  String get journalDemoOrder;
+
   /// No description provided for @journalPeriod.
   ///
   /// In en, this message translates to:
