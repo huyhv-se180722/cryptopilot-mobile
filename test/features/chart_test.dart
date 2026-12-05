@@ -223,6 +223,7 @@ void main() {
       bool fresh = true,
       Duration zone = Duration.zero,
       CandleKey candleKey = key,
+      ValueNotifier<Set<ChartIndicator>>? toggled,
     }) async {
       transport = FakeTransport();
       surface = FakeChartSurface();
@@ -253,17 +254,20 @@ void main() {
             home: Scaffold(
               body: ListView(
                 children: [
-                  ChartView(
-                    candleKey: candleKey,
-                    precision: 2,
-                    indicators: indicators,
-                    lines: const [
-                      ChartPriceLine(
-                        price: '760.00',
-                        label: 'S',
-                        color: Color(0xFF087F5B),
-                      ),
-                    ],
+                  ValueListenableBuilder<Set<ChartIndicator>>(
+                    valueListenable: toggled ?? ValueNotifier(indicators),
+                    builder: (_, shown, _) => ChartView(
+                      candleKey: candleKey,
+                      precision: 2,
+                      indicators: shown,
+                      lines: const [
+                        ChartPriceLine(
+                          price: '760.00',
+                          label: 'S',
+                          color: Color(0xFF087F5B),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -316,6 +320,19 @@ void main() {
       expect(surface.calls.last, 'indicators');
       expect(surface.lines.single.price, '760.00');
       expect(find.byKey(const Key('chart-skeleton')), findsNothing);
+      await unmount(tester);
+    });
+
+    testWidgets('a chart without drawings sends the indicators again when '
+        'they are switched', (tester) async {
+      final toggled = ValueNotifier(ChartIndicator.defaults);
+      await pump(tester, toggled: toggled);
+      surface.calls.clear();
+
+      toggled.value = {...ChartIndicator.defaults, ChartIndicator.ema200};
+      await tester.pump();
+      expect(surface.calls, ['indicators']);
+      expect(surface.indicators, isNotNull);
       await unmount(tester);
     });
 
