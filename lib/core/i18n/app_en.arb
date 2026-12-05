@@ -115,7 +115,6 @@
   "authLoginSubmit": "Sign in",
   "authNoAccount": "New to CryptoPilot?",
   "authCreateAccountLink": "Create a free account",
-  "authCreateAccountHint": "Accounts are created on the CryptoPilot website.",
   "authRegisterTitle": "Create your account",
   "authRegisterSubtitle": "Free forever. No credit card required.",
   "authDisplayNameLabel": "Display name",

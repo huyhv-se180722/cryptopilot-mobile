@@ -190,10 +190,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authCreateAccountLink => 'Create a free account';
 
   @override
-  String get authCreateAccountHint =>
-      'Accounts are created on the CryptoPilot website.';
-
-  @override
   String get authRegisterTitle => 'Create your account';
 
   @override

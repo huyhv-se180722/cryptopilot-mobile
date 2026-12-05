@@ -406,12 +406,6 @@ abstract class AppLocalizations {
   /// **'Create a free account'**
   String get authCreateAccountLink;
 
-  /// No description provided for @authCreateAccountHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Accounts are created on the CryptoPilot website.'**
-  String get authCreateAccountHint;
-
   /// No description provided for @authRegisterTitle.
   ///
   /// In en, this message translates to:

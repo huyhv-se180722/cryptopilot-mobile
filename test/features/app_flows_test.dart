@@ -166,7 +166,8 @@ void main() {
       expect(find.text('Markets'), findsOneWidget);
     });
 
-    testWidgets('Create account opens the website', (tester) async {
+    // T-156 (D-166): sign-up moved from the website into the app.
+    testWidgets('Create account opens the sign-up screen', (tester) async {
       final h = Harness();
       await h.pump(tester);
       await tester.scrollUntilVisible(
@@ -176,8 +177,10 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       await tester.tap(find.text('Create a free account'));
+      await frames(tester);
 
-      expect(h.web.opened, ['/register']);
+      expect(find.text('Create your account'), findsOneWidget);
+      expect(h.web.opened, isEmpty);
     });
   });
 

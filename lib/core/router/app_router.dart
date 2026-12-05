@@ -27,6 +27,7 @@ import '../../features/chart/presentation/chart_screen.dart';
 import '../../features/auth/presentation/admin_notice_screen.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
+import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/presentation/reset_password_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/market/domain/candle.dart';
@@ -46,6 +47,9 @@ import 'splash_screen.dart';
 abstract final class Routes {
   static const splash = '/splash';
   static const login = '/login';
+
+  /// SCR-02 (T-156), pushed from SCR-04.
+  static const register = '/register';
   static const forgotPassword = '/forgot-password';
   static const resetPassword = '/reset-password';
   static const adminNotice = '/admin-notice';
@@ -88,6 +92,7 @@ abstract final class Routes {
 
 const _publicRoutes = {
   Routes.login,
+  Routes.register,
   Routes.forgotPassword,
   Routes.resetPassword,
 };
@@ -131,6 +136,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: Routes.splash, builder: (_, _) => const SplashScreen()),
       GoRoute(path: Routes.login, builder: (_, _) => const LoginScreen()),
+      GoRoute(path: Routes.register, builder: (_, _) => const RegisterScreen()),
       GoRoute(
         path: Routes.forgotPassword,
         builder: (_, _) => const ForgotPasswordScreen(),
