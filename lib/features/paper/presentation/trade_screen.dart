@@ -335,6 +335,17 @@ class _SpotForm extends ConsumerWidget {
 
     final side = buy ? context.cp.positive : context.cp.negative;
     final onSide = buy ? context.cp.onPositive : context.cp.onNegative;
+    String kindLabel(SpotKind kind) => switch (kind) {
+      SpotKind.limit => l.tradeKindLimit,
+      SpotKind.market => l.tradeKindMarket,
+      SpotKind.stopLimit => l.tradeKindStopLimit,
+      SpotKind.stopMarket => l.tradeKindStopMarket,
+      SpotKind.oco => l.tradeKindOco,
+      SpotKind.limitTpSl => l.tradeKindLimitTpSl,
+      SpotKind.postOnly => l.tradeKindPostOnly,
+      SpotKind.oto => l.tradeKindOto,
+    };
+
     return tradeInputs(
       context,
       child: Column(
@@ -361,20 +372,20 @@ class _SpotForm extends ConsumerWidget {
                     isExpanded: true,
                     value: state.kind,
                     onChanged: (kind) => controller.selectKind(kind!),
+                    // The chosen kind drawn as the time in force beside it,
+                    // so both sit on one line in the 48 dp box (T-155).
+                    selectedItemBuilder: (_) => [
+                      for (final kind in SpotKind.values)
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(kindLabel(kind)),
+                        ),
+                    ],
                     items: [
                       for (final kind in SpotKind.values)
                         DropdownMenuItem(
                           value: kind,
-                          child: Text(switch (kind) {
-                            SpotKind.limit => l.tradeKindLimit,
-                            SpotKind.market => l.tradeKindMarket,
-                            SpotKind.stopLimit => l.tradeKindStopLimit,
-                            SpotKind.stopMarket => l.tradeKindStopMarket,
-                            SpotKind.oco => l.tradeKindOco,
-                            SpotKind.limitTpSl => l.tradeKindLimitTpSl,
-                            SpotKind.postOnly => l.tradeKindPostOnly,
-                            SpotKind.oto => l.tradeKindOto,
-                          }),
+                          child: Text(kindLabel(kind)),
                         ),
                     ],
                   ),

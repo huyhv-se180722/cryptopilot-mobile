@@ -549,6 +549,16 @@ class _Form extends ConsumerWidget {
       null => null,
     };
 
+    String kindLabel(FuturesKind kind) => switch (kind) {
+      FuturesKind.limit => l.futKindLimit,
+      FuturesKind.market => l.futKindMarket,
+      FuturesKind.stopLimit => l.futKindStopLimit,
+      FuturesKind.stopMarket => l.futKindStopMarket,
+      FuturesKind.takeProfitLimit => l.futKindTakeProfitLimit,
+      FuturesKind.takeProfitMarket => l.futKindTakeProfitMarket,
+      FuturesKind.trailingStop => l.futKindTrailingStop,
+    };
+
     return tradeInputs(
       context,
       child: Column(
@@ -579,21 +589,20 @@ class _Form extends ConsumerWidget {
                     isExpanded: true,
                     value: state.kind,
                     onChanged: (kind) => c.selectKind(kind!),
+                    // The chosen kind drawn as the time in force beside it,
+                    // so both sit on one line in the 48 dp box (T-155).
+                    selectedItemBuilder: (_) => [
+                      for (final kind in FuturesKind.values)
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(kindLabel(kind)),
+                        ),
+                    ],
                     items: [
                       for (final kind in FuturesKind.values)
                         DropdownMenuItem(
                           value: kind,
-                          child: Text(switch (kind) {
-                            FuturesKind.limit => l.futKindLimit,
-                            FuturesKind.market => l.futKindMarket,
-                            FuturesKind.stopLimit => l.futKindStopLimit,
-                            FuturesKind.stopMarket => l.futKindStopMarket,
-                            FuturesKind.takeProfitLimit =>
-                              l.futKindTakeProfitLimit,
-                            FuturesKind.takeProfitMarket =>
-                              l.futKindTakeProfitMarket,
-                            FuturesKind.trailingStop => l.futKindTrailingStop,
-                          }),
+                          child: Text(kindLabel(kind)),
                         ),
                     ],
                   ),
