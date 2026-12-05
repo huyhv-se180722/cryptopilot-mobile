@@ -30,7 +30,11 @@ String tradeResultName(AppLocalizations l, TradeResult result) =>
     };
 
 String tradeSourceName(AppLocalizations l, TradeSource source) =>
-    source == TradeSource.simulated ? l.journalSimulated : l.journalManual;
+    switch (source) {
+      TradeSource.simulated => l.journalSimulated,
+      TradeSource.manual => l.journalManual,
+      TradeSource.demoOrder => l.journalDemoOrder,
+    };
 
 String journalTime(DateTime at) =>
     DateFormat('d MMM HH:mm', 'en').format(at.toLocal());
@@ -424,6 +428,7 @@ class _JournalFilterSheetState extends ConsumerState<JournalFilterSheet> {
                 (null, l.journalAll),
                 (TradeSource.simulated, l.journalSimulated),
                 (TradeSource.manual, l.journalManual),
+                (TradeSource.demoOrder, l.journalDemoOrder),
               ],
               _source,
               (v) => _source = v,

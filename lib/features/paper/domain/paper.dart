@@ -74,7 +74,10 @@ enum LedgerType {
   fundingFee('FUNDING_FEE'),
   transfer('TRANSFER'),
   liquidationFee('LIQUIDATION_FEE'),
-  insuranceCover('INSURANCE_COVER');
+  insuranceCover('INSURANCE_COVER'),
+
+  /// A wallet set back to its opening grant (backend #120).
+  reset('RESET');
 
   const LedgerType(this.wire);
   final String wire;

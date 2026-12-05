@@ -14,7 +14,10 @@ enum IncomeType {
   commission('COMMISSION'),
   fundingFee('FUNDING_FEE'),
   insuranceClear('INSURANCE_CLEAR'),
-  insuranceCover('INSURANCE_COVER');
+  insuranceCover('INSURANCE_COVER'),
+
+  /// A wallet set back to its opening grant (backend #120).
+  reset('RESET');
 
   const IncomeType(this.wire);
   final String wire;

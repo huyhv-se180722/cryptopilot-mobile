@@ -822,6 +822,7 @@
   "journalClosed": "Closed",
   "journalSimulated": "Simulated",
   "journalManual": "Manual",
+  "journalDemoOrder": "Demo order",
   "journalPeriod": "Period",
   "journalMarket": "Market",
   "journalSource": "Source",

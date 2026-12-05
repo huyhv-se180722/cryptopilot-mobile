@@ -9,7 +9,11 @@ import '../../plans/domain/plan_detail.dart';
 /// recorded by hand (SCR-22, on the web).
 enum TradeSource {
   simulated('SIMULATED'),
-  manual('MANUAL');
+  manual('MANUAL'),
+
+  /// A paper order placed directly, not by applying a plan (backend #120,
+  /// develop `78e1ee01`); read only, like a simulated one.
+  demoOrder('DEMO_ORDER');
 
   const TradeSource(this.wire);
 
