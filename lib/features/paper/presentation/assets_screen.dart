@@ -87,7 +87,6 @@ class AssetsScreen extends ConsumerWidget {
                   tooltip: assets.hideBalances
                       ? l.assetsShowBalances
                       : l.assetsHideBalances,
-                  visualDensity: VisualDensity.compact,
                   icon: Icon(
                     assets.hideBalances
                         ? Icons.visibility_off_outlined

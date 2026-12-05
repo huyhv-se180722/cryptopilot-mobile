@@ -149,6 +149,9 @@ void main() {
       200,
       scrollable: scrollable(),
     );
+    // The 48 dp form (T-155) leaves the button at the bottom edge.
+    await tester.ensureVisible(find.byKey(const Key('cancel-o-1')));
+    await tester.pump();
     await tester.tap(find.byKey(const Key('cancel-o-1')));
     await frames(tester);
     expect(paper.calls, contains('cancel o-1'));

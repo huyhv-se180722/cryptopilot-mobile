@@ -271,8 +271,9 @@ class _SortHeader extends StatelessWidget {
       return InkWell(
         key: Key('sort-${key.name}-${market.path}'),
         onTap: () => onSort(key),
+        // 48 dp high, a whole tap target (T-155; was 32).
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding: const EdgeInsets.symmetric(vertical: 16),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [

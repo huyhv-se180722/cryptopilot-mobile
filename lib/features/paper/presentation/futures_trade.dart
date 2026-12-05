@@ -549,6 +549,16 @@ class _Form extends ConsumerWidget {
       null => null,
     };
 
+    String kindLabel(FuturesKind kind) => switch (kind) {
+      FuturesKind.limit => l.futKindLimit,
+      FuturesKind.market => l.futKindMarket,
+      FuturesKind.stopLimit => l.futKindStopLimit,
+      FuturesKind.stopMarket => l.futKindStopMarket,
+      FuturesKind.takeProfitLimit => l.futKindTakeProfitLimit,
+      FuturesKind.takeProfitMarket => l.futKindTakeProfitMarket,
+      FuturesKind.trailingStop => l.futKindTrailingStop,
+    };
+
     return tradeInputs(
       context,
       child: Column(
@@ -576,25 +586,28 @@ class _Form extends ConsumerWidget {
                 Expanded(
                   child: DropdownButton<FuturesKind>(
                     key: const Key('futures-kind'),
-                    isDense: true,
                     isExpanded: true,
                     value: state.kind,
                     onChanged: (kind) => c.selectKind(kind!),
+                    // The chosen kind drawn as the time in force beside it, on
+                    // one line cut with an ellipsis: a long kind or a large
+                    // font wrapped to two lines off the line of GTC (T-155).
+                    selectedItemBuilder: (_) => [
+                      for (final kind in FuturesKind.values)
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            kindLabel(kind),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                    ],
                     items: [
                       for (final kind in FuturesKind.values)
                         DropdownMenuItem(
                           value: kind,
-                          child: Text(switch (kind) {
-                            FuturesKind.limit => l.futKindLimit,
-                            FuturesKind.market => l.futKindMarket,
-                            FuturesKind.stopLimit => l.futKindStopLimit,
-                            FuturesKind.stopMarket => l.futKindStopMarket,
-                            FuturesKind.takeProfitLimit =>
-                              l.futKindTakeProfitLimit,
-                            FuturesKind.takeProfitMarket =>
-                              l.futKindTakeProfitMarket,
-                            FuturesKind.trailingStop => l.futKindTrailingStop,
-                          }),
+                          child: Text(kindLabel(kind)),
                         ),
                     ],
                   ),
@@ -603,14 +616,17 @@ class _Form extends ConsumerWidget {
                   const SizedBox(width: 6),
                   DropdownButton<FuturesTimeInForce>(
                     key: const Key('futures-tif'),
-                    isDense: true,
                     value: state.timeInForce,
                     onChanged: (tif) => c.setTimeInForce(tif!),
                     selectedItemBuilder: (_) => [
                       for (final tif in FuturesTimeInForce.values)
                         Align(
                           alignment: AlignmentDirectional.centerStart,
-                          child: Text(tif.wire),
+                          child: Text(
+                            tif.wire,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                     ],
                     items: [
@@ -859,7 +875,7 @@ class _SideAction extends StatelessWidget {
           FilledButton(
             key: Key('futures-${side.wire}'),
             style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(40),
+              minimumSize: const Size.fromHeight(48),
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               backgroundColor: buy ? context.cp.positive : context.cp.negative,
               foregroundColor: buy
@@ -1062,10 +1078,12 @@ class _InputState extends State<_Input> {
       suffixIcon: _stepButton(up: true),
       prefixIconConstraints: _stepBox,
       suffixIconConstraints: _stepBox,
+      constraints: const BoxConstraints(minHeight: 48),
     ),
   );
 
-  static const _stepBox = BoxConstraints(minWidth: 32, minHeight: 32);
+  // −/+ and the field 48 dp high, whole tap targets (T-155; were 40).
+  static const _stepBox = BoxConstraints(minWidth: 48, minHeight: 48);
 
   Widget? _stepButton({required bool up}) {
     final onStep = widget.onStep;
@@ -1075,7 +1093,6 @@ class _InputState extends State<_Input> {
     return IconButton(
       key: Key('futures-$name-${widget.stepKey}'),
       tooltip: up ? l.futStepUp : l.futStepDown,
-      visualDensity: VisualDensity.compact,
       padding: EdgeInsets.zero,
       constraints: _stepBox,
       iconSize: 18,

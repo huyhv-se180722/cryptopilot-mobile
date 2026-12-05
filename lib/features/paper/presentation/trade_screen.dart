@@ -335,6 +335,17 @@ class _SpotForm extends ConsumerWidget {
 
     final side = buy ? context.cp.positive : context.cp.negative;
     final onSide = buy ? context.cp.onPositive : context.cp.onNegative;
+    String kindLabel(SpotKind kind) => switch (kind) {
+      SpotKind.limit => l.tradeKindLimit,
+      SpotKind.market => l.tradeKindMarket,
+      SpotKind.stopLimit => l.tradeKindStopLimit,
+      SpotKind.stopMarket => l.tradeKindStopMarket,
+      SpotKind.oco => l.tradeKindOco,
+      SpotKind.limitTpSl => l.tradeKindLimitTpSl,
+      SpotKind.postOnly => l.tradeKindPostOnly,
+      SpotKind.oto => l.tradeKindOto,
+    };
+
     return tradeInputs(
       context,
       child: Column(
@@ -358,24 +369,28 @@ class _SpotForm extends ConsumerWidget {
                 Expanded(
                   child: DropdownButton<SpotKind>(
                     key: const Key('trade-kind'),
-                    isDense: true,
                     isExpanded: true,
                     value: state.kind,
                     onChanged: (kind) => controller.selectKind(kind!),
+                    // The chosen kind drawn as the time in force beside it, on
+                    // one line cut with an ellipsis: a long kind or a large
+                    // font wrapped to two lines off the line of GTC (T-155).
+                    selectedItemBuilder: (_) => [
+                      for (final kind in SpotKind.values)
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            kindLabel(kind),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                    ],
                     items: [
                       for (final kind in SpotKind.values)
                         DropdownMenuItem(
                           value: kind,
-                          child: Text(switch (kind) {
-                            SpotKind.limit => l.tradeKindLimit,
-                            SpotKind.market => l.tradeKindMarket,
-                            SpotKind.stopLimit => l.tradeKindStopLimit,
-                            SpotKind.stopMarket => l.tradeKindStopMarket,
-                            SpotKind.oco => l.tradeKindOco,
-                            SpotKind.limitTpSl => l.tradeKindLimitTpSl,
-                            SpotKind.postOnly => l.tradeKindPostOnly,
-                            SpotKind.oto => l.tradeKindOto,
-                          }),
+                          child: Text(kindLabel(kind)),
                         ),
                     ],
                   ),
@@ -384,14 +399,17 @@ class _SpotForm extends ConsumerWidget {
                   const SizedBox(width: 6),
                   DropdownButton<SpotTimeInForce>(
                     key: const Key('trade-tif'),
-                    isDense: true,
                     value: state.timeInForce,
                     onChanged: (tif) => controller.setTimeInForce(tif!),
                     selectedItemBuilder: (_) => [
                       for (final tif in SpotTimeInForce.values)
                         Align(
                           alignment: AlignmentDirectional.centerStart,
-                          child: Text(tif.wire),
+                          child: Text(
+                            tif.wire,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                     ],
                     items: [
@@ -472,7 +490,7 @@ class _SpotForm extends ConsumerWidget {
           FilledButton(
             key: const Key('trade-submit'),
             style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(40),
+              minimumSize: const Size.fromHeight(48),
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               backgroundColor: side,
               foregroundColor: onSide,
@@ -659,10 +677,12 @@ class _NumberFieldState extends State<_NumberField> {
       suffixIcon: _stepButton(up: true),
       prefixIconConstraints: _stepBox,
       suffixIconConstraints: _stepBox,
+      constraints: const BoxConstraints(minHeight: 48),
     ),
   );
 
-  static const _stepBox = BoxConstraints(minWidth: 32, minHeight: 32);
+  // −/+ and the field 48 dp high, whole tap targets (T-155; were 40).
+  static const _stepBox = BoxConstraints(minWidth: 48, minHeight: 48);
 
   Widget? _stepButton({required bool up}) {
     final onStep = widget.onStep;
@@ -671,7 +691,6 @@ class _NumberFieldState extends State<_NumberField> {
     return IconButton(
       key: Key('trade-${up ? 'plus' : 'minus'}-${widget.stepKey}'),
       tooltip: up ? l.futStepUp : l.futStepDown,
-      visualDensity: VisualDensity.compact,
       padding: EdgeInsets.zero,
       constraints: _stepBox,
       iconSize: 18,
