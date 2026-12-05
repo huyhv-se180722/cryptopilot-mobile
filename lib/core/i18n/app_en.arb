@@ -16,6 +16,15 @@
   },
   "msg02": "Please enter a valid email address.",
   "msg03": "Password must be 8-64 characters and include uppercase, lowercase letters and a digit.",
+  "msg04": "This email is already registered.",
+  "msg05": "Account created. Please check {email} to verify your account.",
+  "@msg05": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "msg07": "This link is invalid or has expired.",
   "msg08": "Incorrect email or password. Please check again.",
   "msg09": "Too many failed attempts. Please try again after {minutes} minutes.",
@@ -38,6 +47,15 @@
   "msg12": "If the email is registered, a reset link has been sent.",
   "msg13": "Your password has been changed. Please log in again.",
   "msg14": "Saved successfully.",
+  "msg46": "Please wait {time} before requesting another verification email.",
+  "@msg46": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "msg48": "The Aggressive profile allows higher risk per trade and higher leverage and can lead to large losses. Continue?",
   "msg15": "{field} must be between {min} and {max}.",
   "@msg15": {
     "placeholders": {
@@ -98,12 +116,56 @@
   "authNoAccount": "New to CryptoPilot?",
   "authCreateAccountLink": "Create a free account",
   "authCreateAccountHint": "Accounts are created on the CryptoPilot website.",
+  "authRegisterTitle": "Create your account",
+  "authRegisterSubtitle": "Free forever. No credit card required.",
+  "authDisplayNameLabel": "Display name",
+  "authDisplayNameField": "display name",
+  "authDisclaimerConsent": "I understand that CryptoPilot provides trading decision support only and does not execute trades or provide financial advice.",
+  "authDisclaimerField": "confirmation",
+  "authRegisterSubmit": "Create free account",
+  "authHaveAccount": "Already have an account?",
+  "authSignInLink": "Sign in",
+  "authCheckMailTitle": "Check your mailbox",
+  "authCheckMailBody": "The verification link was sent to {email}. It is valid for 24 hours.",
+  "@authCheckMailBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "authCheckMailHint": "Open the link in the email on any device, then sign in here.",
+  "authGoToSignIn": "Go to sign in",
   "authResendVerification": "Resend verification email",
   "authResendSent": "If the address is registered and unverified, a new link is on its way.",
   "authResendIn": "Resend in {seconds}s",
   "@authResendIn": {
     "placeholders": {
       "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "waitSeconds": "{count, plural, =1{1 second} other{{count} seconds}}",
+  "@waitSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "waitMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@waitMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "waitHours": "{count, plural, =1{1 hour} other{{count} hours}}",
+  "@waitHours": {
+    "placeholders": {
+      "count": {
         "type": "int"
       }
     }
@@ -149,6 +211,81 @@
   "themeSystem": "System",
   "themeLight": "Light",
   "themeDark": "Dark",
+  "profileTitle": "Profile and security",
+  "profileTabProfile": "Profile",
+  "profileTabSecurity": "Security",
+  "profileIdentityTitle": "Account",
+  "profileEmailHint": "The sign-in email cannot be changed here.",
+  "profileDefaultsTitle": "Trading defaults",
+  "profileDefaultsHint": "Default capital and risk % pre-fill new trading plans.",
+  "profileCapitalLabel": "Default capital (USDT)",
+  "profileCapitalField": "Default capital",
+  "profileRiskPercentLabel": "Default risk per trade (%)",
+  "profileRiskPercentField": "Default risk per trade",
+  "profileRiskPercentHint": "Between 0.1 and 10 %. Empty uses the risk profile value.",
+  "profileStyleLabel": "Trading style",
+  "profileStyleHint": "Selects the setup score preset of the analysis screens.",
+  "profileStyleNone": "Not set",
+  "profileStyleScalping": "Scalping",
+  "profileStyleDay": "Day trading",
+  "profileStyleSwing": "Swing",
+  "profileStylePosition": "Position",
+  "profileSave": "Save changes",
+  "profileRiskTitle": "Risk profile",
+  "profileRiskHint": "Used for money management and plan warnings only, never for the setup score.",
+  "profileRiskCurrent": "Current profile",
+  "profileRiskConservative": "Conservative",
+  "profileRiskBalanced": "Balanced",
+  "profileRiskAggressive": "Aggressive",
+  "profileRiskPerTrade": "Risk per trade",
+  "profileMaxLeverage": "Max futures leverage",
+  "profileMaxOpenRisk": "Max total open risk",
+  "profileRiskSave": "Save risk profile",
+  "profileRiskConfirmTitle": "Aggressive risk profile",
+  "profileRiskConfirmAction": "Use Aggressive",
+  "profileQuestionnaireOpen": "Take the risk questionnaire",
+  "profileQuestionnaireTitle": "Risk questionnaire",
+  "profileQuestionnaireIntro": "Six questions on your capacity to bear losses and your attitude to risk. The result is a suggestion only; nothing is saved.",
+  "profileGroupCapacity": "Capacity for loss",
+  "profileGroupAttitude": "Attitude to risk",
+  "profileQuestionnaireAnswerAll": "Answer every question to see a suggestion.",
+  "profileQuestionnaireSubmit": "See suggestion",
+  "profileQuestionnaireRetake": "Answer again",
+  "profileSuggestionTitle": "Suggested profile",
+  "profileSuggestionUse": "Select this profile",
+  "profileSuggestionNote": "The profile changes only after you select it and save the risk profile.",
+  "profileSecurityTitle": "Change password",
+  "profileSecuritySubtitle": "After the change, every other signed-in session is signed out.",
+  "profileCurrentPasswordLabel": "Current password",
+  "profileCurrentPasswordField": "current password",
+  "profilePasswordSave": "Change password",
+  "profileSuggestionScores": "Capacity score {capacity} · Attitude score {attitude}",
+  "@profileSuggestionScores": {
+    "placeholders": {
+      "capacity": {
+        "type": "int"
+      },
+      "attitude": {
+        "type": "int"
+      }
+    }
+  },
+  "profileLeverageValue": "{value}x",
+  "@profileLeverageValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "profilePercentValue": "{value} %",
+  "@profilePercentValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "accountOnWeb": "On the website",
   "accountProfileLink": "Profile and security",
   "accountSubscriptionLink": "Subscription",

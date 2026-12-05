@@ -148,6 +148,18 @@ abstract class AppLocalizations {
   /// **'Password must be 8-64 characters and include uppercase, lowercase letters and a digit.'**
   String get msg03;
 
+  /// No description provided for @msg04.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already registered.'**
+  String get msg04;
+
+  /// No description provided for @msg05.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created. Please check {email} to verify your account.'**
+  String msg05(String email);
+
   /// No description provided for @msg07.
   ///
   /// In en, this message translates to:
@@ -195,6 +207,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved successfully.'**
   String get msg14;
+
+  /// No description provided for @msg46.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait {time} before requesting another verification email.'**
+  String msg46(String time);
+
+  /// No description provided for @msg48.
+  ///
+  /// In en, this message translates to:
+  /// **'The Aggressive profile allows higher risk per trade and higher leverage and can lead to large losses. Continue?'**
+  String get msg48;
 
   /// No description provided for @msg15.
   ///
@@ -388,6 +412,84 @@ abstract class AppLocalizations {
   /// **'Accounts are created on the CryptoPilot website.'**
   String get authCreateAccountHint;
 
+  /// No description provided for @authRegisterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get authRegisterTitle;
+
+  /// No description provided for @authRegisterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free forever. No credit card required.'**
+  String get authRegisterSubtitle;
+
+  /// No description provided for @authDisplayNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get authDisplayNameLabel;
+
+  /// No description provided for @authDisplayNameField.
+  ///
+  /// In en, this message translates to:
+  /// **'display name'**
+  String get authDisplayNameField;
+
+  /// No description provided for @authDisclaimerConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand that CryptoPilot provides trading decision support only and does not execute trades or provide financial advice.'**
+  String get authDisclaimerConsent;
+
+  /// No description provided for @authDisclaimerField.
+  ///
+  /// In en, this message translates to:
+  /// **'confirmation'**
+  String get authDisclaimerField;
+
+  /// No description provided for @authRegisterSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create free account'**
+  String get authRegisterSubmit;
+
+  /// No description provided for @authHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get authHaveAccount;
+
+  /// No description provided for @authSignInLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get authSignInLink;
+
+  /// No description provided for @authCheckMailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your mailbox'**
+  String get authCheckMailTitle;
+
+  /// No description provided for @authCheckMailBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The verification link was sent to {email}. It is valid for 24 hours.'**
+  String authCheckMailBody(String email);
+
+  /// No description provided for @authCheckMailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the link in the email on any device, then sign in here.'**
+  String get authCheckMailHint;
+
+  /// No description provided for @authGoToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to sign in'**
+  String get authGoToSignIn;
+
   /// No description provided for @authResendVerification.
   ///
   /// In en, this message translates to:
@@ -405,6 +507,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resend in {seconds}s'**
   String authResendIn(int seconds);
+
+  /// No description provided for @waitSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 second} other{{count} seconds}}'**
+  String waitSeconds(int count);
+
+  /// No description provided for @waitMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute} other{{count} minutes}}'**
+  String waitMinutes(int count);
+
+  /// No description provided for @waitHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour} other{{count} hours}}'**
+  String waitHours(int count);
 
   /// No description provided for @authRulesTitle.
   ///
@@ -651,6 +771,312 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dark'**
   String get themeDark;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile and security'**
+  String get profileTitle;
+
+  /// No description provided for @profileTabProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTabProfile;
+
+  /// No description provided for @profileTabSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get profileTabSecurity;
+
+  /// No description provided for @profileIdentityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get profileIdentityTitle;
+
+  /// No description provided for @profileEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The sign-in email cannot be changed here.'**
+  String get profileEmailHint;
+
+  /// No description provided for @profileDefaultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trading defaults'**
+  String get profileDefaultsTitle;
+
+  /// No description provided for @profileDefaultsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Default capital and risk % pre-fill new trading plans.'**
+  String get profileDefaultsHint;
+
+  /// No description provided for @profileCapitalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Default capital (USDT)'**
+  String get profileCapitalLabel;
+
+  /// No description provided for @profileCapitalField.
+  ///
+  /// In en, this message translates to:
+  /// **'Default capital'**
+  String get profileCapitalField;
+
+  /// No description provided for @profileRiskPercentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Default risk per trade (%)'**
+  String get profileRiskPercentLabel;
+
+  /// No description provided for @profileRiskPercentField.
+  ///
+  /// In en, this message translates to:
+  /// **'Default risk per trade'**
+  String get profileRiskPercentField;
+
+  /// No description provided for @profileRiskPercentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Between 0.1 and 10 %. Empty uses the risk profile value.'**
+  String get profileRiskPercentHint;
+
+  /// No description provided for @profileStyleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Trading style'**
+  String get profileStyleLabel;
+
+  /// No description provided for @profileStyleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Selects the setup score preset of the analysis screens.'**
+  String get profileStyleHint;
+
+  /// No description provided for @profileStyleNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get profileStyleNone;
+
+  /// No description provided for @profileStyleScalping.
+  ///
+  /// In en, this message translates to:
+  /// **'Scalping'**
+  String get profileStyleScalping;
+
+  /// No description provided for @profileStyleDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day trading'**
+  String get profileStyleDay;
+
+  /// No description provided for @profileStyleSwing.
+  ///
+  /// In en, this message translates to:
+  /// **'Swing'**
+  String get profileStyleSwing;
+
+  /// No description provided for @profileStylePosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Position'**
+  String get profileStylePosition;
+
+  /// No description provided for @profileSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get profileSave;
+
+  /// No description provided for @profileRiskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk profile'**
+  String get profileRiskTitle;
+
+  /// No description provided for @profileRiskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for money management and plan warnings only, never for the setup score.'**
+  String get profileRiskHint;
+
+  /// No description provided for @profileRiskCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current profile'**
+  String get profileRiskCurrent;
+
+  /// No description provided for @profileRiskConservative.
+  ///
+  /// In en, this message translates to:
+  /// **'Conservative'**
+  String get profileRiskConservative;
+
+  /// No description provided for @profileRiskBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get profileRiskBalanced;
+
+  /// No description provided for @profileRiskAggressive.
+  ///
+  /// In en, this message translates to:
+  /// **'Aggressive'**
+  String get profileRiskAggressive;
+
+  /// No description provided for @profileRiskPerTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk per trade'**
+  String get profileRiskPerTrade;
+
+  /// No description provided for @profileMaxLeverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Max futures leverage'**
+  String get profileMaxLeverage;
+
+  /// No description provided for @profileMaxOpenRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Max total open risk'**
+  String get profileMaxOpenRisk;
+
+  /// No description provided for @profileRiskSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save risk profile'**
+  String get profileRiskSave;
+
+  /// No description provided for @profileRiskConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Aggressive risk profile'**
+  String get profileRiskConfirmTitle;
+
+  /// No description provided for @profileRiskConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Aggressive'**
+  String get profileRiskConfirmAction;
+
+  /// No description provided for @profileQuestionnaireOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the risk questionnaire'**
+  String get profileQuestionnaireOpen;
+
+  /// No description provided for @profileQuestionnaireTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk questionnaire'**
+  String get profileQuestionnaireTitle;
+
+  /// No description provided for @profileQuestionnaireIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Six questions on your capacity to bear losses and your attitude to risk. The result is a suggestion only; nothing is saved.'**
+  String get profileQuestionnaireIntro;
+
+  /// No description provided for @profileGroupCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity for loss'**
+  String get profileGroupCapacity;
+
+  /// No description provided for @profileGroupAttitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Attitude to risk'**
+  String get profileGroupAttitude;
+
+  /// No description provided for @profileQuestionnaireAnswerAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer every question to see a suggestion.'**
+  String get profileQuestionnaireAnswerAll;
+
+  /// No description provided for @profileQuestionnaireSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'See suggestion'**
+  String get profileQuestionnaireSubmit;
+
+  /// No description provided for @profileQuestionnaireRetake.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer again'**
+  String get profileQuestionnaireRetake;
+
+  /// No description provided for @profileSuggestionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested profile'**
+  String get profileSuggestionTitle;
+
+  /// No description provided for @profileSuggestionUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Select this profile'**
+  String get profileSuggestionUse;
+
+  /// No description provided for @profileSuggestionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The profile changes only after you select it and save the risk profile.'**
+  String get profileSuggestionNote;
+
+  /// No description provided for @profileSecurityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get profileSecurityTitle;
+
+  /// No description provided for @profileSecuritySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'After the change, every other signed-in session is signed out.'**
+  String get profileSecuritySubtitle;
+
+  /// No description provided for @profileCurrentPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get profileCurrentPasswordLabel;
+
+  /// No description provided for @profileCurrentPasswordField.
+  ///
+  /// In en, this message translates to:
+  /// **'current password'**
+  String get profileCurrentPasswordField;
+
+  /// No description provided for @profilePasswordSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get profilePasswordSave;
+
+  /// No description provided for @profileSuggestionScores.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity score {capacity} · Attitude score {attitude}'**
+  String profileSuggestionScores(int capacity, int attitude);
+
+  /// No description provided for @profileLeverageValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}x'**
+  String profileLeverageValue(int value);
+
+  /// No description provided for @profilePercentValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} %'**
+  String profilePercentValue(String value);
 
   /// No description provided for @accountOnWeb.
   ///
