@@ -58,3 +58,6 @@ android/key.properties
 *.mdx
 # The one exception: the repository README for the team (owner 2026-11-22)
 !/README.md
+
+# Test evidence of T-154 (D-165): kept as CI artifacts or exported, never committed
+/test-evidence/
