@@ -466,20 +466,18 @@ class PlanCalculation {
 
 PlanCalculation decodePlanCalculation(Object? body) {
   final json = asJsonObject(body, 'calculation');
-  final warnings = json['warnings'];
-  if (warnings != null && warnings is! List) {
-    throw const DecodeException('warnings is not a list');
-  }
+  final warnings = switch (json['warnings']) {
+    null => const <Object?>[],
+    final List<Object?> list => list,
+    _ => throw const DecodeException('warnings is not a list'),
+  };
   return PlanCalculation(
     entryPrice: decimalOrNull(json, 'entryPrice'),
     expectedFillPrice: decimalOrNull(json, 'expectedFillPrice'),
     capital: decimalOrNull(json, 'capital'),
     riskPercent: decimalOrNull(json, 'riskPercent'),
     snapshot: decodePlanSnapshot(json['snapshot']),
-    warnings: [
-      for (final warning in (warnings as List<Object?>?) ?? const <Object?>[])
-        decodePlanWarning(warning),
-    ],
+    warnings: [for (final warning in warnings) decodePlanWarning(warning)],
     blocksActivation: readBool(json, 'blocksActivation'),
   );
 }
