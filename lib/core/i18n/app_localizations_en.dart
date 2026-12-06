@@ -5403,4 +5403,182 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guestAcademy => 'Academy';
+
+  @override
+  String get paperResetTitle => 'Reset the demo wallets';
+
+  @override
+  String get paperResetIntro =>
+      'The Spot and Futures wallets both go back to the funds the demo account opened with, as one reset. Your orders, trades, positions and journal stay in the history.';
+
+  @override
+  String get paperResetBlocked =>
+      'Cancel the working orders of both wallets and close every Futures position first.';
+
+  @override
+  String paperResetLeft(int remaining, int allowed) {
+    return '$remaining of $allowed resets left in this paid period.';
+  }
+
+  @override
+  String get paperResetFree =>
+      'Resetting a demo wallet comes with PRO (5 per paid period) and PREMIUM (10).';
+
+  @override
+  String get paperResetSeePlans => 'See plans';
+
+  @override
+  String get paperResetSubmit => 'Reset wallets';
+
+  @override
+  String get paperResetDone => 'Both wallets are back to their opening funds.';
+
+  @override
+  String paperResetOpenOrders(String wallet) {
+    return 'The $wallet has working orders. Cancel them first; neither wallet was reset.';
+  }
+
+  @override
+  String get paperResetOpenPositions =>
+      'You have open Futures positions. Close them first.';
+
+  @override
+  String get paperResetLimit => 'Every reset of this paid period is used.';
+
+  @override
+  String get paperResetNoPeriod =>
+      'Your plan was granted without a payment, so it has no paid period to count resets in.';
+
+  @override
+  String get paperResetSpotWallet => 'Spot wallet';
+
+  @override
+  String get paperResetFuturesWallet => 'Futures wallet';
+
+  @override
+  String get pnlPageTitle => 'PnL analysis';
+
+  @override
+  String get pnlPageSubtitle =>
+      'Demo account worth and its PnL, valued at the last price. Every figure comes from the server.';
+
+  @override
+  String get pnlPageOpen => 'PnL analysis';
+
+  @override
+  String get pnlPageTotal => 'Account worth';
+
+  @override
+  String pnlPageWallets(String spot, String futures) {
+    return 'Spot $spot · Futures $futures';
+  }
+
+  @override
+  String get pnlPageToday => 'Today\'s PnL';
+
+  @override
+  String get pnlPageTodayUnknown => 'Known once today has a snapshot.';
+
+  @override
+  String get pnlPageSpotUnrealized => 'Spot unrealised PnL';
+
+  @override
+  String get pnlPagePeriod => 'Period';
+
+  @override
+  String pnlPageDays(int days) {
+    return '${days}D';
+  }
+
+  @override
+  String get pnlPageChartTitle => 'Account worth at the start of each day';
+
+  @override
+  String pnlPageChartLabel(int days) {
+    return 'Account worth over the last $days days, in USDT';
+  }
+
+  @override
+  String get pnlPageNoHistory =>
+      'The chart starts once two days have a snapshot.';
+
+  @override
+  String get pnlPageAnalysisTitle => 'Analysis';
+
+  @override
+  String get pnlPageWallet => 'Wallet';
+
+  @override
+  String get pnlPageAll => 'All';
+
+  @override
+  String get pnlPageSpot => 'Spot';
+
+  @override
+  String get pnlPageFutures => 'Futures';
+
+  @override
+  String pnlPageCumulative(int days) {
+    return 'PnL, last $days days';
+  }
+
+  @override
+  String get pnlPageDrawdown => 'Max drawdown';
+
+  @override
+  String get pnlPageWinRate => 'Win rate';
+
+  @override
+  String pnlPageRecord(int closed, int wins, int losses) {
+    return '$closed closed: $wins won, $losses lost';
+  }
+
+  @override
+  String get pnlPageProfitFactor => 'Profit factor';
+
+  @override
+  String pnlPageAverages(String win, String loss) {
+    return 'Avg win $win · avg loss $loss';
+  }
+
+  @override
+  String pnlPageAnalysisChartLabel(int days) {
+    return 'PnL of each day over the last $days days as bars, and its running total as a line, in USDT';
+  }
+
+  @override
+  String get pnlPageNoDays => 'No day of this period has its snapshots yet.';
+
+  @override
+  String get pnlPageAnalysisNote =>
+      'Days in UTC. Transfers between the wallets are not PnL. A trade is a closed Futures position or a Spot sale, counted by its net result.';
+
+  @override
+  String get pnlPageAnalysisIncomplete =>
+      'Some coins have no price yet, so today is left out.';
+
+  @override
+  String pnlPageFuturesTitle(int days) {
+    return 'Futures, last $days days';
+  }
+
+  @override
+  String get pnlPageFuturesUnrealized => 'Unrealized PnL';
+
+  @override
+  String get pnlPageFuturesRealized => 'Realized PnL';
+
+  @override
+  String get pnlPageFuturesFundingFees => 'Funding and fees';
+
+  @override
+  String pnlPageFuturesSplit(String funding, String fees) {
+    return 'Funding $funding · fees $fees USDT';
+  }
+
+  @override
+  String get pnlPageFuturesNet => 'Net of balance changes';
+
+  @override
+  String get pnlPageClosedPositions => 'Closed positions';
 }

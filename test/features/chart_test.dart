@@ -206,6 +206,28 @@ void main() {
       expect(lines.last['scale'], 'right');
       expect(lines.last['format'], 'ratio');
       expect(lines.last['points'], isEmpty);
+      // A plain line names no kind (the page draws a line).
+      expect(lines.first.containsKey('kind'), isFalse);
+    });
+
+    test('bars of the daily PnL (T-161): the kind, the colour below zero '
+        'and USDT at two decimals', () {
+      final payload = metricPayload([
+        MetricLine(
+          color: const Color(0xFF16A34A),
+          negativeColor: const Color(0xFFDC2626),
+          scale: MetricScale.right,
+          format: MetricFormat.usdt,
+          histogram: true,
+          points: [(DateTime.utc(2026, 12, 6), '-23')],
+        ),
+      ], Duration.zero);
+      final line = (payload['lines']! as List)
+          .cast<Map<String, Object?>>()
+          .single;
+      expect(line['kind'], 'histogram');
+      expect(line['negativeColor'], '#dc2626');
+      expect(line['format'], 'usdt');
     });
   });
 
