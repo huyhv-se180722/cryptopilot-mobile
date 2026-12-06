@@ -96,6 +96,9 @@
   "errorNetwork": "Unable to reach the server. Check your connection and try again.",
   "errorTimeout": "The server took too long to respond. Please try again.",
   "errorUnknownReference": "—",
+  "errorInvalidRequest": "The server could not accept this request: a value is missing or not valid.",
+  "errorDemoFundsShort": "Not enough available balance on your demo account for this.",
+  "msg58": "This pair is already in use on your demo account: close its open position or orders, or end the other plan on it, then activate again.",
   "statusLocked": "locked",
   "statusBanned": "banned",
   "authEmailLabel": "Email address",
@@ -467,7 +470,7 @@
     }
   },
   "analysisCreatePlan": "Create plan",
-  "analysisCreatePlanHint": "Create trading plan on the web",
+  "analysisCreatePlanHint": "Create a trading plan for this pair",
   "analysisScoredSide": "Scored side",
   "analysisDominantSide": "Dominant side",
   "sideLong": "Long",
@@ -853,10 +856,9 @@
   "planTabActive": "Active",
   "planTabHistory": "History",
   "planTabJournal": "Journal",
-  "planCreateOnWeb": "Create a plan on the web",
   "planDrafts": "Drafts",
   "planEmpty": "Nothing here yet.",
-  "planEmptyHint": "Plans are created on the web; they show here once saved.",
+  "planEmptyHint": "Create a plan with the + button; it shows here once saved.",
   "planHistoryExecuted": "Executed",
   "planHistoryCancelled": "Cancelled · Expired",
   "planPositionOpen": "Open",
@@ -867,7 +869,6 @@
   "planStopLoss": "SL",
   "planTakeProfit": "TP",
   "planDetailTitle": "Trading plan",
-  "planEditOnWeb": "Edit on the web",
   "planSimulatedPosition": "Simulated position",
   "planInvalidTakeProfit": "Invalidated: take profit reached before the entry",
   "planInvalidStopLoss": "Invalidated: stop loss reached before the entry",
@@ -1352,7 +1353,6 @@
   },
   "homePlansEmptyActive": "No active plans.",
   "homePlansEmptyExecuted": "No executed plans.",
-  "homeCreatePlanWeb": "Create a plan on the web",
   "homePlanLevels": "Entry {entry} · SL {stop} · TP {target}",
   "@homePlanLevels": {
     "placeholders": {
@@ -1371,6 +1371,184 @@
   "homeDirectionShort": "Short",
   "homePositionOpen": "Position open",
   "homePositionClosed": "Position closed",
+  "planCreate": "New plan",
+  "planEdit": "Edit plan",
+  "homeCreatePlan": "Create a plan",
+  "planFormCreateTitle": "New trading plan",
+  "planFormBackToPlan": "Back to plan",
+  "planFormSectionPair": "Pair and market",
+  "planFormSectionEntry": "Entry",
+  "planFormSectionExits": "Exits",
+  "planFormSectionValidity": "Validity",
+  "planFormSectionSizing": "Sizing",
+  "planFormSectionExpiry": "Expiry and note",
+  "planFormPair": "Pair",
+  "planFormChoosePair": "Choose a pair",
+  "planFormSearchPair": "Search a coin",
+  "planFormNoPairs": "No pair is enabled on this market, so no plan can be created on it.",
+  "planFormMarket": "Market",
+  "planFormDirection": "Direction",
+  "planFormSpotLongOnly": "Spot plans are long only.",
+  "planFormTimeframe": "Analysis timeframe",
+  "planFormTimeframeStyle": "Your trading style’s default",
+  "planFormTimeframeHint": "The timeframe the plan is analysed on. The setup score uses your style’s own timeframe.",
+  "planFormEntryLimit": "Limit",
+  "planFormEntryMarket": "Market",
+  "planFormEntryStop": "Stop",
+  "planFormEntryPrice": "Entry price",
+  "planFormStopPrice": "Stop price",
+  "planFormStopHint": "Enters at market once the price reaches this level: above the current price for a long, below it for a short. It fills at the stop price, or worse when the price gaps past it.",
+  "planFormMarketPrice": "Current last price",
+  "planFormMarketNote": "A market entry uses the current last price; it is shown in the risk panel.",
+  "planFormExpectedFill": "Estimated fill (with slippage)",
+  "planFormExpectedFillNote": "The current price moved by the configured slippage; the position is sized on it. The order fills on your demo account at the market price then, which may differ.",
+  "planFormInvalidation": "Invalidation price (optional)",
+  "planFormInvalidationName": "Invalidation price",
+  "planFormInvalidationHint": "If the price reaches it before the entry, the plan becomes invalid. Set it beyond the current price, on the far side from the entry.",
+  "planFormInvalidationMarket": "A market entry has no invalidation price.",
+  "planFormDeviation": "Max entry deviation (R, optional)",
+  "planFormDeviationName": "Max entry deviation",
+  "planFormDeviationHint": "Your own limit on a worse market entry, above 0 and up to 0.75 R. Leave empty for 0.75 R.",
+  "planFormCapital": "Account capital",
+  "planFormCapitalHint": "Your default capital from Profile & Settings; every plan is sized on it.",
+  "planFormCapitalMissing": "Set a default capital in Profile & Settings first: every plan is sized on it.",
+  "planFormCapitalSet": "Set it in Profile & Settings",
+  "planFormCapitalChange": "Change in Profile & Settings",
+  "planFormRisk": "Risk per trade (%)",
+  "planFormRiskHint": "From 0.1 to 10 %. Leave empty to use your default.",
+  "planFormLeverageHint": "A whole number from 1 to the maximum for the position size. Empty uses 1x.",
+  "planFormMargin": "Margin mode",
+  "planFormIsolated": "Isolated",
+  "planFormIsolatedHint": "Plans use isolated margin: the margin of this position alone can be lost.",
+  "planFormExpiry": "Expiry (optional)",
+  "planFormExpiryHint": "Leave empty for 7 days on a limit or stop entry.",
+  "planFormExpiryNone": "Not set",
+  "planFormExpiryClear": "Clear the expiry",
+  "planFormNoteHint": "Up to 1000 characters.",
+  "planFormRiskTitle": "Risk calculation",
+  "planFormRiskUpdating": "Updating…",
+  "planFormRiskIdle": "Fill in the fields to see the risk calculation.",
+  "planFormRiskStale": "Fix the highlighted fields; the last calculation is shown.",
+  "planFormRiskQuantity": "The risk budget buys less than the pair’s minimum quantity.",
+  "planFormRiskNotional": "The position is outside the pair’s notional limits (minimum notional or the largest leverage bracket).",
+  "planFormPriceUnavailable": "The current price is not available. Try again in a moment.",
+  "planFormNotional": "Notional (USDT)",
+  "planFormMaintenance": "Maintenance margin rate",
+  "planFormCostsTitle": "Fees and slippage (est.)",
+  "planFormEntryFee": "Entry fee (USDT)",
+  "planFormSlExitFee": "Exit fee at stop loss (USDT)",
+  "planFormTpExitFee": "Exit fee at take profit (USDT)",
+  "planFormSlippage": "Slippage (USDT)",
+  "planFormFeeShare": "Share of the risk",
+  "planFormCostsNote": "The real loss and the reward / risk after fees include the fees of the entry and of the exit at the stop loss (or the take profit) and the configured slippage. Funding and the liquidation fee are not included.",
+  "planFormWarningsTitle": "Warnings",
+  "planFormNoWarnings": "No warnings for this plan.",
+  "planFormBlockedHint": "Resolve the blocking warnings by editing the plan.",
+  "planFormSaveDraft": "Save as draft",
+  "planFormSaveActivate": "Save and activate",
+  "planFormFuturesMarginNote": "Activating sets this pair to isolated margin at the plan’s leverage on your demo account.",
+  "planFormDeviationTitle": "The entry has moved",
+  "planFormDeviationActivate": "Activate anyway",
+  "planFormDeviationLimit": "Your deviation limit",
+  "planFormDeviationRiskKept": "The risk stays the one you planned: the quantity is re-sized to the new price.",
+  "planFormDeviationPastTarget": "The price has reached your take profit since the plan was saved. The plan was not activated.",
+  "planFormErrLeverageMax": "Leverage is above the maximum for this position size, or the pair has no leverage brackets yet.",
+  "planFormErrFuture": "The expiry must be in the future.",
+  "planFormRuleLong": "stop loss < entry price < take profit",
+  "planFormRuleShort": "take profit < entry price < stop loss",
+  "planFormRuleLevelsLong": "stop loss < entry price < take profit, with neither level already reached by the current price",
+  "planFormRuleLevelsShort": "take profit < entry price < stop loss, with neither level already reached by the current price",
+  "planFormRuleInvalidation": "the invalidation price must lie beyond the current price, on the far side from the entry",
+  "planFormRuleStopLong": "a stop entry must be above the current price; it has been reached, so use a market entry",
+  "planFormRuleStopShort": "a stop entry must be below the current price; it has been reached, so use a market entry",
+  "planFormDirectionLong": "long",
+  "planFormDirectionShort": "short",
+  "planFormEditTitle": "Edit plan {pair}",
+  "@planFormEditTitle": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
+  "planFormNotEditable": "Only draft plans can be edited. This plan is {status}.",
+  "@planFormNotEditable": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "planFormCapitalValue": "{amount} USDT",
+  "@planFormCapitalValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planFormFeeShareValue": "Fees and slippage are {share}% of the risk",
+  "@planFormFeeShareValue": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "planFormDeviationValue": "{value} R",
+  "@planFormDeviationValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "planFormErrNumber": "{field} must be a number.",
+  "@planFormErrNumber": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "planFormErrPositive": "{field} must be greater than 0.",
+  "@planFormErrPositive": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "planFormErrLeverage": "{field} must be a whole number of at least 1.",
+  "@planFormErrLeverage": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "planFormErrTooLong": "{field} can be at most {max} characters.",
+  "@planFormErrTooLong": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "planFormErrDeviation": "{field} must be above 0 and at most {max} R.",
+  "@planFormErrDeviation": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "planStatusDraft": "Draft",
   "planStatusActive": "Active",
   "planStatusExecuted": "Executed",

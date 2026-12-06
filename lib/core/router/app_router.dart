@@ -16,6 +16,7 @@ import '../../features/journal/presentation/journal_entry_screen.dart';
 import '../../features/journal/presentation/journal_view.dart';
 import '../../features/journal/presentation/plan_journal_link.dart';
 import '../../features/plans/presentation/plan_detail_screen.dart';
+import '../../features/plans/presentation/plan_form_screen.dart';
 import '../../features/plans/presentation/plans_screen.dart';
 import '../../features/academy/presentation/academy_screen.dart';
 import '../../features/academy/presentation/glossary_screen.dart';
@@ -92,6 +93,11 @@ abstract final class Routes {
   static const newsArticle = '/news/:id';
 
   /// SCR-18 and SCR-21 (T-091), pushed over the tabs.
+  /// SCR-17 (T-157): a new plan, `?symbol=` and `?market=futures` when
+  /// opened from a pair, and the edit of a DRAFT. Before [plan] so `new`
+  /// is no plan id.
+  static const planNew = '/plan/new';
+  static const planEdit = '/plan/:id/edit';
   static const plan = '/plan/:id';
   static const journalEntry = '/journal/:id';
 
@@ -187,6 +193,28 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: Routes.academyLesson,
         builder: (_, state) =>
             LessonScreen(slug: state.pathParameters['slug']!),
+      ),
+      GoRoute(
+        path: Routes.planNew,
+        builder: (_, state) => PlanFormScreen(
+          target: (
+            planId: null,
+            symbol: state.uri.queryParameters['symbol']?.toUpperCase(),
+            market: state.uri.queryParameters['market'] == 'futures'
+                ? Market.futures
+                : null,
+          ),
+        ),
+      ),
+      GoRoute(
+        path: Routes.planEdit,
+        builder: (_, state) => PlanFormScreen(
+          target: (
+            planId: state.pathParameters['id']!,
+            symbol: null,
+            market: null,
+          ),
+        ),
       ),
       GoRoute(
         path: Routes.plan,

@@ -67,8 +67,13 @@ void main() {
       bool actions = false,
       Duration zone = Duration.zero,
       DateTime Function()? clock,
+      // T-157: under a router whose `/plan/new` shows the location it got,
+      // for Create plan, which opens SCR-17 in the app.
+      bool routed = false,
+      // T-159: under this router instead, for the news pages.
       GoRouter? router,
     }) async {
+      final screen = AnalysisScreen(market: on, symbol: symbol);
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -96,20 +101,35 @@ void main() {
               ),
           ],
           retry: (_, _) => null,
-          child: router != null
+          child: routed || router != null
               ? MaterialApp.router(
-                  routerConfig: router,
                   theme: appTheme(brightness),
                   localizationsDelegates:
                       AppLocalizations.localizationsDelegates,
                   supportedLocales: AppLocalizations.supportedLocales,
+                  routerConfig:
+                      router ??
+                      GoRouter(
+                        routes: [
+                          GoRoute(path: '/', builder: (_, _) => screen),
+                          GoRoute(
+                            path: '/plan/new',
+                            builder: (_, state) => Scaffold(
+                              body: Text(
+                                '${state.uri}',
+                                key: const Key('plan-form-route'),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                 )
               : MaterialApp(
                   theme: appTheme(brightness),
                   localizationsDelegates:
                       AppLocalizations.localizationsDelegates,
                   supportedLocales: AppLocalizations.supportedLocales,
-                  home: AnalysisScreen(market: on, symbol: symbol),
+                  home: screen,
                 ),
         ),
       );
@@ -625,9 +645,11 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('the bar: the composed pair actions and Create plan on the '
-        'web, pre-filled with the pair', (tester) async {
-      await mount(tester, actions: true);
+    // T-157 (D-166): Create plan opened `/plans/new` on the web until SCR-17
+    // came to the app; the same pre-fill now goes to the app's form.
+    testWidgets('the bar: the composed pair actions and Create plan, '
+        'pre-filled with the pair', (tester) async {
+      await mount(tester, actions: true, routed: true);
       expect(
         find.descendant(
           of: find.byKey(const Key('analysis-actions')),
@@ -635,15 +657,20 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.byTooltip('Create trading plan on the web'), findsOneWidget);
+      expect(
+        find.byTooltip('Create a trading plan for this pair'),
+        findsOneWidget,
+      );
       await tester.tap(find.byKey(const Key('create-plan')));
-      expect(web.opened, ['/plans/new?symbol=BTCUSDT']);
+      await tester.pumpAndSettle();
+      expect(find.text('/plan/new?symbol=BTCUSDT'), findsOneWidget);
+      expect(web.opened, isEmpty);
       await unmount(tester);
     });
 
     testWidgets('a Futures pair opens the same content on its candles; '
         'Create plan carries the market', (tester) async {
-      await mount(tester, on: Market.futures);
+      await mount(tester, on: Market.futures, routed: true);
 
       expect(find.text('Futures'), findsOneWidget);
       expect(market.candleCalls, contains('FUTURES BTCUSDT 1h 500'));
@@ -652,7 +679,11 @@ void main() {
       // No 24 h change on Futures (Q-91): not shown rather than made up.
       expect(find.byKey(const Key('analysis-change')), findsNothing);
       await tester.tap(find.byKey(const Key('create-plan')));
-      expect(web.opened, ['/plans/new?symbol=BTCUSDT&market=futures']);
+      await tester.pumpAndSettle();
+      expect(
+        find.text('/plan/new?symbol=BTCUSDT&market=futures'),
+        findsOneWidget,
+      );
       await unmount(tester);
     });
 

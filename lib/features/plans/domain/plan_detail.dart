@@ -81,6 +81,11 @@ class PlanSnapshot {
     this.estimatedEntryFee,
     this.lossAtStopLoss,
     this.netRiskReward,
+    this.maintenanceMarginRateUsed,
+    this.estimatedStopLossExitFee,
+    this.estimatedTakeProfitExitFee,
+    this.estimatedSlippage,
+    this.feeShareOfRisk,
   });
 
   final String? positionQuantity;
@@ -93,6 +98,15 @@ class PlanSnapshot {
   final String? estimatedEntryFee;
   final String? lossAtStopLoss;
   final String? netRiskReward;
+
+  /// Futures: the bracket's maintenance margin rate (BR-26).
+  final String? maintenanceMarginRateUsed;
+  final String? estimatedStopLossExitFee;
+  final String? estimatedTakeProfitExitFee;
+  final String? estimatedSlippage;
+
+  /// The fees and slippage as a share of the risk, 0 to 1 (D-116).
+  final String? feeShareOfRisk;
 }
 
 class PlanStatusChange {
@@ -201,6 +215,8 @@ class PlanDetail {
     this.expiresAt,
     this.note,
     this.analysisTimeframe,
+    this.invalidationPrice,
+    this.maxEntryDeviationR,
     this.invalidationReason,
     this.snapshot,
     this.warnings = const [],
@@ -225,6 +241,12 @@ class PlanDetail {
   final DateTime? expiresAt;
   final String? note;
   final String? analysisTimeframe;
+
+  /// LIMIT and STOP: the price that invalidates the waiting plan (BR-68).
+  final String? invalidationPrice;
+
+  /// The plan's own entry deviation limit in R (BR-69).
+  final String? maxEntryDeviationR;
   final PlanStatus status;
   final InvalidationReason? invalidationReason;
 
@@ -305,6 +327,10 @@ String? _decimal(Map<String, Object?> json, String key) {
   return text;
 }
 
+/// The decimal text at [key], null when absent; anything else is refused.
+String? decimalOrNull(Map<String, Object?> json, String key) =>
+    _decimal(json, key);
+
 String _requiredDecimal(Map<String, Object?> json, String key) =>
     _decimal(json, key) ?? (throw DecodeException('$key is missing'));
 
@@ -352,6 +378,11 @@ PlanSnapshot decodePlanSnapshot(Object? body) {
     estimatedEntryFee: _decimal(json, 'estimatedEntryFee'),
     lossAtStopLoss: _decimal(json, 'lossAtStopLoss'),
     netRiskReward: _decimal(json, 'netRiskReward'),
+    maintenanceMarginRateUsed: _decimal(json, 'maintenanceMarginRateUsed'),
+    estimatedStopLossExitFee: _decimal(json, 'estimatedStopLossExitFee'),
+    estimatedTakeProfitExitFee: _decimal(json, 'estimatedTakeProfitExitFee'),
+    estimatedSlippage: _decimal(json, 'estimatedSlippage'),
+    feeShareOfRisk: _decimal(json, 'feeShareOfRisk'),
   );
 }
 
@@ -430,6 +461,8 @@ PlanDetail decodePlanDetail(Object? body) {
     expiresAt: _optionalInstant(json, 'expiresAt'),
     note: readOptionalString(json, 'note'),
     analysisTimeframe: readOptionalString(json, 'analysisTimeframe'),
+    invalidationPrice: _decimal(json, 'invalidationPrice'),
+    maxEntryDeviationR: _decimal(json, 'maxEntryDeviationR'),
     status: PlanStatus.decode(readString(json, 'status')),
     invalidationReason: reason == null
         ? null
