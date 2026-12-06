@@ -176,13 +176,19 @@ class _AnalysisScreenState extends ConsumerState<AnalysisScreen> {
           : _ActionBar(
               pairActions: actions?.call(context, pair),
               onAskAi: askAi == null ? null : () => askAi(context, pair, _tf),
-              onCreatePlan: () => ref
-                  .read(webLinksProvider)
-                  .open(
-                    // SCR-17 is on the web (SRS 3.1.1), pre-filled as there.
-                    '/plans/new?symbol=${Uri.encodeQueryComponent(pair.symbol)}'
-                    '${futures ? '&market=futures' : ''}',
-                  ),
+              // SCR-17 in the app (T-157), pre-filled with the pair and
+              // the market (SRS 3.4.2).
+              onCreatePlan: () => unawaited(
+                context.push(
+                  Uri(
+                    path: '/plan/new',
+                    queryParameters: {
+                      'symbol': pair.symbol,
+                      if (futures) 'market': 'futures',
+                    },
+                  ).toString(),
+                ),
+              ),
             ),
     );
   }
@@ -435,7 +441,7 @@ class _NotInPlan extends ConsumerWidget {
 
 /// The fixed bar of SRS 3.3.2's actions: Add to Watchlist and Create Alert
 /// (composed by `main.dart`), Ask AI (SCR-29, at the timeframe on screen)
-/// and Create Trading Plan, which opens the web.
+/// and Create Trading Plan (SCR-17).
 class _ActionBar extends StatelessWidget {
   const _ActionBar({
     required this.pairActions,

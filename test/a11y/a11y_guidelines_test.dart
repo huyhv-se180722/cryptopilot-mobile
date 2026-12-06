@@ -24,6 +24,7 @@ const _screens = {
   'Assets': '/assets',
   'SCR-13 alerts': '/alerts',
   'SCR-16 plans': '/plans',
+  'SCR-17 plan form': '/plan/new',
   'SCR-22 manual trade': '/journal/new',
   'SCR-23 performance': '/performance',
   'SCR-15 notifications': '/notifications',

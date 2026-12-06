@@ -290,10 +290,12 @@ void main() {
       await unmount(tester);
     });
 
+    // T-157 (D-166): `/plans/new` was web-only until SCR-17 came to the app;
+    // the web-only screen of this test is now `/news` (T-159 brings it).
     testWidgets('"Try it in the app" opens the Markets tab; a web-only screen '
         'and a link in the body open the web', (tester) async {
-      api.bodies['lesson-2'] = richBody;
-      api.appLinks['lesson-3'] = '/plans/new';
+      api.bodies['lesson-2'] = richBody.replaceAll('/plans/new', '/news');
+      api.appLinks['lesson-3'] = '/news';
       await open(tester, lessonLocation('lesson-2'));
       final page = find
           .descendant(
@@ -309,7 +311,7 @@ void main() {
       await tester.ensureVisible(find.text('Đọc thêm', findRichText: true));
       await tester.pump();
       await tester.tapOnText(find.textRange.ofSubstring('Đọc thêm'));
-      expect(web.opened, ['/plans/new']);
+      expect(web.opened, ['/news']);
 
       await tester.scrollUntilVisible(
         find.byKey(const Key('lesson-try')),
@@ -337,7 +339,7 @@ void main() {
             .first,
       );
       await tester.tap(find.byKey(const Key('lesson-try')));
-      expect(web.opened, ['/plans/new', '/plans/new']);
+      expect(web.opened, ['/news', '/news']);
       await unmount(tester);
     });
   });
@@ -546,7 +548,12 @@ void main() {
       final journal = academyLinkTarget('/journal');
       expect(journal, isA<AppScreen>());
       expect((journal as AppScreen).location, '/plans?tab=journal');
-      for (final path in ['/plans/new', '/x']) {
+      // The plan form is in the app since T-157 (it opened the web before).
+      final form = academyLinkTarget('/plans/new');
+      expect(form, isA<AppScreen>());
+      expect((form as AppScreen).location, '/plan/new');
+      expect(form.tab, isFalse);
+      for (final path in ['/news', '/x']) {
         expect(academyLinkTarget(path), isA<WebPath>(), reason: path);
       }
       expect(academyLinkTarget('https://a.test'), isA<WebAddress>());

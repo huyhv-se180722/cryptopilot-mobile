@@ -76,6 +76,8 @@ String messageText(
       return l.msg51(arg(0), arg(1), arg(2));
     case 'MSG52':
       return l.msg52(arg(0), arg(1));
+    case 'MSG58':
+      return l.msg58;
     case 'MSG45':
       return l.msg45(arg(0));
     case 'MSG41':
@@ -128,9 +130,24 @@ String _status(AppLocalizations l, String status) => switch (status) {
   _ => status.toLowerCase(),
 };
 
-/// One line for a failed call, used where no field can carry it.
+/// One line for a failed call, used where no field can carry it. The SRS
+/// borrows MSG01 for a balance the demo account lacks (BR-71, BR-77): the
+/// stable code says which text it is, on every screen (an order, a plan's
+/// activation), as the web does. A field message (MSG01, MSG15, MSG16
+/// without its rule) away from the field has nothing to name: a general
+/// line instead of an empty placeholder.
 String failureText(AppLocalizations l, ApiFailure failure) {
   return switch (failure) {
+    ProblemFailure(:final problem)
+        when problem.code == 'PAPER_INSUFFICIENT_BALANCE' ||
+            problem.code == 'PAPER_INSUFFICIENT_MARGIN' =>
+      l.errorDemoFundsShort,
+    ProblemFailure(:final problem)
+        when problem.messageCode == 'MSG01' ||
+            problem.messageCode == 'MSG15' ||
+            (problem.messageCode == 'MSG16' &&
+                problem.messageArgs.length < 2) =>
+      l.errorInvalidRequest,
     ProblemFailure(:final problem) => messageText(
       l,
       problem.messageCode,

@@ -292,6 +292,24 @@ abstract class AppLocalizations {
   /// **'—'**
   String get errorUnknownReference;
 
+  /// No description provided for @errorInvalidRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not accept this request: a value is missing or not valid.'**
+  String get errorInvalidRequest;
+
+  /// No description provided for @errorDemoFundsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough available balance on your demo account for this.'**
+  String get errorDemoFundsShort;
+
+  /// No description provided for @msg58.
+  ///
+  /// In en, this message translates to:
+  /// **'This pair is already in use on your demo account: close its open position or orders, or end the other plan on it, then activate again.'**
+  String get msg58;
+
   /// No description provided for @statusLocked.
   ///
   /// In en, this message translates to:
@@ -1651,7 +1669,7 @@ abstract class AppLocalizations {
   /// No description provided for @analysisCreatePlanHint.
   ///
   /// In en, this message translates to:
-  /// **'Create trading plan on the web'**
+  /// **'Create a trading plan for this pair'**
   String get analysisCreatePlanHint;
 
   /// No description provided for @analysisScoredSide.
@@ -3010,12 +3028,6 @@ abstract class AppLocalizations {
   /// **'Journal'**
   String get planTabJournal;
 
-  /// No description provided for @planCreateOnWeb.
-  ///
-  /// In en, this message translates to:
-  /// **'Create a plan on the web'**
-  String get planCreateOnWeb;
-
   /// No description provided for @planDrafts.
   ///
   /// In en, this message translates to:
@@ -3031,7 +3043,7 @@ abstract class AppLocalizations {
   /// No description provided for @planEmptyHint.
   ///
   /// In en, this message translates to:
-  /// **'Plans are created on the web; they show here once saved.'**
+  /// **'Create a plan with the + button; it shows here once saved.'**
   String get planEmptyHint;
 
   /// No description provided for @planHistoryExecuted.
@@ -3093,12 +3105,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trading plan'**
   String get planDetailTitle;
-
-  /// No description provided for @planEditOnWeb.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit on the web'**
-  String get planEditOnWeb;
 
   /// No description provided for @planSimulatedPosition.
   ///
@@ -5080,12 +5086,6 @@ abstract class AppLocalizations {
   /// **'No executed plans.'**
   String get homePlansEmptyExecuted;
 
-  /// No description provided for @homeCreatePlanWeb.
-  ///
-  /// In en, this message translates to:
-  /// **'Create a plan on the web'**
-  String get homeCreatePlanWeb;
-
   /// No description provided for @homePlanLevels.
   ///
   /// In en, this message translates to:
@@ -5115,6 +5115,618 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Position closed'**
   String get homePositionClosed;
+
+  /// No description provided for @planCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'New plan'**
+  String get planCreate;
+
+  /// No description provided for @planEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit plan'**
+  String get planEdit;
+
+  /// No description provided for @homeCreatePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a plan'**
+  String get homeCreatePlan;
+
+  /// No description provided for @planFormCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New trading plan'**
+  String get planFormCreateTitle;
+
+  /// No description provided for @planFormBackToPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to plan'**
+  String get planFormBackToPlan;
+
+  /// No description provided for @planFormSectionPair.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair and market'**
+  String get planFormSectionPair;
+
+  /// No description provided for @planFormSectionEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry'**
+  String get planFormSectionEntry;
+
+  /// No description provided for @planFormSectionExits.
+  ///
+  /// In en, this message translates to:
+  /// **'Exits'**
+  String get planFormSectionExits;
+
+  /// No description provided for @planFormSectionValidity.
+  ///
+  /// In en, this message translates to:
+  /// **'Validity'**
+  String get planFormSectionValidity;
+
+  /// No description provided for @planFormSectionSizing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sizing'**
+  String get planFormSectionSizing;
+
+  /// No description provided for @planFormSectionExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry and note'**
+  String get planFormSectionExpiry;
+
+  /// No description provided for @planFormPair.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair'**
+  String get planFormPair;
+
+  /// No description provided for @planFormChoosePair.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a pair'**
+  String get planFormChoosePair;
+
+  /// No description provided for @planFormSearchPair.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a coin'**
+  String get planFormSearchPair;
+
+  /// No description provided for @planFormNoPairs.
+  ///
+  /// In en, this message translates to:
+  /// **'No pair is enabled on this market, so no plan can be created on it.'**
+  String get planFormNoPairs;
+
+  /// No description provided for @planFormMarket.
+  ///
+  /// In en, this message translates to:
+  /// **'Market'**
+  String get planFormMarket;
+
+  /// No description provided for @planFormDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get planFormDirection;
+
+  /// No description provided for @planFormSpotLongOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot plans are long only.'**
+  String get planFormSpotLongOnly;
+
+  /// No description provided for @planFormTimeframe.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis timeframe'**
+  String get planFormTimeframe;
+
+  /// No description provided for @planFormTimeframeStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trading style’s default'**
+  String get planFormTimeframeStyle;
+
+  /// No description provided for @planFormTimeframeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The timeframe the plan is analysed on. The setup score uses your style’s own timeframe.'**
+  String get planFormTimeframeHint;
+
+  /// No description provided for @planFormEntryLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit'**
+  String get planFormEntryLimit;
+
+  /// No description provided for @planFormEntryMarket.
+  ///
+  /// In en, this message translates to:
+  /// **'Market'**
+  String get planFormEntryMarket;
+
+  /// No description provided for @planFormEntryStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get planFormEntryStop;
+
+  /// No description provided for @planFormEntryPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry price'**
+  String get planFormEntryPrice;
+
+  /// No description provided for @planFormStopPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop price'**
+  String get planFormStopPrice;
+
+  /// No description provided for @planFormStopHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enters at market once the price reaches this level: above the current price for a long, below it for a short. It fills at the stop price, or worse when the price gaps past it.'**
+  String get planFormStopHint;
+
+  /// No description provided for @planFormMarketPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Current last price'**
+  String get planFormMarketPrice;
+
+  /// No description provided for @planFormMarketNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A market entry uses the current last price; it is shown in the risk panel.'**
+  String get planFormMarketNote;
+
+  /// No description provided for @planFormExpectedFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated fill (with slippage)'**
+  String get planFormExpectedFill;
+
+  /// No description provided for @planFormExpectedFillNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The current price moved by the configured slippage; the position is sized on it. The order fills on your demo account at the market price then, which may differ.'**
+  String get planFormExpectedFillNote;
+
+  /// No description provided for @planFormInvalidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalidation price (optional)'**
+  String get planFormInvalidation;
+
+  /// No description provided for @planFormInvalidationName.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalidation price'**
+  String get planFormInvalidationName;
+
+  /// No description provided for @planFormInvalidationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If the price reaches it before the entry, the plan becomes invalid. Set it beyond the current price, on the far side from the entry.'**
+  String get planFormInvalidationHint;
+
+  /// No description provided for @planFormInvalidationMarket.
+  ///
+  /// In en, this message translates to:
+  /// **'A market entry has no invalidation price.'**
+  String get planFormInvalidationMarket;
+
+  /// No description provided for @planFormDeviation.
+  ///
+  /// In en, this message translates to:
+  /// **'Max entry deviation (R, optional)'**
+  String get planFormDeviation;
+
+  /// No description provided for @planFormDeviationName.
+  ///
+  /// In en, this message translates to:
+  /// **'Max entry deviation'**
+  String get planFormDeviationName;
+
+  /// No description provided for @planFormDeviationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own limit on a worse market entry, above 0 and up to 0.75 R. Leave empty for 0.75 R.'**
+  String get planFormDeviationHint;
+
+  /// No description provided for @planFormCapital.
+  ///
+  /// In en, this message translates to:
+  /// **'Account capital'**
+  String get planFormCapital;
+
+  /// No description provided for @planFormCapitalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your default capital from Profile & Settings; every plan is sized on it.'**
+  String get planFormCapitalHint;
+
+  /// No description provided for @planFormCapitalMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a default capital in Profile & Settings first: every plan is sized on it.'**
+  String get planFormCapitalMissing;
+
+  /// No description provided for @planFormCapitalSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set it in Profile & Settings'**
+  String get planFormCapitalSet;
+
+  /// No description provided for @planFormCapitalChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change in Profile & Settings'**
+  String get planFormCapitalChange;
+
+  /// No description provided for @planFormRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk per trade (%)'**
+  String get planFormRisk;
+
+  /// No description provided for @planFormRiskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'From 0.1 to 10 %. Leave empty to use your default.'**
+  String get planFormRiskHint;
+
+  /// No description provided for @planFormLeverageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A whole number from 1 to the maximum for the position size. Empty uses 1x.'**
+  String get planFormLeverageHint;
+
+  /// No description provided for @planFormMargin.
+  ///
+  /// In en, this message translates to:
+  /// **'Margin mode'**
+  String get planFormMargin;
+
+  /// No description provided for @planFormIsolated.
+  ///
+  /// In en, this message translates to:
+  /// **'Isolated'**
+  String get planFormIsolated;
+
+  /// No description provided for @planFormIsolatedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans use isolated margin: the margin of this position alone can be lost.'**
+  String get planFormIsolatedHint;
+
+  /// No description provided for @planFormExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry (optional)'**
+  String get planFormExpiry;
+
+  /// No description provided for @planFormExpiryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty for 7 days on a limit or stop entry.'**
+  String get planFormExpiryHint;
+
+  /// No description provided for @planFormExpiryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get planFormExpiryNone;
+
+  /// No description provided for @planFormExpiryClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the expiry'**
+  String get planFormExpiryClear;
+
+  /// No description provided for @planFormNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 1000 characters.'**
+  String get planFormNoteHint;
+
+  /// No description provided for @planFormRiskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk calculation'**
+  String get planFormRiskTitle;
+
+  /// No description provided for @planFormRiskUpdating.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating…'**
+  String get planFormRiskUpdating;
+
+  /// No description provided for @planFormRiskIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the fields to see the risk calculation.'**
+  String get planFormRiskIdle;
+
+  /// No description provided for @planFormRiskStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the highlighted fields; the last calculation is shown.'**
+  String get planFormRiskStale;
+
+  /// No description provided for @planFormRiskQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'The risk budget buys less than the pair’s minimum quantity.'**
+  String get planFormRiskQuantity;
+
+  /// No description provided for @planFormRiskNotional.
+  ///
+  /// In en, this message translates to:
+  /// **'The position is outside the pair’s notional limits (minimum notional or the largest leverage bracket).'**
+  String get planFormRiskNotional;
+
+  /// No description provided for @planFormPriceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The current price is not available. Try again in a moment.'**
+  String get planFormPriceUnavailable;
+
+  /// No description provided for @planFormNotional.
+  ///
+  /// In en, this message translates to:
+  /// **'Notional (USDT)'**
+  String get planFormNotional;
+
+  /// No description provided for @planFormMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance margin rate'**
+  String get planFormMaintenance;
+
+  /// No description provided for @planFormCostsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees and slippage (est.)'**
+  String get planFormCostsTitle;
+
+  /// No description provided for @planFormEntryFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry fee (USDT)'**
+  String get planFormEntryFee;
+
+  /// No description provided for @planFormSlExitFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit fee at stop loss (USDT)'**
+  String get planFormSlExitFee;
+
+  /// No description provided for @planFormTpExitFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit fee at take profit (USDT)'**
+  String get planFormTpExitFee;
+
+  /// No description provided for @planFormSlippage.
+  ///
+  /// In en, this message translates to:
+  /// **'Slippage (USDT)'**
+  String get planFormSlippage;
+
+  /// No description provided for @planFormFeeShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share of the risk'**
+  String get planFormFeeShare;
+
+  /// No description provided for @planFormCostsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The real loss and the reward / risk after fees include the fees of the entry and of the exit at the stop loss (or the take profit) and the configured slippage. Funding and the liquidation fee are not included.'**
+  String get planFormCostsNote;
+
+  /// No description provided for @planFormWarningsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Warnings'**
+  String get planFormWarningsTitle;
+
+  /// No description provided for @planFormNoWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'No warnings for this plan.'**
+  String get planFormNoWarnings;
+
+  /// No description provided for @planFormBlockedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolve the blocking warnings by editing the plan.'**
+  String get planFormBlockedHint;
+
+  /// No description provided for @planFormSaveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as draft'**
+  String get planFormSaveDraft;
+
+  /// No description provided for @planFormSaveActivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and activate'**
+  String get planFormSaveActivate;
+
+  /// No description provided for @planFormFuturesMarginNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Activating sets this pair to isolated margin at the plan’s leverage on your demo account.'**
+  String get planFormFuturesMarginNote;
+
+  /// No description provided for @planFormDeviationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The entry has moved'**
+  String get planFormDeviationTitle;
+
+  /// No description provided for @planFormDeviationActivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate anyway'**
+  String get planFormDeviationActivate;
+
+  /// No description provided for @planFormDeviationLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Your deviation limit'**
+  String get planFormDeviationLimit;
+
+  /// No description provided for @planFormDeviationRiskKept.
+  ///
+  /// In en, this message translates to:
+  /// **'The risk stays the one you planned: the quantity is re-sized to the new price.'**
+  String get planFormDeviationRiskKept;
+
+  /// No description provided for @planFormDeviationPastTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'The price has reached your take profit since the plan was saved. The plan was not activated.'**
+  String get planFormDeviationPastTarget;
+
+  /// No description provided for @planFormErrLeverageMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Leverage is above the maximum for this position size, or the pair has no leverage brackets yet.'**
+  String get planFormErrLeverageMax;
+
+  /// No description provided for @planFormErrFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'The expiry must be in the future.'**
+  String get planFormErrFuture;
+
+  /// No description provided for @planFormRuleLong.
+  ///
+  /// In en, this message translates to:
+  /// **'stop loss < entry price < take profit'**
+  String get planFormRuleLong;
+
+  /// No description provided for @planFormRuleShort.
+  ///
+  /// In en, this message translates to:
+  /// **'take profit < entry price < stop loss'**
+  String get planFormRuleShort;
+
+  /// No description provided for @planFormRuleLevelsLong.
+  ///
+  /// In en, this message translates to:
+  /// **'stop loss < entry price < take profit, with neither level already reached by the current price'**
+  String get planFormRuleLevelsLong;
+
+  /// No description provided for @planFormRuleLevelsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'take profit < entry price < stop loss, with neither level already reached by the current price'**
+  String get planFormRuleLevelsShort;
+
+  /// No description provided for @planFormRuleInvalidation.
+  ///
+  /// In en, this message translates to:
+  /// **'the invalidation price must lie beyond the current price, on the far side from the entry'**
+  String get planFormRuleInvalidation;
+
+  /// No description provided for @planFormRuleStopLong.
+  ///
+  /// In en, this message translates to:
+  /// **'a stop entry must be above the current price; it has been reached, so use a market entry'**
+  String get planFormRuleStopLong;
+
+  /// No description provided for @planFormRuleStopShort.
+  ///
+  /// In en, this message translates to:
+  /// **'a stop entry must be below the current price; it has been reached, so use a market entry'**
+  String get planFormRuleStopShort;
+
+  /// No description provided for @planFormDirectionLong.
+  ///
+  /// In en, this message translates to:
+  /// **'long'**
+  String get planFormDirectionLong;
+
+  /// No description provided for @planFormDirectionShort.
+  ///
+  /// In en, this message translates to:
+  /// **'short'**
+  String get planFormDirectionShort;
+
+  /// No description provided for @planFormEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit plan {pair}'**
+  String planFormEditTitle(String pair);
+
+  /// No description provided for @planFormNotEditable.
+  ///
+  /// In en, this message translates to:
+  /// **'Only draft plans can be edited. This plan is {status}.'**
+  String planFormNotEditable(String status);
+
+  /// No description provided for @planFormCapitalValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} USDT'**
+  String planFormCapitalValue(String amount);
+
+  /// No description provided for @planFormFeeShareValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees and slippage are {share}% of the risk'**
+  String planFormFeeShareValue(String share);
+
+  /// No description provided for @planFormDeviationValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} R'**
+  String planFormDeviationValue(String value);
+
+  /// No description provided for @planFormErrNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} must be a number.'**
+  String planFormErrNumber(String field);
+
+  /// No description provided for @planFormErrPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} must be greater than 0.'**
+  String planFormErrPositive(String field);
+
+  /// No description provided for @planFormErrLeverage.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} must be a whole number of at least 1.'**
+  String planFormErrLeverage(String field);
+
+  /// No description provided for @planFormErrTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} can be at most {max} characters.'**
+  String planFormErrTooLong(String field, String max);
+
+  /// No description provided for @planFormErrDeviation.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} must be above 0 and at most {max} R.'**
+  String planFormErrDeviation(String field, String max);
 
   /// No description provided for @planStatusDraft.
   ///

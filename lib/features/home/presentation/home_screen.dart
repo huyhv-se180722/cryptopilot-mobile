@@ -343,7 +343,6 @@ class _PlansBlockState extends ConsumerState<_PlansBlock> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final web = ref.read(webLinksProvider);
     final plans = ref.watch(homePlansProvider(_tab));
     final active = ref.watch(homePlansProvider(PlanTab.active));
     final positions = ref.watch(openPositionsProvider);
@@ -356,8 +355,10 @@ class _PlansBlockState extends ConsumerState<_PlansBlock> {
             ? l.homePlansEmptyActive
             : l.homePlansEmptyExecuted,
         action: TextButton(
-          onPressed: () => web.open('/plans/new'),
-          child: Text(l.homeCreatePlanWeb),
+          key: const Key('home-create-plan'),
+          // SCR-17 in the app (T-157).
+          onPressed: () => unawaited(context.push('/plan/new')),
+          child: Text(l.homeCreatePlan),
         ),
       ),
       AsyncValue(:final value?) => Column(
@@ -373,7 +374,8 @@ class _PlansBlockState extends ConsumerState<_PlansBlock> {
     return _Block(
       blockKey: const Key('home-plans'),
       title: l.homePlans,
-      onSeeAll: () => web.open('/plans'),
+      // The Plans tab of the app (T-091), no longer the web.
+      onSeeAll: () => context.go('/plans'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
