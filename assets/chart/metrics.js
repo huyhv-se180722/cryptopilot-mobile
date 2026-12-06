@@ -41,19 +41,34 @@
 
   // d: { offset: seconds added to every time (BR-08, the library draws UTC
   // only), lines: [{ color, scale: 'left' | 'right', format: 'amount' |
-  // 'ratio', points: [[seconds, 'decimal'], …] oldest first }] }.
+  // 'ratio' | 'usdt', kind?: 'histogram', negativeColor?, points:
+  // [[seconds, 'decimal'], …] oldest first }] }.
   window.setLines = function (d) {
     data = d;
     series.forEach(function (s) { chart.removeSeries(s); });
     series = [];
     chart.applyOptions(layout(theme, hasLeft()));
     d.lines.forEach(function (l) {
-      const s = chart.addSeries(L.LineSeries, {
-        color: l.color, lineWidth: 2, priceScaleId: l.scale, priceLineVisible: false,
-        // Amounts in K / M / B, ratios at four decimals, as on the web.
-        priceFormat: l.format === 'amount' ? { type: 'volume' } : { type: 'price', precision: 4, minMove: 0.0001 },
-      });
-      s.setData(l.points.map(function (p) { return { time: p[0] + d.offset, value: +p[1] }; }));
+      // Amounts in K / M / B, ratios at four decimals, as on the web; USDT
+      // at two.
+      const priceFormat = l.format === 'amount' ? { type: 'volume' }
+        : l.format === 'usdt' ? { type: 'price', precision: 2, minMove: 0.01 }
+        : { type: 'price', precision: 4, minMove: 0.0001 };
+      const bars = l.kind === 'histogram';
+      const s = bars
+        ? chart.addSeries(L.HistogramSeries, {
+          color: l.color, priceScaleId: l.scale, priceLineVisible: false, priceFormat: priceFormat,
+        })
+        : chart.addSeries(L.LineSeries, {
+          color: l.color, lineWidth: 2, priceScaleId: l.scale, priceLineVisible: false, priceFormat: priceFormat,
+        });
+      s.setData(l.points.map(function (p) {
+        const v = +p[1];
+        // A bar below zero takes the negative colour when one is given.
+        return bars && v < 0 && l.negativeColor
+          ? { time: p[0] + d.offset, value: v, color: l.negativeColor }
+          : { time: p[0] + d.offset, value: v };
+      }));
       series.push(s);
     });
     chart.timeScale().fitContent();

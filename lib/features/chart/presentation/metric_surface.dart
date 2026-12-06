@@ -14,8 +14,8 @@ import 'chart_surface.dart';
 enum MetricScale { left, right }
 
 /// How the axis writes a line's values: amounts in K / M / B, ratios at
-/// four decimals.
-enum MetricFormat { amount, ratio }
+/// four decimals, USDT at two (the demo PnL page, T-161).
+enum MetricFormat { amount, ratio, usdt }
 
 /// One line of a metric chart (SCR-11: open interest, its value, the
 /// long/short ratio). Values stay decimal strings; only the page turns them
@@ -27,6 +27,8 @@ class MetricLine {
     required this.scale,
     required this.format,
     required this.points,
+    this.histogram = false,
+    this.negativeColor,
   });
 
   final Color color;
@@ -35,6 +37,12 @@ class MetricLine {
 
   /// Oldest first; sparse, never filled in (D-45).
   final List<(DateTime, String)> points;
+
+  /// Drawn as bars from zero instead of a line (the daily PnL, T-161).
+  final bool histogram;
+
+  /// The colour of a bar below zero; [color] when null.
+  final Color? negativeColor;
 }
 
 String _hex(Color c) =>
@@ -51,6 +59,9 @@ Map<String, Object?> metricPayload(List<MetricLine> lines, Duration offset) => {
         'color': _hex(line.color),
         'scale': line.scale.name,
         'format': line.format.name,
+        if (line.histogram) 'kind': 'histogram',
+        if (line.negativeColor case final negative?)
+          'negativeColor': _hex(negative),
         'points': () {
           final points = <List<Object>>[];
           int? last;
