@@ -33,6 +33,7 @@ Post postOf(
   String text = 'Support held twice.\nWatching 78k.',
   String author = 'Minh Tran',
   bool official = false,
+  OfficialCategory category = OfficialCategory.announcement,
   bool mine = false,
   bool liked = false,
   bool saved = false,
@@ -53,7 +54,7 @@ Post postOf(
       : PostType.text,
   market: market,
   official: official,
-  officialCategory: official ? OfficialCategory.announcement : null,
+  officialCategory: official ? category : null,
   status: PostStatus.published,
   coins: coins,
   media: media,
@@ -98,6 +99,10 @@ class FakeCommunityApi implements CommunityApi {
 
   List<Post> feedItems = [postOf('p1'), postOf('p2', title: 'ETH lagging')];
   List<Post> pinnedItems = [];
+
+  /// Every `pinned` read: the Articles page names its category (T-161).
+  final List<({OfficialCategory? category, int page, int pageSize})>
+  pinnedReads = [];
   int feedTotal = -1;
   Map<String, Post> posts = {};
   List<Comment> commentItems = [
@@ -150,15 +155,51 @@ class FakeCommunityApi implements CommunityApi {
   }
 
   @override
-  Future<CommunityPage<Post>> pinned({int page = 1, int pageSize = 3}) async {
+  Future<CommunityPage<Post>> pinned({
+    OfficialCategory? category,
+    int page = 1,
+    int pageSize = 3,
+  }) async {
     calls.add('pinned');
+    pinnedReads.add((category: category, page: page, pageSize: pageSize));
     _maybeFail('pinned');
+    final items = category == null
+        ? pinnedItems
+        : [
+            for (final post in pinnedItems)
+              if (post.officialCategory == category) post,
+          ];
     return CommunityPage(
-      items: pinnedItems,
+      items: items.skip((page - 1) * pageSize).take(pageSize).toList(),
       page: page,
       pageSize: pageSize,
-      total: pinnedItems.length,
+      total: items.length,
     );
+  }
+
+  List<CoinDiscussion> trending = [
+    CoinDiscussion(
+      symbol: 'BTC',
+      name: 'Bitcoin',
+      postsLastDay: 12,
+      postsLastWeek: 40,
+      totalPosts: 310,
+      lastPostAt: communityNow.subtract(const Duration(minutes: 3)),
+    ),
+    const CoinDiscussion(
+      symbol: 'ETH',
+      name: 'Ethereum',
+      postsLastDay: 0,
+      postsLastWeek: 9,
+      totalPosts: 120,
+    ),
+  ];
+
+  @override
+  Future<List<CoinDiscussion>> trendingCoins({int limit = 20}) async {
+    calls.add('trending-coins $limit');
+    _maybeFail('trending-coins');
+    return trending.take(limit).toList();
   }
 
   @override

@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/auth/session_controller.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/widgets/sign_in_prompt.dart';
 import '../application/lesson_controller.dart';
 import '../data/academy_progress_repository.dart';
 import '../domain/academy.dart';
@@ -194,6 +196,19 @@ class _MarkButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    if (ref.watch(isGuestProvider)) {
+      // A guest's progress is not kept: sign in to track it (T-161).
+      return Align(
+        alignment: Alignment.centerLeft,
+        child: OutlinedButton.icon(
+          key: const Key('lesson-mark'),
+          onPressed: () =>
+              ensureSignedIn(context, ref, title: l.guestTrackProgress),
+          icon: const Icon(Icons.lock_open_outlined),
+          label: Text(l.guestTrackProgress),
+        ),
+      );
+    }
     final progress = ref.watch(academyProgressProvider);
     final learned = progress.learned(slug);
     final waiting =

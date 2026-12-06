@@ -22,8 +22,17 @@ abstract interface class CommunityApi {
     int pageSize = 20,
   });
 
-  /// Official posts, pinned on top of the feed (BR-61).
-  Future<CommunityPage<Post>> pinned({int page = 1, int pageSize = 3});
+  /// Official posts, pinned on top of the feed (BR-61); with [category],
+  /// the Articles page (D-99, T-161).
+  Future<CommunityPage<Post>> pinned({
+    OfficialCategory? category,
+    int page = 1,
+    int pageSize = 3,
+  });
+
+  /// The coins this week's posts tag, the most posted about in the last day
+  /// first (D-125): the Topics page (T-161). [limit] is 1 to 20.
+  Future<List<CoinDiscussion>> trendingCoins({int limit = 20});
 
   Future<Post> post(String id);
 
@@ -177,14 +186,30 @@ class DioCommunityApi implements CommunityApi {
   );
 
   @override
-  Future<CommunityPage<Post>> pinned({int page = 1, int pageSize = 3}) =>
-      apiCall(
-        () => _dio.get<Object?>(
-          'posts/pinned',
-          queryParameters: {'page': page, 'pageSize': pageSize},
-        ),
-        decodePostPage,
-      );
+  Future<CommunityPage<Post>> pinned({
+    OfficialCategory? category,
+    int page = 1,
+    int pageSize = 3,
+  }) => apiCall(
+    () => _dio.get<Object?>(
+      'posts/pinned',
+      queryParameters: {
+        'category': ?category?.wire,
+        'page': page,
+        'pageSize': pageSize,
+      },
+    ),
+    decodePostPage,
+  );
+
+  @override
+  Future<List<CoinDiscussion>> trendingCoins({int limit = 20}) => apiCall(
+    () => _dio.get<Object?>(
+      'posts/trending-coins',
+      queryParameters: {'limit': limit},
+    ),
+    decodeTrendingCoins,
+  );
 
   @override
   Future<Post> post(String id) =>

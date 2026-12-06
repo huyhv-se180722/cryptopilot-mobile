@@ -53,6 +53,12 @@ final clockProvider = Provider<DateTime Function()>(
 final sessionControllerProvider =
     NotifierProvider<SessionController, SessionState>(SessionController.new);
 
+/// No session: the user reads the public pages as a guest (T-161) and is
+/// asked to sign in only for an action.
+final isGuestProvider = Provider<bool>(
+  (ref) => ref.watch(sessionControllerProvider) is SignedOut,
+);
+
 /// Owns the token pair. One refresh at a time (two refreshes with the same
 /// token read as reuse and revoke the whole session, TD 7.15), a refresh about
 /// 60 s before the access token expires, and a resume from secure storage at
@@ -72,6 +78,9 @@ class SessionController extends Notifier<SessionState> {
     scheduleMicrotask(restore);
     return const SessionRestoring();
   }
+
+  /// Signed out: calls go without a token, as a guest's (T-161).
+  bool get isGuest => state is SignedOut;
 
   /// The current access token, refreshed first when it is about to expire.
   Future<String> accessToken() async {

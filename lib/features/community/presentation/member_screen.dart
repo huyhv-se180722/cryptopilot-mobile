@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/auth/session_controller.dart';
+import '../../../core/widgets/sign_in_prompt.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/format/age_format.dart';
@@ -33,12 +34,25 @@ class MemberScreen extends ConsumerWidget {
     }
   }
 
+  /// A guest reads a member page; following and blocking ask to sign in
+  /// (T-161).
+  bool _signedIn(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    return ensureSignedIn(
+      context,
+      ref,
+      title: l.communitySignInTitle,
+      body: l.communitySignInBody,
+    );
+  }
+
   Future<void> _block(
     BuildContext context,
     WidgetRef ref,
     MemberProfile profile,
   ) async {
     final l = AppLocalizations.of(context);
+    if (!_signedIn(context, ref)) return;
     final messenger = ScaffoldMessenger.of(context);
     final name = profile.author.displayName ?? l.communityUnknownAuthor;
     if (!profile.blockedByMe) {
@@ -143,10 +157,15 @@ class MemberScreen extends ConsumerWidget {
                   profile: profile!,
                   coins: state.coins,
                   relationsAllowed: state.relationsAllowed,
-                  onFollow: () => _tell(
-                    context,
-                    ref.read(memberProvider(id).notifier).toggleFollow(),
-                  ),
+                  onFollow: () {
+                    if (!_signedIn(context, ref)) return;
+                    unawaited(
+                      _tell(
+                        context,
+                        ref.read(memberProvider(id).notifier).toggleFollow(),
+                      ),
+                    );
+                  },
                   onUnblock: () => _block(context, ref, profile),
                 ),
               ),

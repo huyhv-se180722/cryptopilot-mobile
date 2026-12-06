@@ -729,3 +729,41 @@ CommunityPage<MemberComment> decodeMemberCommentPage(Object? body) =>
 
 CommunityPage<Author> decodeAuthorPage(Object? body) =>
     _page(body, decodeAuthor);
+
+/// A coin the community talks about (D-99, T-161): the Topics page.
+@immutable
+class CoinDiscussion {
+  const CoinDiscussion({
+    required this.symbol,
+    required this.name,
+    required this.postsLastDay,
+    required this.postsLastWeek,
+    required this.totalPosts,
+    this.lastPostAt,
+  });
+
+  final String symbol;
+  final String name;
+  final int postsLastDay;
+  final int postsLastWeek;
+  final int totalPosts;
+
+  /// The newest post tagged with the coin, or `null`.
+  final DateTime? lastPostAt;
+}
+
+CoinDiscussion decodeCoinDiscussion(Object? body) {
+  final json = asJsonObject(body, 'coin discussion');
+  final last = json['lastPostAt'];
+  return CoinDiscussion(
+    symbol: readString(json, 'symbol'),
+    name: readString(json, 'name'),
+    postsLastDay: _int(json, 'postsLastDay'),
+    postsLastWeek: _int(json, 'postsLastWeek'),
+    totalPosts: _int(json, 'totalPosts'),
+    lastPostAt: last == null ? null : readInstant(json, 'lastPostAt'),
+  );
+}
+
+List<CoinDiscussion> decodeTrendingCoins(Object? body) =>
+    decodeList(body, decodeCoinDiscussion);

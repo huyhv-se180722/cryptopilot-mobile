@@ -38,4 +38,56 @@ void main() {
     expect(redirectFor(admin, Routes.home), Routes.adminNotice);
     expect(redirectFor(admin, Routes.adminNotice), isNull);
   });
+
+  test('a guest reads markets, the community and the Academy (T-161)', () {
+    const out = SignedOut();
+    for (final reader in [
+      Routes.guest,
+      Routes.community,
+      '/community/topics',
+      '/community/articles',
+      '/community/rules',
+      '/community/p1',
+      '/community/members/u1',
+      '/community/members/u1/followers',
+      '/community/members/u1/following',
+      Routes.academy,
+      Routes.academyGlossary,
+      '/academy/lesson/what-is-a-candle',
+    ]) {
+      expect(redirectFor(out, reader), isNull, reason: reader);
+    }
+    for (final trader in [
+      Routes.home,
+      Routes.markets,
+      Routes.communityNew,
+      '/community/p1/edit',
+      '/community/blocks',
+      Routes.news,
+      '/news/a1',
+      '/analysis/spot/BTCUSDT',
+      '/chart/spot/BTCUSDT',
+      Routes.alerts,
+      Routes.trade,
+      Routes.assets,
+      '/assets/pnl',
+      Routes.plans,
+      Routes.ai,
+      Routes.notifications,
+      Routes.profile,
+    ]) {
+      expect(redirectFor(out, trader), Routes.login, reason: trader);
+    }
+  });
+
+  test('signed in, the guest pages lead to Home', () {
+    expect(
+      redirectFor(const SignedIn(UserRole.trader), Routes.guest),
+      Routes.home,
+    );
+    expect(
+      redirectFor(const SignedIn(UserRole.admin), Routes.guest),
+      Routes.adminNotice,
+    );
+  });
 }
