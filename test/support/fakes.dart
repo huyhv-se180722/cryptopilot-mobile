@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:cryptopilot_mobile/features/subscription/data/billing_api.dart';
 import 'package:cryptopilot_mobile/core/auth/auth_token_api.dart';
 import 'package:cryptopilot_mobile/core/auth/session.dart';
 import 'package:cryptopilot_mobile/core/auth/session_controller.dart';
@@ -45,6 +46,7 @@ import 'package:cryptopilot_mobile/features/watchlist/domain/watchlist.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import 'academy_fakes.dart';
+import 'billing_fakes.dart';
 import 'chart_fakes.dart';
 import 'community_fakes.dart';
 import 'futures_fakes.dart';
@@ -375,6 +377,7 @@ List<Override> baseOverrides({
   PaperApi? paper,
   FuturesApi? futures,
   CommunityApi? community,
+  BillingApi? billing,
   Duration zone = Duration.zero,
   DateTime Function()? clock,
   double Function()? jitter,
@@ -413,6 +416,7 @@ List<Override> baseOverrides({
   academyApiProvider.overrideWithValue(academy ?? FakeAcademyApi()),
   paperApiProvider.overrideWithValue(paper ?? FakePaperApi()),
   futuresApiProvider.overrideWithValue(futures ?? FakeFuturesApi()),
+  billingApiProvider.overrideWithValue(billing ?? FakeBillingApi()),
 ];
 
 /// `GET /market/status` and `/market/fallback` (D-159): both markets live

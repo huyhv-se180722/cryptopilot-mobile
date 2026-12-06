@@ -48,6 +48,12 @@ import '../../features/paper/presentation/trade_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/shell/presentation/guest_shell.dart';
 import '../../features/shell/presentation/home_shell.dart';
+import '../../features/subscription/domain/billing.dart';
+import '../../features/subscription/presentation/billing_routes.dart';
+import '../../features/subscription/presentation/payment_history_screen.dart';
+import '../../features/subscription/presentation/payment_result_screen.dart';
+import '../../features/subscription/presentation/payment_screen.dart';
+import '../../features/subscription/presentation/subscription_screen.dart';
 import '../../features/watchlist/presentation/watchlist_view.dart';
 import '../auth/session.dart';
 import '../auth/session_controller.dart';
@@ -364,6 +370,30 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: Routes.newsArticle,
         builder: (_, state) =>
             NewsArticleScreen(id: state.pathParameters['id']!),
+      ),
+      // SCR-30…32 (T-160), pushed over the tabs.
+      GoRoute(
+        path: BillingRoutes.plans,
+        builder: (_, _) => const SubscriptionScreen(),
+      ),
+      GoRoute(
+        path: BillingRoutes.history,
+        builder: (_, _) => const PaymentHistoryScreen(),
+      ),
+      GoRoute(
+        path: BillingRoutes.payment,
+        // The created order travels as `extra`; a page rebuilt without it
+        // has nothing to pay and shows the plans instead.
+        builder: (_, state) => switch (state.extra) {
+          final CreatedOrder created => PaymentScreen(created: created),
+          _ => const SubscriptionScreen(),
+        },
+      ),
+      GoRoute(
+        path: BillingRoutes.result,
+        builder: (_, state) => PaymentResultScreen(
+          back: paymentReturnFrom(state.uri.queryParameters),
+        ),
       ),
       GoRoute(
         path: Routes.ai,

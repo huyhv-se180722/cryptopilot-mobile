@@ -337,8 +337,10 @@ void main() {
       );
       expect(find.byKey(const Key('ai-quota')), findsNothing);
       await tester.tap(find.byKey(const Key('ai-upgrade-open')));
-      await tester.pump();
-      expect(web.opened, ['/subscription']);
+      await frames(tester);
+      // SCR-30 in the app since T-160 (the web before).
+      expect(find.byKey(const Key('billing-plans')), findsOneWidget);
+      expect(web.opened, isEmpty);
       await unmount(tester);
     });
 
@@ -397,7 +399,8 @@ void main() {
       );
       await tester.tap(find.byKey(const Key('ai-msg29-open')));
       await frames(tester);
-      expect(web.opened, ['/subscription']);
+      expect(find.byKey(const Key('billing-plans')), findsOneWidget);
+      expect(web.opened, isEmpty);
       await unmount(tester);
     });
 

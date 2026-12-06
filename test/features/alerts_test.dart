@@ -20,6 +20,7 @@ import 'package:cryptopilot_mobile/features/watchlist/presentation/watchlist_vie
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../support/fakes.dart';
 import '../support/realtime_fakes.dart';
@@ -696,11 +697,21 @@ void main() {
             ),
           ],
           retry: (_, _) => null,
-          child: MaterialApp(
+          child: MaterialApp.router(
             theme: appTheme(Brightness.light),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: home,
+            routerConfig: GoRouter(
+              routes: [
+                GoRoute(path: '/', builder: (_, _) => home),
+                GoRoute(
+                  path: '/subscription',
+                  builder: (_, _) => const Scaffold(
+                    body: Text('plans', key: Key('subscription-route')),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       );
@@ -817,7 +828,7 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('a feature outside the plan opens MSG29 with the web plans', (
+    testWidgets('a feature outside the plan opens MSG29 with the plans', (
       tester,
     ) async {
       await openSheet(tester);
@@ -841,6 +852,8 @@ void main() {
       await tester.tap(find.byKey(const Key('upgrade-open-web')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
+      // SCR-30 in the app since T-160 (the web before).
+      expect(find.byKey(const Key('subscription-route')), findsOneWidget);
       await unmount(tester);
     });
 
