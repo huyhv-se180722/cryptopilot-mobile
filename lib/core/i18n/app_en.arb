@@ -2773,5 +2773,13 @@
   "newsReadOriginal": "Read the original article",
   "newsAiRewritten": "This article was rewritten and shortened by AI from the original. Figures and quotes come from the source; check it for details. It is not advice to buy or sell.",
   "accountNews": "News",
-  "@accountNews": {"description": "Account menu entry that opens SCR-28."}
+  "@accountNews": {"description": "Account menu entry that opens SCR-28."},
+  "guestSignInTitle": "Sign in to continue",
+  "@guestSignInTitle": {"description": "Sheet shown when a guest (T-161) tries an action that needs an account."},
+  "guestSignInBody": "Reading is open to everyone. Plans, alerts, the demo exchange, the journal, AI analysis and taking part in the community need a free account.",
+  "guestSignIn": "Sign in",
+  "guestCreateAccount": "Create free account",
+  "guestBanner": "Browsing as a guest",
+  "guestBrowse": "Browse without an account",
+  "@guestBrowse": {"description": "Link on the sign-in screen that opens the guest pages (markets, community, academy)."}
 }

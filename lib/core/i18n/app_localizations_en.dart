@@ -4850,4 +4850,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountNews => 'News';
+
+  @override
+  String get guestSignInTitle => 'Sign in to continue';
+
+  @override
+  String get guestSignInBody =>
+      'Reading is open to everyone. Plans, alerts, the demo exchange, the journal, AI analysis and taking part in the community need a free account.';
+
+  @override
+  String get guestSignIn => 'Sign in';
+
+  @override
+  String get guestCreateAccount => 'Create free account';
+
+  @override
+  String get guestBanner => 'Browsing as a guest';
+
+  @override
+  String get guestBrowse => 'Browse without an account';
 }

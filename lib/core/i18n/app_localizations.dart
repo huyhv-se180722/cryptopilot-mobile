@@ -8559,6 +8559,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'News'**
   String get accountNews;
+
+  /// Sheet shown when a guest (T-161) tries an action that needs an account.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to continue'**
+  String get guestSignInTitle;
+
+  /// No description provided for @guestSignInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading is open to everyone. Plans, alerts, the demo exchange, the journal, AI analysis and taking part in the community need a free account.'**
+  String get guestSignInBody;
+
+  /// No description provided for @guestSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get guestSignIn;
+
+  /// No description provided for @guestCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create free account'**
+  String get guestCreateAccount;
+
+  /// No description provided for @guestBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Browsing as a guest'**
+  String get guestBanner;
+
+  /// Link on the sign-in screen that opens the guest pages (markets, community, academy).
+  ///
+  /// In en, this message translates to:
+  /// **'Browse without an account'**
+  String get guestBrowse;
 }
 
 class _AppLocalizationsDelegate
