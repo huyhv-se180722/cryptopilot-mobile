@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/http/http_providers.dart';
 import '../domain/paper.dart';
+import '../domain/paper_pnl.dart';
 
 /// The paper exchange, Spot part (D-86, D-154; checked on backend develop
 /// 5c2398cb, module unchanged since 25ba960). No fe-guide chapter: every
@@ -77,6 +78,22 @@ abstract interface class PaperApi {
 
   /// Each Spot coin's average cost and unrealised PnL (TR-13, T-123).
   Future<SpotPnl> spotPnl();
+
+  /// The demo wallet resets of the current paid period (T-161).
+  Future<ResetQuota> resetQuota();
+
+  /// Both wallets back to their opening grants, counted once (D-86 Q-T5
+  /// revised): 403 MSG29 on FREE; 409 `PAPER_RESET_OPEN_ORDERS` /
+  /// `PAPER_RESET_OPEN_POSITIONS` (the first argument names the wallet),
+  /// `PAPER_RESET_LIMIT_REACHED` (MSG27), `PAPER_RESET_NO_PAID_PERIOD`
+  /// (MSG65); 503 `TRADING_PAUSED` (MSG63).
+  Future<WalletReset> resetWallets();
+
+  /// TR-28 over the last [days] (7, 30 or 90) of [scope].
+  Future<PnlAnalysis> pnlAnalysis({
+    PnlScope scope = PnlScope.all,
+    int days = 30,
+  });
 }
 
 class DioPaperApi implements PaperApi {
@@ -249,6 +266,26 @@ class DioPaperApi implements PaperApi {
   @override
   Future<SpotPnl> spotPnl() =>
       apiCall(() => _dio.get<Object?>('paper/spot/pnl'), decodeSpotPnl);
+
+  @override
+  Future<ResetQuota> resetQuota() =>
+      apiCall(() => _dio.get<Object?>('paper/resets'), decodeResetQuota);
+
+  @override
+  Future<WalletReset> resetWallets() =>
+      apiCall(() => _dio.post<Object?>('paper/resets'), decodeWalletReset);
+
+  @override
+  Future<PnlAnalysis> pnlAnalysis({
+    PnlScope scope = PnlScope.all,
+    int days = 30,
+  }) => apiCall(
+    () => _dio.get<Object?>(
+      'paper/pnl/analysis',
+      queryParameters: {'market': ?scope.wire, 'days': days},
+    ),
+    decodePnlAnalysis,
+  );
 }
 
 final paperApiProvider = Provider<PaperApi>(

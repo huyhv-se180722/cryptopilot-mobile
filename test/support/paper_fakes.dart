@@ -4,6 +4,7 @@ import 'package:cryptopilot_mobile/core/errors/api_failure.dart';
 import 'package:cryptopilot_mobile/core/errors/api_problem.dart';
 import 'package:cryptopilot_mobile/features/paper/data/paper_api.dart';
 import 'package:cryptopilot_mobile/features/paper/domain/paper.dart';
+import 'package:cryptopilot_mobile/features/paper/domain/paper_pnl.dart';
 
 PaperOrder paperOrderOf(
   String id, {
@@ -336,5 +337,58 @@ class FakePaperApi implements PaperApi {
     calls.add('spot pnl');
     if (pnlError case final error?) throw error;
     return pnlAnswer;
+  }
+
+  /// T-161: the resets of the period, and what a reset answers.
+  ResetQuota quota = const ResetQuota(
+    tier: 'PRO',
+    allowed: 5,
+    used: 1,
+    remaining: 4,
+  );
+  Object? quotaError;
+  Object? resetError;
+
+  @override
+  Future<ResetQuota> resetQuota() async {
+    calls.add('reset quota');
+    if (quotaError case final error?) throw error;
+    return quota;
+  }
+
+  @override
+  Future<WalletReset> resetWallets() async {
+    calls.add('reset');
+    if (resetError case final error?) throw error;
+    quota = ResetQuota(
+      tier: quota.tier,
+      allowed: quota.allowed,
+      used: quota.used + 1,
+      remaining: quota.remaining - 1,
+    );
+    return WalletReset(spot: spot, futures: futures, quota: quota);
+  }
+
+  /// TR-28 by `scope days`; [analysisError] refuses every read.
+  final Map<String, PnlAnalysis> analyses = {};
+  Object? analysisError;
+
+  @override
+  Future<PnlAnalysis> pnlAnalysis({
+    PnlScope scope = PnlScope.all,
+    int days = 30,
+  }) async {
+    calls.add('analysis ${scope.name} $days');
+    if (analysisError case final error?) throw error;
+    return analyses['${scope.name} $days'] ??
+        PnlAnalysis(
+          scope: scope,
+          days: days,
+          cumulativePnl: '0',
+          maxDrawdown: '0',
+          complete: true,
+          daily: const [],
+          trades: const PnlTrades(closed: 0, wins: 0, losses: 0, totalPnl: '0'),
+        );
   }
 }
