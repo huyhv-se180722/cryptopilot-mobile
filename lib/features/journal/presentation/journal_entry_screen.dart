@@ -264,16 +264,15 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
               key: const Key('journal-menu'),
               onSelected: (action) => action == 'delete'
                   ? _delete()
+                  // SCR-22 in the app (T-158); the trade is read again.
                   : unawaited(
-                      ref
-                          .read(webLinksProvider)
-                          .open('/journal/${entry.id}/edit'),
+                      context.push('${journalEntryLocation(entry.id)}/edit'),
                     ),
               itemBuilder: (_) => [
                 PopupMenuItem(
-                  key: const Key('journal-edit-web'),
+                  key: const Key('journal-edit'),
                   value: 'edit',
-                  child: Text(l.journalEditOnWeb),
+                  child: Text(l.journalEditTrade),
                 ),
                 PopupMenuItem(
                   key: const Key('journal-delete'),

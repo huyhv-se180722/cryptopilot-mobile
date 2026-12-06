@@ -3598,12 +3598,6 @@ abstract class AppLocalizations {
   /// **'No trades in this period.'**
   String get journalEmpty;
 
-  /// No description provided for @journalRecordOnWeb.
-  ///
-  /// In en, this message translates to:
-  /// **'Record on the web'**
-  String get journalRecordOnWeb;
-
   /// No description provided for @journalEntryTitle.
   ///
   /// In en, this message translates to:
@@ -3694,12 +3688,6 @@ abstract class AppLocalizations {
   /// **'Uploading {percent}%'**
   String journalUploading(int percent);
 
-  /// No description provided for @journalEditOnWeb.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit on the web'**
-  String get journalEditOnWeb;
-
   /// No description provided for @journalDelete.
   ///
   /// In en, this message translates to:
@@ -3723,6 +3711,540 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trade deleted.'**
   String get journalDeleted;
+
+  /// No description provided for @manualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a manual trade'**
+  String get manualTitle;
+
+  /// No description provided for @manualEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit a manual trade'**
+  String get manualEditTitle;
+
+  /// No description provided for @manualSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A trade made outside CryptoPilot, for your journal and statistics. Its P/L is worked out from the prices.'**
+  String get manualSubtitle;
+
+  /// No description provided for @manualNotManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a manual trade can be edited.'**
+  String get manualNotManual;
+
+  /// No description provided for @manualSectionInstrument.
+  ///
+  /// In en, this message translates to:
+  /// **'Instrument'**
+  String get manualSectionInstrument;
+
+  /// No description provided for @manualSectionEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry'**
+  String get manualSectionEntry;
+
+  /// No description provided for @manualSectionExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit (leave empty while the trade is open)'**
+  String get manualSectionExit;
+
+  /// No description provided for @manualSectionCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Costs'**
+  String get manualSectionCosts;
+
+  /// No description provided for @manualChoosePair.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a pair'**
+  String get manualChoosePair;
+
+  /// No description provided for @manualDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get manualDirection;
+
+  /// No description provided for @manualSpotLongOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot trades are long only.'**
+  String get manualSpotLongOnly;
+
+  /// No description provided for @manualEntryPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry price'**
+  String get manualEntryPrice;
+
+  /// No description provided for @manualExitPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit price'**
+  String get manualExitPrice;
+
+  /// No description provided for @manualLeverageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole number, e.g. 5 for 5x.'**
+  String get manualLeverageHint;
+
+  /// No description provided for @manualExitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'With the exit time, the trade is closed.'**
+  String get manualExitHint;
+
+  /// No description provided for @manualFeeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every fee paid, in USDT; 0 when left empty on a closed trade.'**
+  String get manualFeeHint;
+
+  /// No description provided for @manualFundingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In USDT: + received, - paid.'**
+  String get manualFundingHint;
+
+  /// No description provided for @manualRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record trade'**
+  String get manualRecord;
+
+  /// No description provided for @manualSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save trade'**
+  String get manualSave;
+
+  /// No description provided for @manualTimeNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get manualTimeNotSet;
+
+  /// No description provided for @manualClearTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the exit time'**
+  String get manualClearTime;
+
+  /// No description provided for @manualRuleSpotLong.
+  ///
+  /// In en, this message translates to:
+  /// **'a Spot trade can only be Long'**
+  String get manualRuleSpotLong;
+
+  /// No description provided for @manualRuleLong.
+  ///
+  /// In en, this message translates to:
+  /// **'stop loss below the entry price, take profit above it'**
+  String get manualRuleLong;
+
+  /// No description provided for @manualRuleShort.
+  ///
+  /// In en, this message translates to:
+  /// **'stop loss above the entry price, take profit below it'**
+  String get manualRuleShort;
+
+  /// No description provided for @manualDirectionLong.
+  ///
+  /// In en, this message translates to:
+  /// **'long'**
+  String get manualDirectionLong;
+
+  /// No description provided for @manualDirectionShort.
+  ///
+  /// In en, this message translates to:
+  /// **'short'**
+  String get manualDirectionShort;
+
+  /// No description provided for @manualErrEntryFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'The entry time cannot be in the future.'**
+  String get manualErrEntryFuture;
+
+  /// No description provided for @manualErrExitOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'The exit time must be after the entry time and not in the future.'**
+  String get manualErrExitOrder;
+
+  /// No description provided for @manualErrUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one from the list.'**
+  String get manualErrUnknown;
+
+  /// No description provided for @journalRecordTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Record trade'**
+  String get journalRecordTrade;
+
+  /// No description provided for @journalEditTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit trade'**
+  String get journalEditTrade;
+
+  /// No description provided for @perfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance'**
+  String get perfTitle;
+
+  /// No description provided for @perfSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics of your closed trades, by day of exit (UTC+7).'**
+  String get perfSubtitle;
+
+  /// No description provided for @perfOpenJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal'**
+  String get perfOpenJournal;
+
+  /// No description provided for @perfPeriod7d.
+  ///
+  /// In en, this message translates to:
+  /// **'7D'**
+  String get perfPeriod7d;
+
+  /// No description provided for @perfPeriod30d.
+  ///
+  /// In en, this message translates to:
+  /// **'30D'**
+  String get perfPeriod30d;
+
+  /// No description provided for @perfPeriod90d.
+  ///
+  /// In en, this message translates to:
+  /// **'90D'**
+  String get perfPeriod90d;
+
+  /// No description provided for @perfPeriod1y.
+  ///
+  /// In en, this message translates to:
+  /// **'1Y'**
+  String get perfPeriod1y;
+
+  /// No description provided for @perfPeriodCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get perfPeriodCustom;
+
+  /// No description provided for @perfFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get perfFrom;
+
+  /// No description provided for @perfTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To (included)'**
+  String get perfTo;
+
+  /// No description provided for @perfErrPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a valid day.'**
+  String get perfErrPeriod;
+
+  /// No description provided for @perfMarketAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get perfMarketAll;
+
+  /// No description provided for @perfSourcePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get perfSourcePlan;
+
+  /// No description provided for @perfSourceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All sources'**
+  String get perfSourceAll;
+
+  /// No description provided for @perfPairAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All pairs'**
+  String get perfPairAll;
+
+  /// No description provided for @perfStrategyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All strategies'**
+  String get perfStrategyAll;
+
+  /// No description provided for @perfUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Unassigned'**
+  String get perfUnassigned;
+
+  /// No description provided for @perfProvisionalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Funding of these trades may still arrive, so the totals can change.'**
+  String get perfProvisionalHint;
+
+  /// No description provided for @perfTotalNetPnl.
+  ///
+  /// In en, this message translates to:
+  /// **'Total net P/L'**
+  String get perfTotalNetPnl;
+
+  /// No description provided for @perfNetNote.
+  ///
+  /// In en, this message translates to:
+  /// **'After fees and funding'**
+  String get perfNetNote;
+
+  /// No description provided for @perfTradesWinRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Trades · win rate'**
+  String get perfTradesWinRate;
+
+  /// No description provided for @perfProfitFactor.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit factor'**
+  String get perfProfitFactor;
+
+  /// No description provided for @perfMaxDrawdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Max drawdown'**
+  String get perfMaxDrawdown;
+
+  /// No description provided for @perfCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees · funding'**
+  String get perfCosts;
+
+  /// No description provided for @perfAdvancedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced metrics'**
+  String get perfAdvancedTitle;
+
+  /// No description provided for @perfLockedList.
+  ///
+  /// In en, this message translates to:
+  /// **'The equity curve, the advanced metrics and the breakdowns by coin, strategy and market.'**
+  String get perfLockedList;
+
+  /// No description provided for @perfCurveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Equity curve'**
+  String get perfCurveTitle;
+
+  /// No description provided for @perfCurveCumulative.
+  ///
+  /// In en, this message translates to:
+  /// **'Cumulative net P/L'**
+  String get perfCurveCumulative;
+
+  /// No description provided for @perfCurveDrawdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawdown'**
+  String get perfCurveDrawdown;
+
+  /// No description provided for @perfCurveDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Each point is a day with an exit · days in UTC+7'**
+  String get perfCurveDays;
+
+  /// No description provided for @perfAverageWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Average win'**
+  String get perfAverageWin;
+
+  /// No description provided for @perfAverageLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Average loss'**
+  String get perfAverageLoss;
+
+  /// No description provided for @perfPlannedRr.
+  ///
+  /// In en, this message translates to:
+  /// **'Average planned R:R'**
+  String get perfPlannedRr;
+
+  /// No description provided for @perfRealizedR.
+  ///
+  /// In en, this message translates to:
+  /// **'Average realized R'**
+  String get perfRealizedR;
+
+  /// No description provided for @perfLargestWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest win'**
+  String get perfLargestWin;
+
+  /// No description provided for @perfLargestLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest loss'**
+  String get perfLargestLoss;
+
+  /// No description provided for @perfMaxLosses.
+  ///
+  /// In en, this message translates to:
+  /// **'Max consecutive losses'**
+  String get perfMaxLosses;
+
+  /// No description provided for @perfEntryDeviation.
+  ///
+  /// In en, this message translates to:
+  /// **'Average entry deviation'**
+  String get perfEntryDeviation;
+
+  /// No description provided for @perfLateEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost of late entry'**
+  String get perfLateEntry;
+
+  /// No description provided for @perfMae.
+  ///
+  /// In en, this message translates to:
+  /// **'Average MAE'**
+  String get perfMae;
+
+  /// No description provided for @perfMfe.
+  ///
+  /// In en, this message translates to:
+  /// **'Average MFE'**
+  String get perfMfe;
+
+  /// No description provided for @perfBreakdownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakdowns'**
+  String get perfBreakdownTitle;
+
+  /// No description provided for @perfByCoin.
+  ///
+  /// In en, this message translates to:
+  /// **'By coin'**
+  String get perfByCoin;
+
+  /// No description provided for @perfByStrategy.
+  ///
+  /// In en, this message translates to:
+  /// **'By strategy'**
+  String get perfByStrategy;
+
+  /// No description provided for @perfByMarket.
+  ///
+  /// In en, this message translates to:
+  /// **'By market'**
+  String get perfByMarket;
+
+  /// No description provided for @manualErrLeverage.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} must be a whole number from 1 to {max}.'**
+  String manualErrLeverage(String field, String max);
+
+  /// No description provided for @manualErrNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} must be a number.'**
+  String manualErrNumber(String field);
+
+  /// No description provided for @manualErrPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} must be greater than 0.'**
+  String manualErrPositive(String field);
+
+  /// No description provided for @manualErrRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} is out of range.'**
+  String manualErrRange(String field);
+
+  /// No description provided for @perfProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes provisional trades: {count}.'**
+  String perfProvisional(int count);
+
+  /// No description provided for @perfSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Wins {wins} · Losses {losses} · Breakeven {breakeven}'**
+  String perfSplit(int wins, int losses, int breakeven);
+
+  /// No description provided for @perfFactorNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Average realized R {r} · average planned R:R {rr}'**
+  String perfFactorNote(String r, String rr);
+
+  /// No description provided for @perfDrawdownNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest losing streak {count}'**
+  String perfDrawdownNote(int count);
+
+  /// No description provided for @perfFundingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Funding {value} (+ received, − paid)'**
+  String perfFundingNote(String value);
+
+  /// No description provided for @perfCurveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cumulative net P/L and drawdown per day, ending at {value} USDT'**
+  String perfCurveLabel(String value);
+
+  /// No description provided for @perfTradesWithR.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} trades with a stop loss'**
+  String perfTradesWithR(int count);
+
+  /// No description provided for @perfRowLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{trades} trades · W/L/B {split} · win {winRate} · PF {factor} · avg R {r}'**
+  String perfRowLine(
+    int trades,
+    String split,
+    String winRate,
+    String factor,
+    String r,
+  );
 
   /// No description provided for @journalLastDays.
   ///

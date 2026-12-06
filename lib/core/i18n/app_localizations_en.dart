@@ -1962,9 +1962,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journalEmpty => 'No trades in this period.';
 
   @override
-  String get journalRecordOnWeb => 'Record on the web';
-
-  @override
   String get journalEntryTitle => 'Trade';
 
   @override
@@ -2013,9 +2010,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get journalEditOnWeb => 'Edit on the web';
-
-  @override
   String get journalDelete => 'Delete';
 
   @override
@@ -2027,6 +2021,309 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journalDeleted => 'Trade deleted.';
+
+  @override
+  String get manualTitle => 'Record a manual trade';
+
+  @override
+  String get manualEditTitle => 'Edit a manual trade';
+
+  @override
+  String get manualSubtitle =>
+      'A trade made outside CryptoPilot, for your journal and statistics. Its P/L is worked out from the prices.';
+
+  @override
+  String get manualNotManual => 'Only a manual trade can be edited.';
+
+  @override
+  String get manualSectionInstrument => 'Instrument';
+
+  @override
+  String get manualSectionEntry => 'Entry';
+
+  @override
+  String get manualSectionExit => 'Exit (leave empty while the trade is open)';
+
+  @override
+  String get manualSectionCosts => 'Costs';
+
+  @override
+  String get manualChoosePair => 'Choose a pair';
+
+  @override
+  String get manualDirection => 'Direction';
+
+  @override
+  String get manualSpotLongOnly => 'Spot trades are long only.';
+
+  @override
+  String get manualEntryPrice => 'Entry price';
+
+  @override
+  String get manualExitPrice => 'Exit price';
+
+  @override
+  String get manualLeverageHint => 'Whole number, e.g. 5 for 5x.';
+
+  @override
+  String get manualExitHint => 'With the exit time, the trade is closed.';
+
+  @override
+  String get manualFeeHint =>
+      'Every fee paid, in USDT; 0 when left empty on a closed trade.';
+
+  @override
+  String get manualFundingHint => 'In USDT: + received, - paid.';
+
+  @override
+  String get manualRecord => 'Record trade';
+
+  @override
+  String get manualSave => 'Save trade';
+
+  @override
+  String get manualTimeNotSet => 'Not set';
+
+  @override
+  String get manualClearTime => 'Clear the exit time';
+
+  @override
+  String get manualRuleSpotLong => 'a Spot trade can only be Long';
+
+  @override
+  String get manualRuleLong =>
+      'stop loss below the entry price, take profit above it';
+
+  @override
+  String get manualRuleShort =>
+      'stop loss above the entry price, take profit below it';
+
+  @override
+  String get manualDirectionLong => 'long';
+
+  @override
+  String get manualDirectionShort => 'short';
+
+  @override
+  String get manualErrEntryFuture => 'The entry time cannot be in the future.';
+
+  @override
+  String get manualErrExitOrder =>
+      'The exit time must be after the entry time and not in the future.';
+
+  @override
+  String get manualErrUnknown => 'Choose one from the list.';
+
+  @override
+  String get journalRecordTrade => 'Record trade';
+
+  @override
+  String get journalEditTrade => 'Edit trade';
+
+  @override
+  String get perfTitle => 'Performance';
+
+  @override
+  String get perfSubtitle =>
+      'Statistics of your closed trades, by day of exit (UTC+7).';
+
+  @override
+  String get perfOpenJournal => 'Journal';
+
+  @override
+  String get perfPeriod7d => '7D';
+
+  @override
+  String get perfPeriod30d => '30D';
+
+  @override
+  String get perfPeriod90d => '90D';
+
+  @override
+  String get perfPeriod1y => '1Y';
+
+  @override
+  String get perfPeriodCustom => 'Custom';
+
+  @override
+  String get perfFrom => 'From';
+
+  @override
+  String get perfTo => 'To (included)';
+
+  @override
+  String get perfErrPeriod => 'Choose a valid day.';
+
+  @override
+  String get perfMarketAll => 'All';
+
+  @override
+  String get perfSourcePlan => 'Plan';
+
+  @override
+  String get perfSourceAll => 'All sources';
+
+  @override
+  String get perfPairAll => 'All pairs';
+
+  @override
+  String get perfStrategyAll => 'All strategies';
+
+  @override
+  String get perfUnassigned => 'Unassigned';
+
+  @override
+  String get perfProvisionalHint =>
+      'Funding of these trades may still arrive, so the totals can change.';
+
+  @override
+  String get perfTotalNetPnl => 'Total net P/L';
+
+  @override
+  String get perfNetNote => 'After fees and funding';
+
+  @override
+  String get perfTradesWinRate => 'Trades · win rate';
+
+  @override
+  String get perfProfitFactor => 'Profit factor';
+
+  @override
+  String get perfMaxDrawdown => 'Max drawdown';
+
+  @override
+  String get perfCosts => 'Fees · funding';
+
+  @override
+  String get perfAdvancedTitle => 'Advanced metrics';
+
+  @override
+  String get perfLockedList =>
+      'The equity curve, the advanced metrics and the breakdowns by coin, strategy and market.';
+
+  @override
+  String get perfCurveTitle => 'Equity curve';
+
+  @override
+  String get perfCurveCumulative => 'Cumulative net P/L';
+
+  @override
+  String get perfCurveDrawdown => 'Drawdown';
+
+  @override
+  String get perfCurveDays =>
+      'Each point is a day with an exit · days in UTC+7';
+
+  @override
+  String get perfAverageWin => 'Average win';
+
+  @override
+  String get perfAverageLoss => 'Average loss';
+
+  @override
+  String get perfPlannedRr => 'Average planned R:R';
+
+  @override
+  String get perfRealizedR => 'Average realized R';
+
+  @override
+  String get perfLargestWin => 'Largest win';
+
+  @override
+  String get perfLargestLoss => 'Largest loss';
+
+  @override
+  String get perfMaxLosses => 'Max consecutive losses';
+
+  @override
+  String get perfEntryDeviation => 'Average entry deviation';
+
+  @override
+  String get perfLateEntry => 'Cost of late entry';
+
+  @override
+  String get perfMae => 'Average MAE';
+
+  @override
+  String get perfMfe => 'Average MFE';
+
+  @override
+  String get perfBreakdownTitle => 'Breakdowns';
+
+  @override
+  String get perfByCoin => 'By coin';
+
+  @override
+  String get perfByStrategy => 'By strategy';
+
+  @override
+  String get perfByMarket => 'By market';
+
+  @override
+  String manualErrLeverage(String field, String max) {
+    return '$field must be a whole number from 1 to $max.';
+  }
+
+  @override
+  String manualErrNumber(String field) {
+    return '$field must be a number.';
+  }
+
+  @override
+  String manualErrPositive(String field) {
+    return '$field must be greater than 0.';
+  }
+
+  @override
+  String manualErrRange(String field) {
+    return '$field is out of range.';
+  }
+
+  @override
+  String perfProvisional(int count) {
+    return 'Includes provisional trades: $count.';
+  }
+
+  @override
+  String perfSplit(int wins, int losses, int breakeven) {
+    return 'Wins $wins · Losses $losses · Breakeven $breakeven';
+  }
+
+  @override
+  String perfFactorNote(String r, String rr) {
+    return 'Average realized R $r · average planned R:R $rr';
+  }
+
+  @override
+  String perfDrawdownNote(int count) {
+    return 'Longest losing streak $count';
+  }
+
+  @override
+  String perfFundingNote(String value) {
+    return 'Funding $value (+ received, − paid)';
+  }
+
+  @override
+  String perfCurveLabel(String value) {
+    return 'Cumulative net P/L and drawdown per day, ending at $value USDT';
+  }
+
+  @override
+  String perfTradesWithR(int count) {
+    return '$count trades with a stop loss';
+  }
+
+  @override
+  String perfRowLine(
+    int trades,
+    String split,
+    String winRate,
+    String factor,
+    String r,
+  ) {
+    return '$trades trades · W/L/B $split · win $winRate · PF $factor · avg R $r';
+  }
 
   @override
   String journalLastDays(int days) {
