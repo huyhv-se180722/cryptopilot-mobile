@@ -32,6 +32,21 @@ class PlanDisclaimer extends StatelessWidget {
 /// `/plan/{id}` (SCR-18), pushed over the tabs.
 String planLocation(String id) => '/plan/${Uri.encodeComponent(id)}';
 
+/// `/plan/{id}/edit` (SCR-17 on a DRAFT).
+String planEditLocation(String id) => '${planLocation(id)}/edit';
+
+/// `/plan/new` (SCR-17), started on [symbol] and [market] when given.
+String planNewLocation({String? symbol, Market? market}) {
+  final query = {
+    'symbol': ?symbol,
+    if (market == Market.futures) 'market': 'futures',
+  };
+  return Uri(
+    path: '/plan/new',
+    queryParameters: query.isEmpty ? null : query,
+  ).toString();
+}
+
 /// The pair of [pairId] on [market], from the market's pair list (null
 /// until it arrives).
 MarketPair? pairOf(WidgetRef ref, Market market, String pairId) => ref.watch(
@@ -204,3 +219,51 @@ class FactRow extends StatelessWidget {
 /// A price with the pair's tick, or "--".
 String priceText(MarketPair? pair, String? value) =>
     formatPrice(value, pair?.tickSize);
+
+/// One warning of the calculation or of a level change, with its severity
+/// (MSG17: "{severity}: {message}").
+class PlanWarningLine extends StatelessWidget {
+  const PlanWarningLine({required this.warning, super.key});
+
+  final PlanWarning warning;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final cp = context.cp;
+    final (icon, tone, label) = switch (warning.severity) {
+      WarningSeverity.blocking => (
+        Icons.block,
+        cp.negative,
+        l.planSeverityBlocking,
+      ),
+      WarningSeverity.warning => (
+        Icons.warning_amber,
+        cp.warning,
+        l.planSeverityWarning,
+      ),
+      WarningSeverity.info => (
+        Icons.info_outline,
+        cp.muted,
+        l.planSeverityInfo,
+      ),
+    };
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 16, color: tone),
+          const SizedBox(width: 6),
+          // MSG17: "{severity}: {message}".
+          Expanded(
+            child: Text(
+              '$label: ${warning.message}',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
