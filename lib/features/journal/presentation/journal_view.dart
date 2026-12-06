@@ -39,8 +39,8 @@ String journalTime(DateTime at) =>
     DateFormat('d MMM HH:mm', 'en').format(at.toLocal());
 
 /// SCR-20 Trading Journal (SRS 3.6.1): simulated and manual trades with
-/// filters and results, inside the Plans tab (D-154). Recording a manual
-/// trade (SCR-22) is on the web.
+/// filters and results, inside the Plans tab (D-154). It opens Record a
+/// manual trade (SCR-22) and Performance (SCR-23).
 class JournalView extends ConsumerWidget {
   const JournalView({super.key});
 

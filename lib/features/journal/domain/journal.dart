@@ -6,7 +6,7 @@ import '../../plans/domain/plan.dart';
 import '../../plans/domain/plan_detail.dart';
 
 /// Where a trade comes from (BR-41): a plan's simulated position, or one
-/// recorded by hand (SCR-22, on the web).
+/// recorded by hand (SCR-22).
 enum TradeSource {
   simulated('SIMULATED'),
   manual('MANUAL'),
