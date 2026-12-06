@@ -249,7 +249,12 @@ void main() {
         findsOneWidget,
       );
       await tester.tap(find.byKey(const Key('performance-plans')));
-      expect(web.opened, ['/subscription']);
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      // SCR-30 in the app since T-160 (the web before).
+      expect(find.byKey(const Key('billing-plans')), findsOneWidget);
+      expect(web.opened, isEmpty);
       expect(performance.calls.where((c) => !c.startsWith('summary')), isEmpty);
       await unmount(tester);
     });

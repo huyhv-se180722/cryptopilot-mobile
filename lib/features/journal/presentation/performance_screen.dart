@@ -10,7 +10,6 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
-import '../../../core/web/web_links.dart';
 import '../../chart/presentation/metric_chart.dart';
 import '../../chart/presentation/metric_surface.dart';
 import '../../market/data/market_repository.dart';
@@ -581,9 +580,8 @@ class _Lock extends ConsumerWidget {
           ),
           TextButton(
             key: const Key('performance-plans'),
-            onPressed: () =>
-                unawaited(ref.read(webLinksProvider).open('/subscription')),
-            child: Text(l.upgradeOnWeb),
+            onPressed: () => unawaited(context.push<void>('/subscription')),
+            child: Text(l.upgradeViewPlans),
           ),
         ],
       ),

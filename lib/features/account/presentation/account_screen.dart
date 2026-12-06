@@ -3,20 +3,22 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/theme/cp_colors.dart';
-import '../../../core/web/web_links.dart';
 import '../../paper/application/trade_controller.dart';
+import '../../subscription/application/billing_controllers.dart';
+import '../../subscription/domain/billing.dart';
 import '../application/account_controller.dart';
 import '../domain/profile.dart';
 
 /// The account screen of A-59 (PENDING): who is signed in, the way into
 /// SCR-07 Profile and security (T-156), the e-mail and push switches of the
-/// SCR-07 Notifications tab, appearance, links to the web screens, the
-/// disclaimer and Log out. The profile and its saving are
+/// SCR-07 Notifications tab, the plan held and the way to SCR-30 (the
+/// SCR-07 Subscription tab, T-160), appearance, the disclaimer and Log out. The profile and its saving are
 /// [AccountController]'s.
 class AccountScreen extends ConsumerStatefulWidget {
   const AccountScreen({super.key});
@@ -69,7 +71,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     final state = ref.watch(accountControllerProvider);
     final profile = state.profile;
     final themeMode = ref.watch(themeModeProvider);
-    final web = ref.read(webLinksProvider);
+    final plan = ref.watch(currentSubscriptionProvider).value;
     return Scaffold(
       appBar: AppBar(title: Text(l.accountTitle)),
       body: ListView(
@@ -115,6 +117,28 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                 unawaited(ref.read(accountControllerProvider.notifier).load());
               }
             },
+          ),
+          ListTile(
+            key: const Key('open-subscription'),
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.workspace_premium_outlined),
+            title: Text(l.accountSubscriptionLink),
+            subtitle: plan == null
+                ? null
+                : Text(
+                    plan.tier == PlanTier.free || plan.endAt == null
+                        ? l.accountSubscriptionFree
+                        : l.accountSubscriptionUntil(
+                            plan.packageName ?? plan.tier.wire,
+                            DateFormat(
+                              'd MMM yyyy',
+                              'en',
+                            ).format(plan.endAt!.toLocal()),
+                          ),
+                    key: const Key('account-plan'),
+                  ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/subscription'),
           ),
           const SizedBox(height: 16),
           _Section(title: l.accountNotifications),
@@ -190,15 +214,6 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
             title: Text(l.communityTitle),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/community'),
-          ),
-          const SizedBox(height: 8),
-          _Section(title: l.accountOnWeb),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.workspace_premium_outlined),
-            title: Text(l.accountSubscriptionLink),
-            trailing: const Icon(Icons.open_in_new, size: 18),
-            onTap: () => web.open('/subscription'),
           ),
           const SizedBox(height: 16),
           _Section(title: l.accountAbout),

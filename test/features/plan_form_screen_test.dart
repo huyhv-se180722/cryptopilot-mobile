@@ -327,7 +327,7 @@ void main() {
     });
 
     testWidgets('Futures outside the plan: MSG29 from the server and the '
-        'plans on the web', (tester) async {
+        'plans', (tester) async {
       api.failNext['calculate'] = problem(
         403,
         'PLAN_FEATURE_NOT_INCLUDED',
@@ -348,10 +348,15 @@ void main() {
         ),
         findsOneWidget,
       );
-      await tester.ensureVisible(find.text('View plans on the web'));
+      await tester.ensureVisible(find.text('View plans'));
       await tester.pump();
-      await tester.tap(find.text('View plans on the web'));
-      expect(web.opened, ['/subscription']);
+      await tester.tap(find.text('View plans'));
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      // SCR-30 in the app since T-160 (the web before).
+      expect(find.byKey(const Key('billing-plans')), findsOneWidget);
+      expect(web.opened, isEmpty);
       await unmount(tester);
     });
 

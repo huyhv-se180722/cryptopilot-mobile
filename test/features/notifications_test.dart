@@ -155,8 +155,9 @@ void main() {
         (of(NotificationReference.member)! as AppScreen).location,
         '/community/members/r%201',
       );
+      // SCR-30 is in the app since T-160 (a web page before).
       expect(
-        (of(NotificationReference.subscription)! as WebPage).path,
+        (of(NotificationReference.subscription)! as AppScreen).location,
         '/subscription',
       );
       // The Futures side of the Trade tab since T-129 (the web before).

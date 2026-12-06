@@ -8,7 +8,6 @@ import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
-import '../../../core/web/web_links.dart';
 import '../application/ai_chat_controller.dart';
 import '../application/ai_context.dart';
 import '../application/ai_conversations_controller.dart';
@@ -123,13 +122,13 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
           FilledButton(
             key: const Key('ai-msg29-open'),
             onPressed: () => Navigator.pop(context, true),
-            child: Text(l.upgradeOnWeb),
+            child: Text(l.upgradeViewPlans),
           ),
         ],
       ),
     );
-    if (open ?? false) {
-      await ref.read(webLinksProvider).open('/subscription');
+    if ((open ?? false) && mounted) {
+      await context.push<void>('/subscription');
     }
   }
 
@@ -503,9 +502,8 @@ class _Composer extends ConsumerWidget {
               const SizedBox(height: 8),
               FilledButton(
                 key: const Key('ai-upgrade-open'),
-                onPressed: () =>
-                    unawaited(ref.read(webLinksProvider).open('/subscription')),
-                child: Text(l.upgradeOnWeb),
+                onPressed: () => unawaited(context.push<void>('/subscription')),
+                child: Text(l.upgradeViewPlans),
               ),
             ],
           ),

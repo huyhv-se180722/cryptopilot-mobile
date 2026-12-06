@@ -2,13 +2,13 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
-import '../../../core/web/web_links.dart';
 import '../../market/data/market_repository.dart';
 import '../../market/domain/market.dart';
 import '../../watchlist/application/watchlist_controller.dart';
@@ -728,12 +728,14 @@ Future<void> showUpgradeDialog(
         FilledButton(
           key: const Key('upgrade-open-web'),
           onPressed: () => Navigator.pop(context, true),
-          child: Text(l.upgradeOnWeb),
+          child: Text(l.upgradeViewPlans),
         ),
       ],
     ),
   );
-  if (open ?? false) await ref.read(webLinksProvider).open('/subscription');
+  if ((open ?? false) && context.mounted) {
+    await context.push<void>('/subscription');
+  }
 }
 
 /// SCR-14 for a new alert on [pair], its market first.

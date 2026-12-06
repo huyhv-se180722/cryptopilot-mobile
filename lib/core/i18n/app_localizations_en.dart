@@ -2452,7 +2452,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get watchSearchPairs => 'Search pair or coin';
 
   @override
-  String get upgradeOnWeb => 'View plans on the web';
+  String get upgradeViewPlans => 'View plans';
 
   @override
   String get watchAddToWatchlist => 'Add to watchlist';
@@ -4850,4 +4850,329 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountNews => 'News';
+
+  @override
+  String msg35(String plan, String start, String end) {
+    return 'Payment successful. Your $plan subscription is active from $start until $end.';
+  }
+
+  @override
+  String get msg36 =>
+      'Payment was not completed. Your subscription has not been changed.';
+
+  @override
+  String msg37(String gateway) {
+    return 'We are confirming your payment with $gateway. Please wait...';
+  }
+
+  @override
+  String get billingTitle => 'Plans';
+
+  @override
+  String get billingSubtitle =>
+      'Choose a plan. It changes only after the payment gateway confirms the payment.';
+
+  @override
+  String get billingCurrentTitle => 'Your plan';
+
+  @override
+  String get billingCurrentFree => 'You are on the Free plan.';
+
+  @override
+  String billingCurrentPaid(String plan, String end) {
+    return '$plan, active until $end';
+  }
+
+  @override
+  String billingCurrentBonus(String days) {
+    return 'Includes $days bonus days from your previous plan';
+  }
+
+  @override
+  String get billingPeriodLabel => 'Billing period';
+
+  @override
+  String get billingMonthly => 'Monthly';
+
+  @override
+  String get billingYearly => 'Yearly';
+
+  @override
+  String billingPerDays(String days) {
+    return '/ $days days';
+  }
+
+  @override
+  String get billingFreePrice => 'Free';
+
+  @override
+  String get billingChoose => 'Choose';
+
+  @override
+  String get billingRenew => 'Renew';
+
+  @override
+  String get billingUpgrade => 'Upgrade';
+
+  @override
+  String get billingCurrentBadge => 'Current plan';
+
+  @override
+  String get billingLowerTier => 'Lower than your plan';
+
+  @override
+  String get billingNotForSale => 'Not on sale';
+
+  @override
+  String get billingUnlimited => 'Unlimited';
+
+  @override
+  String get billingLimitPlans => 'Active trading plans';
+
+  @override
+  String get billingLimitWatchlist => 'Watchlist pairs';
+
+  @override
+  String get billingLimitAlerts => 'Active alerts';
+
+  @override
+  String get billingAiQuota => 'AI questions a day';
+
+  @override
+  String get billingFeatureFuturesAnalysis => 'Futures analysis';
+
+  @override
+  String get billingFeatureScoreComponents => 'Setup score breakdown';
+
+  @override
+  String get billingFeatureIndicatorAlert => 'Indicator alerts';
+
+  @override
+  String get billingFeatureExternalAlertChannels => 'Alerts by email and push';
+
+  @override
+  String get billingFeatureAdvancedPerformance => 'Advanced performance';
+
+  @override
+  String get billingFeatureAiPerformanceContext => 'AI reads your performance';
+
+  @override
+  String get billingFeatureVideoPost => 'Video posts';
+
+  @override
+  String get billingIncluded => 'Included';
+
+  @override
+  String get billingNotIncluded => 'Not included';
+
+  @override
+  String get billingNoPackages => 'No plans are on sale right now.';
+
+  @override
+  String billingQuoteTitle(String plan) {
+    return 'Confirm $plan';
+  }
+
+  @override
+  String get billingTypeNew => 'New subscription';
+
+  @override
+  String get billingTypeRenew => 'Renewal';
+
+  @override
+  String get billingTypeUpgrade => 'Upgrade';
+
+  @override
+  String get billingPeriod => 'Plan period';
+
+  @override
+  String billingPeriodValue(String start, String end) {
+    return '$start → $end';
+  }
+
+  @override
+  String billingPeriodDays(String days) {
+    return '$days days';
+  }
+
+  @override
+  String get billingCarriedValue => 'Value carried from your current plan';
+
+  @override
+  String get billingBonusDays => 'Bonus days';
+
+  @override
+  String billingBonusValue(String days) {
+    return '+$days days';
+  }
+
+  @override
+  String get billingPayWith => 'Pay with';
+
+  @override
+  String get billingGatewaySepay => 'Bank transfer / QR';
+
+  @override
+  String get billingGatewayMomo => 'MoMo e-wallet';
+
+  @override
+  String get billingGatewayVnpay => 'VNPAY';
+
+  @override
+  String get billingNoGateway =>
+      'Payments are paused right now. Please try again later.';
+
+  @override
+  String get billingQuoteNote =>
+      'You will be taken to a secure payment page to finish. Stay on it until it sends you back.';
+
+  @override
+  String billingPay(String amount) {
+    return 'Pay $amount';
+  }
+
+  @override
+  String get billingRedirecting => 'Opening the payment page…';
+
+  @override
+  String get billingCancel => 'Cancel';
+
+  @override
+  String get billingErrorDowngrade =>
+      'You cannot buy a lower plan while yours is active.';
+
+  @override
+  String get billingErrorNotOnSale => 'This package is not on sale any more.';
+
+  @override
+  String get billingErrorGatewayOff =>
+      'This payment method is turned off. Choose another one.';
+
+  @override
+  String get billingErrorGatewayDown =>
+      'The payment gateway cannot be reached. Please try again later.';
+
+  @override
+  String get billingOpenPending => 'Open that order';
+
+  @override
+  String get billingPaymentTitle => 'Payment';
+
+  @override
+  String get billingClosePayment => 'Close the payment page';
+
+  @override
+  String get billingPageFailed => 'The payment page did not load.';
+
+  @override
+  String get billingLeaveTitle => 'Leave the payment?';
+
+  @override
+  String get billingLeaveBody =>
+      'If you have paid, your plan changes as soon as the gateway confirms it.';
+
+  @override
+  String get billingLeaveStay => 'Keep paying';
+
+  @override
+  String get billingLeaveCheck => 'Check the result';
+
+  @override
+  String get billingLeaveCancel => 'Cancel the payment';
+
+  @override
+  String get billingResultTitle => 'Payment result';
+
+  @override
+  String billingResultOrder(String code) {
+    return 'Order $code';
+  }
+
+  @override
+  String get billingResultMissing => 'This page needs an order code.';
+
+  @override
+  String get billingResultPendingTitle =>
+      'Waiting for the payment confirmation';
+
+  @override
+  String get billingResultPendingNote =>
+      'This page refreshes on its own. Do not pay the same order again.';
+
+  @override
+  String get billingResultSlowTitle =>
+      'The confirmation is taking longer than usual';
+
+  @override
+  String get billingResultSlowBody =>
+      'If you paid, the plan is activated as soon as the gateway confirms it. Check your payment history later.';
+
+  @override
+  String get billingResultCancelledTitle => 'You cancelled the payment';
+
+  @override
+  String get billingResultPaidTitle => 'Payment confirmed';
+
+  @override
+  String billingResultRenewBody(String plan) {
+    return 'Your $plan renewal is paid. The new period starts when the current one ends.';
+  }
+
+  @override
+  String get billingResultFailedTitle => 'Payment failed';
+
+  @override
+  String get billingResultExpiredTitle => 'Order expired';
+
+  @override
+  String get billingResultExpiredBody =>
+      'The order was not paid in time. Create a new one to continue.';
+
+  @override
+  String get billingCheckAgain => 'Check again';
+
+  @override
+  String get billingBackToPlans => 'Back to plans';
+
+  @override
+  String get billingViewHistory => 'Payment history';
+
+  @override
+  String get billingHistoryTitle => 'Payment history';
+
+  @override
+  String get billingHistorySubtitle => 'Paid and failed orders, newest first.';
+
+  @override
+  String get billingHistoryEmpty => 'No payments yet.';
+
+  @override
+  String billingCreatedAt(String time) {
+    return 'Created $time';
+  }
+
+  @override
+  String billingPaidAt(String time) {
+    return 'Paid $time';
+  }
+
+  @override
+  String get billingStatusPending => 'Pending';
+
+  @override
+  String get billingStatusPaid => 'Paid';
+
+  @override
+  String get billingStatusFailed => 'Failed';
+
+  @override
+  String get billingStatusExpired => 'Expired';
+
+  @override
+  String get accountSubscriptionFree => 'Free plan';
+
+  @override
+  String accountSubscriptionUntil(String plan, String date) {
+    return '$plan · until $date';
+  }
 }
