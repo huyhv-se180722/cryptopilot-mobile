@@ -9123,6 +9123,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{plan} · until {date}'**
   String accountSubscriptionUntil(String plan, String date);
+
+  /// No description provided for @paperResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset the demo wallets'**
+  String get paperResetTitle;
+
+  /// No description provided for @paperResetIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The Spot and Futures wallets both go back to the funds the demo account opened with, as one reset. Your orders, trades, positions and journal stay in the history.'**
+  String get paperResetIntro;
+
+  /// No description provided for @paperResetBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the working orders of both wallets and close every Futures position first.'**
+  String get paperResetBlocked;
+
+  /// No description provided for @paperResetLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} of {allowed} resets left in this paid period.'**
+  String paperResetLeft(int remaining, int allowed);
+
+  /// No description provided for @paperResetFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Resetting a demo wallet comes with PRO (5 per paid period) and PREMIUM (10).'**
+  String get paperResetFree;
+
+  /// No description provided for @paperResetSeePlans.
+  ///
+  /// In en, this message translates to:
+  /// **'See plans'**
+  String get paperResetSeePlans;
+
+  /// No description provided for @paperResetSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset wallets'**
+  String get paperResetSubmit;
+
+  /// No description provided for @paperResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Both wallets are back to their opening funds.'**
+  String get paperResetDone;
+
+  /// No description provided for @paperResetOpenOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'The {wallet} has working orders. Cancel them first; neither wallet was reset.'**
+  String paperResetOpenOrders(String wallet);
+
+  /// No description provided for @paperResetOpenPositions.
+  ///
+  /// In en, this message translates to:
+  /// **'You have open Futures positions. Close them first.'**
+  String get paperResetOpenPositions;
+
+  /// No description provided for @paperResetLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Every reset of this paid period is used.'**
+  String get paperResetLimit;
+
+  /// No description provided for @paperResetNoPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan was granted without a payment, so it has no paid period to count resets in.'**
+  String get paperResetNoPeriod;
+
+  /// No description provided for @paperResetSpotWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot wallet'**
+  String get paperResetSpotWallet;
+
+  /// No description provided for @paperResetFuturesWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Futures wallet'**
+  String get paperResetFuturesWallet;
+
+  /// No description provided for @pnlPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PnL analysis'**
+  String get pnlPageTitle;
+
+  /// No description provided for @pnlPageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo account worth and its PnL, valued at the last price. Every figure comes from the server.'**
+  String get pnlPageSubtitle;
+
+  /// No description provided for @pnlPageOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'PnL analysis'**
+  String get pnlPageOpen;
+
+  /// No description provided for @pnlPageTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Account worth'**
+  String get pnlPageTotal;
+
+  /// No description provided for @pnlPageWallets.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot {spot} · Futures {futures}'**
+  String pnlPageWallets(String spot, String futures);
+
+  /// No description provided for @pnlPageToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s PnL'**
+  String get pnlPageToday;
+
+  /// No description provided for @pnlPageTodayUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Known once today has a snapshot.'**
+  String get pnlPageTodayUnknown;
+
+  /// No description provided for @pnlPageSpotUnrealized.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot unrealised PnL'**
+  String get pnlPageSpotUnrealized;
+
+  /// No description provided for @pnlPagePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get pnlPagePeriod;
+
+  /// No description provided for @pnlPageDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}D'**
+  String pnlPageDays(int days);
+
+  /// No description provided for @pnlPageChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account worth at the start of each day'**
+  String get pnlPageChartTitle;
+
+  /// No description provided for @pnlPageChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account worth over the last {days} days, in USDT'**
+  String pnlPageChartLabel(int days);
+
+  /// No description provided for @pnlPageNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'The chart starts once two days have a snapshot.'**
+  String get pnlPageNoHistory;
+
+  /// No description provided for @pnlPageAnalysisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis'**
+  String get pnlPageAnalysisTitle;
+
+  /// No description provided for @pnlPageWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get pnlPageWallet;
+
+  /// No description provided for @pnlPageAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get pnlPageAll;
+
+  /// No description provided for @pnlPageSpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot'**
+  String get pnlPageSpot;
+
+  /// No description provided for @pnlPageFutures.
+  ///
+  /// In en, this message translates to:
+  /// **'Futures'**
+  String get pnlPageFutures;
+
+  /// No description provided for @pnlPageCumulative.
+  ///
+  /// In en, this message translates to:
+  /// **'PnL, last {days} days'**
+  String pnlPageCumulative(int days);
+
+  /// No description provided for @pnlPageDrawdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Max drawdown'**
+  String get pnlPageDrawdown;
+
+  /// No description provided for @pnlPageWinRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Win rate'**
+  String get pnlPageWinRate;
+
+  /// No description provided for @pnlPageRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'{closed} closed: {wins} won, {losses} lost'**
+  String pnlPageRecord(int closed, int wins, int losses);
+
+  /// No description provided for @pnlPageProfitFactor.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit factor'**
+  String get pnlPageProfitFactor;
+
+  /// No description provided for @pnlPageAverages.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg win {win} · avg loss {loss}'**
+  String pnlPageAverages(String win, String loss);
+
+  /// No description provided for @pnlPageAnalysisChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'PnL of each day over the last {days} days as bars, and its running total as a line, in USDT'**
+  String pnlPageAnalysisChartLabel(int days);
+
+  /// No description provided for @pnlPageNoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'No day of this period has its snapshots yet.'**
+  String get pnlPageNoDays;
+
+  /// No description provided for @pnlPageAnalysisNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Days in UTC. Transfers between the wallets are not PnL. A trade is a closed Futures position or a Spot sale, counted by its net result.'**
+  String get pnlPageAnalysisNote;
+
+  /// No description provided for @pnlPageAnalysisIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Some coins have no price yet, so today is left out.'**
+  String get pnlPageAnalysisIncomplete;
+
+  /// No description provided for @pnlPageFuturesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Futures, last {days} days'**
+  String pnlPageFuturesTitle(int days);
+
+  /// No description provided for @pnlPageFuturesUnrealized.
+  ///
+  /// In en, this message translates to:
+  /// **'Unrealized PnL'**
+  String get pnlPageFuturesUnrealized;
+
+  /// No description provided for @pnlPageFuturesRealized.
+  ///
+  /// In en, this message translates to:
+  /// **'Realized PnL'**
+  String get pnlPageFuturesRealized;
+
+  /// No description provided for @pnlPageFuturesFundingFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Funding and fees'**
+  String get pnlPageFuturesFundingFees;
+
+  /// No description provided for @pnlPageFuturesSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Funding {funding} · fees {fees} USDT'**
+  String pnlPageFuturesSplit(String funding, String fees);
+
+  /// No description provided for @pnlPageFuturesNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net of balance changes'**
+  String get pnlPageFuturesNet;
+
+  /// No description provided for @pnlPageClosedPositions.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed positions'**
+  String get pnlPageClosedPositions;
 }
 
 class _AppLocalizationsDelegate

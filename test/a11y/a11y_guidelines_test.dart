@@ -22,6 +22,7 @@ const _screens = {
   'SCR-09 markets': '/markets',
   'Trade': '/trade',
   'Assets': '/assets',
+  'Demo PnL': '/assets/pnl',
   'SCR-13 alerts': '/alerts',
   'SCR-16 plans': '/plans',
   'SCR-17 plan form': '/plan/new',
