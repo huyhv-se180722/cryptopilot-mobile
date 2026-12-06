@@ -4426,11 +4426,11 @@ abstract class AppLocalizations {
   /// **'Search pair or coin'**
   String get watchSearchPairs;
 
-  /// No description provided for @upgradeOnWeb.
+  /// No description provided for @upgradeViewPlans.
   ///
   /// In en, this message translates to:
-  /// **'View plans on the web'**
-  String get upgradeOnWeb;
+  /// **'View plans'**
+  String get upgradeViewPlans;
 
   /// No description provided for @watchAddToWatchlist.
   ///
@@ -8559,6 +8559,1266 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'News'**
   String get accountNews;
+
+  /// No description provided for @msg35.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment successful. Your {plan} subscription is active from {start} until {end}.'**
+  String msg35(String plan, String start, String end);
+
+  /// No description provided for @msg36.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment was not completed. Your subscription has not been changed.'**
+  String get msg36;
+
+  /// No description provided for @msg37.
+  ///
+  /// In en, this message translates to:
+  /// **'We are confirming your payment with {gateway}. Please wait...'**
+  String msg37(String gateway);
+
+  /// No description provided for @billingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get billingTitle;
+
+  /// No description provided for @billingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a plan. It changes only after the payment gateway confirms the payment.'**
+  String get billingSubtitle;
+
+  /// No description provided for @billingCurrentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get billingCurrentTitle;
+
+  /// No description provided for @billingCurrentFree.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the Free plan.'**
+  String get billingCurrentFree;
+
+  /// No description provided for @billingCurrentPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan}, active until {end}'**
+  String billingCurrentPaid(String plan, String end);
+
+  /// No description provided for @billingCurrentBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes {days} bonus days from your previous plan'**
+  String billingCurrentBonus(String days);
+
+  /// No description provided for @billingPeriodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing period'**
+  String get billingPeriodLabel;
+
+  /// No description provided for @billingMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get billingMonthly;
+
+  /// No description provided for @billingYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get billingYearly;
+
+  /// No description provided for @billingPerDays.
+  ///
+  /// In en, this message translates to:
+  /// **'/ {days} days'**
+  String billingPerDays(String days);
+
+  /// No description provided for @billingFreePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get billingFreePrice;
+
+  /// No description provided for @billingChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get billingChoose;
+
+  /// No description provided for @billingRenew.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew'**
+  String get billingRenew;
+
+  /// No description provided for @billingUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade'**
+  String get billingUpgrade;
+
+  /// No description provided for @billingCurrentBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Current plan'**
+  String get billingCurrentBadge;
+
+  /// No description provided for @billingLowerTier.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower than your plan'**
+  String get billingLowerTier;
+
+  /// No description provided for @billingNotForSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on sale'**
+  String get billingNotForSale;
+
+  /// No description provided for @billingUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get billingUnlimited;
+
+  /// No description provided for @billingLimitPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Active trading plans'**
+  String get billingLimitPlans;
+
+  /// No description provided for @billingLimitWatchlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Watchlist pairs'**
+  String get billingLimitWatchlist;
+
+  /// No description provided for @billingLimitAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Active alerts'**
+  String get billingLimitAlerts;
+
+  /// No description provided for @billingAiQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'AI questions a day'**
+  String get billingAiQuota;
+
+  /// No description provided for @billingFeatureFuturesAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Futures analysis'**
+  String get billingFeatureFuturesAnalysis;
+
+  /// No description provided for @billingFeatureScoreComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup score breakdown'**
+  String get billingFeatureScoreComponents;
+
+  /// No description provided for @billingFeatureIndicatorAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Indicator alerts'**
+  String get billingFeatureIndicatorAlert;
+
+  /// No description provided for @billingFeatureExternalAlertChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts by email and push'**
+  String get billingFeatureExternalAlertChannels;
+
+  /// No description provided for @billingFeatureAdvancedPerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced performance'**
+  String get billingFeatureAdvancedPerformance;
+
+  /// No description provided for @billingFeatureAiPerformanceContext.
+  ///
+  /// In en, this message translates to:
+  /// **'AI reads your performance'**
+  String get billingFeatureAiPerformanceContext;
+
+  /// No description provided for @billingFeatureVideoPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Video posts'**
+  String get billingFeatureVideoPost;
+
+  /// No description provided for @billingIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Included'**
+  String get billingIncluded;
+
+  /// No description provided for @billingNotIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not included'**
+  String get billingNotIncluded;
+
+  /// No description provided for @billingNoPackages.
+  ///
+  /// In en, this message translates to:
+  /// **'No plans are on sale right now.'**
+  String get billingNoPackages;
+
+  /// No description provided for @billingQuoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm {plan}'**
+  String billingQuoteTitle(String plan);
+
+  /// No description provided for @billingTypeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New subscription'**
+  String get billingTypeNew;
+
+  /// No description provided for @billingTypeRenew.
+  ///
+  /// In en, this message translates to:
+  /// **'Renewal'**
+  String get billingTypeRenew;
+
+  /// No description provided for @billingTypeUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade'**
+  String get billingTypeUpgrade;
+
+  /// No description provided for @billingPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan period'**
+  String get billingPeriod;
+
+  /// No description provided for @billingPeriodValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} → {end}'**
+  String billingPeriodValue(String start, String end);
+
+  /// No description provided for @billingPeriodDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String billingPeriodDays(String days);
+
+  /// No description provided for @billingCarriedValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value carried from your current plan'**
+  String get billingCarriedValue;
+
+  /// No description provided for @billingBonusDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus days'**
+  String get billingBonusDays;
+
+  /// No description provided for @billingBonusValue.
+  ///
+  /// In en, this message translates to:
+  /// **'+{days} days'**
+  String billingBonusValue(String days);
+
+  /// No description provided for @billingPayWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with'**
+  String get billingPayWith;
+
+  /// No description provided for @billingGatewaySepay.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer / QR'**
+  String get billingGatewaySepay;
+
+  /// No description provided for @billingGatewayMomo.
+  ///
+  /// In en, this message translates to:
+  /// **'MoMo e-wallet'**
+  String get billingGatewayMomo;
+
+  /// No description provided for @billingGatewayVnpay.
+  ///
+  /// In en, this message translates to:
+  /// **'VNPAY'**
+  String get billingGatewayVnpay;
+
+  /// No description provided for @billingNoGateway.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments are paused right now. Please try again later.'**
+  String get billingNoGateway;
+
+  /// No description provided for @billingQuoteNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be taken to a secure payment page to finish. Stay on it until it sends you back.'**
+  String get billingQuoteNote;
+
+  /// No description provided for @billingPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount}'**
+  String billingPay(String amount);
+
+  /// No description provided for @billingRedirecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the payment page…'**
+  String get billingRedirecting;
+
+  /// No description provided for @billingCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get billingCancel;
+
+  /// No description provided for @billingErrorDowngrade.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot buy a lower plan while yours is active.'**
+  String get billingErrorDowngrade;
+
+  /// No description provided for @billingErrorNotOnSale.
+  ///
+  /// In en, this message translates to:
+  /// **'This package is not on sale any more.'**
+  String get billingErrorNotOnSale;
+
+  /// No description provided for @billingErrorGatewayOff.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment method is turned off. Choose another one.'**
+  String get billingErrorGatewayOff;
+
+  /// No description provided for @billingErrorGatewayDown.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment gateway cannot be reached. Please try again later.'**
+  String get billingErrorGatewayDown;
+
+  /// No description provided for @billingOpenPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Open that order'**
+  String get billingOpenPending;
+
+  /// No description provided for @billingPaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get billingPaymentTitle;
+
+  /// No description provided for @billingClosePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the payment page'**
+  String get billingClosePayment;
+
+  /// No description provided for @billingPageFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment page did not load.'**
+  String get billingPageFailed;
+
+  /// No description provided for @billingLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the payment?'**
+  String get billingLeaveTitle;
+
+  /// No description provided for @billingLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you have paid, your plan changes as soon as the gateway confirms it.'**
+  String get billingLeaveBody;
+
+  /// No description provided for @billingLeaveStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep paying'**
+  String get billingLeaveStay;
+
+  /// No description provided for @billingLeaveCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the result'**
+  String get billingLeaveCheck;
+
+  /// No description provided for @billingLeaveCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the payment'**
+  String get billingLeaveCancel;
+
+  /// No description provided for @billingResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment result'**
+  String get billingResultTitle;
+
+  /// No description provided for @billingResultOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {code}'**
+  String billingResultOrder(String code);
+
+  /// No description provided for @billingResultMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This page needs an order code.'**
+  String get billingResultMissing;
+
+  /// No description provided for @billingResultPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the payment confirmation'**
+  String get billingResultPendingTitle;
+
+  /// No description provided for @billingResultPendingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This page refreshes on its own. Do not pay the same order again.'**
+  String get billingResultPendingNote;
+
+  /// No description provided for @billingResultSlowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The confirmation is taking longer than usual'**
+  String get billingResultSlowTitle;
+
+  /// No description provided for @billingResultSlowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you paid, the plan is activated as soon as the gateway confirms it. Check your payment history later.'**
+  String get billingResultSlowBody;
+
+  /// No description provided for @billingResultCancelledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You cancelled the payment'**
+  String get billingResultCancelledTitle;
+
+  /// No description provided for @billingResultPaidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment confirmed'**
+  String get billingResultPaidTitle;
+
+  /// No description provided for @billingResultRenewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {plan} renewal is paid. The new period starts when the current one ends.'**
+  String billingResultRenewBody(String plan);
+
+  /// No description provided for @billingResultFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed'**
+  String get billingResultFailedTitle;
+
+  /// No description provided for @billingResultExpiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order expired'**
+  String get billingResultExpiredTitle;
+
+  /// No description provided for @billingResultExpiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The order was not paid in time. Create a new one to continue.'**
+  String get billingResultExpiredBody;
+
+  /// No description provided for @billingCheckAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get billingCheckAgain;
+
+  /// No description provided for @billingBackToPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to plans'**
+  String get billingBackToPlans;
+
+  /// No description provided for @billingViewHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment history'**
+  String get billingViewHistory;
+
+  /// No description provided for @billingHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment history'**
+  String get billingHistoryTitle;
+
+  /// No description provided for @billingHistorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid and failed orders, newest first.'**
+  String get billingHistorySubtitle;
+
+  /// No description provided for @billingHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments yet.'**
+  String get billingHistoryEmpty;
+
+  /// No description provided for @billingCreatedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Created {time}'**
+  String billingCreatedAt(String time);
+
+  /// No description provided for @billingPaidAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {time}'**
+  String billingPaidAt(String time);
+
+  /// No description provided for @billingStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get billingStatusPending;
+
+  /// No description provided for @billingStatusPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get billingStatusPaid;
+
+  /// No description provided for @billingStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get billingStatusFailed;
+
+  /// No description provided for @billingStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get billingStatusExpired;
+
+  /// No description provided for @accountSubscriptionFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free plan'**
+  String get accountSubscriptionFree;
+
+  /// No description provided for @accountSubscriptionUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan} · until {date}'**
+  String accountSubscriptionUntil(String plan, String date);
+
+  /// Sheet shown when a guest (T-161) tries an action that needs an account.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to continue'**
+  String get guestSignInTitle;
+
+  /// No description provided for @guestSignInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading is open to everyone. Plans, alerts, the demo exchange, the journal, AI analysis and taking part in the community need a free account.'**
+  String get guestSignInBody;
+
+  /// No description provided for @guestSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get guestSignIn;
+
+  /// No description provided for @guestCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create free account'**
+  String get guestCreateAccount;
+
+  /// No description provided for @guestBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Browsing as a guest'**
+  String get guestBanner;
+
+  /// Link on the sign-in screen that opens the guest pages (markets, community, academy).
+  ///
+  /// In en, this message translates to:
+  /// **'Browse without an account'**
+  String get guestBrowse;
+
+  /// No description provided for @communityNavTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Topics'**
+  String get communityNavTopics;
+
+  /// No description provided for @communityNavArticles.
+  ///
+  /// In en, this message translates to:
+  /// **'Articles'**
+  String get communityNavArticles;
+
+  /// No description provided for @communityNavRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Community rules'**
+  String get communityNavRules;
+
+  /// No description provided for @communityTopicsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The coins the community talks about this week.'**
+  String get communityTopicsSubtitle;
+
+  /// No description provided for @communityTopicsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No coin was tagged this week.'**
+  String get communityTopicsEmpty;
+
+  /// No description provided for @communityTopicsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the {coin} feed'**
+  String communityTopicsOpen(String coin);
+
+  /// No description provided for @communityDiscussionDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts in 24h'**
+  String get communityDiscussionDay;
+
+  /// No description provided for @communityDiscussionWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts in 7 days'**
+  String get communityDiscussionWeek;
+
+  /// No description provided for @communityDiscussionLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest post'**
+  String get communityDiscussionLast;
+
+  /// No description provided for @communityArticlesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Education, platform updates and announcements from the CryptoPilot team.'**
+  String get communityArticlesSubtitle;
+
+  /// No description provided for @communityArticlesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No articles yet.'**
+  String get communityArticlesEmpty;
+
+  /// No description provided for @communityArticlesAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get communityArticlesAll;
+
+  /// No description provided for @communityCategoryAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcement'**
+  String get communityCategoryAnnouncement;
+
+  /// No description provided for @communityCategoryPlatformUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform update'**
+  String get communityCategoryPlatformUpdate;
+
+  /// No description provided for @communityCategoryEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get communityCategoryEducation;
+
+  /// No description provided for @communitySignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to join the discussion'**
+  String get communitySignInTitle;
+
+  /// No description provided for @communitySignInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading is open to everyone. Posting, commenting, liking, saving and reporting need a free account.'**
+  String get communitySignInBody;
+
+  /// No description provided for @communityRulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community Rules'**
+  String get communityRulesTitle;
+
+  /// No description provided for @communityRulesUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated November 2026'**
+  String get communityRulesUpdated;
+
+  /// No description provided for @communityRulesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'CryptoPilot Community is a place to share analysis, trading plans and questions, and to learn from one another. Everyone is welcome, as long as the discussion stays respectful, honest and free of spam. These rules say what belongs here and what does not; by posting, commenting or voting you agree to follow them.'**
+  String get communityRulesIntro;
+
+  /// No description provided for @communityRulesEnforcement.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts and comments that break these rules are hidden or removed by the moderators. Depending on how serious a case is and whether it repeats, a member may first be warned, then lose the ability to post and comment, and finally be banned from CryptoPilot.'**
+  String get communityRulesEnforcement;
+
+  /// No description provided for @communityRulesNotAdviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not investment advice'**
+  String get communityRulesNotAdviceTitle;
+
+  /// No description provided for @communityRulesNotAdviceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything posted here is the opinion of its author. CryptoPilot trades on paper only, and nothing in the community is a recommendation to buy or sell. Do not present a post as a guaranteed signal, and always manage your own risk.'**
+  String get communityRulesNotAdviceBody;
+
+  /// No description provided for @communityRulesIpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Intellectual property'**
+  String get communityRulesIpTitle;
+
+  /// No description provided for @communityRulesIpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only post images, logos, names and texts you have the right to use. Content that infringes someone else\'s rights is removed without notice, and a post must never suggest that CryptoPilot or another company endorses it.'**
+  String get communityRulesIpBody;
+
+  /// No description provided for @communityRulesRespectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Respect, no abuse'**
+  String get communityRulesRespectTitle;
+
+  /// No description provided for @communityRulesRespectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Members come from many backgrounds and will often disagree. Disagree with ideas, never attack people. The following are not allowed:'**
+  String get communityRulesRespectBody;
+
+  /// No description provided for @communityRulesThreatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Threats and violence'**
+  String get communityRulesThreatsTitle;
+
+  /// No description provided for @communityRulesThreatsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Threatening, wishing or encouraging harm to anyone, or offering a reward for it.'**
+  String get communityRulesThreatsBody;
+
+  /// No description provided for @communityRulesInsultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insults'**
+  String get communityRulesInsultsTitle;
+
+  /// No description provided for @communityRulesInsultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Insulting words or images aimed at a member or a group, whatever the reason.'**
+  String get communityRulesInsultsBody;
+
+  /// No description provided for @communityRulesHarassmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Harassment'**
+  String get communityRulesHarassmentTitle;
+
+  /// No description provided for @communityRulesHarassmentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Targeting someone for their gender, race, age, religion, origin, disability, beliefs or anything else, including unwanted sexual content or advances.'**
+  String get communityRulesHarassmentBody;
+
+  /// No description provided for @communityRulesVulgarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vulgar content'**
+  String get communityRulesVulgarTitle;
+
+  /// No description provided for @communityRulesVulgarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Obscene language or images, even when they slip past the automatic filters.'**
+  String get communityRulesVulgarBody;
+
+  /// No description provided for @communityRulesPromotionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Promotion and referral links'**
+  String get communityRulesPromotionTitle;
+
+  /// No description provided for @communityRulesPromotionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Explaining a project, a product or a technology is welcome. Advertising discounts, sales, airdrops, referral codes or paid groups is not, and such posts may be removed.'**
+  String get communityRulesPromotionBody;
+
+  /// No description provided for @communityRulesSpamTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam'**
+  String get communityRulesSpamTitle;
+
+  /// No description provided for @communityRulesSpamBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not post the same or nearly the same message again and again, in one place or across many. Repeated posts make the feed harder for everyone to read.'**
+  String get communityRulesSpamBody;
+
+  /// No description provided for @communityRulesScamsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scams and fraud'**
+  String get communityRulesScamsTitle;
+
+  /// No description provided for @communityRulesScamsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Fake giveaways, requests for private keys or seed phrases, impersonation and any other attempt to trick members are removed at once, and their authors may be banned.'**
+  String get communityRulesScamsBody;
+
+  /// No description provided for @communityRulesManipulationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Market manipulation and misleading information'**
+  String get communityRulesManipulationTitle;
+
+  /// No description provided for @communityRulesManipulationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Many members look for trading ideas here, so keep information accurate. Do not spread rumours, coordinate pumps or dumps, cheerlead or bash a coin to move its price, or use several accounts to make an opinion look more popular.'**
+  String get communityRulesManipulationBody;
+
+  /// No description provided for @communityRulesIllegalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Illegal activity'**
+  String get communityRulesIllegalTitle;
+
+  /// No description provided for @communityRulesIllegalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not offer, buy or sell illegal goods or services, and do not describe or encourage unlawful acts.'**
+  String get communityRulesIllegalBody;
+
+  /// No description provided for @communityRulesBotsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bots and automation'**
+  String get communityRulesBotsTitle;
+
+  /// No description provided for @communityRulesBotsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Posting, commenting or voting with automated tools, or flooding the service with requests, is not allowed.'**
+  String get communityRulesBotsBody;
+
+  /// No description provided for @communityRulesSourcesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plagiarism and sources'**
+  String get communityRulesSourcesTitle;
+
+  /// No description provided for @communityRulesSourcesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing someone else\'s chart or article is fine when you say where it comes from. Do not copy another author\'s work and present it as your own.'**
+  String get communityRulesSourcesBody;
+
+  /// No description provided for @communityRulesPersonalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal information'**
+  String get communityRulesPersonalTitle;
+
+  /// No description provided for @communityRulesPersonalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Protect yourself and others: never post email addresses, phone numbers, wallet addresses, API keys or other private details. Posts that reveal them are hidden from public view.'**
+  String get communityRulesPersonalBody;
+
+  /// No description provided for @communityRulesReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reporting a post or a comment'**
+  String get communityRulesReportTitle;
+
+  /// No description provided for @communityRulesReportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If something breaks these rules, open its “…” menu and choose Report, with the reason that fits best: spam, scam, abuse, misleading information or another reason. Reports go to the moderators and are never shown to the author.'**
+  String get communityRulesReportBody;
+
+  /// No description provided for @communityRulesNextTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens next'**
+  String get communityRulesNextTitle;
+
+  /// No description provided for @communityRulesRelated.
+  ///
+  /// In en, this message translates to:
+  /// **'Related'**
+  String get communityRulesRelated;
+
+  /// No description provided for @communityRulesRelatedArticles.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements and guides from the team'**
+  String get communityRulesRelatedArticles;
+
+  /// No description provided for @communityRulesRelatedTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins the community talks about'**
+  String get communityRulesRelatedTopics;
+
+  /// No description provided for @communityRulesRelatedAcademy.
+  ///
+  /// In en, this message translates to:
+  /// **'Crypto Academy: learn the basics'**
+  String get communityRulesRelatedAcademy;
+
+  /// No description provided for @communityRulesRelatedGlossary.
+  ///
+  /// In en, this message translates to:
+  /// **'Crypto glossary: the terms you will meet'**
+  String get communityRulesRelatedGlossary;
+
+  /// Academy lesson: a guest's progress is not kept (T-161).
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to track your progress'**
+  String get guestTrackProgress;
+
+  /// Tab of the guest pages (T-161) that opens the Academy.
+  ///
+  /// In en, this message translates to:
+  /// **'Academy'**
+  String get guestAcademy;
+
+  /// No description provided for @paperResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset the demo wallets'**
+  String get paperResetTitle;
+
+  /// No description provided for @paperResetIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The Spot and Futures wallets both go back to the funds the demo account opened with, as one reset. Your orders, trades, positions and journal stay in the history.'**
+  String get paperResetIntro;
+
+  /// No description provided for @paperResetBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the working orders of both wallets and close every Futures position first.'**
+  String get paperResetBlocked;
+
+  /// No description provided for @paperResetLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} of {allowed} resets left in this paid period.'**
+  String paperResetLeft(int remaining, int allowed);
+
+  /// No description provided for @paperResetFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Resetting a demo wallet comes with PRO (5 per paid period) and PREMIUM (10).'**
+  String get paperResetFree;
+
+  /// No description provided for @paperResetSeePlans.
+  ///
+  /// In en, this message translates to:
+  /// **'See plans'**
+  String get paperResetSeePlans;
+
+  /// No description provided for @paperResetSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset wallets'**
+  String get paperResetSubmit;
+
+  /// No description provided for @paperResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Both wallets are back to their opening funds.'**
+  String get paperResetDone;
+
+  /// No description provided for @paperResetOpenOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'The {wallet} has working orders. Cancel them first; neither wallet was reset.'**
+  String paperResetOpenOrders(String wallet);
+
+  /// No description provided for @paperResetOpenPositions.
+  ///
+  /// In en, this message translates to:
+  /// **'You have open Futures positions. Close them first.'**
+  String get paperResetOpenPositions;
+
+  /// No description provided for @paperResetLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Every reset of this paid period is used.'**
+  String get paperResetLimit;
+
+  /// No description provided for @paperResetNoPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan was granted without a payment, so it has no paid period to count resets in.'**
+  String get paperResetNoPeriod;
+
+  /// No description provided for @paperResetSpotWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot wallet'**
+  String get paperResetSpotWallet;
+
+  /// No description provided for @paperResetFuturesWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Futures wallet'**
+  String get paperResetFuturesWallet;
+
+  /// No description provided for @pnlPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PnL analysis'**
+  String get pnlPageTitle;
+
+  /// No description provided for @pnlPageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo account worth and its PnL, valued at the last price. Every figure comes from the server.'**
+  String get pnlPageSubtitle;
+
+  /// No description provided for @pnlPageOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'PnL analysis'**
+  String get pnlPageOpen;
+
+  /// No description provided for @pnlPageTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Account worth'**
+  String get pnlPageTotal;
+
+  /// No description provided for @pnlPageWallets.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot {spot} · Futures {futures}'**
+  String pnlPageWallets(String spot, String futures);
+
+  /// No description provided for @pnlPageToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s PnL'**
+  String get pnlPageToday;
+
+  /// No description provided for @pnlPageTodayUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Known once today has a snapshot.'**
+  String get pnlPageTodayUnknown;
+
+  /// No description provided for @pnlPageSpotUnrealized.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot unrealised PnL'**
+  String get pnlPageSpotUnrealized;
+
+  /// No description provided for @pnlPagePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get pnlPagePeriod;
+
+  /// No description provided for @pnlPageDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}D'**
+  String pnlPageDays(int days);
+
+  /// No description provided for @pnlPageChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account worth at the start of each day'**
+  String get pnlPageChartTitle;
+
+  /// No description provided for @pnlPageChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account worth over the last {days} days, in USDT'**
+  String pnlPageChartLabel(int days);
+
+  /// No description provided for @pnlPageNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'The chart starts once two days have a snapshot.'**
+  String get pnlPageNoHistory;
+
+  /// No description provided for @pnlPageAnalysisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis'**
+  String get pnlPageAnalysisTitle;
+
+  /// No description provided for @pnlPageWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get pnlPageWallet;
+
+  /// No description provided for @pnlPageAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get pnlPageAll;
+
+  /// No description provided for @pnlPageSpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot'**
+  String get pnlPageSpot;
+
+  /// No description provided for @pnlPageFutures.
+  ///
+  /// In en, this message translates to:
+  /// **'Futures'**
+  String get pnlPageFutures;
+
+  /// No description provided for @pnlPageCumulative.
+  ///
+  /// In en, this message translates to:
+  /// **'PnL, last {days} days'**
+  String pnlPageCumulative(int days);
+
+  /// No description provided for @pnlPageDrawdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Max drawdown'**
+  String get pnlPageDrawdown;
+
+  /// No description provided for @pnlPageWinRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Win rate'**
+  String get pnlPageWinRate;
+
+  /// No description provided for @pnlPageRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'{closed} closed: {wins} won, {losses} lost'**
+  String pnlPageRecord(int closed, int wins, int losses);
+
+  /// No description provided for @pnlPageProfitFactor.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit factor'**
+  String get pnlPageProfitFactor;
+
+  /// No description provided for @pnlPageAverages.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg win {win} · avg loss {loss}'**
+  String pnlPageAverages(String win, String loss);
+
+  /// No description provided for @pnlPageAnalysisChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'PnL of each day over the last {days} days as bars, and its running total as a line, in USDT'**
+  String pnlPageAnalysisChartLabel(int days);
+
+  /// No description provided for @pnlPageNoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'No day of this period has its snapshots yet.'**
+  String get pnlPageNoDays;
+
+  /// No description provided for @pnlPageAnalysisNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Days in UTC. Transfers between the wallets are not PnL. A trade is a closed Futures position or a Spot sale, counted by its net result.'**
+  String get pnlPageAnalysisNote;
+
+  /// No description provided for @pnlPageAnalysisIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Some coins have no price yet, so today is left out.'**
+  String get pnlPageAnalysisIncomplete;
+
+  /// No description provided for @pnlPageFuturesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Futures, last {days} days'**
+  String pnlPageFuturesTitle(int days);
+
+  /// No description provided for @pnlPageFuturesUnrealized.
+  ///
+  /// In en, this message translates to:
+  /// **'Unrealized PnL'**
+  String get pnlPageFuturesUnrealized;
+
+  /// No description provided for @pnlPageFuturesRealized.
+  ///
+  /// In en, this message translates to:
+  /// **'Realized PnL'**
+  String get pnlPageFuturesRealized;
+
+  /// No description provided for @pnlPageFuturesFundingFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Funding and fees'**
+  String get pnlPageFuturesFundingFees;
+
+  /// No description provided for @pnlPageFuturesSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Funding {funding} · fees {fees} USDT'**
+  String pnlPageFuturesSplit(String funding, String fees);
+
+  /// No description provided for @pnlPageFuturesNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net of balance changes'**
+  String get pnlPageFuturesNet;
+
+  /// No description provided for @pnlPageClosedPositions.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed positions'**
+  String get pnlPageClosedPositions;
 }
 
 class _AppLocalizationsDelegate

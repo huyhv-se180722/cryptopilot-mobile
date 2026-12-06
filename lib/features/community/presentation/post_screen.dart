@@ -4,11 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/auth/session_controller.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
 import '../../../core/web/web_links.dart';
+import '../../../core/widgets/sign_in_prompt.dart';
 import '../application/member_controllers.dart';
 import '../application/post_controller.dart';
 import '../domain/community.dart';
@@ -47,6 +49,18 @@ class _PostScreenState extends ConsumerState<PostScreen> {
   void _tell(String text) => ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(text)));
+
+  /// A guest reads the post and its comments; acting asks to sign in
+  /// (T-161).
+  bool _signedIn() {
+    final l = AppLocalizations.of(context);
+    return ensureSignedIn(
+      context,
+      ref,
+      title: l.communitySignInTitle,
+      body: l.communitySignInBody,
+    );
+  }
 
   Future<void> _react(Future<ApiFailure?> action) async {
     final failure = await action;
@@ -184,7 +198,7 @@ class _PostScreenState extends ConsumerState<PostScreen> {
               key: const Key('post-menu'),
               tooltip: l.communityMenu,
               onSelected: (action) => switch (action) {
-                'report' => unawaited(_report()),
+                'report' => _signedIn() ? unawaited(_report()) : null,
                 'delete' => unawaited(_deletePost()),
                 // SCR-26 in the app since T-135 (the web before).
                 _ => unawaited(context.push('${postLocation(post.id)}/edit')),
@@ -240,17 +254,31 @@ class _PostScreenState extends ConsumerState<PostScreen> {
                   children: [
                     _PostBody(
                       post: post!,
-                      onLike: () => _react(_ctl.toggleLike()),
-                      onSave: () => _react(_ctl.toggleSave()),
-                      onVote: (s) => _react(_ctl.vote(s)),
+                      onLike: () {
+                        if (_signedIn()) unawaited(_react(_ctl.toggleLike()));
+                      },
+                      onSave: () {
+                        if (_signedIn()) unawaited(_react(_ctl.toggleSave()));
+                      },
+                      onVote: (s) {
+                        if (_signedIn()) unawaited(_react(_ctl.vote(s)));
+                      },
                     ),
                     _Comments(
                       state: state,
-                      onLike: (c) => _react(_ctl.toggleCommentLike(c)),
-                      onReply: _reply,
+                      onLike: (c) {
+                        if (_signedIn()) {
+                          unawaited(_react(_ctl.toggleCommentLike(c)));
+                        }
+                      },
+                      onReply: (c) {
+                        if (_signedIn()) _reply(c);
+                      },
                       onEdit: _edit,
                       onDelete: _deleteComment,
-                      onReport: (c) => _report(comment: c),
+                      onReport: (c) async {
+                        if (_signedIn()) await _report(comment: c);
+                      },
                       onMore: _ctl.loadMoreComments,
                       onRetry: _ctl.loadComments,
                     ),
@@ -258,15 +286,18 @@ class _PostScreenState extends ConsumerState<PostScreen> {
                 ),
               ),
             ),
-            _Composer(
-              input: _input,
-              focus: _focus,
-              replyTo: _replyTo,
-              sending: _sending,
-              onCancelReply: () => setState(() => _replyTo = null),
-              onSend: _send,
-              onMention: _mention,
-            ),
+            if (ref.watch(isGuestProvider))
+              _GuestComposer(onSignIn: _signedIn)
+            else
+              _Composer(
+                input: _input,
+                focus: _focus,
+                replyTo: _replyTo,
+                sending: _sending,
+                onCancelReply: () => setState(() => _replyTo = null),
+                onSend: _send,
+                onMention: _mention,
+              ),
           ],
         ),
       },
@@ -701,6 +732,37 @@ class _CommentTile extends StatelessWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// Where a Trader writes a comment, a guest is asked to sign in (T-161).
+class _GuestComposer extends StatelessWidget {
+  const _GuestComposer({required this.onSignIn});
+
+  final bool Function() onSignIn;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final cp = context.cp;
+    return Material(
+      color: cp.surface,
+      child: SafeArea(
+        top: false,
+        child: Container(
+          decoration: BoxDecoration(
+            border: Border(top: BorderSide(color: cp.border)),
+          ),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          child: OutlinedButton.icon(
+            key: const Key('post-guest-sign-in'),
+            onPressed: onSignIn,
+            icon: const Icon(Icons.lock_open_outlined, size: 18),
+            label: Text(l.communitySignInTitle),
+          ),
+        ),
       ),
     );
   }

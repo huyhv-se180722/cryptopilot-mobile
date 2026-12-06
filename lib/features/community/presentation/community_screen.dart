@@ -4,16 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/auth/session_controller.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/widgets/sign_in_prompt.dart';
 import '../../market/domain/market.dart';
 import '../../market/presentation/market_widgets.dart';
 import '../application/feed_controller.dart';
 import '../domain/community.dart';
 import 'coin_picker.dart';
 import 'community_widgets.dart';
+import 'reading_screens.dart';
 
 String feedTabName(AppLocalizations l, FeedTab tab) => switch (tab) {
   FeedTab.latest => l.communityTabLatest,
@@ -27,7 +30,10 @@ String feedTabName(AppLocalizations l, FeedTab tab) => switch (tab) {
 /// SCR-24 (A-64): the community feed; writing a post opens the web
 /// (SCR-26 stays there in phase 1).
 class CommunityScreen extends ConsumerStatefulWidget {
-  const CommunityScreen({super.key});
+  const CommunityScreen({this.coin, super.key});
+
+  /// Opens on one coin's posts (a Topics card, T-161).
+  final String? coin;
 
   @override
   ConsumerState<CommunityScreen> createState() => _CommunityScreenState();
@@ -47,6 +53,17 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
 
   FeedController get _feed => ref.read(feedProvider.notifier);
 
+  @override
+  void initState() {
+    super.initState();
+    final coin = widget.coin;
+    if (coin != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _feed.setFilter(FeedFilter(coin: coin));
+      });
+    }
+  }
+
   void _onSearch(String text) {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 400), () {
@@ -55,8 +72,20 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
     });
   }
 
-  Future<void> _react(Future<ApiFailure?> action) async {
-    final failure = await action;
+  /// A guest reads; liking, saving and posting ask to sign in (T-161).
+  bool _signedIn() {
+    final l = AppLocalizations.of(context);
+    return ensureSignedIn(
+      context,
+      ref,
+      title: l.communitySignInTitle,
+      body: l.communitySignInBody,
+    );
+  }
+
+  Future<void> _react(Future<ApiFailure?> Function() action) async {
+    if (!_signedIn()) return;
+    final failure = await action();
     if (failure == null || !mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -70,9 +99,14 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
     final l = AppLocalizations.of(context);
     final state = ref.watch(feedProvider);
     final filter = state.filter;
+    // Saved, My posts and Following are a Trader's (MSG44 to a guest).
+    final tabs = ref.watch(isGuestProvider)
+        ? const [FeedTab.latest, FeedTab.trending, FeedTab.mostLiked]
+        : FeedTab.values;
     return DefaultTabController(
-      length: FeedTab.values.length,
-      initialIndex: filter.tab.index,
+      key: ValueKey(tabs.length),
+      length: tabs.length,
+      initialIndex: tabs.contains(filter.tab) ? tabs.indexOf(filter.tab) : 0,
       child: Scaffold(
         appBar: AppBar(
           title: _searching
@@ -105,17 +139,19 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
               key: const Key('community-new-post'),
               tooltip: l.composerNew,
               icon: const Icon(Icons.edit_outlined),
-              onPressed: () => unawaited(context.push('/community/new')),
+              onPressed: () {
+                if (_signedIn()) unawaited(context.push('/community/new'));
+              },
             ),
+            const CommunityMoreMenu(),
           ],
           bottom: TabBar(
             key: const Key('community-tabs'),
             isScrollable: true,
             tabAlignment: TabAlignment.start,
-            onTap: (i) =>
-                _feed.setFilter(filter.copyWith(tab: FeedTab.values[i])),
+            onTap: (i) => _feed.setFilter(filter.copyWith(tab: tabs[i])),
             tabs: [
-              for (final tab in FeedTab.values)
+              for (final tab in tabs)
                 Tab(
                   key: Key('community-tab-${tab.name}'),
                   text: feedTabName(l, tab),
@@ -141,8 +177,8 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
                 onRefresh: _feed.load,
                 child: _FeedBody(
                   state: state,
-                  onLike: (p) => _react(_feed.toggleLike(p)),
-                  onSave: (p) => _react(_feed.toggleSave(p)),
+                  onLike: (p) => _react(() => _feed.toggleLike(p)),
+                  onSave: (p) => _react(() => _feed.toggleSave(p)),
                   onMore: _feed.loadMore,
                   onRetry: _feed.load,
                 ),

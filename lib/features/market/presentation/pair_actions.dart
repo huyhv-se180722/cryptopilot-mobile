@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/auth/session_controller.dart';
+import '../../../core/widgets/sign_in_prompt.dart';
 import '../domain/candle.dart';
 import '../domain/market.dart';
 
@@ -27,6 +29,12 @@ String analysisLocation(Market market, String symbol) =>
     '/analysis/${market.path}/$symbol';
 
 /// SRS 3.3.2 / 3.3.3: selecting a pair on SCR-09, SCR-12 or SCR-08 opens its
-/// analysis.
-void openPairAnalysis(BuildContext context, MarketPair pair) =>
-    unawaited(context.push(analysisLocation(pair.market, pair.symbol)));
+/// analysis. The analysis is a Trader's (SRS 3.1.3): a guest reading the
+/// markets (T-161) is asked to sign in instead.
+void openPairAnalysis(BuildContext context, MarketPair pair) {
+  if (ProviderScope.containerOf(context, listen: false).read(isGuestProvider)) {
+    unawaited(SignInPrompt.show(context));
+    return;
+  }
+  unawaited(context.push(analysisLocation(pair.market, pair.symbol)));
+}

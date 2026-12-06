@@ -123,4 +123,25 @@ void main() {
       expect(gate.seen, hasLength(2));
     },
   );
+
+  test(
+    'a guest call goes without a token and a 401 is not refreshed',
+    () async {
+      await container.read(sessionControllerProvider.notifier).signOut();
+      expect(container.read(isGuestProvider), isTrue);
+
+      await expectLater(
+        apiCall(() => dio.get<Object?>('me/profile'), (body) => body),
+        throwsA(
+          isA<ProblemFailure>().having(
+            (f) => f.problem.messageCode,
+            'messageCode',
+            'MSG44',
+          ),
+        ),
+      );
+      expect(gate.seen, ['null']);
+      expect(tokens.refreshCalls, 0);
+    },
+  );
 }

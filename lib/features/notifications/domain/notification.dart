@@ -181,7 +181,8 @@ NotificationTarget? targetOf(AppNotification notification) {
     // The member page (A-66, T-136).
     NotificationReference.member =>
       id == null ? null : AppScreen('/community/members/$encoded'),
-    NotificationReference.subscription => const WebPage('/subscription'),
+    // SCR-30 (T-160).
+    NotificationReference.subscription => const AppScreen('/subscription'),
     // The Futures side of the Trade tab (T-129).
     NotificationReference.futuresPosition => const AppScreen(
       '/trade?market=futures',

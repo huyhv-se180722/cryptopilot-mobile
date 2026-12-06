@@ -2452,7 +2452,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get watchSearchPairs => 'Search pair or coin';
 
   @override
-  String get upgradeOnWeb => 'View plans on the web';
+  String get upgradeViewPlans => 'View plans';
 
   @override
   String get watchAddToWatchlist => 'Add to watchlist';
@@ -4850,4 +4850,735 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountNews => 'News';
+
+  @override
+  String msg35(String plan, String start, String end) {
+    return 'Payment successful. Your $plan subscription is active from $start until $end.';
+  }
+
+  @override
+  String get msg36 =>
+      'Payment was not completed. Your subscription has not been changed.';
+
+  @override
+  String msg37(String gateway) {
+    return 'We are confirming your payment with $gateway. Please wait...';
+  }
+
+  @override
+  String get billingTitle => 'Plans';
+
+  @override
+  String get billingSubtitle =>
+      'Choose a plan. It changes only after the payment gateway confirms the payment.';
+
+  @override
+  String get billingCurrentTitle => 'Your plan';
+
+  @override
+  String get billingCurrentFree => 'You are on the Free plan.';
+
+  @override
+  String billingCurrentPaid(String plan, String end) {
+    return '$plan, active until $end';
+  }
+
+  @override
+  String billingCurrentBonus(String days) {
+    return 'Includes $days bonus days from your previous plan';
+  }
+
+  @override
+  String get billingPeriodLabel => 'Billing period';
+
+  @override
+  String get billingMonthly => 'Monthly';
+
+  @override
+  String get billingYearly => 'Yearly';
+
+  @override
+  String billingPerDays(String days) {
+    return '/ $days days';
+  }
+
+  @override
+  String get billingFreePrice => 'Free';
+
+  @override
+  String get billingChoose => 'Choose';
+
+  @override
+  String get billingRenew => 'Renew';
+
+  @override
+  String get billingUpgrade => 'Upgrade';
+
+  @override
+  String get billingCurrentBadge => 'Current plan';
+
+  @override
+  String get billingLowerTier => 'Lower than your plan';
+
+  @override
+  String get billingNotForSale => 'Not on sale';
+
+  @override
+  String get billingUnlimited => 'Unlimited';
+
+  @override
+  String get billingLimitPlans => 'Active trading plans';
+
+  @override
+  String get billingLimitWatchlist => 'Watchlist pairs';
+
+  @override
+  String get billingLimitAlerts => 'Active alerts';
+
+  @override
+  String get billingAiQuota => 'AI questions a day';
+
+  @override
+  String get billingFeatureFuturesAnalysis => 'Futures analysis';
+
+  @override
+  String get billingFeatureScoreComponents => 'Setup score breakdown';
+
+  @override
+  String get billingFeatureIndicatorAlert => 'Indicator alerts';
+
+  @override
+  String get billingFeatureExternalAlertChannels => 'Alerts by email and push';
+
+  @override
+  String get billingFeatureAdvancedPerformance => 'Advanced performance';
+
+  @override
+  String get billingFeatureAiPerformanceContext => 'AI reads your performance';
+
+  @override
+  String get billingFeatureVideoPost => 'Video posts';
+
+  @override
+  String get billingIncluded => 'Included';
+
+  @override
+  String get billingNotIncluded => 'Not included';
+
+  @override
+  String get billingNoPackages => 'No plans are on sale right now.';
+
+  @override
+  String billingQuoteTitle(String plan) {
+    return 'Confirm $plan';
+  }
+
+  @override
+  String get billingTypeNew => 'New subscription';
+
+  @override
+  String get billingTypeRenew => 'Renewal';
+
+  @override
+  String get billingTypeUpgrade => 'Upgrade';
+
+  @override
+  String get billingPeriod => 'Plan period';
+
+  @override
+  String billingPeriodValue(String start, String end) {
+    return '$start → $end';
+  }
+
+  @override
+  String billingPeriodDays(String days) {
+    return '$days days';
+  }
+
+  @override
+  String get billingCarriedValue => 'Value carried from your current plan';
+
+  @override
+  String get billingBonusDays => 'Bonus days';
+
+  @override
+  String billingBonusValue(String days) {
+    return '+$days days';
+  }
+
+  @override
+  String get billingPayWith => 'Pay with';
+
+  @override
+  String get billingGatewaySepay => 'Bank transfer / QR';
+
+  @override
+  String get billingGatewayMomo => 'MoMo e-wallet';
+
+  @override
+  String get billingGatewayVnpay => 'VNPAY';
+
+  @override
+  String get billingNoGateway =>
+      'Payments are paused right now. Please try again later.';
+
+  @override
+  String get billingQuoteNote =>
+      'You will be taken to a secure payment page to finish. Stay on it until it sends you back.';
+
+  @override
+  String billingPay(String amount) {
+    return 'Pay $amount';
+  }
+
+  @override
+  String get billingRedirecting => 'Opening the payment page…';
+
+  @override
+  String get billingCancel => 'Cancel';
+
+  @override
+  String get billingErrorDowngrade =>
+      'You cannot buy a lower plan while yours is active.';
+
+  @override
+  String get billingErrorNotOnSale => 'This package is not on sale any more.';
+
+  @override
+  String get billingErrorGatewayOff =>
+      'This payment method is turned off. Choose another one.';
+
+  @override
+  String get billingErrorGatewayDown =>
+      'The payment gateway cannot be reached. Please try again later.';
+
+  @override
+  String get billingOpenPending => 'Open that order';
+
+  @override
+  String get billingPaymentTitle => 'Payment';
+
+  @override
+  String get billingClosePayment => 'Close the payment page';
+
+  @override
+  String get billingPageFailed => 'The payment page did not load.';
+
+  @override
+  String get billingLeaveTitle => 'Leave the payment?';
+
+  @override
+  String get billingLeaveBody =>
+      'If you have paid, your plan changes as soon as the gateway confirms it.';
+
+  @override
+  String get billingLeaveStay => 'Keep paying';
+
+  @override
+  String get billingLeaveCheck => 'Check the result';
+
+  @override
+  String get billingLeaveCancel => 'Cancel the payment';
+
+  @override
+  String get billingResultTitle => 'Payment result';
+
+  @override
+  String billingResultOrder(String code) {
+    return 'Order $code';
+  }
+
+  @override
+  String get billingResultMissing => 'This page needs an order code.';
+
+  @override
+  String get billingResultPendingTitle =>
+      'Waiting for the payment confirmation';
+
+  @override
+  String get billingResultPendingNote =>
+      'This page refreshes on its own. Do not pay the same order again.';
+
+  @override
+  String get billingResultSlowTitle =>
+      'The confirmation is taking longer than usual';
+
+  @override
+  String get billingResultSlowBody =>
+      'If you paid, the plan is activated as soon as the gateway confirms it. Check your payment history later.';
+
+  @override
+  String get billingResultCancelledTitle => 'You cancelled the payment';
+
+  @override
+  String get billingResultPaidTitle => 'Payment confirmed';
+
+  @override
+  String billingResultRenewBody(String plan) {
+    return 'Your $plan renewal is paid. The new period starts when the current one ends.';
+  }
+
+  @override
+  String get billingResultFailedTitle => 'Payment failed';
+
+  @override
+  String get billingResultExpiredTitle => 'Order expired';
+
+  @override
+  String get billingResultExpiredBody =>
+      'The order was not paid in time. Create a new one to continue.';
+
+  @override
+  String get billingCheckAgain => 'Check again';
+
+  @override
+  String get billingBackToPlans => 'Back to plans';
+
+  @override
+  String get billingViewHistory => 'Payment history';
+
+  @override
+  String get billingHistoryTitle => 'Payment history';
+
+  @override
+  String get billingHistorySubtitle => 'Paid and failed orders, newest first.';
+
+  @override
+  String get billingHistoryEmpty => 'No payments yet.';
+
+  @override
+  String billingCreatedAt(String time) {
+    return 'Created $time';
+  }
+
+  @override
+  String billingPaidAt(String time) {
+    return 'Paid $time';
+  }
+
+  @override
+  String get billingStatusPending => 'Pending';
+
+  @override
+  String get billingStatusPaid => 'Paid';
+
+  @override
+  String get billingStatusFailed => 'Failed';
+
+  @override
+  String get billingStatusExpired => 'Expired';
+
+  @override
+  String get accountSubscriptionFree => 'Free plan';
+
+  @override
+  String accountSubscriptionUntil(String plan, String date) {
+    return '$plan · until $date';
+  }
+
+  @override
+  String get guestSignInTitle => 'Sign in to continue';
+
+  @override
+  String get guestSignInBody =>
+      'Reading is open to everyone. Plans, alerts, the demo exchange, the journal, AI analysis and taking part in the community need a free account.';
+
+  @override
+  String get guestSignIn => 'Sign in';
+
+  @override
+  String get guestCreateAccount => 'Create free account';
+
+  @override
+  String get guestBanner => 'Browsing as a guest';
+
+  @override
+  String get guestBrowse => 'Browse without an account';
+
+  @override
+  String get communityNavTopics => 'Topics';
+
+  @override
+  String get communityNavArticles => 'Articles';
+
+  @override
+  String get communityNavRules => 'Community rules';
+
+  @override
+  String get communityTopicsSubtitle =>
+      'The coins the community talks about this week.';
+
+  @override
+  String get communityTopicsEmpty => 'No coin was tagged this week.';
+
+  @override
+  String communityTopicsOpen(String coin) {
+    return 'Open the $coin feed';
+  }
+
+  @override
+  String get communityDiscussionDay => 'Posts in 24h';
+
+  @override
+  String get communityDiscussionWeek => 'Posts in 7 days';
+
+  @override
+  String get communityDiscussionLast => 'Latest post';
+
+  @override
+  String get communityArticlesSubtitle =>
+      'Education, platform updates and announcements from the CryptoPilot team.';
+
+  @override
+  String get communityArticlesEmpty => 'No articles yet.';
+
+  @override
+  String get communityArticlesAll => 'All';
+
+  @override
+  String get communityCategoryAnnouncement => 'Announcement';
+
+  @override
+  String get communityCategoryPlatformUpdate => 'Platform update';
+
+  @override
+  String get communityCategoryEducation => 'Education';
+
+  @override
+  String get communitySignInTitle => 'Sign in to join the discussion';
+
+  @override
+  String get communitySignInBody =>
+      'Reading is open to everyone. Posting, commenting, liking, saving and reporting need a free account.';
+
+  @override
+  String get communityRulesTitle => 'Community Rules';
+
+  @override
+  String get communityRulesUpdated => 'Updated November 2026';
+
+  @override
+  String get communityRulesIntro =>
+      'CryptoPilot Community is a place to share analysis, trading plans and questions, and to learn from one another. Everyone is welcome, as long as the discussion stays respectful, honest and free of spam. These rules say what belongs here and what does not; by posting, commenting or voting you agree to follow them.';
+
+  @override
+  String get communityRulesEnforcement =>
+      'Posts and comments that break these rules are hidden or removed by the moderators. Depending on how serious a case is and whether it repeats, a member may first be warned, then lose the ability to post and comment, and finally be banned from CryptoPilot.';
+
+  @override
+  String get communityRulesNotAdviceTitle => 'Not investment advice';
+
+  @override
+  String get communityRulesNotAdviceBody =>
+      'Everything posted here is the opinion of its author. CryptoPilot trades on paper only, and nothing in the community is a recommendation to buy or sell. Do not present a post as a guaranteed signal, and always manage your own risk.';
+
+  @override
+  String get communityRulesIpTitle => 'Intellectual property';
+
+  @override
+  String get communityRulesIpBody =>
+      'Only post images, logos, names and texts you have the right to use. Content that infringes someone else\'s rights is removed without notice, and a post must never suggest that CryptoPilot or another company endorses it.';
+
+  @override
+  String get communityRulesRespectTitle => 'Respect, no abuse';
+
+  @override
+  String get communityRulesRespectBody =>
+      'Members come from many backgrounds and will often disagree. Disagree with ideas, never attack people. The following are not allowed:';
+
+  @override
+  String get communityRulesThreatsTitle => 'Threats and violence';
+
+  @override
+  String get communityRulesThreatsBody =>
+      'Threatening, wishing or encouraging harm to anyone, or offering a reward for it.';
+
+  @override
+  String get communityRulesInsultsTitle => 'Insults';
+
+  @override
+  String get communityRulesInsultsBody =>
+      'Insulting words or images aimed at a member or a group, whatever the reason.';
+
+  @override
+  String get communityRulesHarassmentTitle => 'Harassment';
+
+  @override
+  String get communityRulesHarassmentBody =>
+      'Targeting someone for their gender, race, age, religion, origin, disability, beliefs or anything else, including unwanted sexual content or advances.';
+
+  @override
+  String get communityRulesVulgarTitle => 'Vulgar content';
+
+  @override
+  String get communityRulesVulgarBody =>
+      'Obscene language or images, even when they slip past the automatic filters.';
+
+  @override
+  String get communityRulesPromotionTitle => 'Promotion and referral links';
+
+  @override
+  String get communityRulesPromotionBody =>
+      'Explaining a project, a product or a technology is welcome. Advertising discounts, sales, airdrops, referral codes or paid groups is not, and such posts may be removed.';
+
+  @override
+  String get communityRulesSpamTitle => 'Spam';
+
+  @override
+  String get communityRulesSpamBody =>
+      'Do not post the same or nearly the same message again and again, in one place or across many. Repeated posts make the feed harder for everyone to read.';
+
+  @override
+  String get communityRulesScamsTitle => 'Scams and fraud';
+
+  @override
+  String get communityRulesScamsBody =>
+      'Fake giveaways, requests for private keys or seed phrases, impersonation and any other attempt to trick members are removed at once, and their authors may be banned.';
+
+  @override
+  String get communityRulesManipulationTitle =>
+      'Market manipulation and misleading information';
+
+  @override
+  String get communityRulesManipulationBody =>
+      'Many members look for trading ideas here, so keep information accurate. Do not spread rumours, coordinate pumps or dumps, cheerlead or bash a coin to move its price, or use several accounts to make an opinion look more popular.';
+
+  @override
+  String get communityRulesIllegalTitle => 'Illegal activity';
+
+  @override
+  String get communityRulesIllegalBody =>
+      'Do not offer, buy or sell illegal goods or services, and do not describe or encourage unlawful acts.';
+
+  @override
+  String get communityRulesBotsTitle => 'Bots and automation';
+
+  @override
+  String get communityRulesBotsBody =>
+      'Posting, commenting or voting with automated tools, or flooding the service with requests, is not allowed.';
+
+  @override
+  String get communityRulesSourcesTitle => 'Plagiarism and sources';
+
+  @override
+  String get communityRulesSourcesBody =>
+      'Sharing someone else\'s chart or article is fine when you say where it comes from. Do not copy another author\'s work and present it as your own.';
+
+  @override
+  String get communityRulesPersonalTitle => 'Personal information';
+
+  @override
+  String get communityRulesPersonalBody =>
+      'Protect yourself and others: never post email addresses, phone numbers, wallet addresses, API keys or other private details. Posts that reveal them are hidden from public view.';
+
+  @override
+  String get communityRulesReportTitle => 'Reporting a post or a comment';
+
+  @override
+  String get communityRulesReportBody =>
+      'If something breaks these rules, open its “…” menu and choose Report, with the reason that fits best: spam, scam, abuse, misleading information or another reason. Reports go to the moderators and are never shown to the author.';
+
+  @override
+  String get communityRulesNextTitle => 'What happens next';
+
+  @override
+  String get communityRulesRelated => 'Related';
+
+  @override
+  String get communityRulesRelatedArticles =>
+      'Announcements and guides from the team';
+
+  @override
+  String get communityRulesRelatedTopics => 'Coins the community talks about';
+
+  @override
+  String get communityRulesRelatedAcademy => 'Crypto Academy: learn the basics';
+
+  @override
+  String get communityRulesRelatedGlossary =>
+      'Crypto glossary: the terms you will meet';
+
+  @override
+  String get guestTrackProgress => 'Sign in to track your progress';
+
+  @override
+  String get guestAcademy => 'Academy';
+
+  @override
+  String get paperResetTitle => 'Reset the demo wallets';
+
+  @override
+  String get paperResetIntro =>
+      'The Spot and Futures wallets both go back to the funds the demo account opened with, as one reset. Your orders, trades, positions and journal stay in the history.';
+
+  @override
+  String get paperResetBlocked =>
+      'Cancel the working orders of both wallets and close every Futures position first.';
+
+  @override
+  String paperResetLeft(int remaining, int allowed) {
+    return '$remaining of $allowed resets left in this paid period.';
+  }
+
+  @override
+  String get paperResetFree =>
+      'Resetting a demo wallet comes with PRO (5 per paid period) and PREMIUM (10).';
+
+  @override
+  String get paperResetSeePlans => 'See plans';
+
+  @override
+  String get paperResetSubmit => 'Reset wallets';
+
+  @override
+  String get paperResetDone => 'Both wallets are back to their opening funds.';
+
+  @override
+  String paperResetOpenOrders(String wallet) {
+    return 'The $wallet has working orders. Cancel them first; neither wallet was reset.';
+  }
+
+  @override
+  String get paperResetOpenPositions =>
+      'You have open Futures positions. Close them first.';
+
+  @override
+  String get paperResetLimit => 'Every reset of this paid period is used.';
+
+  @override
+  String get paperResetNoPeriod =>
+      'Your plan was granted without a payment, so it has no paid period to count resets in.';
+
+  @override
+  String get paperResetSpotWallet => 'Spot wallet';
+
+  @override
+  String get paperResetFuturesWallet => 'Futures wallet';
+
+  @override
+  String get pnlPageTitle => 'PnL analysis';
+
+  @override
+  String get pnlPageSubtitle =>
+      'Demo account worth and its PnL, valued at the last price. Every figure comes from the server.';
+
+  @override
+  String get pnlPageOpen => 'PnL analysis';
+
+  @override
+  String get pnlPageTotal => 'Account worth';
+
+  @override
+  String pnlPageWallets(String spot, String futures) {
+    return 'Spot $spot · Futures $futures';
+  }
+
+  @override
+  String get pnlPageToday => 'Today\'s PnL';
+
+  @override
+  String get pnlPageTodayUnknown => 'Known once today has a snapshot.';
+
+  @override
+  String get pnlPageSpotUnrealized => 'Spot unrealised PnL';
+
+  @override
+  String get pnlPagePeriod => 'Period';
+
+  @override
+  String pnlPageDays(int days) {
+    return '${days}D';
+  }
+
+  @override
+  String get pnlPageChartTitle => 'Account worth at the start of each day';
+
+  @override
+  String pnlPageChartLabel(int days) {
+    return 'Account worth over the last $days days, in USDT';
+  }
+
+  @override
+  String get pnlPageNoHistory =>
+      'The chart starts once two days have a snapshot.';
+
+  @override
+  String get pnlPageAnalysisTitle => 'Analysis';
+
+  @override
+  String get pnlPageWallet => 'Wallet';
+
+  @override
+  String get pnlPageAll => 'All';
+
+  @override
+  String get pnlPageSpot => 'Spot';
+
+  @override
+  String get pnlPageFutures => 'Futures';
+
+  @override
+  String pnlPageCumulative(int days) {
+    return 'PnL, last $days days';
+  }
+
+  @override
+  String get pnlPageDrawdown => 'Max drawdown';
+
+  @override
+  String get pnlPageWinRate => 'Win rate';
+
+  @override
+  String pnlPageRecord(int closed, int wins, int losses) {
+    return '$closed closed: $wins won, $losses lost';
+  }
+
+  @override
+  String get pnlPageProfitFactor => 'Profit factor';
+
+  @override
+  String pnlPageAverages(String win, String loss) {
+    return 'Avg win $win · avg loss $loss';
+  }
+
+  @override
+  String pnlPageAnalysisChartLabel(int days) {
+    return 'PnL of each day over the last $days days as bars, and its running total as a line, in USDT';
+  }
+
+  @override
+  String get pnlPageNoDays => 'No day of this period has its snapshots yet.';
+
+  @override
+  String get pnlPageAnalysisNote =>
+      'Days in UTC. Transfers between the wallets are not PnL. A trade is a closed Futures position or a Spot sale, counted by its net result.';
+
+  @override
+  String get pnlPageAnalysisIncomplete =>
+      'Some coins have no price yet, so today is left out.';
+
+  @override
+  String pnlPageFuturesTitle(int days) {
+    return 'Futures, last $days days';
+  }
+
+  @override
+  String get pnlPageFuturesUnrealized => 'Unrealized PnL';
+
+  @override
+  String get pnlPageFuturesRealized => 'Realized PnL';
+
+  @override
+  String get pnlPageFuturesFundingFees => 'Funding and fees';
+
+  @override
+  String pnlPageFuturesSplit(String funding, String fees) {
+    return 'Funding $funding · fees $fees USDT';
+  }
+
+  @override
+  String get pnlPageFuturesNet => 'Net of balance changes';
+
+  @override
+  String get pnlPageClosedPositions => 'Closed positions';
 }
