@@ -18,6 +18,7 @@ import 'package:cryptopilot_mobile/features/market/presentation/pair_actions.dar
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../support/chart_fakes.dart';
 import '../support/fakes.dart';
@@ -66,6 +67,7 @@ void main() {
       bool actions = false,
       Duration zone = Duration.zero,
       DateTime Function()? clock,
+      GoRouter? router,
     }) async {
       await tester.pumpWidget(
         ProviderScope(
@@ -94,12 +96,21 @@ void main() {
               ),
           ],
           retry: (_, _) => null,
-          child: MaterialApp(
-            theme: appTheme(brightness),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: AnalysisScreen(market: on, symbol: symbol),
-          ),
+          child: router != null
+              ? MaterialApp.router(
+                  routerConfig: router,
+                  theme: appTheme(brightness),
+                  localizationsDelegates:
+                      AppLocalizations.localizationsDelegates,
+                  supportedLocales: AppLocalizations.supportedLocales,
+                )
+              : MaterialApp(
+                  theme: appTheme(brightness),
+                  localizationsDelegates:
+                      AppLocalizations.localizationsDelegates,
+                  supportedLocales: AppLocalizations.supportedLocales,
+                  home: AnalysisScreen(market: on, symbol: symbol),
+                ),
         ),
       );
       for (var i = 0; i < 8; i++) {
@@ -550,7 +561,9 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('news: none, a failure with Try again, and the web pages', (
+    // T-159: an article and See all open SCR-28 in the app, no longer the
+    // web pages.
+    testWidgets('news: none, a failure with Try again, and the news pages', (
       tester,
     ) async {
       news.articles = [];
@@ -560,7 +573,27 @@ void main() {
 
       transport = FakeTransport();
       news = FakeNewsApi()..error = networkDown;
-      await mount(tester);
+      final router = GoRouter(
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (_, _) =>
+                const AnalysisScreen(market: Market.spot, symbol: 'BTCUSDT'),
+          ),
+          GoRoute(
+            path: '/news',
+            builder: (_, state) => Scaffold(
+              body: Text('SCR-28 coin ${state.uri.queryParameters['coin']}'),
+            ),
+          ),
+          GoRoute(
+            path: '/news/:id',
+            builder: (_, state) =>
+                Scaffold(body: Text('SCR-28 ${state.pathParameters['id']}')),
+          ),
+        ],
+      );
+      await mount(tester, router: router);
       final retry = find.descendant(
         of: find.byKey(const Key('pair-news')),
         matching: find.text('Try again'),
@@ -574,9 +607,21 @@ void main() {
       }
       await show(tester, find.byKey(const Key('pair-news-a1')));
       await tester.tap(find.byKey(const Key('pair-news-a1')));
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.text('SCR-28 a1'), findsOneWidget);
+      router.pop();
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
       await show(tester, find.byKey(const Key('pair-news-all')));
       await tester.tap(find.byKey(const Key('pair-news-all')));
-      expect(web.opened, ['/news/a1', '/news?coin=BTC']);
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.text('SCR-28 coin BTC'), findsOneWidget);
+      expect(web.opened, isEmpty);
       await unmount(tester);
     });
 

@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/auth/session_controller.dart';
 import '../../../core/format/age_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
-import '../../../core/web/web_links.dart';
 import '../../news/domain/news.dart';
 import '../application/pair_news.dart';
 import 'analysis_card.dart';
 
-/// The latest news tagged with the pair's base coin (SRS 3.3.2). SCR-28 is
-/// on the web only (SRS 3.1.1): an article and "See all" open it there.
+/// The latest news tagged with the pair's base coin (SRS 3.3.2): an article
+/// opens its page (D-129) and "See all" the coin's feed (SCR-28).
 class PairNews extends ConsumerWidget {
   const PairNews({required this.coin, super.key});
 
@@ -20,7 +20,6 @@ class PairNews extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final web = ref.read(webLinksProvider);
     final news = ref.watch(pairNewsProvider(coin));
     return AnalysisCard(
       key: const Key('pair-news'),
@@ -28,7 +27,7 @@ class PairNews extends ConsumerWidget {
       trailing: TextButton(
         key: const Key('pair-news-all'),
         onPressed: () =>
-            web.open('/news?coin=${Uri.encodeQueryComponent(coin)}'),
+            context.push('/news?coin=${Uri.encodeQueryComponent(coin)}'),
         child: Text(l.homeSeeAll),
       ),
       child: switch (news) {
@@ -68,7 +67,7 @@ class _NewsRow extends ConsumerWidget {
     };
     return InkWell(
       key: Key('pair-news-${article.id}'),
-      onTap: () => ref.read(webLinksProvider).open('/news/${article.id}'),
+      onTap: () => context.push('/news/${Uri.encodeComponent(article.id)}'),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 48),
         child: Padding(

@@ -666,7 +666,6 @@ class _NewsBlock extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final web = ref.read(webLinksProvider);
     final news = ref.watch(homeNewsProvider);
     final Widget child = switch (news) {
       AsyncValue(:final value?) when value.isEmpty => _Note(l.homeNewsEmpty),
@@ -682,8 +681,7 @@ class _NewsBlock extends ConsumerWidget {
     return _Block(
       blockKey: const Key('home-news'),
       title: l.homeNews,
-      // SCR-28 is on the web only (SRS 3.1.1).
-      onSeeAll: () => web.open('/news'),
+      onSeeAll: () => context.push('/news'),
       child: child,
     );
   }
@@ -880,7 +878,7 @@ class _NewsRow extends ConsumerWidget {
     };
     return InkWell(
       key: Key('home-news-${article.id}'),
-      onTap: () => ref.read(webLinksProvider).open('/news/${article.id}'),
+      onTap: () => context.push('/news/${Uri.encodeComponent(article.id)}'),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Column(

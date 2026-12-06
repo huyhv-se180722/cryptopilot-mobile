@@ -7269,6 +7269,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The copy could not be saved. Try again.'**
   String get drawingLayoutFailed;
+
+  /// SCR-28 title (SRS 3.8.1).
+  ///
+  /// In en, this message translates to:
+  /// **'News'**
+  String get newsTitle;
+
+  /// No description provided for @newsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Aggregated crypto news, summarized in Vietnamese by AI, newest first.'**
+  String get newsSubtitle;
+
+  /// No description provided for @newsCoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Coin'**
+  String get newsCoin;
+
+  /// No description provided for @newsCoinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Coin, e.g. BTC'**
+  String get newsCoinHint;
+
+  /// No description provided for @newsClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get newsClearFilters;
+
+  /// No description provided for @newsSentimentAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any sentiment'**
+  String get newsSentimentAny;
+
+  /// No description provided for @newsRange24h.
+  ///
+  /// In en, this message translates to:
+  /// **'24 hours'**
+  String get newsRange24h;
+
+  /// No description provided for @newsRange7d.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get newsRange7d;
+
+  /// No description provided for @newsRange30d.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get newsRange30d;
+
+  /// No description provided for @newsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No news yet'**
+  String get newsEmpty;
+
+  /// No description provided for @newsEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Articles appear a few minutes after the sources publish them.'**
+  String get newsEmptyHint;
+
+  /// No description provided for @newsEmptyFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'No article matches these filters.'**
+  String get newsEmptyFiltered;
+
+  /// No description provided for @newsDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'AI summaries and sentiment describe the article; they are not advice to buy or sell.'**
+  String get newsDisclaimer;
+
+  /// No description provided for @newsGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This article is not available'**
+  String get newsGone;
+
+  /// No description provided for @newsGoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been removed from the feed.'**
+  String get newsGoneHint;
+
+  /// No description provided for @newsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All news'**
+  String get newsAll;
+
+  /// No description provided for @newsPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Published {date}'**
+  String newsPublished(String date);
+
+  /// No description provided for @newsOriginalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Original headline: {title}'**
+  String newsOriginalTitle(String title);
+
+  /// Tooltip of a coin tag on an article: opens that coin's news.
+  ///
+  /// In en, this message translates to:
+  /// **'News about {coin}'**
+  String newsOfCoin(String coin);
+
+  /// No description provided for @newsImageCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Image: {source}'**
+  String newsImageCredit(String source);
+
+  /// No description provided for @newsBodyPending.
+  ///
+  /// In en, this message translates to:
+  /// **'The full article is still being written; here is its summary for now.'**
+  String get newsBodyPending;
+
+  /// No description provided for @newsExcerptOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'AI has not edited this article yet; here is the excerpt from the source. Read the original for the whole story.'**
+  String get newsExcerptOnly;
+
+  /// No description provided for @newsSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get newsSource;
+
+  /// No description provided for @newsReadOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the original article'**
+  String get newsReadOriginal;
+
+  /// No description provided for @newsAiRewritten.
+  ///
+  /// In en, this message translates to:
+  /// **'This article was rewritten and shortened by AI from the original. Figures and quotes come from the source; check it for details. It is not advice to buy or sell.'**
+  String get newsAiRewritten;
+
+  /// Account menu entry that opens SCR-28.
+  ///
+  /// In en, this message translates to:
+  /// **'News'**
+  String get accountNews;
 }
 
 class _AppLocalizationsDelegate

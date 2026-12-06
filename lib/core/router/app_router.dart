@@ -35,6 +35,8 @@ import '../../features/home/presentation/home_screen.dart';
 import '../../features/market/domain/candle.dart';
 import '../../features/market/domain/market.dart';
 import '../../features/market/presentation/markets_screen.dart';
+import '../../features/news/presentation/news_article_screen.dart';
+import '../../features/news/presentation/news_screen.dart';
 import '../../features/notifications/presentation/notification_bell.dart';
 import '../../features/paper/presentation/assets_screen.dart';
 import '../../features/paper/presentation/history_screen.dart';
@@ -84,6 +86,10 @@ abstract final class Routes {
   static const communityNew = '/community/new';
   static const communityEdit = '/community/:postId/edit';
   static const communityPost = '/community/:postId';
+
+  /// SCR-28 (T-159, D-129), pushed over the tabs; `?coin=` a coin's news.
+  static const news = '/news';
+  static const newsArticle = '/news/:id';
 
   /// SCR-18 and SCR-21 (T-091), pushed over the tabs.
   static const plan = '/plan/:id';
@@ -245,6 +251,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.communityPost,
         builder: (_, state) => PostScreen(id: state.pathParameters['postId']!),
+      ),
+      GoRoute(
+        path: Routes.news,
+        builder: (_, state) =>
+            NewsScreen(coin: state.uri.queryParameters['coin']),
+      ),
+      GoRoute(
+        path: Routes.newsArticle,
+        builder: (_, state) =>
+            NewsArticleScreen(id: state.pathParameters['id']!),
       ),
       GoRoute(
         path: Routes.ai,
