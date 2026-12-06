@@ -14,6 +14,7 @@ import '../application/feed_controller.dart';
 import '../domain/community.dart';
 import 'coin_picker.dart';
 import 'community_widgets.dart';
+import 'reading_screens.dart';
 
 String feedTabName(AppLocalizations l, FeedTab tab) => switch (tab) {
   FeedTab.latest => l.communityTabLatest,
@@ -27,7 +28,10 @@ String feedTabName(AppLocalizations l, FeedTab tab) => switch (tab) {
 /// SCR-24 (A-64): the community feed; writing a post opens the web
 /// (SCR-26 stays there in phase 1).
 class CommunityScreen extends ConsumerStatefulWidget {
-  const CommunityScreen({super.key});
+  const CommunityScreen({this.coin, super.key});
+
+  /// Opens on one coin's posts (a Topics card, T-161).
+  final String? coin;
 
   @override
   ConsumerState<CommunityScreen> createState() => _CommunityScreenState();
@@ -46,6 +50,17 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
   }
 
   FeedController get _feed => ref.read(feedProvider.notifier);
+
+  @override
+  void initState() {
+    super.initState();
+    final coin = widget.coin;
+    if (coin != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _feed.setFilter(FeedFilter(coin: coin));
+      });
+    }
+  }
 
   void _onSearch(String text) {
     _debounce?.cancel();
@@ -107,6 +122,7 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
               icon: const Icon(Icons.edit_outlined),
               onPressed: () => unawaited(context.push('/community/new')),
             ),
+            const CommunityMoreMenu(),
           ],
           bottom: TabBar(
             key: const Key('community-tabs'),

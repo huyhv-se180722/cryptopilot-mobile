@@ -7,6 +7,7 @@ import '../../features/community/presentation/community_screen.dart';
 import '../../features/community/presentation/composer_screen.dart';
 import '../../features/community/presentation/member_screen.dart';
 import '../../features/community/presentation/post_screen.dart';
+import '../../features/community/presentation/reading_screens.dart';
 import '../../features/ai/application/ai_chat_controller.dart';
 import '../../features/ai/application/ai_context.dart';
 import '../../features/ai/domain/ai.dart';
@@ -262,7 +263,21 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: Routes.community,
-        builder: (_, _) => const CommunityScreen(),
+        builder: (_, state) =>
+            CommunityScreen(coin: state.uri.queryParameters['coin']),
+      ),
+      // Topics, Articles and the rules (D-99, T-161), before the post's path.
+      GoRoute(
+        path: CommunityPages.topics,
+        builder: (_, _) => const TopicsScreen(),
+      ),
+      GoRoute(
+        path: CommunityPages.articles,
+        builder: (_, _) => const ArticlesScreen(),
+      ),
+      GoRoute(
+        path: CommunityPages.rules,
+        builder: (_, _) => const RulesScreen(),
       ),
       // Member pages and people (A-66, T-136), before the post's path.
       GoRoute(

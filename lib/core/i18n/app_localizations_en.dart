@@ -4869,4 +4869,207 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guestBrowse => 'Browse without an account';
+
+  @override
+  String get communityNavTopics => 'Topics';
+
+  @override
+  String get communityNavArticles => 'Articles';
+
+  @override
+  String get communityNavRules => 'Community rules';
+
+  @override
+  String get communityTopicsSubtitle =>
+      'The coins the community talks about this week.';
+
+  @override
+  String get communityTopicsEmpty => 'No coin was tagged this week.';
+
+  @override
+  String communityTopicsOpen(String coin) {
+    return 'Open the $coin feed';
+  }
+
+  @override
+  String get communityDiscussionDay => 'Posts in 24h';
+
+  @override
+  String get communityDiscussionWeek => 'Posts in 7 days';
+
+  @override
+  String get communityDiscussionLast => 'Latest post';
+
+  @override
+  String get communityArticlesSubtitle =>
+      'Education, platform updates and announcements from the CryptoPilot team.';
+
+  @override
+  String get communityArticlesEmpty => 'No articles yet.';
+
+  @override
+  String get communityArticlesAll => 'All';
+
+  @override
+  String get communityCategoryAnnouncement => 'Announcement';
+
+  @override
+  String get communityCategoryPlatformUpdate => 'Platform update';
+
+  @override
+  String get communityCategoryEducation => 'Education';
+
+  @override
+  String get communitySignInTitle => 'Sign in to join the discussion';
+
+  @override
+  String get communitySignInBody =>
+      'Reading is open to everyone. Posting, commenting, liking, saving and reporting need a free account.';
+
+  @override
+  String get communityRulesTitle => 'Community Rules';
+
+  @override
+  String get communityRulesUpdated => 'Updated November 2026';
+
+  @override
+  String get communityRulesIntro =>
+      'CryptoPilot Community is a place to share analysis, trading plans and questions, and to learn from one another. Everyone is welcome, as long as the discussion stays respectful, honest and free of spam. These rules say what belongs here and what does not; by posting, commenting or voting you agree to follow them.';
+
+  @override
+  String get communityRulesEnforcement =>
+      'Posts and comments that break these rules are hidden or removed by the moderators. Depending on how serious a case is and whether it repeats, a member may first be warned, then lose the ability to post and comment, and finally be banned from CryptoPilot.';
+
+  @override
+  String get communityRulesNotAdviceTitle => 'Not investment advice';
+
+  @override
+  String get communityRulesNotAdviceBody =>
+      'Everything posted here is the opinion of its author. CryptoPilot trades on paper only, and nothing in the community is a recommendation to buy or sell. Do not present a post as a guaranteed signal, and always manage your own risk.';
+
+  @override
+  String get communityRulesIpTitle => 'Intellectual property';
+
+  @override
+  String get communityRulesIpBody =>
+      'Only post images, logos, names and texts you have the right to use. Content that infringes someone else\'s rights is removed without notice, and a post must never suggest that CryptoPilot or another company endorses it.';
+
+  @override
+  String get communityRulesRespectTitle => 'Respect, no abuse';
+
+  @override
+  String get communityRulesRespectBody =>
+      'Members come from many backgrounds and will often disagree. Disagree with ideas, never attack people. The following are not allowed:';
+
+  @override
+  String get communityRulesThreatsTitle => 'Threats and violence';
+
+  @override
+  String get communityRulesThreatsBody =>
+      'Threatening, wishing or encouraging harm to anyone, or offering a reward for it.';
+
+  @override
+  String get communityRulesInsultsTitle => 'Insults';
+
+  @override
+  String get communityRulesInsultsBody =>
+      'Insulting words or images aimed at a member or a group, whatever the reason.';
+
+  @override
+  String get communityRulesHarassmentTitle => 'Harassment';
+
+  @override
+  String get communityRulesHarassmentBody =>
+      'Targeting someone for their gender, race, age, religion, origin, disability, beliefs or anything else, including unwanted sexual content or advances.';
+
+  @override
+  String get communityRulesVulgarTitle => 'Vulgar content';
+
+  @override
+  String get communityRulesVulgarBody =>
+      'Obscene language or images, even when they slip past the automatic filters.';
+
+  @override
+  String get communityRulesPromotionTitle => 'Promotion and referral links';
+
+  @override
+  String get communityRulesPromotionBody =>
+      'Explaining a project, a product or a technology is welcome. Advertising discounts, sales, airdrops, referral codes or paid groups is not, and such posts may be removed.';
+
+  @override
+  String get communityRulesSpamTitle => 'Spam';
+
+  @override
+  String get communityRulesSpamBody =>
+      'Do not post the same or nearly the same message again and again, in one place or across many. Repeated posts make the feed harder for everyone to read.';
+
+  @override
+  String get communityRulesScamsTitle => 'Scams and fraud';
+
+  @override
+  String get communityRulesScamsBody =>
+      'Fake giveaways, requests for private keys or seed phrases, impersonation and any other attempt to trick members are removed at once, and their authors may be banned.';
+
+  @override
+  String get communityRulesManipulationTitle =>
+      'Market manipulation and misleading information';
+
+  @override
+  String get communityRulesManipulationBody =>
+      'Many members look for trading ideas here, so keep information accurate. Do not spread rumours, coordinate pumps or dumps, cheerlead or bash a coin to move its price, or use several accounts to make an opinion look more popular.';
+
+  @override
+  String get communityRulesIllegalTitle => 'Illegal activity';
+
+  @override
+  String get communityRulesIllegalBody =>
+      'Do not offer, buy or sell illegal goods or services, and do not describe or encourage unlawful acts.';
+
+  @override
+  String get communityRulesBotsTitle => 'Bots and automation';
+
+  @override
+  String get communityRulesBotsBody =>
+      'Posting, commenting or voting with automated tools, or flooding the service with requests, is not allowed.';
+
+  @override
+  String get communityRulesSourcesTitle => 'Plagiarism and sources';
+
+  @override
+  String get communityRulesSourcesBody =>
+      'Sharing someone else\'s chart or article is fine when you say where it comes from. Do not copy another author\'s work and present it as your own.';
+
+  @override
+  String get communityRulesPersonalTitle => 'Personal information';
+
+  @override
+  String get communityRulesPersonalBody =>
+      'Protect yourself and others: never post email addresses, phone numbers, wallet addresses, API keys or other private details. Posts that reveal them are hidden from public view.';
+
+  @override
+  String get communityRulesReportTitle => 'Reporting a post or a comment';
+
+  @override
+  String get communityRulesReportBody =>
+      'If something breaks these rules, open its “…” menu and choose Report, with the reason that fits best: spam, scam, abuse, misleading information or another reason. Reports go to the moderators and are never shown to the author.';
+
+  @override
+  String get communityRulesNextTitle => 'What happens next';
+
+  @override
+  String get communityRulesRelated => 'Related';
+
+  @override
+  String get communityRulesRelatedArticles =>
+      'Announcements and guides from the team';
+
+  @override
+  String get communityRulesRelatedTopics => 'Coins the community talks about';
+
+  @override
+  String get communityRulesRelatedAcademy => 'Crypto Academy: learn the basics';
+
+  @override
+  String get communityRulesRelatedGlossary =>
+      'Crypto glossary: the terms you will meet';
 }

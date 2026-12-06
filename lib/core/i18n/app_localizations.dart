@@ -8595,6 +8595,360 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Browse without an account'**
   String get guestBrowse;
+
+  /// No description provided for @communityNavTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Topics'**
+  String get communityNavTopics;
+
+  /// No description provided for @communityNavArticles.
+  ///
+  /// In en, this message translates to:
+  /// **'Articles'**
+  String get communityNavArticles;
+
+  /// No description provided for @communityNavRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Community rules'**
+  String get communityNavRules;
+
+  /// No description provided for @communityTopicsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The coins the community talks about this week.'**
+  String get communityTopicsSubtitle;
+
+  /// No description provided for @communityTopicsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No coin was tagged this week.'**
+  String get communityTopicsEmpty;
+
+  /// No description provided for @communityTopicsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the {coin} feed'**
+  String communityTopicsOpen(String coin);
+
+  /// No description provided for @communityDiscussionDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts in 24h'**
+  String get communityDiscussionDay;
+
+  /// No description provided for @communityDiscussionWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts in 7 days'**
+  String get communityDiscussionWeek;
+
+  /// No description provided for @communityDiscussionLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest post'**
+  String get communityDiscussionLast;
+
+  /// No description provided for @communityArticlesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Education, platform updates and announcements from the CryptoPilot team.'**
+  String get communityArticlesSubtitle;
+
+  /// No description provided for @communityArticlesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No articles yet.'**
+  String get communityArticlesEmpty;
+
+  /// No description provided for @communityArticlesAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get communityArticlesAll;
+
+  /// No description provided for @communityCategoryAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcement'**
+  String get communityCategoryAnnouncement;
+
+  /// No description provided for @communityCategoryPlatformUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform update'**
+  String get communityCategoryPlatformUpdate;
+
+  /// No description provided for @communityCategoryEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get communityCategoryEducation;
+
+  /// No description provided for @communitySignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to join the discussion'**
+  String get communitySignInTitle;
+
+  /// No description provided for @communitySignInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading is open to everyone. Posting, commenting, liking, saving and reporting need a free account.'**
+  String get communitySignInBody;
+
+  /// No description provided for @communityRulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community Rules'**
+  String get communityRulesTitle;
+
+  /// No description provided for @communityRulesUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated November 2026'**
+  String get communityRulesUpdated;
+
+  /// No description provided for @communityRulesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'CryptoPilot Community is a place to share analysis, trading plans and questions, and to learn from one another. Everyone is welcome, as long as the discussion stays respectful, honest and free of spam. These rules say what belongs here and what does not; by posting, commenting or voting you agree to follow them.'**
+  String get communityRulesIntro;
+
+  /// No description provided for @communityRulesEnforcement.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts and comments that break these rules are hidden or removed by the moderators. Depending on how serious a case is and whether it repeats, a member may first be warned, then lose the ability to post and comment, and finally be banned from CryptoPilot.'**
+  String get communityRulesEnforcement;
+
+  /// No description provided for @communityRulesNotAdviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not investment advice'**
+  String get communityRulesNotAdviceTitle;
+
+  /// No description provided for @communityRulesNotAdviceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything posted here is the opinion of its author. CryptoPilot trades on paper only, and nothing in the community is a recommendation to buy or sell. Do not present a post as a guaranteed signal, and always manage your own risk.'**
+  String get communityRulesNotAdviceBody;
+
+  /// No description provided for @communityRulesIpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Intellectual property'**
+  String get communityRulesIpTitle;
+
+  /// No description provided for @communityRulesIpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only post images, logos, names and texts you have the right to use. Content that infringes someone else\'s rights is removed without notice, and a post must never suggest that CryptoPilot or another company endorses it.'**
+  String get communityRulesIpBody;
+
+  /// No description provided for @communityRulesRespectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Respect, no abuse'**
+  String get communityRulesRespectTitle;
+
+  /// No description provided for @communityRulesRespectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Members come from many backgrounds and will often disagree. Disagree with ideas, never attack people. The following are not allowed:'**
+  String get communityRulesRespectBody;
+
+  /// No description provided for @communityRulesThreatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Threats and violence'**
+  String get communityRulesThreatsTitle;
+
+  /// No description provided for @communityRulesThreatsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Threatening, wishing or encouraging harm to anyone, or offering a reward for it.'**
+  String get communityRulesThreatsBody;
+
+  /// No description provided for @communityRulesInsultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insults'**
+  String get communityRulesInsultsTitle;
+
+  /// No description provided for @communityRulesInsultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Insulting words or images aimed at a member or a group, whatever the reason.'**
+  String get communityRulesInsultsBody;
+
+  /// No description provided for @communityRulesHarassmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Harassment'**
+  String get communityRulesHarassmentTitle;
+
+  /// No description provided for @communityRulesHarassmentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Targeting someone for their gender, race, age, religion, origin, disability, beliefs or anything else, including unwanted sexual content or advances.'**
+  String get communityRulesHarassmentBody;
+
+  /// No description provided for @communityRulesVulgarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vulgar content'**
+  String get communityRulesVulgarTitle;
+
+  /// No description provided for @communityRulesVulgarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Obscene language or images, even when they slip past the automatic filters.'**
+  String get communityRulesVulgarBody;
+
+  /// No description provided for @communityRulesPromotionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Promotion and referral links'**
+  String get communityRulesPromotionTitle;
+
+  /// No description provided for @communityRulesPromotionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Explaining a project, a product or a technology is welcome. Advertising discounts, sales, airdrops, referral codes or paid groups is not, and such posts may be removed.'**
+  String get communityRulesPromotionBody;
+
+  /// No description provided for @communityRulesSpamTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam'**
+  String get communityRulesSpamTitle;
+
+  /// No description provided for @communityRulesSpamBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not post the same or nearly the same message again and again, in one place or across many. Repeated posts make the feed harder for everyone to read.'**
+  String get communityRulesSpamBody;
+
+  /// No description provided for @communityRulesScamsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scams and fraud'**
+  String get communityRulesScamsTitle;
+
+  /// No description provided for @communityRulesScamsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Fake giveaways, requests for private keys or seed phrases, impersonation and any other attempt to trick members are removed at once, and their authors may be banned.'**
+  String get communityRulesScamsBody;
+
+  /// No description provided for @communityRulesManipulationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Market manipulation and misleading information'**
+  String get communityRulesManipulationTitle;
+
+  /// No description provided for @communityRulesManipulationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Many members look for trading ideas here, so keep information accurate. Do not spread rumours, coordinate pumps or dumps, cheerlead or bash a coin to move its price, or use several accounts to make an opinion look more popular.'**
+  String get communityRulesManipulationBody;
+
+  /// No description provided for @communityRulesIllegalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Illegal activity'**
+  String get communityRulesIllegalTitle;
+
+  /// No description provided for @communityRulesIllegalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not offer, buy or sell illegal goods or services, and do not describe or encourage unlawful acts.'**
+  String get communityRulesIllegalBody;
+
+  /// No description provided for @communityRulesBotsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bots and automation'**
+  String get communityRulesBotsTitle;
+
+  /// No description provided for @communityRulesBotsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Posting, commenting or voting with automated tools, or flooding the service with requests, is not allowed.'**
+  String get communityRulesBotsBody;
+
+  /// No description provided for @communityRulesSourcesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plagiarism and sources'**
+  String get communityRulesSourcesTitle;
+
+  /// No description provided for @communityRulesSourcesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing someone else\'s chart or article is fine when you say where it comes from. Do not copy another author\'s work and present it as your own.'**
+  String get communityRulesSourcesBody;
+
+  /// No description provided for @communityRulesPersonalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal information'**
+  String get communityRulesPersonalTitle;
+
+  /// No description provided for @communityRulesPersonalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Protect yourself and others: never post email addresses, phone numbers, wallet addresses, API keys or other private details. Posts that reveal them are hidden from public view.'**
+  String get communityRulesPersonalBody;
+
+  /// No description provided for @communityRulesReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reporting a post or a comment'**
+  String get communityRulesReportTitle;
+
+  /// No description provided for @communityRulesReportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If something breaks these rules, open its “…” menu and choose Report, with the reason that fits best: spam, scam, abuse, misleading information or another reason. Reports go to the moderators and are never shown to the author.'**
+  String get communityRulesReportBody;
+
+  /// No description provided for @communityRulesNextTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens next'**
+  String get communityRulesNextTitle;
+
+  /// No description provided for @communityRulesRelated.
+  ///
+  /// In en, this message translates to:
+  /// **'Related'**
+  String get communityRulesRelated;
+
+  /// No description provided for @communityRulesRelatedArticles.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements and guides from the team'**
+  String get communityRulesRelatedArticles;
+
+  /// No description provided for @communityRulesRelatedTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins the community talks about'**
+  String get communityRulesRelatedTopics;
+
+  /// No description provided for @communityRulesRelatedAcademy.
+  ///
+  /// In en, this message translates to:
+  /// **'Crypto Academy: learn the basics'**
+  String get communityRulesRelatedAcademy;
+
+  /// No description provided for @communityRulesRelatedGlossary.
+  ///
+  /// In en, this message translates to:
+  /// **'Crypto glossary: the terms you will meet'**
+  String get communityRulesRelatedGlossary;
 }
 
 class _AppLocalizationsDelegate
