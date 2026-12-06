@@ -181,7 +181,7 @@ void main() {
             'largestWin': '80.00',
             'largestLoss': '-40.00',
             'maxConsecutiveLosses': 3,
-            'maxDrawdown': '-62.50',
+            'maxDrawdown': '62.50',
             'averageEntryDeviationR': '0.05',
             'costOfLateEntryR': '0.12',
             'averageMaeR': '-0.40',
@@ -199,7 +199,7 @@ void main() {
       expect(summary.provisionalTrades, 2);
       expect(summary.from, DateTime(2026, 11, 7));
       expect(summary.advanced?.maxConsecutiveLosses, 3);
-      expect(summary.advanced?.maxDrawdown, '-62.50');
+      expect(summary.advanced?.maxDrawdown, '62.50');
       expect(summary.advanced?.averageMfeR, '1.30');
     });
 

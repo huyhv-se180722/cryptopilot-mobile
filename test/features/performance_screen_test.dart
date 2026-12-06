@@ -4,6 +4,7 @@
 // sent them, else MSG29; from Home and the journal; 360 dp light and dark.
 import 'dart:async';
 
+import 'package:cryptopilot_mobile/core/theme/cp_colors.dart';
 import 'package:cryptopilot_mobile/app.dart';
 import 'package:cryptopilot_mobile/core/auth/token_store.dart';
 import 'package:cryptopilot_mobile/core/media/media_picker.dart';
@@ -47,7 +48,7 @@ const _advanced = PerformanceSummary(
     largestWin: '80.00',
     largestLoss: '-40.00',
     maxConsecutiveLosses: 3,
-    maxDrawdown: '-62.50',
+    maxDrawdown: '62.50',
     averageEntryDeviationR: '0.05',
     costOfLateEntryR: '0.12',
     averageMaeR: '-0.40',
@@ -287,6 +288,29 @@ void main() {
       await tester.tap(find.text('By market'));
       await frames(tester, 4);
       expect(performance.calls.last, 'by-market {source: SIMULATED}');
+      await unmount(tester);
+    });
+
+    testWidgets('the max drawdown is a plain amount, neither gain nor loss', (
+      tester,
+    ) async {
+      // Backend `PerformanceAdvancedResponse`: a positive amount below the
+      // peak; the device showed it as a green "+" gain.
+      performance.summaryValue = _advanced;
+      await open(tester, '/performance');
+      await reach(tester, find.byKey(const Key('performance-drawdown')));
+      final value = tester.widget<Text>(
+        find.byKey(const Key('performance-drawdown')),
+      );
+      expect(value.data, '62.50 USDT');
+      final cp = tester
+          .element(find.byKey(const Key('performance-drawdown')))
+          .cp;
+      expect(value.style?.color, isNot(anyOf(cp.positive, cp.negative)));
+      await reach(tester, find.text('Average MFE'));
+      expect(find.text('62.50 USDT'), findsWidgets);
+      expect(find.textContaining('+62.50'), findsNothing);
+      expect(find.textContaining('−62.50'), findsNothing);
       await unmount(tester);
     });
 
