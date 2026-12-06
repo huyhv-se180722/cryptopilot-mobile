@@ -139,7 +139,11 @@ void main() {
       expect(page.items.map((a) => a.id), ['a1', 'a2']);
       expect(page.total, 2);
       expect(
-        () => decodeNewsFeed({'items': const [], 'page': 1, 'total': -1}),
+        () => decodeNewsFeed({
+          'items': const <Object?>[],
+          'page': 1,
+          'total': -1,
+        }),
         throwsA(isA<DecodeException>()),
       );
       expect(
