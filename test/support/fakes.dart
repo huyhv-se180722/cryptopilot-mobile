@@ -1036,10 +1036,74 @@ class FakePerformanceApi implements PerformanceApi {
   );
   Object? error;
 
+  /// Each read: `summary|by-coin|… filter-query`.
+  final List<String> calls = [];
+  List<PerformanceRow> rows = const [
+    PerformanceRow(
+      key: 'pair-BTC',
+      label: 'BTCUSDT',
+      trades: 5,
+      wins: 4,
+      losses: 1,
+      breakeven: 0,
+      winRate: '0.800000',
+      netPnl: '120.50000000',
+      profitFactor: '3.20',
+      averageRealizedR: '1.40',
+    ),
+    PerformanceRow(
+      key: 'pair-ETH',
+      label: 'ETHUSDT',
+      trades: 3,
+      wins: 1,
+      losses: 2,
+      breakeven: 0,
+      winRate: '0.333333',
+      netPnl: '-424.62000000',
+      profitFactor: '0.40',
+      averageRealizedR: '-0.60',
+    ),
+  ];
+  List<EquityPoint> curve = [
+    EquityPoint(
+      day: DateTime(2026, 11, 3),
+      trades: 2,
+      netPnl: '50.00000000',
+      cumulativeNetPnl: '50.00000000',
+    ),
+    EquityPoint(
+      day: DateTime(2026, 11, 5),
+      trades: 6,
+      netPnl: '-354.12000000',
+      cumulativeNetPnl: '-304.12000000',
+    ),
+  ];
+  Object? breakdownError;
+
   @override
-  Future<PerformanceSummary> summary() async {
+  Future<PerformanceSummary> summary([
+    PerformanceFilter filter = const PerformanceFilter(),
+  ]) async {
+    calls.add('summary ${filter.query}');
     if (error != null) throw error!;
     return summaryValue;
+  }
+
+  @override
+  Future<List<PerformanceRow>> breakdown(
+    PerformanceGroup group,
+    PerformanceFilter filter,
+  ) async {
+    calls.add('${group.path} ${filter.query}');
+    if (breakdownError != null) throw breakdownError!;
+    return rows;
+  }
+
+  @override
+  Future<List<EquityPoint>> equityCurve(PerformanceFilter filter) async {
+    calls.add('equity-curve ${filter.query}');
+    if (breakdownError != null) throw breakdownError!;
+    return curve;
   }
 }
 

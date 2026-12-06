@@ -14,6 +14,8 @@ import '../../features/ai/presentation/ai_chat_screen.dart';
 import '../../features/ai/presentation/ai_conversations_screen.dart';
 import '../../features/journal/presentation/journal_entry_screen.dart';
 import '../../features/journal/presentation/journal_view.dart';
+import '../../features/journal/presentation/manual_trade_screen.dart';
+import '../../features/journal/presentation/performance_screen.dart';
 import '../../features/journal/presentation/plan_journal_link.dart';
 import '../../features/plans/presentation/plan_detail_screen.dart';
 import '../../features/plans/presentation/plan_form_screen.dart';
@@ -93,7 +95,15 @@ abstract final class Routes {
   static const planNew = '/plan/new';
   static const planEdit = '/plan/:id/edit';
   static const plan = '/plan/:id';
+
+  /// SCR-22 (T-158): a manual trade recorded or edited; before
+  /// [journalEntry] so `new` is no trade id.
+  static const journalNew = '/journal/new';
+  static const journalEdit = '/journal/:id/edit';
   static const journalEntry = '/journal/:id';
+
+  /// SCR-23 (T-158), pushed from Home and the journal.
+  static const performance = '/performance';
 
   /// SCR-10 (spot) and SCR-11 (futures).
   static const analysis = '/analysis/:market/:symbol';
@@ -227,9 +237,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(
+        path: Routes.journalNew,
+        builder: (_, _) => const ManualTradeScreen(),
+      ),
+      GoRoute(
+        path: Routes.journalEdit,
+        builder: (_, state) =>
+            ManualTradeScreen(id: state.pathParameters['id']),
+      ),
+      GoRoute(
         path: Routes.journalEntry,
         builder: (_, state) =>
             JournalEntryScreen(id: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: Routes.performance,
+        builder: (_, _) => const PerformanceScreen(),
       ),
       GoRoute(
         path: Routes.community,

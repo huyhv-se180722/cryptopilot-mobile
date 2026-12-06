@@ -968,7 +968,6 @@
   "journalStrategy": "Strategy",
   "journalNoStrategy": "No strategy",
   "journalEmpty": "No trades in this period.",
-  "journalRecordOnWeb": "Record on the web",
   "journalEntryTitle": "Trade",
   "journalOpenPlan": "Open its trading plan",
   "journalReview": "Review",
@@ -985,11 +984,206 @@
   "journalRemoveImage": "Remove image",
   "journalUploading": "Uploading {percent}%",
   "@journalUploading": {"placeholders": {"percent": {"type": "int"}}},
-  "journalEditOnWeb": "Edit on the web",
   "journalDelete": "Delete",
   "journalDeleteTitle": "Delete this trade?",
   "journalDeleteBody": "This manual trade and its review are removed from your journal and statistics.",
   "journalDeleted": "Trade deleted.",
+  "manualTitle": "Record a manual trade",
+  "manualEditTitle": "Edit a manual trade",
+  "manualSubtitle": "A trade made outside CryptoPilot, for your journal and statistics. Its P/L is worked out from the prices.",
+  "manualNotManual": "Only a manual trade can be edited.",
+  "manualSectionInstrument": "Instrument",
+  "manualSectionEntry": "Entry",
+  "manualSectionExit": "Exit (leave empty while the trade is open)",
+  "manualSectionCosts": "Costs",
+  "manualChoosePair": "Choose a pair",
+  "manualDirection": "Direction",
+  "manualSpotLongOnly": "Spot trades are long only.",
+  "manualEntryPrice": "Entry price",
+  "manualExitPrice": "Exit price",
+  "manualLeverageHint": "Whole number, e.g. 5 for 5x.",
+  "manualExitHint": "With the exit time, the trade is closed.",
+  "manualFeeHint": "Every fee paid, in USDT; 0 when left empty on a closed trade.",
+  "manualFundingHint": "In USDT: + received, - paid.",
+  "manualRecord": "Record trade",
+  "manualSave": "Save trade",
+  "manualTimeNotSet": "Not set",
+  "manualClearTime": "Clear the exit time",
+  "manualRuleSpotLong": "a Spot trade can only be Long",
+  "manualRuleLong": "stop loss below the entry price, take profit above it",
+  "manualRuleShort": "stop loss above the entry price, take profit below it",
+  "manualDirectionLong": "long",
+  "manualDirectionShort": "short",
+  "manualErrEntryFuture": "The entry time cannot be in the future.",
+  "manualErrExitOrder": "The exit time must be after the entry time and not in the future.",
+  "manualErrUnknown": "Choose one from the list.",
+  "journalRecordTrade": "Record trade",
+  "journalEditTrade": "Edit trade",
+  "perfTitle": "Performance",
+  "perfSubtitle": "Statistics of your closed trades, by day of exit (UTC+7).",
+  "perfOpenJournal": "Journal",
+  "perfPeriod7d": "7D",
+  "perfPeriod30d": "30D",
+  "perfPeriod90d": "90D",
+  "perfPeriod1y": "1Y",
+  "perfPeriodCustom": "Custom",
+  "perfFrom": "From",
+  "perfTo": "To (included)",
+  "perfErrPeriod": "Choose a valid day.",
+  "perfMarketAll": "All",
+  "perfSourcePlan": "Plan",
+  "perfSourceAll": "All sources",
+  "perfPairAll": "All pairs",
+  "perfStrategyAll": "All strategies",
+  "perfUnassigned": "Unassigned",
+  "perfProvisionalHint": "Funding of these trades may still arrive, so the totals can change.",
+  "perfTotalNetPnl": "Total net P/L",
+  "perfNetNote": "After fees and funding",
+  "perfTradesWinRate": "Trades · win rate",
+  "perfProfitFactor": "Profit factor",
+  "perfMaxDrawdown": "Max drawdown",
+  "perfCosts": "Fees · funding",
+  "perfAdvancedTitle": "Advanced metrics",
+  "perfLockedList": "The equity curve, the advanced metrics and the breakdowns by coin, strategy and market.",
+  "perfCurveTitle": "Equity curve",
+  "perfCurveCumulative": "Cumulative net P/L",
+  "perfCurveDrawdown": "Drawdown",
+  "perfCurveDays": "Each point is a day with an exit · days in UTC+7",
+  "perfAverageWin": "Average win",
+  "perfAverageLoss": "Average loss",
+  "perfPlannedRr": "Average planned R:R",
+  "perfRealizedR": "Average realized R",
+  "perfLargestWin": "Largest win",
+  "perfLargestLoss": "Largest loss",
+  "perfMaxLosses": "Max consecutive losses",
+  "perfEntryDeviation": "Average entry deviation",
+  "perfLateEntry": "Cost of late entry",
+  "perfMae": "Average MAE",
+  "perfMfe": "Average MFE",
+  "perfBreakdownTitle": "Breakdowns",
+  "perfByCoin": "By coin",
+  "perfByStrategy": "By strategy",
+  "perfByMarket": "By market",
+  "manualErrLeverage": "{field} must be a whole number from 1 to {max}.",
+  "@manualErrLeverage": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "manualErrNumber": "{field} must be a number.",
+  "@manualErrNumber": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "manualErrPositive": "{field} must be greater than 0.",
+  "@manualErrPositive": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "manualErrRange": "{field} is out of range.",
+  "@manualErrRange": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "perfProvisional": "Includes provisional trades: {count}.",
+  "@perfProvisional": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "perfSplit": "Wins {wins} · Losses {losses} · Breakeven {breakeven}",
+  "@perfSplit": {
+    "placeholders": {
+      "wins": {
+        "type": "int"
+      },
+      "losses": {
+        "type": "int"
+      },
+      "breakeven": {
+        "type": "int"
+      }
+    }
+  },
+  "perfFactorNote": "Average realized R {r} · average planned R:R {rr}",
+  "@perfFactorNote": {
+    "placeholders": {
+      "r": {
+        "type": "String"
+      },
+      "rr": {
+        "type": "String"
+      }
+    }
+  },
+  "perfDrawdownNote": "Longest losing streak {count}",
+  "@perfDrawdownNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "perfFundingNote": "Funding {value} (+ received, − paid)",
+  "@perfFundingNote": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "perfCurveLabel": "Cumulative net P/L and drawdown per day, ending at {value} USDT",
+  "@perfCurveLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "perfTradesWithR": "{count} trades with a stop loss",
+  "@perfTradesWithR": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "perfRowLine": "{trades} trades · W/L/B {split} · win {winRate} · PF {factor} · avg R {r}",
+  "@perfRowLine": {
+    "placeholders": {
+      "trades": {
+        "type": "int"
+      },
+      "split": {
+        "type": "String"
+      },
+      "winRate": {
+        "type": "String"
+      },
+      "factor": {
+        "type": "String"
+      },
+      "r": {
+        "type": "String"
+      }
+    }
+  },
   "journalLastDays": "Last {days} days",
   "@journalLastDays": {
     "placeholders": {

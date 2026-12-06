@@ -9,7 +9,6 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
-import '../../../core/web/web_links.dart';
 import '../../market/data/market_repository.dart';
 import '../../market/domain/market.dart';
 import '../../market/presentation/market_widgets.dart';
@@ -40,8 +39,8 @@ String journalTime(DateTime at) =>
     DateFormat('d MMM HH:mm', 'en').format(at.toLocal());
 
 /// SCR-20 Trading Journal (SRS 3.6.1): simulated and manual trades with
-/// filters and results, inside the Plans tab (D-154). Recording a manual
-/// trade (SCR-22) is on the web.
+/// filters and results, inside the Plans tab (D-154). It opens Record a
+/// manual trade (SCR-22) and Performance (SCR-23).
 class JournalView extends ConsumerWidget {
   const JournalView({super.key});
 
@@ -135,27 +134,32 @@ class JournalView extends ConsumerWidget {
                 label: Text(period),
                 onPressed: () => _filter(context, ref),
               ),
-              const SizedBox(width: 8),
-              // At 360 dp the label is cut; the tooltip keeps it whole.
-              Flexible(
+              // SCR-22 and SCR-23 in the app (T-158), as the web links the
+              // journal and its performance both ways. At 360 dp the label
+              // is cut; the tooltip keeps it whole.
+              Expanded(
                 child: Align(
                   alignment: Alignment.centerRight,
                   child: Tooltip(
-                    message: l.journalRecordOnWeb,
+                    message: l.journalRecordTrade,
                     child: TextButton.icon(
-                      key: const Key('journal-record-web'),
-                      onPressed: () => unawaited(
-                        ref.read(webLinksProvider).open('/journal/new'),
-                      ),
-                      icon: const Icon(Icons.open_in_new, size: 16),
+                      key: const Key('journal-record'),
+                      onPressed: () => unawaited(context.push('/journal/new')),
+                      icon: const Icon(Icons.add, size: 18),
                       label: Text(
-                        l.journalRecordOnWeb,
+                        l.journalRecordTrade,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ),
                 ),
+              ),
+              IconButton(
+                key: const Key('journal-performance'),
+                tooltip: l.perfTitle,
+                icon: const Icon(Icons.insights_outlined),
+                onPressed: () => unawaited(context.push('/performance')),
               ),
             ],
           ),
