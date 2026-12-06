@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
-import '../../../core/web/web_links.dart';
 import '../application/pnl_controllers.dart';
 import 'paper_text.dart';
 
@@ -59,11 +59,10 @@ class ResetSheet extends ConsumerWidget {
           Text(l.paperResetFree, style: text.bodyMedium),
           TextButton(
             key: const Key('reset-see-plans'),
-            // The plans are on the web on develop until T-160 (PR #14)
-            // brings SCR-30 into the app.
+            // SCR-30 in the app (T-160).
             onPressed: () {
               Navigator.of(context).pop();
-              unawaited(ref.read(webLinksProvider).open('/subscription'));
+              unawaited(context.push<void>('/subscription'));
             },
             child: Text(l.paperResetSeePlans),
           ),

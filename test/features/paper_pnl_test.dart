@@ -215,7 +215,8 @@ void main() {
       );
       await tester.tap(find.byKey(const Key('reset-see-plans')));
       await frames(tester);
-      expect(web.opened, ['/subscription']);
+      expect(find.byKey(const Key('billing-plans')), findsOneWidget);
+      expect(web.opened, isEmpty);
       await unmount(tester);
     });
 
