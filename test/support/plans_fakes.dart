@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cryptopilot_mobile/features/journal/data/journal_api.dart';
 import 'package:cryptopilot_mobile/features/journal/domain/journal.dart';
+import 'package:cryptopilot_mobile/features/journal/domain/manual_trade.dart';
 import 'package:cryptopilot_mobile/features/market/domain/market.dart';
 import 'package:cryptopilot_mobile/features/plans/data/plan_detail_api.dart';
 import 'package:cryptopilot_mobile/features/plans/domain/plan.dart';
@@ -262,6 +263,60 @@ class FakeJournalApi implements JournalApi {
       pageSize: pageSize,
       total: rows.length,
     );
+  }
+
+  /// What the last record or edit sent.
+  ManualTradeInput? recorded;
+
+  JournalDetail _saved(String id, ManualTradeInput input) {
+    final entry = JournalEntry(
+      id: id,
+      strategyId: input.strategyId,
+      pairId: input.pairId,
+      market: input.market,
+      direction: input.direction,
+      source: TradeSource.manual,
+      status: input.exitPrice == null
+          ? PositionState.open
+          : PositionState.closed,
+      leverage: input.leverage,
+      entryPrice: input.entryPrice,
+      quantity: input.quantity,
+      entryTime: input.entryTime,
+      stopLoss: input.stopLoss,
+      takeProfit: input.takeProfit,
+      exitPrice: input.exitPrice,
+      exitTime: input.exitTime,
+      feeAmount: input.feeAmount,
+      netPnl: input.exitPrice == null ? null : '10.000000000000',
+    );
+    entries = [
+      for (final e in entries)
+        if (e.id != id) e,
+      entry,
+    ];
+    return details[id] = JournalDetail(
+      entry: entry,
+      setupDescription: input.setupDescription,
+      lessonsLearned: input.lessonsLearned,
+      mistakes: input.mistakes,
+    );
+  }
+
+  @override
+  Future<JournalDetail> record(ManualTradeInput input) async {
+    calls.add('record ${input.pairId}');
+    recorded = input;
+    _fail('save');
+    return _saved('m-new', input);
+  }
+
+  @override
+  Future<JournalDetail> edit(String id, ManualTradeInput input) async {
+    calls.add('edit $id');
+    recorded = input;
+    _fail('save');
+    return _saved(id, input);
   }
 
   @override

@@ -4,10 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/http/http_providers.dart';
 import '../domain/journal.dart';
+import '../domain/manual_trade.dart';
 
-/// `/journal` and `/strategies` (UC-22, UC-23; checked on backend develop
-/// 5c2398cb). Recording or editing the facts of a manual trade is SCR-22, on
-/// the web; the app reads, reviews and deletes a manual trade.
+/// `/journal` and `/strategies` (UC-22, UC-23, UC-24; checked on backend
+/// develop 5c2398cb, the manual trade on 0631362b): the app reads, reviews,
+/// records, edits and deletes a manual trade.
 abstract interface class JournalApi {
   /// Newest first; [from] and [to] are dates (UTC), inclusive.
   Future<JournalPage> list({
@@ -49,6 +50,15 @@ abstract interface class JournalApi {
 
   /// MANUAL only: 409 MSG43 on a SIMULATED trade (BR-40), 404 MSG41.
   Future<void> delete(String id);
+
+  /// SCR-22 (UC-24): a trade made outside CryptoPilot, source MANUAL;
+  /// CLOSED by MANUAL with an exit, OPEN without. 400 MSG01, MSG15, MSG16
+  /// on the fields.
+  Future<JournalDetail> record(ManualTradeInput input);
+
+  /// Replaces every field of the manual trade [id]; its chart image is
+  /// kept. As [record]; 404 MSG41; 409 MSG43 on a SIMULATED trade (BR-40).
+  Future<JournalDetail> edit(String id, ManualTradeInput input);
 
   Future<List<Strategy>> strategies();
 }
@@ -96,6 +106,21 @@ class DioJournalApi implements JournalApi {
       },
     ),
     decodeJournalPage,
+  );
+
+  @override
+  Future<JournalDetail> record(ManualTradeInput input) => apiCall(
+    () => _dio.post<Object?>('journal', data: input.toJson()),
+    decodeJournalDetail,
+  );
+
+  @override
+  Future<JournalDetail> edit(String id, ManualTradeInput input) => apiCall(
+    () => _dio.put<Object?>(
+      'journal/${Uri.encodeComponent(id)}',
+      data: input.toJson(),
+    ),
+    decodeJournalDetail,
   );
 
   @override
