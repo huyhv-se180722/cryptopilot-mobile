@@ -4426,11 +4426,11 @@ abstract class AppLocalizations {
   /// **'Search pair or coin'**
   String get watchSearchPairs;
 
-  /// No description provided for @upgradeOnWeb.
+  /// No description provided for @upgradeViewPlans.
   ///
   /// In en, this message translates to:
-  /// **'View plans on the web'**
-  String get upgradeOnWeb;
+  /// **'View plans'**
+  String get upgradeViewPlans;
 
   /// No description provided for @watchAddToWatchlist.
   ///
@@ -8559,6 +8559,570 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'News'**
   String get accountNews;
+
+  /// No description provided for @msg35.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment successful. Your {plan} subscription is active from {start} until {end}.'**
+  String msg35(String plan, String start, String end);
+
+  /// No description provided for @msg36.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment was not completed. Your subscription has not been changed.'**
+  String get msg36;
+
+  /// No description provided for @msg37.
+  ///
+  /// In en, this message translates to:
+  /// **'We are confirming your payment with {gateway}. Please wait...'**
+  String msg37(String gateway);
+
+  /// No description provided for @billingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get billingTitle;
+
+  /// No description provided for @billingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a plan. It changes only after the payment gateway confirms the payment.'**
+  String get billingSubtitle;
+
+  /// No description provided for @billingCurrentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get billingCurrentTitle;
+
+  /// No description provided for @billingCurrentFree.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the Free plan.'**
+  String get billingCurrentFree;
+
+  /// No description provided for @billingCurrentPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan}, active until {end}'**
+  String billingCurrentPaid(String plan, String end);
+
+  /// No description provided for @billingCurrentBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes {days} bonus days from your previous plan'**
+  String billingCurrentBonus(String days);
+
+  /// No description provided for @billingPeriodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing period'**
+  String get billingPeriodLabel;
+
+  /// No description provided for @billingMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get billingMonthly;
+
+  /// No description provided for @billingYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get billingYearly;
+
+  /// No description provided for @billingPerDays.
+  ///
+  /// In en, this message translates to:
+  /// **'/ {days} days'**
+  String billingPerDays(String days);
+
+  /// No description provided for @billingFreePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get billingFreePrice;
+
+  /// No description provided for @billingChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get billingChoose;
+
+  /// No description provided for @billingRenew.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew'**
+  String get billingRenew;
+
+  /// No description provided for @billingUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade'**
+  String get billingUpgrade;
+
+  /// No description provided for @billingCurrentBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Current plan'**
+  String get billingCurrentBadge;
+
+  /// No description provided for @billingLowerTier.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower than your plan'**
+  String get billingLowerTier;
+
+  /// No description provided for @billingNotForSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on sale'**
+  String get billingNotForSale;
+
+  /// No description provided for @billingUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get billingUnlimited;
+
+  /// No description provided for @billingLimitPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Active trading plans'**
+  String get billingLimitPlans;
+
+  /// No description provided for @billingLimitWatchlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Watchlist pairs'**
+  String get billingLimitWatchlist;
+
+  /// No description provided for @billingLimitAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Active alerts'**
+  String get billingLimitAlerts;
+
+  /// No description provided for @billingAiQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'AI questions a day'**
+  String get billingAiQuota;
+
+  /// No description provided for @billingFeatureFuturesAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Futures analysis'**
+  String get billingFeatureFuturesAnalysis;
+
+  /// No description provided for @billingFeatureScoreComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup score breakdown'**
+  String get billingFeatureScoreComponents;
+
+  /// No description provided for @billingFeatureIndicatorAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Indicator alerts'**
+  String get billingFeatureIndicatorAlert;
+
+  /// No description provided for @billingFeatureExternalAlertChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts by email and push'**
+  String get billingFeatureExternalAlertChannels;
+
+  /// No description provided for @billingFeatureAdvancedPerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced performance'**
+  String get billingFeatureAdvancedPerformance;
+
+  /// No description provided for @billingFeatureAiPerformanceContext.
+  ///
+  /// In en, this message translates to:
+  /// **'AI reads your performance'**
+  String get billingFeatureAiPerformanceContext;
+
+  /// No description provided for @billingFeatureVideoPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Video posts'**
+  String get billingFeatureVideoPost;
+
+  /// No description provided for @billingIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Included'**
+  String get billingIncluded;
+
+  /// No description provided for @billingNotIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not included'**
+  String get billingNotIncluded;
+
+  /// No description provided for @billingNoPackages.
+  ///
+  /// In en, this message translates to:
+  /// **'No plans are on sale right now.'**
+  String get billingNoPackages;
+
+  /// No description provided for @billingQuoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm {plan}'**
+  String billingQuoteTitle(String plan);
+
+  /// No description provided for @billingTypeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New subscription'**
+  String get billingTypeNew;
+
+  /// No description provided for @billingTypeRenew.
+  ///
+  /// In en, this message translates to:
+  /// **'Renewal'**
+  String get billingTypeRenew;
+
+  /// No description provided for @billingTypeUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade'**
+  String get billingTypeUpgrade;
+
+  /// No description provided for @billingPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan period'**
+  String get billingPeriod;
+
+  /// No description provided for @billingPeriodValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} → {end}'**
+  String billingPeriodValue(String start, String end);
+
+  /// No description provided for @billingPeriodDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String billingPeriodDays(String days);
+
+  /// No description provided for @billingCarriedValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value carried from your current plan'**
+  String get billingCarriedValue;
+
+  /// No description provided for @billingBonusDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus days'**
+  String get billingBonusDays;
+
+  /// No description provided for @billingBonusValue.
+  ///
+  /// In en, this message translates to:
+  /// **'+{days} days'**
+  String billingBonusValue(String days);
+
+  /// No description provided for @billingPayWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with'**
+  String get billingPayWith;
+
+  /// No description provided for @billingGatewaySepay.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer / QR'**
+  String get billingGatewaySepay;
+
+  /// No description provided for @billingGatewayMomo.
+  ///
+  /// In en, this message translates to:
+  /// **'MoMo e-wallet'**
+  String get billingGatewayMomo;
+
+  /// No description provided for @billingGatewayVnpay.
+  ///
+  /// In en, this message translates to:
+  /// **'VNPAY'**
+  String get billingGatewayVnpay;
+
+  /// No description provided for @billingNoGateway.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments are paused right now. Please try again later.'**
+  String get billingNoGateway;
+
+  /// No description provided for @billingQuoteNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be taken to a secure payment page to finish. Stay on it until it sends you back.'**
+  String get billingQuoteNote;
+
+  /// No description provided for @billingPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount}'**
+  String billingPay(String amount);
+
+  /// No description provided for @billingRedirecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the payment page…'**
+  String get billingRedirecting;
+
+  /// No description provided for @billingCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get billingCancel;
+
+  /// No description provided for @billingErrorDowngrade.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot buy a lower plan while yours is active.'**
+  String get billingErrorDowngrade;
+
+  /// No description provided for @billingErrorNotOnSale.
+  ///
+  /// In en, this message translates to:
+  /// **'This package is not on sale any more.'**
+  String get billingErrorNotOnSale;
+
+  /// No description provided for @billingErrorGatewayOff.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment method is turned off. Choose another one.'**
+  String get billingErrorGatewayOff;
+
+  /// No description provided for @billingErrorGatewayDown.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment gateway cannot be reached. Please try again later.'**
+  String get billingErrorGatewayDown;
+
+  /// No description provided for @billingOpenPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Open that order'**
+  String get billingOpenPending;
+
+  /// No description provided for @billingPaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get billingPaymentTitle;
+
+  /// No description provided for @billingClosePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the payment page'**
+  String get billingClosePayment;
+
+  /// No description provided for @billingPageFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment page did not load.'**
+  String get billingPageFailed;
+
+  /// No description provided for @billingLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the payment?'**
+  String get billingLeaveTitle;
+
+  /// No description provided for @billingLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you have paid, your plan changes as soon as the gateway confirms it.'**
+  String get billingLeaveBody;
+
+  /// No description provided for @billingLeaveStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep paying'**
+  String get billingLeaveStay;
+
+  /// No description provided for @billingLeaveCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the result'**
+  String get billingLeaveCheck;
+
+  /// No description provided for @billingLeaveCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the payment'**
+  String get billingLeaveCancel;
+
+  /// No description provided for @billingResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment result'**
+  String get billingResultTitle;
+
+  /// No description provided for @billingResultOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {code}'**
+  String billingResultOrder(String code);
+
+  /// No description provided for @billingResultMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This page needs an order code.'**
+  String get billingResultMissing;
+
+  /// No description provided for @billingResultPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the payment confirmation'**
+  String get billingResultPendingTitle;
+
+  /// No description provided for @billingResultPendingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This page refreshes on its own. Do not pay the same order again.'**
+  String get billingResultPendingNote;
+
+  /// No description provided for @billingResultSlowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The confirmation is taking longer than usual'**
+  String get billingResultSlowTitle;
+
+  /// No description provided for @billingResultSlowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you paid, the plan is activated as soon as the gateway confirms it. Check your payment history later.'**
+  String get billingResultSlowBody;
+
+  /// No description provided for @billingResultCancelledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You cancelled the payment'**
+  String get billingResultCancelledTitle;
+
+  /// No description provided for @billingResultPaidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment confirmed'**
+  String get billingResultPaidTitle;
+
+  /// No description provided for @billingResultRenewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {plan} renewal is paid. The new period starts when the current one ends.'**
+  String billingResultRenewBody(String plan);
+
+  /// No description provided for @billingResultFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed'**
+  String get billingResultFailedTitle;
+
+  /// No description provided for @billingResultExpiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order expired'**
+  String get billingResultExpiredTitle;
+
+  /// No description provided for @billingResultExpiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The order was not paid in time. Create a new one to continue.'**
+  String get billingResultExpiredBody;
+
+  /// No description provided for @billingCheckAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get billingCheckAgain;
+
+  /// No description provided for @billingBackToPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to plans'**
+  String get billingBackToPlans;
+
+  /// No description provided for @billingViewHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment history'**
+  String get billingViewHistory;
+
+  /// No description provided for @billingHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment history'**
+  String get billingHistoryTitle;
+
+  /// No description provided for @billingHistorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid and failed orders, newest first.'**
+  String get billingHistorySubtitle;
+
+  /// No description provided for @billingHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments yet.'**
+  String get billingHistoryEmpty;
+
+  /// No description provided for @billingCreatedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Created {time}'**
+  String billingCreatedAt(String time);
+
+  /// No description provided for @billingPaidAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {time}'**
+  String billingPaidAt(String time);
+
+  /// No description provided for @billingStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get billingStatusPending;
+
+  /// No description provided for @billingStatusPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get billingStatusPaid;
+
+  /// No description provided for @billingStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get billingStatusFailed;
+
+  /// No description provided for @billingStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get billingStatusExpired;
+
+  /// No description provided for @accountSubscriptionFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free plan'**
+  String get accountSubscriptionFree;
+
+  /// No description provided for @accountSubscriptionUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan} · until {date}'**
+  String accountSubscriptionUntil(String plan, String date);
 
   /// No description provided for @paperResetTitle.
   ///

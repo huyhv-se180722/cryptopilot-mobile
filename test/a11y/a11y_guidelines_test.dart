@@ -36,6 +36,10 @@ const _screens = {
   'SCR-29 AI assistant': '/ai',
   'SCR-28 news': '/news',
   'SCR-28 article': '/news/a1',
+  'SCR-30 plans': '/subscription',
+  'SCR-31 payment result':
+      '/subscription/payment-result?orderCode=CP2612060001',
+  'SCR-32 payment history': '/subscription/payments',
 };
 
 const _signedOut = {'/login', '/forgot-password', '/register'};
