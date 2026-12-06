@@ -101,7 +101,8 @@ void main() {
     await waitFor(find.byKey(const Key('login-submit')));
     await tester.tap(find.byKey(const Key('open-register')));
     await shot('30-register', find.byKey(const Key('register-submit')));
-    await tester.tap(find.byKey(const Key('register-to-sign-in')));
+    // The form has no sign-in button (only the check-your-email page has).
+    await tester.pageBack();
 
     // Sign in.
     await waitFor(find.byKey(const Key('login-submit')));
