@@ -42,6 +42,8 @@ class MetricChart extends ConsumerStatefulWidget {
 }
 
 class _MetricChartState extends ConsumerState<MetricChart> {
+  /// This chart's key to its own page.
+  final _page = Object();
   MetricSurface? _surface;
   ChartTheme? _theme;
   List<MetricLine>? _sent;
@@ -51,7 +53,7 @@ class _MetricChartState extends ConsumerState<MetricChart> {
     final l = AppLocalizations.of(context);
     final cp = context.cp;
     // Watched, so the page lives exactly as long as this chart.
-    final surface = ref.watch(metricSurfaceProvider);
+    final surface = ref.watch(metricSurfaceProvider(_page));
     final zone = ref.watch(chartZoneProvider);
     if (!identical(surface, _surface)) {
       _surface = surface;
