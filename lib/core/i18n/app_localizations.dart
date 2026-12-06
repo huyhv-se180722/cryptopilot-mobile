@@ -8949,6 +8949,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Crypto glossary: the terms you will meet'**
   String get communityRulesRelatedGlossary;
+
+  /// Academy lesson: a guest's progress is not kept (T-161).
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to track your progress'**
+  String get guestTrackProgress;
+
+  /// Tab of the guest pages (T-161) that opens the Academy.
+  ///
+  /// In en, this message translates to:
+  /// **'Academy'**
+  String get guestAcademy;
 }
 
 class _AppLocalizationsDelegate

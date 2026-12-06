@@ -2841,5 +2841,9 @@
   "communityRulesRelatedArticles": "Announcements and guides from the team",
   "communityRulesRelatedTopics": "Coins the community talks about",
   "communityRulesRelatedAcademy": "Crypto Academy: learn the basics",
-  "communityRulesRelatedGlossary": "Crypto glossary: the terms you will meet"
+  "communityRulesRelatedGlossary": "Crypto glossary: the terms you will meet",
+  "guestTrackProgress": "Sign in to track your progress",
+  "@guestTrackProgress": {"description": "Academy lesson: a guest's progress is not kept (T-161)."},
+  "guestAcademy": "Academy",
+  "@guestAcademy": {"description": "Tab of the guest pages (T-161) that opens the Academy."}
 }

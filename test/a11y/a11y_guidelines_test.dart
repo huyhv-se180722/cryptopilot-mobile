@@ -35,9 +35,13 @@ const _screens = {
   'SCR-29 AI assistant': '/ai',
   'SCR-28 news': '/news',
   'SCR-28 article': '/news/a1',
+  'Community topics': '/community/topics',
+  'Community articles': '/community/articles',
+  'Community rules': '/community/rules',
+  'Guest pages': '/guest',
 };
 
-const _signedOut = {'/login', '/forgot-password', '/register'};
+const _signedOut = {'/login', '/forgot-password', '/register', '/guest'};
 
 final _guidelines = <String, AccessibilityGuideline>{
   'tap target 48 dp (Android)': androidTapTargetGuideline,

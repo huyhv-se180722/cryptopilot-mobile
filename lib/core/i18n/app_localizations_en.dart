@@ -5072,4 +5072,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get communityRulesRelatedGlossary =>
       'Crypto glossary: the terms you will meet';
+
+  @override
+  String get guestTrackProgress => 'Sign in to track your progress';
+
+  @override
+  String get guestAcademy => 'Academy';
 }

@@ -46,6 +46,7 @@ import '../../features/paper/presentation/assets_screen.dart';
 import '../../features/paper/presentation/history_screen.dart';
 import '../../features/paper/presentation/trade_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
+import '../../features/shell/presentation/guest_shell.dart';
 import '../../features/shell/presentation/home_shell.dart';
 import '../../features/watchlist/presentation/watchlist_view.dart';
 import '../auth/session.dart';
@@ -61,6 +62,10 @@ abstract final class Routes {
   static const forgotPassword = '/forgot-password';
   static const resetPassword = '/reset-password';
   static const adminNotice = '/admin-notice';
+
+  /// The pages a guest reads without an account (T-161): Markets, the
+  /// community and the Academy, opened from SCR-04.
+  static const guest = '/guest';
   static const home = '/home';
   static const markets = '/markets';
   static const alerts = '/alerts';
@@ -126,6 +131,26 @@ const _publicRoutes = {
   Routes.resetPassword,
 };
 
+/// What a guest reads (T-161, the web's `ReaderRoute`): the community and
+/// the Academy, which the backend serves without a session, and the guest
+/// pages (Markets among them). Writing, the Saved / My posts / Following
+/// tabs, news, analysis, alerts, plans and the paper exchange stay a
+/// Trader's.
+final _readerRoutes = [
+  RegExp(r'^/guest$'),
+  RegExp(r'^/community$'),
+  RegExp(r'^/community/(topics|articles|rules)$'),
+  RegExp(r'^/community/members/[^/]+(/(followers|following))?$'),
+  // A post; `new` and `blocks` are a Trader's pages, not posts.
+  RegExp(r'^/community/(?!new$|blocks$|members$)[^/]+$'),
+  RegExp(r'^/academy$'),
+  RegExp(r'^/academy/glossary$'),
+  RegExp(r'^/academy/lesson/[^/]+$'),
+];
+
+bool _readable(String location) =>
+    _readerRoutes.any((route) => route.hasMatch(location));
+
 /// Where the session state sends [location], or `null` to stay.
 @visibleForTesting
 String? redirectFor(SessionState session, String location) {
@@ -133,7 +158,9 @@ String? redirectFor(SessionState session, String location) {
     case SessionRestoring() || SessionUnavailable():
       return location == Routes.splash ? null : Routes.splash;
     case SignedOut():
-      return _publicRoutes.contains(location) ? null : Routes.login;
+      return _publicRoutes.contains(location) || _readable(location)
+          ? null
+          : Routes.login;
     case SignedIn(role: UserRole.admin):
       return location == Routes.adminNotice ? null : Routes.adminNotice;
     case SignedIn(role: UserRole.trader):
@@ -141,6 +168,7 @@ String? redirectFor(SessionState session, String location) {
       final outside =
           location == Routes.splash ||
           location == Routes.adminNotice ||
+          location == Routes.guest ||
           _publicRoutes.contains(location);
       return outside ? Routes.home : null;
   }
@@ -178,6 +206,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.adminNotice,
         builder: (_, _) => const AdminNoticeScreen(),
+      ),
+      // The guest pages (T-161); features meet here.
+      GoRoute(
+        path: Routes.guest,
+        builder: (_, _) => const GuestShell(
+          markets: MarketsScreen(guest: true),
+          community: CommunityScreen(),
+          academy: AcademyScreen(),
+        ),
       ),
       GoRoute(path: Routes.account, builder: (_, _) => const AccountScreen()),
       // Features meet here: the Security tab is the auth feature's.

@@ -141,6 +141,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               onPressed: () => context.push('/register'),
               child: Text(l.authCreateAccountLink),
             ),
+            // Markets, the community and the Academy without an account
+            // (T-161, the web's ReaderRoute).
+            TextButton(
+              key: const Key('open-guest'),
+              onPressed: () => context.go('/guest'),
+              child: Text(l.guestBrowse),
+            ),
           ],
         ),
       ),

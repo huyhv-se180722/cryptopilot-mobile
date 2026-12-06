@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/auth/session_controller.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/widgets/sign_in_prompt.dart';
 import '../../market/domain/market.dart';
 import '../../market/presentation/market_widgets.dart';
 import '../application/feed_controller.dart';
@@ -70,8 +72,20 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
     });
   }
 
-  Future<void> _react(Future<ApiFailure?> action) async {
-    final failure = await action;
+  /// A guest reads; liking, saving and posting ask to sign in (T-161).
+  bool _signedIn() {
+    final l = AppLocalizations.of(context);
+    return ensureSignedIn(
+      context,
+      ref,
+      title: l.communitySignInTitle,
+      body: l.communitySignInBody,
+    );
+  }
+
+  Future<void> _react(Future<ApiFailure?> Function() action) async {
+    if (!_signedIn()) return;
+    final failure = await action();
     if (failure == null || !mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -85,9 +99,14 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
     final l = AppLocalizations.of(context);
     final state = ref.watch(feedProvider);
     final filter = state.filter;
+    // Saved, My posts and Following are a Trader's (MSG44 to a guest).
+    final tabs = ref.watch(isGuestProvider)
+        ? const [FeedTab.latest, FeedTab.trending, FeedTab.mostLiked]
+        : FeedTab.values;
     return DefaultTabController(
-      length: FeedTab.values.length,
-      initialIndex: filter.tab.index,
+      key: ValueKey(tabs.length),
+      length: tabs.length,
+      initialIndex: tabs.contains(filter.tab) ? tabs.indexOf(filter.tab) : 0,
       child: Scaffold(
         appBar: AppBar(
           title: _searching
@@ -120,7 +139,9 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
               key: const Key('community-new-post'),
               tooltip: l.composerNew,
               icon: const Icon(Icons.edit_outlined),
-              onPressed: () => unawaited(context.push('/community/new')),
+              onPressed: () {
+                if (_signedIn()) unawaited(context.push('/community/new'));
+              },
             ),
             const CommunityMoreMenu(),
           ],
@@ -128,10 +149,9 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
             key: const Key('community-tabs'),
             isScrollable: true,
             tabAlignment: TabAlignment.start,
-            onTap: (i) =>
-                _feed.setFilter(filter.copyWith(tab: FeedTab.values[i])),
+            onTap: (i) => _feed.setFilter(filter.copyWith(tab: tabs[i])),
             tabs: [
-              for (final tab in FeedTab.values)
+              for (final tab in tabs)
                 Tab(
                   key: Key('community-tab-${tab.name}'),
                   text: feedTabName(l, tab),
@@ -157,8 +177,8 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
                 onRefresh: _feed.load,
                 child: _FeedBody(
                   state: state,
-                  onLike: (p) => _react(_feed.toggleLike(p)),
-                  onSave: (p) => _react(_feed.toggleSave(p)),
+                  onLike: (p) => _react(() => _feed.toggleLike(p)),
+                  onSave: (p) => _react(() => _feed.toggleSave(p)),
                   onMore: _feed.loadMore,
                   onRetry: _feed.load,
                 ),

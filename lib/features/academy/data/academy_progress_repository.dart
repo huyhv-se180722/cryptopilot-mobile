@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/auth/session_controller.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/state/load_after_build.dart';
 import '../domain/academy.dart';
@@ -37,6 +38,8 @@ class AcademyProgressRepository extends Notifier<ProgressState> {
   AcademyApi get _api => ref.read(academyApiProvider);
 
   Future<void> load() async {
+    // A guest reads the Academy (T-161); the progress is a Trader's.
+    if (ref.read(isGuestProvider)) return;
     try {
       final progress = await _api.progress();
       if (ref.mounted) state = ProgressState(progress: progress);

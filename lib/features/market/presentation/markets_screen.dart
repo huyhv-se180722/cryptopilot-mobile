@@ -42,7 +42,16 @@ class MarketsSegmentRequest extends Notifier<MarketsSegment?> {
 /// The Markets tab: Watchlist (SCR-12) first, as the exchanges put their
 /// favourites, then SCR-09 Spot and Futures.
 class MarketsScreen extends StatelessWidget {
-  const MarketsScreen({this.watchlist, this.actions = const [], super.key});
+  const MarketsScreen({
+    this.watchlist,
+    this.actions = const [],
+    this.guest = false,
+    super.key,
+  });
+
+  /// A guest reads the public markets (T-161): no Watchlist, alerts or
+  /// account, which are a Trader's.
+  final bool guest;
 
   /// The watchlist segment; filled by T-089 slice 3.
   final Widget? watchlist;
@@ -53,32 +62,38 @@ class MarketsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final segments = [
+      for (final segment in marketsTabOrder)
+        if (!guest || segment != MarketsSegment.watchlist) segment,
+    ];
     return DefaultTabController(
-      length: marketsTabOrder.length,
-      initialIndex: marketsTabOrder.indexOf(MarketsSegment.spot),
+      length: segments.length,
+      initialIndex: segments.indexOf(MarketsSegment.spot),
       child: Scaffold(
         appBar: AppBar(
           title: Text(l.navMarkets),
           actions: [
-            IconButton(
-              key: const Key('open-alerts'),
-              tooltip: l.navAlerts,
-              icon: const Icon(Icons.alarm),
-              onPressed: () => context.push('/alerts'),
-            ),
+            if (!guest)
+              IconButton(
+                key: const Key('open-alerts'),
+                tooltip: l.navAlerts,
+                icon: const Icon(Icons.alarm),
+                onPressed: () => context.push('/alerts'),
+              ),
             ...actions,
-            IconButton(
-              key: const Key('open-account'),
-              tooltip: l.navAccount,
-              icon: const Icon(Icons.account_circle_outlined),
-              onPressed: () => context.push('/account'),
-            ),
+            if (!guest)
+              IconButton(
+                key: const Key('open-account'),
+                tooltip: l.navAccount,
+                icon: const Icon(Icons.account_circle_outlined),
+                onPressed: () => context.push('/account'),
+              ),
           ],
           bottom: TabBar(
             isScrollable: true,
             tabAlignment: TabAlignment.start,
             tabs: [
-              for (final segment in marketsTabOrder)
+              for (final segment in segments)
                 switch (segment) {
                   MarketsSegment.watchlist => Tab(text: l.marketWatchlist),
                   MarketsSegment.coins => Tab(
@@ -92,9 +107,10 @@ class MarketsScreen extends StatelessWidget {
           ),
         ),
         body: _FollowSegmentRequests(
+          segments: segments,
           child: TabBarView(
             children: [
-              for (final segment in marketsTabOrder)
+              for (final segment in segments)
                 switch (segment) {
                   MarketsSegment.watchlist =>
                     watchlist ?? Center(child: Text(l.tabComingTitle)),
@@ -115,8 +131,9 @@ class MarketsScreen extends StatelessWidget {
 }
 
 class _FollowSegmentRequests extends ConsumerStatefulWidget {
-  const _FollowSegmentRequests({required this.child});
+  const _FollowSegmentRequests({required this.segments, required this.child});
 
+  final List<MarketsSegment> segments;
   final Widget child;
 
   @override
@@ -128,9 +145,8 @@ class _FollowSegmentRequestsState
     extends ConsumerState<_FollowSegmentRequests> {
   void _follow(MarketsSegment? segment) {
     if (segment == null) return;
-    DefaultTabController.of(
-      context,
-    ).animateTo(marketsTabOrder.indexOf(segment));
+    final index = widget.segments.indexOf(segment);
+    if (index >= 0) DefaultTabController.of(context).animateTo(index);
     ref.read(marketsSegmentRequestProvider.notifier).clear();
   }
 
