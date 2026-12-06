@@ -176,6 +176,14 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
             onTap: () => context.push('/academy'),
           ),
           ListTile(
+            key: const Key('open-news'),
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.newspaper_outlined),
+            title: Text(l.accountNews),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/news'),
+          ),
+          ListTile(
             key: const Key('open-community'),
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.forum_outlined),

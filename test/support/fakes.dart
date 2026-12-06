@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cryptopilot_mobile/core/auth/auth_token_api.dart';
 import 'package:cryptopilot_mobile/core/auth/session.dart';
 import 'package:cryptopilot_mobile/core/auth/session_controller.dart';
@@ -1023,6 +1025,60 @@ class FakeNewsApi implements NewsApi {
         .where((article) => coin == null || article.coins.contains(coin))
         .take(pageSize)
         .toList();
+  }
+
+  /// SCR-28: the reads of the feed, as `query page`.
+  final List<String> feedCalls = [];
+
+  /// The feed's articles; null: [articles].
+  List<NewsArticle>? feedArticles;
+  Object? feedError;
+
+  /// Holds the next feed read until completed.
+  Completer<void>? holdFeed;
+
+  /// The bodies of the articles read on their page.
+  Map<String, String?> bodies = {};
+  Object? articleError;
+  final List<String> articleCalls = [];
+
+  @override
+  Future<NewsPage> feed(
+    NewsFilter filter, {
+    int page = 1,
+    int pageSize = 20,
+  }) async {
+    feedCalls.add('${filter.query} $page');
+    if (holdFeed case final gate?) {
+      holdFeed = null;
+      await gate.future;
+    }
+    if (feedError != null) throw feedError!;
+    final rows = (feedArticles ?? articles)
+        .where(
+          (article) =>
+              (filter.coin == null || article.coins.contains(filter.coin)) &&
+              (filter.sentiment == null ||
+                  article.sentiment == filter.sentiment),
+        )
+        .toList();
+    return NewsPage(
+      items: rows.skip((page - 1) * pageSize).take(pageSize).toList(),
+      page: page,
+      total: rows.length,
+    );
+  }
+
+  @override
+  Future<NewsArticleDetail> article(String id) async {
+    articleCalls.add(id);
+    if (articleError != null) throw articleError!;
+    final article = [
+      ...?feedArticles,
+      ...articles,
+    ].where((a) => a.id == id).firstOrNull;
+    if (article == null) throw problem(404, 'RESOURCE_NOT_FOUND', 'MSG41');
+    return NewsArticleDetail(article: article, body: bodies[id]);
   }
 }
 

@@ -4758,4 +4758,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get drawingLayoutFailed => 'The copy could not be saved. Try again.';
+
+  @override
+  String get newsTitle => 'News';
+
+  @override
+  String get newsSubtitle =>
+      'Aggregated crypto news, summarized in Vietnamese by AI, newest first.';
+
+  @override
+  String get newsCoin => 'Coin';
+
+  @override
+  String get newsCoinHint => 'Coin, e.g. BTC';
+
+  @override
+  String get newsClearFilters => 'Clear filters';
+
+  @override
+  String get newsSentimentAny => 'Any sentiment';
+
+  @override
+  String get newsRange24h => '24 hours';
+
+  @override
+  String get newsRange7d => '7 days';
+
+  @override
+  String get newsRange30d => '30 days';
+
+  @override
+  String get newsEmpty => 'No news yet';
+
+  @override
+  String get newsEmptyHint =>
+      'Articles appear a few minutes after the sources publish them.';
+
+  @override
+  String get newsEmptyFiltered => 'No article matches these filters.';
+
+  @override
+  String get newsDisclaimer =>
+      'AI summaries and sentiment describe the article; they are not advice to buy or sell.';
+
+  @override
+  String get newsGone => 'This article is not available';
+
+  @override
+  String get newsGoneHint => 'It may have been removed from the feed.';
+
+  @override
+  String get newsAll => 'All news';
+
+  @override
+  String newsPublished(String date) {
+    return 'Published $date';
+  }
+
+  @override
+  String newsOriginalTitle(String title) {
+    return 'Original headline: $title';
+  }
+
+  @override
+  String newsOfCoin(String coin) {
+    return 'News about $coin';
+  }
+
+  @override
+  String newsImageCredit(String source) {
+    return 'Image: $source';
+  }
+
+  @override
+  String get newsBodyPending =>
+      'The full article is still being written; here is its summary for now.';
+
+  @override
+  String get newsExcerptOnly =>
+      'AI has not edited this article yet; here is the excerpt from the source. Read the original for the whole story.';
+
+  @override
+  String get newsSource => 'Source';
+
+  @override
+  String get newsReadOriginal => 'Read the original article';
+
+  @override
+  String get newsAiRewritten =>
+      'This article was rewritten and shortened by AI from the original. Figures and quotes come from the source; check it for details. It is not advice to buy or sell.';
+
+  @override
+  String get accountNews => 'News';
 }

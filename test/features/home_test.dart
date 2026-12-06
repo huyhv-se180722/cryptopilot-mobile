@@ -150,6 +150,11 @@ void main() {
             builder: (_, state) =>
                 Scaffold(body: Text('SCR-18 ${state.pathParameters['id']}')),
           ),
+          GoRoute(
+            path: '/news/:id',
+            builder: (_, state) =>
+                Scaffold(body: Text('SCR-28 ${state.pathParameters['id']}')),
+          ),
         ],
       );
       await tester.pumpWidget(
@@ -294,8 +299,9 @@ void main() {
         findsOneWidget,
       );
       await tester.tap(find.byKey(const Key('home-news-a1')));
-      await tester.pump();
-      expect(web.opened, ['/news/a1']);
+      await tester.pumpAndSettle();
+      expect(find.text('SCR-28 a1'), findsOneWidget);
+      expect(web.opened, isEmpty);
       await unmount(tester);
     });
 

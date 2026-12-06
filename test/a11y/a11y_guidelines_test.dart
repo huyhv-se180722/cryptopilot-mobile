@@ -33,6 +33,8 @@ const _screens = {
   'SCR-07 profile': '/profile',
   'Community': '/community',
   'SCR-29 AI assistant': '/ai',
+  'SCR-28 news': '/news',
+  'SCR-28 article': '/news/a1',
 };
 
 const _signedOut = {'/login', '/forgot-password', '/register'};

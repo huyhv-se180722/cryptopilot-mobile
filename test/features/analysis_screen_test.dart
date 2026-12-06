@@ -70,6 +70,8 @@ void main() {
       // T-157: under a router whose `/plan/new` shows the location it got,
       // for Create plan, which opens SCR-17 in the app.
       bool routed = false,
+      // T-159: under this router instead, for the news pages.
+      GoRouter? router,
     }) async {
       final screen = AnalysisScreen(market: on, symbol: symbol);
       await tester.pumpWidget(
@@ -99,26 +101,28 @@ void main() {
               ),
           ],
           retry: (_, _) => null,
-          child: routed
+          child: routed || router != null
               ? MaterialApp.router(
                   theme: appTheme(brightness),
                   localizationsDelegates:
                       AppLocalizations.localizationsDelegates,
                   supportedLocales: AppLocalizations.supportedLocales,
-                  routerConfig: GoRouter(
-                    routes: [
-                      GoRoute(path: '/', builder: (_, _) => screen),
-                      GoRoute(
-                        path: '/plan/new',
-                        builder: (_, state) => Scaffold(
-                          body: Text(
-                            '${state.uri}',
-                            key: const Key('plan-form-route'),
+                  routerConfig:
+                      router ??
+                      GoRouter(
+                        routes: [
+                          GoRoute(path: '/', builder: (_, _) => screen),
+                          GoRoute(
+                            path: '/plan/new',
+                            builder: (_, state) => Scaffold(
+                              body: Text(
+                                '${state.uri}',
+                                key: const Key('plan-form-route'),
+                              ),
+                            ),
                           ),
-                        ),
+                        ],
                       ),
-                    ],
-                  ),
                 )
               : MaterialApp(
                   theme: appTheme(brightness),
@@ -577,7 +581,9 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('news: none, a failure with Try again, and the web pages', (
+    // T-159: an article and See all open SCR-28 in the app, no longer the
+    // web pages.
+    testWidgets('news: none, a failure with Try again, and the news pages', (
       tester,
     ) async {
       news.articles = [];
@@ -587,7 +593,27 @@ void main() {
 
       transport = FakeTransport();
       news = FakeNewsApi()..error = networkDown;
-      await mount(tester);
+      final router = GoRouter(
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (_, _) =>
+                const AnalysisScreen(market: Market.spot, symbol: 'BTCUSDT'),
+          ),
+          GoRoute(
+            path: '/news',
+            builder: (_, state) => Scaffold(
+              body: Text('SCR-28 coin ${state.uri.queryParameters['coin']}'),
+            ),
+          ),
+          GoRoute(
+            path: '/news/:id',
+            builder: (_, state) =>
+                Scaffold(body: Text('SCR-28 ${state.pathParameters['id']}')),
+          ),
+        ],
+      );
+      await mount(tester, router: router);
       final retry = find.descendant(
         of: find.byKey(const Key('pair-news')),
         matching: find.text('Try again'),
@@ -601,9 +627,21 @@ void main() {
       }
       await show(tester, find.byKey(const Key('pair-news-a1')));
       await tester.tap(find.byKey(const Key('pair-news-a1')));
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.text('SCR-28 a1'), findsOneWidget);
+      router.pop();
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
       await show(tester, find.byKey(const Key('pair-news-all')));
       await tester.tap(find.byKey(const Key('pair-news-all')));
-      expect(web.opened, ['/news/a1', '/news?coin=BTC']);
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.text('SCR-28 coin BTC'), findsOneWidget);
+      expect(web.opened, isEmpty);
       await unmount(tester);
     });
 
