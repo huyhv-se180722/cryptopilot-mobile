@@ -168,8 +168,8 @@ class WebViewMetricSurface implements MetricSurface {
   }
 }
 
-/// A page that lives as long as a metric chart is on screen: only a Futures
-/// analysis shows one, so it is not kept for the whole app.
-final metricSurfaceProvider = Provider.autoDispose<MetricSurface>(
-  (ref) => WebViewMetricSurface(),
-);
+/// The page of one metric chart, keyed by that chart: a WebView can sit in one
+/// place only, and a screen may show two charts (the PnL page) while another
+/// one stays below it (Assets). It lives as long as its chart is on screen.
+final metricSurfaceProvider = Provider.autoDispose
+    .family<MetricSurface, Object>((ref, chart) => WebViewMetricSurface());

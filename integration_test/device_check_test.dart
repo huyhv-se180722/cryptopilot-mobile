@@ -1,6 +1,6 @@
 // The device check batch of the PARTIAL tasks (T-090, T-091, T-123…T-126,
-// T-128, T-129, T-131…T-137) against a running backend (not part of
-// `flutter test`):
+// T-128, T-129, T-131…T-137; T-155…T-161) against a running backend (not
+// part of `flutter test`):
 //
 //   flutter test integration_test/device_check_test.dart -d emulator-5554 \
 //     --dart-define=LOGIN_EMAIL=... --dart-define=LOGIN_PASSWORD=... \
@@ -18,6 +18,7 @@ import 'package:cryptopilot_mobile/core/settings/settings.dart';
 import 'package:cryptopilot_mobile/core/web/web_links.dart';
 import 'package:cryptopilot_mobile/features/community/presentation/community_widgets.dart';
 import 'package:cryptopilot_mobile/features/journal/presentation/journal_view.dart';
+import 'package:cryptopilot_mobile/features/news/presentation/news_widgets.dart';
 import 'package:cryptopilot_mobile/features/plans/presentation/plans_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -85,6 +86,23 @@ void main() {
       print('SHOT:$name');
       await settle(2500);
     }
+
+    // Guest reading while signed out (T-161): Markets, community, Academy.
+    await waitFor(find.byKey(const Key('login-submit')));
+    await tester.tap(find.byKey(const Key('open-guest')));
+    await shot('40-guest-markets', find.byKey(const Key('guest-banner')));
+    await tester.tap(find.byType(NavigationDestination).at(1));
+    await shot('41-guest-community', find.byKey(const Key('guest-banner')));
+    await tester.tap(find.byType(NavigationDestination).at(2));
+    await shot('42-guest-academy', find.byKey(const Key('guest-banner')));
+    await tester.tap(find.byKey(const Key('guest-sign-in')));
+
+    // Sign-up while signed out (T-156).
+    await waitFor(find.byKey(const Key('login-submit')));
+    await tester.tap(find.byKey(const Key('open-register')));
+    await shot('30-register', find.byKey(const Key('register-submit')));
+    // The form has no sign-in button (only the check-your-email page has).
+    await tester.pageBack();
 
     // Sign in.
     await waitFor(find.byKey(const Key('login-submit')));
@@ -224,6 +242,55 @@ void main() {
     await go(Routes.markets);
     await tester.tap(find.byKey(const Key('markets-coins')));
     await shot('29-coins', find.byKey(const Key('coin-list')));
+
+    // Profile (T-156), plan form (T-157), manual trade and performance
+    // (T-158), news and an article (T-159).
+    await push(Routes.profile);
+    await shot('31-profile', find.byKey(const Key('profile-name')));
+    await tester.tap(find.byType(Tab).at(1));
+    await shot('32-profile-security', find.byType(Scrollable));
+    await push(Routes.planNew);
+    await shot('33-plan-form', find.byKey(const Key('plan-form')));
+    await push(Routes.journalNew);
+    await shot('34-manual-trade', find.byKey(const Key('manual-form')));
+    await push(Routes.performance);
+    await shot('35-performance', find.byKey(const Key('performance')));
+    await push(Routes.news);
+    await shot('36-news', find.byKey(const Key('news-filters')));
+    await tapFirst(find.byType(NewsCard));
+    if (await waitFor(find.byKey(const Key('news-article')), seconds: 10)) {
+      await shot('37-news-article', find.byKey(const Key('news-article')));
+    }
+
+    // Subscription and payment history (T-160).
+    await push('/subscription');
+    await shot('43-subscription', find.byKey(const Key('billing-plans')));
+    await push('/subscription/payments');
+    await shot('44-payment-history', find.byType(Scrollable));
+
+    // Demo wallet reset and the PnL page (T-161 part A).
+    await go(Routes.assets);
+    await waitFor(find.byKey(const Key('assets-reset')));
+    if (find.byKey(const Key('assets-reset')).evaluate().isNotEmpty) {
+      await tester.ensureVisible(find.byKey(const Key('assets-reset')));
+      await settle(300);
+      await tester.tap(find.byKey(const Key('assets-reset')));
+      await shot('45-reset-sheet', find.byKey(const Key('reset-sheet')));
+      await tester.tapAt(const Offset(20, 20));
+      await settle(800);
+    } else {
+      problems.add('45-reset-sheet: no reset button on Assets');
+    }
+    await push('/assets/pnl');
+    await shot('46-pnl', find.byKey(const Key('pnl-page')));
+
+    // Topics, Articles and the rules (T-161 part B).
+    await push('/community/topics');
+    await shot('47-topics', find.byType(Scrollable));
+    await push('/community/articles');
+    await shot('48-articles', find.byKey(const Key('articles-categories')));
+    await push('/community/rules');
+    await shot('49-rules', find.byKey(const Key('rules')));
 
     // Notifications and the account (T-125).
     await push(Routes.notifications);
