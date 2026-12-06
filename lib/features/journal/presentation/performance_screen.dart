@@ -28,6 +28,11 @@ String _percent(String? share) {
 String _usdt(String? value) =>
     value == null ? '--' : '${formatSignedDecimal(value)} USDT';
 
+/// An amount with no sign or tone: the max drawdown, a positive amount below
+/// the peak (backend `maxDrawdown`), shown plain as on the web.
+String _amount(String? value) =>
+    value == null ? '--' : '${formatDecimal(value, 2)} USDT';
+
 String _plain(String? value, [int places = 2]) =>
     value == null ? '--' : formatDecimal(value, places);
 
@@ -483,9 +488,9 @@ class _Cards extends StatelessWidget {
         ),
         _Card(
           label: l.perfMaxDrawdown,
-          value: _usdt(a.maxDrawdown),
+          value: _amount(a.maxDrawdown),
           note: l.perfDrawdownNote(a.maxConsecutiveLosses),
-          tone: _tone(context, a.maxDrawdown),
+          valueKey: const Key('performance-drawdown'),
         ),
       ],
       _Card(
@@ -756,11 +761,7 @@ class _Advanced extends StatelessWidget {
           tone: _tone(context, a.largestLoss),
         ),
         _Fact(l.perfMaxLosses, '${a.maxConsecutiveLosses}'),
-        _Fact(
-          l.perfMaxDrawdown,
-          _usdt(a.maxDrawdown),
-          tone: _tone(context, a.maxDrawdown),
-        ),
+        _Fact(l.perfMaxDrawdown, _amount(a.maxDrawdown)),
         _Fact(l.perfEntryDeviation, r(a.averageEntryDeviationR)),
         _Fact(l.perfLateEntry, r(a.costOfLateEntryR)),
         _Fact(l.perfMae, r(a.averageMaeR)),
