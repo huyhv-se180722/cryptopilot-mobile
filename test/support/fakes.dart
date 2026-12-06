@@ -409,7 +409,9 @@ List<Override> baseOverrides({
   chartSurfaceProvider.overrideWithValue(chart ?? FakeChartSurface()),
   fullChartSurfaceProvider.overrideWithValue(fullChart ?? FakeChartSurface()),
   chartDrawingApiProvider.overrideWithValue(drawings ?? FakeChartDrawingApi()),
-  metricSurfaceProvider.overrideWithValue(metricChart ?? FakeMetricSurface()),
+  metricSurfaceProvider.overrideWith(
+    (ref, _) => metricChart ?? FakeMetricSurface(),
+  ),
   // Never the zone of the machine that runs the tests.
   chartZoneProvider.overrideWithValue(zone),
   analysisApiProvider.overrideWithValue(analysis ?? FakeAnalysisApi()),
