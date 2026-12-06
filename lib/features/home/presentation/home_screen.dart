@@ -11,7 +11,6 @@ import '../../../core/format/age_format.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
-import '../../../core/web/web_links.dart';
 import '../../academy/data/academy_progress_repository.dart';
 import '../../community/domain/community.dart';
 import '../../community/presentation/community_widgets.dart';
@@ -594,7 +593,6 @@ class _PerformanceBlock extends ConsumerWidget {
     return _Block(
       blockKey: const Key('home-performance'),
       title: l.homePerformance,
-      // SCR-23 is on the web only (SRS 3.1.1).
       // SCR-23 in the app (T-158).
       onSeeAll: () => unawaited(context.push('/performance')),
       child: child,
