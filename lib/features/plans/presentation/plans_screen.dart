@@ -9,7 +9,6 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/format/age_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
-import '../../../core/web/web_links.dart';
 import '../../market/presentation/market_status_banner.dart';
 import '../../market/presentation/market_widgets.dart';
 import '../application/plan_lists.dart';
@@ -48,11 +47,11 @@ class PlansScreen extends StatelessWidget {
           actions: [
             Consumer(
               builder: (context, ref, _) => IconButton(
-                key: const Key('plan-create-web'),
-                tooltip: l.planCreateOnWeb,
+                key: const Key('plan-create'),
+                tooltip: l.planCreate,
                 icon: const Icon(Icons.add_box_outlined),
-                onPressed: () =>
-                    unawaited(ref.read(webLinksProvider).open('/plans/new')),
+                // SCR-17 in the app (T-157).
+                onPressed: () => unawaited(context.push(planNewLocation())),
               ),
             ),
             ...actions,

@@ -15,6 +15,7 @@ import 'package:cryptopilot_mobile/features/market/domain/market.dart';
 import 'package:cryptopilot_mobile/features/plans/data/plan_detail_api.dart';
 import 'package:cryptopilot_mobile/features/plans/domain/plan.dart';
 import 'package:cryptopilot_mobile/features/plans/presentation/plan_detail_screen.dart';
+import 'package:cryptopilot_mobile/features/plans/presentation/plan_form_screen.dart';
 import 'package:cryptopilot_mobile/features/plans/presentation/plan_widgets.dart';
 import 'package:cryptopilot_mobile/features/plans/presentation/plans_screen.dart';
 import 'package:flutter/material.dart';
@@ -190,17 +191,20 @@ void main() {
       await unmount(tester);
     });
 
+    // T-157 (D-166): Create opened `/plans/new` on the web until SCR-17 came
+    // to the app.
     testWidgets('empty Positions explain where plans come from; Create opens '
-        'the web', (tester) async {
+        'the plan form', (tester) async {
       plans.byTab[PlanTab.executed] = [];
       await open(tester, '/plans');
       expect(
         find.byKey(const Key('plans-empty-openPositions')),
         findsOneWidget,
       );
-      await tester.tap(find.byKey(const Key('plan-create-web')));
-      await tester.pump();
-      expect(web.opened, ['/plans/new']);
+      await tester.tap(find.byKey(const Key('plan-create')));
+      await frames(tester);
+      expect(find.byType(PlanFormScreen), findsOneWidget);
+      expect(web.opened, isEmpty);
       await unmount(tester);
     });
   });
@@ -315,7 +319,8 @@ void main() {
         args: ['0.4', '0.0142', '2.05'],
       );
       await open(tester, '/plan/d1');
-      expect(find.byKey(const Key('plan-edit-web')), findsOneWidget);
+      // T-157: Edit opens SCR-17 in the app (it opened the web before).
+      expect(find.byKey(const Key('plan-edit')), findsOneWidget);
       await tester.tap(find.byKey(const Key('plan-activate')));
       await frames(tester);
       expect(find.byKey(const Key('plan-msg51')), findsOneWidget);

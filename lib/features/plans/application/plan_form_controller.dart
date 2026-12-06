@@ -276,6 +276,13 @@ class PlanFormController extends Notifier<PlanFormState> {
     }
   }
 
+  /// Back from Profile & Settings: the default capital and style may have
+  /// changed, so they are read again and the panel recalculated.
+  void refreshProfile() {
+    _sent = null;
+    unawaited(_loadProfile());
+  }
+
   void retryLoad() {
     final id = target.planId;
     if (id != null) unawaited(_loadPlan(id));

@@ -903,7 +903,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get analysisCreatePlan => 'Create plan';
 
   @override
-  String get analysisCreatePlanHint => 'Create trading plan on the web';
+  String get analysisCreatePlanHint => 'Create a trading plan for this pair';
 
   @override
   String get analysisScoredSide => 'Scored side';
@@ -1671,9 +1671,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planTabJournal => 'Journal';
 
   @override
-  String get planCreateOnWeb => 'Create a plan on the web';
-
-  @override
   String get planDrafts => 'Drafts';
 
   @override
@@ -1681,7 +1678,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planEmptyHint =>
-      'Plans are created on the web; they show here once saved.';
+      'Create a plan with the + button; it shows here once saved.';
 
   @override
   String get planHistoryExecuted => 'Executed';
@@ -1712,9 +1709,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planDetailTitle => 'Trading plan';
-
-  @override
-  String get planEditOnWeb => 'Edit on the web';
 
   @override
   String get planSimulatedPosition => 'Simulated position';
@@ -2557,9 +2551,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homePlansEmptyExecuted => 'No executed plans.';
 
   @override
-  String get homeCreatePlanWeb => 'Create a plan on the web';
-
-  @override
   String homePlanLevels(String entry, String stop, String target) {
     return 'Entry $entry · SL $stop · TP $target';
   }
@@ -2575,6 +2566,362 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homePositionClosed => 'Position closed';
+
+  @override
+  String get planCreate => 'New plan';
+
+  @override
+  String get planEdit => 'Edit plan';
+
+  @override
+  String get homeCreatePlan => 'Create a plan';
+
+  @override
+  String get planFormCreateTitle => 'New trading plan';
+
+  @override
+  String get planFormBackToPlan => 'Back to plan';
+
+  @override
+  String get planFormSectionPair => 'Pair and market';
+
+  @override
+  String get planFormSectionEntry => 'Entry';
+
+  @override
+  String get planFormSectionExits => 'Exits';
+
+  @override
+  String get planFormSectionValidity => 'Validity';
+
+  @override
+  String get planFormSectionSizing => 'Sizing';
+
+  @override
+  String get planFormSectionExpiry => 'Expiry and note';
+
+  @override
+  String get planFormPair => 'Pair';
+
+  @override
+  String get planFormChoosePair => 'Choose a pair';
+
+  @override
+  String get planFormSearchPair => 'Search a coin';
+
+  @override
+  String get planFormNoPairs =>
+      'No pair is enabled on this market, so no plan can be created on it.';
+
+  @override
+  String get planFormMarket => 'Market';
+
+  @override
+  String get planFormDirection => 'Direction';
+
+  @override
+  String get planFormSpotLongOnly => 'Spot plans are long only.';
+
+  @override
+  String get planFormTimeframe => 'Analysis timeframe';
+
+  @override
+  String get planFormTimeframeStyle => 'Your trading style’s default';
+
+  @override
+  String get planFormTimeframeHint =>
+      'The timeframe the plan is analysed on. The setup score uses your style’s own timeframe.';
+
+  @override
+  String get planFormEntryLimit => 'Limit';
+
+  @override
+  String get planFormEntryMarket => 'Market';
+
+  @override
+  String get planFormEntryStop => 'Stop';
+
+  @override
+  String get planFormEntryPrice => 'Entry price';
+
+  @override
+  String get planFormStopPrice => 'Stop price';
+
+  @override
+  String get planFormStopHint =>
+      'Enters at market once the price reaches this level: above the current price for a long, below it for a short. It fills at the stop price, or worse when the price gaps past it.';
+
+  @override
+  String get planFormMarketPrice => 'Current last price';
+
+  @override
+  String get planFormMarketNote =>
+      'A market entry uses the current last price; it is shown in the risk panel.';
+
+  @override
+  String get planFormExpectedFill => 'Estimated fill (with slippage)';
+
+  @override
+  String get planFormExpectedFillNote =>
+      'The current price moved by the configured slippage; the position is sized on it. The order fills on your demo account at the market price then, which may differ.';
+
+  @override
+  String get planFormInvalidation => 'Invalidation price (optional)';
+
+  @override
+  String get planFormInvalidationName => 'Invalidation price';
+
+  @override
+  String get planFormInvalidationHint =>
+      'If the price reaches it before the entry, the plan becomes invalid. Set it beyond the current price, on the far side from the entry.';
+
+  @override
+  String get planFormInvalidationMarket =>
+      'A market entry has no invalidation price.';
+
+  @override
+  String get planFormDeviation => 'Max entry deviation (R, optional)';
+
+  @override
+  String get planFormDeviationName => 'Max entry deviation';
+
+  @override
+  String get planFormDeviationHint =>
+      'Your own limit on a worse market entry, above 0 and up to 0.75 R. Leave empty for 0.75 R.';
+
+  @override
+  String get planFormCapital => 'Account capital';
+
+  @override
+  String get planFormCapitalHint =>
+      'Your default capital from Profile & Settings; every plan is sized on it.';
+
+  @override
+  String get planFormCapitalMissing =>
+      'Set a default capital in Profile & Settings first: every plan is sized on it.';
+
+  @override
+  String get planFormCapitalSet => 'Set it in Profile & Settings';
+
+  @override
+  String get planFormCapitalChange => 'Change in Profile & Settings';
+
+  @override
+  String get planFormRisk => 'Risk per trade (%)';
+
+  @override
+  String get planFormRiskHint =>
+      'From 0.1 to 10 %. Leave empty to use your default.';
+
+  @override
+  String get planFormLeverageHint =>
+      'A whole number from 1 to the maximum for the position size. Empty uses 1x.';
+
+  @override
+  String get planFormMargin => 'Margin mode';
+
+  @override
+  String get planFormIsolated => 'Isolated';
+
+  @override
+  String get planFormIsolatedHint =>
+      'Plans use isolated margin: the margin of this position alone can be lost.';
+
+  @override
+  String get planFormExpiry => 'Expiry (optional)';
+
+  @override
+  String get planFormExpiryHint =>
+      'Leave empty for 7 days on a limit or stop entry.';
+
+  @override
+  String get planFormExpiryNone => 'Not set';
+
+  @override
+  String get planFormExpiryClear => 'Clear the expiry';
+
+  @override
+  String get planFormNoteHint => 'Up to 1000 characters.';
+
+  @override
+  String get planFormRiskTitle => 'Risk calculation';
+
+  @override
+  String get planFormRiskUpdating => 'Updating…';
+
+  @override
+  String get planFormRiskIdle =>
+      'Fill in the fields to see the risk calculation.';
+
+  @override
+  String get planFormRiskStale =>
+      'Fix the highlighted fields; the last calculation is shown.';
+
+  @override
+  String get planFormRiskQuantity =>
+      'The risk budget buys less than the pair’s minimum quantity.';
+
+  @override
+  String get planFormRiskNotional =>
+      'The position is outside the pair’s notional limits (minimum notional or the largest leverage bracket).';
+
+  @override
+  String get planFormPriceUnavailable =>
+      'The current price is not available. Try again in a moment.';
+
+  @override
+  String get planFormNotional => 'Notional (USDT)';
+
+  @override
+  String get planFormMaintenance => 'Maintenance margin rate';
+
+  @override
+  String get planFormCostsTitle => 'Fees and slippage (est.)';
+
+  @override
+  String get planFormEntryFee => 'Entry fee (USDT)';
+
+  @override
+  String get planFormSlExitFee => 'Exit fee at stop loss (USDT)';
+
+  @override
+  String get planFormTpExitFee => 'Exit fee at take profit (USDT)';
+
+  @override
+  String get planFormSlippage => 'Slippage (USDT)';
+
+  @override
+  String get planFormFeeShare => 'Share of the risk';
+
+  @override
+  String get planFormCostsNote =>
+      'The real loss and the reward / risk after fees include the fees of the entry and of the exit at the stop loss (or the take profit) and the configured slippage. Funding and the liquidation fee are not included.';
+
+  @override
+  String get planFormWarningsTitle => 'Warnings';
+
+  @override
+  String get planFormNoWarnings => 'No warnings for this plan.';
+
+  @override
+  String get planFormBlockedHint =>
+      'Resolve the blocking warnings by editing the plan.';
+
+  @override
+  String get planFormSaveDraft => 'Save as draft';
+
+  @override
+  String get planFormSaveActivate => 'Save and activate';
+
+  @override
+  String get planFormFuturesMarginNote =>
+      'Activating sets this pair to isolated margin at the plan’s leverage on your demo account.';
+
+  @override
+  String get planFormDeviationTitle => 'The entry has moved';
+
+  @override
+  String get planFormDeviationActivate => 'Activate anyway';
+
+  @override
+  String get planFormDeviationLimit => 'Your deviation limit';
+
+  @override
+  String get planFormDeviationRiskKept =>
+      'The risk stays the one you planned: the quantity is re-sized to the new price.';
+
+  @override
+  String get planFormDeviationPastTarget =>
+      'The price has reached your take profit since the plan was saved. The plan was not activated.';
+
+  @override
+  String get planFormErrLeverageMax =>
+      'Leverage is above the maximum for this position size, or the pair has no leverage brackets yet.';
+
+  @override
+  String get planFormErrFuture => 'The expiry must be in the future.';
+
+  @override
+  String get planFormRuleLong => 'stop loss < entry price < take profit';
+
+  @override
+  String get planFormRuleShort => 'take profit < entry price < stop loss';
+
+  @override
+  String get planFormRuleLevelsLong =>
+      'stop loss < entry price < take profit, with neither level already reached by the current price';
+
+  @override
+  String get planFormRuleLevelsShort =>
+      'take profit < entry price < stop loss, with neither level already reached by the current price';
+
+  @override
+  String get planFormRuleInvalidation =>
+      'the invalidation price must lie beyond the current price, on the far side from the entry';
+
+  @override
+  String get planFormRuleStopLong =>
+      'a stop entry must be above the current price; it has been reached, so use a market entry';
+
+  @override
+  String get planFormRuleStopShort =>
+      'a stop entry must be below the current price; it has been reached, so use a market entry';
+
+  @override
+  String get planFormDirectionLong => 'long';
+
+  @override
+  String get planFormDirectionShort => 'short';
+
+  @override
+  String planFormEditTitle(String pair) {
+    return 'Edit plan $pair';
+  }
+
+  @override
+  String planFormNotEditable(String status) {
+    return 'Only draft plans can be edited. This plan is $status.';
+  }
+
+  @override
+  String planFormCapitalValue(String amount) {
+    return '$amount USDT';
+  }
+
+  @override
+  String planFormFeeShareValue(String share) {
+    return 'Fees and slippage are $share% of the risk';
+  }
+
+  @override
+  String planFormDeviationValue(String value) {
+    return '$value R';
+  }
+
+  @override
+  String planFormErrNumber(String field) {
+    return '$field must be a number.';
+  }
+
+  @override
+  String planFormErrPositive(String field) {
+    return '$field must be greater than 0.';
+  }
+
+  @override
+  String planFormErrLeverage(String field) {
+    return '$field must be a whole number of at least 1.';
+  }
+
+  @override
+  String planFormErrTooLong(String field, String max) {
+    return '$field can be at most $max characters.';
+  }
+
+  @override
+  String planFormErrDeviation(String field, String max) {
+    return '$field must be above 0 and at most $max R.';
+  }
 
   @override
   String get planStatusDraft => 'Draft';

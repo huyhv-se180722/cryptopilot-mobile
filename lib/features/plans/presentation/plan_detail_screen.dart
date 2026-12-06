@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/errors/api_failure.dart';
@@ -10,7 +11,6 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
-import '../../../core/web/web_links.dart';
 import '../../market/data/market_repository.dart';
 import '../../market/domain/market.dart';
 import '../../market/presentation/market_status_banner.dart';
@@ -98,12 +98,12 @@ class PlanDetailScreen extends ConsumerWidget {
           ...?extraActions?.call(plan),
           if (plan.editable)
             IconButton(
-              key: const Key('plan-edit-web'),
-              tooltip: l.planEditOnWeb,
-              icon: const Icon(Icons.open_in_new),
-              onPressed: () => unawaited(
-                ref.read(webLinksProvider).open('/plans/${plan.id}/edit'),
-              ),
+              key: const Key('plan-edit'),
+              tooltip: l.planEdit,
+              icon: const Icon(Icons.edit_outlined),
+              // SCR-17 in the app (T-157); the plan is read again on return.
+              onPressed: () =>
+                  unawaited(context.push(planEditLocation(plan.id))),
             ),
         ],
       ),
@@ -307,7 +307,7 @@ class _PositionCard extends ConsumerWidget {
           if (position.levelWarnings.isNotEmpty) ...[
             const SizedBox(height: 8),
             for (final warning in position.levelWarnings)
-              _WarningLine(warning: warning),
+              PlanWarningLine(warning: warning),
           ],
           if (position.levelChanges.isNotEmpty)
             ExpansionTile(
@@ -343,52 +343,6 @@ String? _negative(String? fee) {
   final parsed = fee == null ? null : Decimal.tryParse(fee);
   if (parsed == null) return null;
   return (-parsed.abs()).toString();
-}
-
-class _WarningLine extends StatelessWidget {
-  const _WarningLine({required this.warning});
-
-  final PlanWarning warning;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final cp = context.cp;
-    final (icon, tone, label) = switch (warning.severity) {
-      WarningSeverity.blocking => (
-        Icons.block,
-        cp.negative,
-        l.planSeverityBlocking,
-      ),
-      WarningSeverity.warning => (
-        Icons.warning_amber,
-        cp.warning,
-        l.planSeverityWarning,
-      ),
-      WarningSeverity.info => (
-        Icons.info_outline,
-        cp.muted,
-        l.planSeverityInfo,
-      ),
-    };
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 16, color: tone),
-          const SizedBox(width: 6),
-          // MSG17: "{severity}: {message}".
-          Expanded(
-            child: Text(
-              '$label: ${warning.message}',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 /// SCR-18 summary (D-163, mockup b4): the risk-reward large with the loss
@@ -587,7 +541,7 @@ class _PlanSections extends ConsumerWidget {
             title: Text(l.planWarnings(plan.warnings.length)),
             children: [
               for (final warning in plan.warnings)
-                _WarningLine(warning: warning),
+                PlanWarningLine(warning: warning),
             ],
           ),
         ExpansionTile(
