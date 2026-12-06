@@ -113,6 +113,15 @@ void main() {
                         routes: [
                           GoRoute(path: '/', builder: (_, _) => screen),
                           GoRoute(
+                            path: '/subscription',
+                            builder: (_, _) => const Scaffold(
+                              body: Text(
+                                'plans',
+                                key: Key('subscription-route'),
+                              ),
+                            ),
+                          ),
+                          GoRoute(
                             path: '/plan/new',
                             builder: (_, state) => Scaffold(
                               body: Text(
@@ -326,11 +335,11 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('components locked (CR-08): a lock, MSG29 and the web plans', (
+    testWidgets('components locked (CR-08): a lock, MSG29 and the plans', (
       tester,
     ) async {
       analysis.answers['SPOT BTCUSDT 1h'] = analysisJson(locked: true);
-      await mount(tester);
+      await mount(tester, routed: true);
 
       expect(find.byKey(const Key('components-locked')), findsOneWidget);
       expect(
@@ -344,7 +353,11 @@ void main() {
 
       await show(tester, find.byKey(const Key('components-upgrade')));
       await tester.tap(find.byKey(const Key('components-upgrade')));
-      expect(web.opened, ['/subscription']);
+      await tester.pump();
+      await tester.pump();
+      // SCR-30 in the app since T-160 (the web before).
+      expect(find.byKey(const Key('subscription-route')), findsOneWidget);
+      expect(web.opened, isEmpty);
       await unmount(tester);
     });
 
@@ -687,7 +700,7 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('Futures outside the plan (SRS 3.3.3): MSG29 and the web '
+    testWidgets('Futures outside the plan (SRS 3.3.3): MSG29 and the '
         'plans, no chart', (tester) async {
       analysis.error = problem(
         403,
@@ -695,7 +708,7 @@ void main() {
         'MSG29',
         args: ['PRO'],
       );
-      await mount(tester, on: Market.futures);
+      await mount(tester, on: Market.futures, routed: true);
 
       expect(find.byKey(const Key('analysis-not-in-plan')), findsOneWidget);
       expect(
@@ -711,7 +724,10 @@ void main() {
       expect(find.byKey(const Key('futures-metrics')), findsNothing);
       expect(analysis.metricCalls, isEmpty);
       await tester.tap(find.byKey(const Key('upgrade-open-web')));
-      expect(web.opened, ['/subscription']);
+      await tester.pump();
+      await tester.pump();
+      expect(find.byKey(const Key('subscription-route')), findsOneWidget);
+      expect(web.opened, isEmpty);
       await unmount(tester);
     });
 

@@ -8,7 +8,6 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
-import '../../../core/web/web_links.dart';
 import '../../chart/application/chart_prefs.dart';
 import '../../chart/presentation/chart_screen.dart';
 import '../../chart/presentation/chart_surface.dart';
@@ -429,8 +428,8 @@ class _NotInPlan extends ConsumerWidget {
             const SizedBox(height: 8),
             FilledButton(
               key: const Key('upgrade-open-web'),
-              onPressed: () => ref.read(webLinksProvider).open('/subscription'),
-              child: Text(l.upgradeOnWeb),
+              onPressed: () => context.push<void>('/subscription'),
+              child: Text(l.upgradeViewPlans),
             ),
           ],
         ),

@@ -12,7 +12,6 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
-import '../../../core/web/web_links.dart';
 import '../../../core/widgets/pair_label.dart';
 import '../../market/data/market_repository.dart';
 import '../../market/domain/market.dart';
@@ -359,9 +358,8 @@ class _PlanFormScreenState extends ConsumerState<PlanFormScreen> {
               _featureRefused(saveFailure) ? saveFailure! : state.calcFailure!,
             ),
             action: TextButton(
-              onPressed: () =>
-                  unawaited(ref.read(webLinksProvider).open('/subscription')),
-              child: Text(l.upgradeOnWeb),
+              onPressed: () => unawaited(context.push<void>('/subscription')),
+              child: Text(l.upgradeViewPlans),
             ),
           ),
         ],
@@ -591,10 +589,9 @@ class _PlanFormScreenState extends ConsumerState<PlanFormScreen> {
                 saveFailure is ProblemFailure &&
                     saveFailure.code == 'PLAN_LIMIT_REACHED'
                 ? TextButton(
-                    onPressed: () => unawaited(
-                      ref.read(webLinksProvider).open('/subscription'),
-                    ),
-                    child: Text(l.upgradeOnWeb),
+                    onPressed: () =>
+                        unawaited(context.push<void>('/subscription')),
+                    child: Text(l.upgradeViewPlans),
                   )
                 : null,
           ),

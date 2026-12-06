@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
-import '../../../core/web/web_links.dart';
 import '../../market/domain/market.dart';
 import '../application/analysis_controller.dart';
 import '../domain/analysis.dart';
@@ -152,7 +152,7 @@ class ScoreCard extends ConsumerWidget {
       Text(l.analysisComponents, style: text.labelLarge),
       const SizedBox(height: 4),
       if (analysis.componentsLocked)
-        _Locked(onOpen: () => ref.read(webLinksProvider).open('/subscription'))
+        _Locked(onOpen: () => context.push<void>('/subscription'))
       else if (components != null) ...[
         _Component(l.componentTrend, components.trend),
         _Component(l.componentMomentum, components.momentum),
@@ -285,7 +285,7 @@ class _Locked extends StatelessWidget {
           TextButton(
             key: const Key('components-upgrade'),
             onPressed: onOpen,
-            child: Text(l.upgradeOnWeb),
+            child: Text(l.upgradeViewPlans),
           ),
         ],
       ),
