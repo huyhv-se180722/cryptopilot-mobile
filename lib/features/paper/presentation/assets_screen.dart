@@ -23,6 +23,7 @@ import '../data/futures_repository.dart';
 import '../data/paper_repository.dart';
 import '../domain/paper.dart';
 import 'paper_text.dart';
+import 'reset_sheet.dart';
 import 'trade_widgets.dart';
 
 /// The Assets tab (D-154, plan 9.3): the estimated total with a switch to
@@ -288,6 +289,18 @@ class AssetsScreen extends ConsumerWidget {
         title: Text(l.navAssets),
         actions: [
           IconButton(
+            key: const Key('assets-reset'),
+            tooltip: l.paperResetTitle,
+            icon: const Icon(Icons.restart_alt),
+            onPressed: () => showModalBottomSheet<void>(
+              context: context,
+              isScrollControlled: true,
+              useSafeArea: true,
+              showDragHandle: true,
+              builder: (_) => const ResetSheet(),
+            ),
+          ),
+          IconButton(
             key: const Key('open-account'),
             tooltip: l.navAccount,
             icon: const Icon(Icons.account_circle_outlined),
@@ -440,6 +453,15 @@ class _EquityCard extends ConsumerWidget {
           ),
         if (!hidden && state.pnl != null && !state.pnl!.complete)
           Text(l.assetsPnlIncomplete, style: small),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            key: const Key('assets-open-pnl'),
+            onPressed: () => context.push('/assets/pnl'),
+            icon: const Icon(Icons.analytics_outlined),
+            label: Text(l.pnlPageOpen),
+          ),
+        ),
       ],
     );
   }

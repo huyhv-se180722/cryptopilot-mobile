@@ -43,6 +43,7 @@ import '../../features/news/presentation/news_screen.dart';
 import '../../features/notifications/presentation/notification_bell.dart';
 import '../../features/paper/presentation/assets_screen.dart';
 import '../../features/paper/presentation/history_screen.dart';
+import '../../features/paper/presentation/pnl_screen.dart';
 import '../../features/paper/presentation/trade_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/shell/presentation/home_shell.dart';
@@ -194,6 +195,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: Routes.assetsHistory,
         builder: (_, _) => const HistoryScreen(),
       ),
+      // The demo PnL page (T-161, the web's /trade/pnl), signed in only.
+      GoRoute(path: '/assets/pnl', builder: (_, _) => const PnlScreen()),
       GoRoute(path: Routes.academy, builder: (_, _) => const AcademyScreen()),
       GoRoute(
         path: Routes.academyGlossary,
