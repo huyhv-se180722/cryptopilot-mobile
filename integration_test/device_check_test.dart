@@ -1,6 +1,6 @@
 // The device check batch of the PARTIAL tasks (T-090, T-091, T-123…T-126,
-// T-128, T-129, T-131…T-137) against a running backend (not part of
-// `flutter test`):
+// T-128, T-129, T-131…T-137; T-155…T-159) against a running backend (not
+// part of `flutter test`):
 //
 //   flutter test integration_test/device_check_test.dart -d emulator-5554 \
 //     --dart-define=LOGIN_EMAIL=... --dart-define=LOGIN_PASSWORD=... \
@@ -18,6 +18,7 @@ import 'package:cryptopilot_mobile/core/settings/settings.dart';
 import 'package:cryptopilot_mobile/core/web/web_links.dart';
 import 'package:cryptopilot_mobile/features/community/presentation/community_widgets.dart';
 import 'package:cryptopilot_mobile/features/journal/presentation/journal_view.dart';
+import 'package:cryptopilot_mobile/features/news/presentation/news_widgets.dart';
 import 'package:cryptopilot_mobile/features/plans/presentation/plans_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -85,6 +86,12 @@ void main() {
       print('SHOT:$name');
       await settle(2500);
     }
+
+    // Sign-up while signed out (T-156).
+    await waitFor(find.byKey(const Key('login-submit')));
+    await tester.tap(find.byKey(const Key('open-register')));
+    await shot('30-register', find.byKey(const Key('register-submit')));
+    await tester.tap(find.byKey(const Key('register-to-sign-in')));
 
     // Sign in.
     await waitFor(find.byKey(const Key('login-submit')));
@@ -224,6 +231,25 @@ void main() {
     await go(Routes.markets);
     await tester.tap(find.byKey(const Key('markets-coins')));
     await shot('29-coins', find.byKey(const Key('coin-list')));
+
+    // Profile (T-156), plan form (T-157), manual trade and performance
+    // (T-158), news and an article (T-159).
+    await push(Routes.profile);
+    await shot('31-profile', find.byKey(const Key('profile-name')));
+    await tester.tap(find.byType(Tab).at(1));
+    await shot('32-profile-security', find.byType(Scrollable));
+    await push(Routes.planNew);
+    await shot('33-plan-form', find.byKey(const Key('plan-form')));
+    await push(Routes.journalNew);
+    await shot('34-manual-trade', find.byKey(const Key('manual-form')));
+    await push(Routes.performance);
+    await shot('35-performance', find.byKey(const Key('performance')));
+    await push(Routes.news);
+    await shot('36-news', find.byKey(const Key('news-filters')));
+    await tapFirst(find.byType(NewsCard));
+    if (await waitFor(find.byKey(const Key('news-article')), seconds: 10)) {
+      await shot('37-news-article', find.byKey(const Key('news-article')));
+    }
 
     // Notifications and the account (T-125).
     await push(Routes.notifications);
