@@ -250,7 +250,8 @@ class FakeJournalApi implements JournalApi {
   }) async {
     calls.add(
       'list ${filter.source?.wire} ${filter.result?.wire} '
-      '${from?.toIso8601String().substring(0, 10)} $page',
+      '${from?.toIso8601String().substring(0, 10)} '
+      '${to?.toIso8601String().substring(0, 10)} $page',
     );
     _fail('list');
     final rows = [

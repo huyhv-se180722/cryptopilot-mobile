@@ -10,7 +10,9 @@ import '../domain/manual_trade.dart';
 /// develop 5c2398cb, the manual trade on 0631362b): the app reads, reviews,
 /// records, edits and deletes a manual trade.
 abstract interface class JournalApi {
-  /// Newest first; [from] and [to] are dates (UTC), inclusive.
+  /// Newest first. [from] is the first day counted and [to] the first day
+  /// no longer counted, both business days (UTC+7) on the entry time, sent
+  /// as their date alone (`yyyy-MM-dd`).
   Future<JournalPage> list({
     JournalFilter filter = const JournalFilter(),
     DateTime? from,
@@ -63,10 +65,11 @@ abstract interface class JournalApi {
   Future<List<Strategy>> strategies();
 }
 
+/// The date of a business day as `GET /journal` takes it: its own year,
+/// month and day, never moved to UTC (the backend counts days in UTC+7).
 String _date(DateTime day) {
-  final utc = day.toUtc();
   String two(int n) => n.toString().padLeft(2, '0');
-  return '${utc.year}-${two(utc.month)}-${two(utc.day)}';
+  return '${day.year}-${two(day.month)}-${two(day.day)}';
 }
 
 /// The storage refused a chart image (MSG32).
