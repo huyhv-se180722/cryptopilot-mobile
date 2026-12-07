@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/api_failure.dart';
+import '../../../core/format/decimal_format.dart';
 import '../../market/data/market_repository.dart';
 import '../../market/domain/market.dart';
 import '../data/paper_api.dart';
@@ -143,7 +144,14 @@ class SpotFormState {
     this.submitting = false,
     this.placed = 0,
     this.timeInForce = SpotTimeInForce.gtc,
+    this.sharePicked,
   });
+
+  /// The whole percent last picked on the slider, kept until a field is
+  /// typed in or the side, kind or Total switch changes, so a share rounded
+  /// down to the step does not pull the thumb off where it was put (the
+  /// web's `sharePicked`, T-169).
+  final int? sharePicked;
 
   /// Limit and Stop Limit only ([SpotKind.timed]).
   final SpotTimeInForce timeInForce;
@@ -213,7 +221,10 @@ class SpotFormState {
     bool? submitting,
     int? placed,
     SpotTimeInForce? timeInForce,
+    int? sharePicked,
+    bool clearShare = false,
   }) => SpotFormState(
+    sharePicked: clearShare ? null : sharePicked ?? this.sharePicked,
     timeInForce: timeInForce ?? this.timeInForce,
     side: side ?? this.side,
     kind: kind ?? this.kind,
@@ -242,8 +253,45 @@ class SpotFormController extends Notifier<SpotFormState> {
   final String symbol;
   String? _pendingKey;
 
+  bool _prefilled = false;
+
   @override
-  SpotFormState build() => const SpotFormState();
+  SpotFormState build() {
+    _prefilled = false;
+    // The price starts at the last price, as on the exchange and the web
+    // (F6), once it is known; a price typed or picked first stays (T-169).
+    ref.listen(
+      marketRepositoryProvider(
+        Market.spot,
+      ).select((data) => data.tickers[symbol]?.lastPrice),
+      (_, last) => _prefill(last),
+    );
+    final price = _startPrice(_last);
+    if (price == null) return const SpotFormState();
+    _prefilled = true;
+    return SpotFormState(
+      buy: SpotInputs(price: price),
+      sell: SpotInputs(price: price),
+    );
+  }
+
+  /// [last] at the pair's tick places, or null while either is unknown.
+  String? _startPrice(String? last) {
+    final pair = _pair;
+    final value = Decimal.tryParse(last ?? '');
+    if (pair == null || value == null || value <= Decimal.zero) return null;
+    return value.toStringAsFixed(decimalPlaces(pair.tickSize));
+  }
+
+  void _prefill(String? last) {
+    if (_prefilled) return;
+    final price = _startPrice(last);
+    if (price == null) return;
+    _prefilled = true;
+    SpotInputs fill(SpotInputs inputs) =>
+        inputs.price.isEmpty ? inputs.set(SpotField.price, price) : inputs;
+    state = state.copyWith(buy: fill(state.buy), sell: fill(state.sell));
+  }
 
   MarketPair? get _pair => ref
       .read(marketRepositoryProvider(Market.spot))
@@ -257,11 +305,11 @@ class SpotFormController extends Notifier<SpotFormState> {
       ?.lastPrice;
 
   void selectSide(OrderSide side) =>
-      state = state.copyWith(side: side, clearOutcome: true);
+      state = state.copyWith(side: side, clearOutcome: true, clearShare: true);
 
   void selectKind(SpotKind kind) {
     _pendingKey = null;
-    state = state.copyWith(kind: kind, clearOutcome: true);
+    state = state.copyWith(kind: kind, clearOutcome: true, clearShare: true);
   }
 
   void setByTotal(bool byTotal) => _update(state.inputs.withByTotal(byTotal));
@@ -312,57 +360,135 @@ class SpotFormController extends Notifier<SpotFormState> {
     edit(field, next.toString());
   }
 
-  /// The slider: a share of what is available, rounded down to the step.
-  /// A Buy spends quote at the price typed (or the last one for Market).
-  void useShare(double share, {required String available}) {
-    final pair = _pair;
-    final avbl = Decimal.tryParse(available);
-    if (pair == null || avbl == null) return;
-    final part = avbl * Decimal.parse(share.toStringAsFixed(4));
-    if (state.kind == SpotKind.market && state.inputs.byTotal) {
-      edit(SpotField.total, _down(part, '0.00000001').toString());
-      return;
+  /// The price the order is valued at, as the web's `orderPrice`: its own
+  /// limit price (an OCO's take profit), a Stop Market's stop, else the
+  /// last price; null while it has none.
+  Decimal? _orderPrice(SpotInputs inputs) {
+    Decimal? valid(String text) {
+      final value = Decimal.tryParse(text);
+      return value != null && value > Decimal.zero ? value : null;
     }
-    Decimal amount;
-    if (state.side == OrderSide.buy) {
-      final price = Decimal.tryParse(
-        state.kind == SpotKind.market ? (_last ?? '') : state.inputs.price,
-      );
-      if (price == null || price <= Decimal.zero) return;
-      amount = (part / price).toDecimal(scaleOnInfinitePrecision: 12);
-    } else {
-      amount = part;
-    }
-    edit(SpotField.amount, _down(amount, pair.stepSize).toString());
+
+    return switch (state.kind) {
+      SpotKind.limit ||
+      SpotKind.stopLimit ||
+      SpotKind.postOnly ||
+      SpotKind.oto ||
+      SpotKind.limitTpSl => valid(inputs.price),
+      SpotKind.oco => valid(inputs.takeProfit),
+      SpotKind.stopMarket => valid(inputs.stop) ?? valid(_last ?? ''),
+      SpotKind.market => valid(_last ?? ''),
+    };
   }
 
-  /// Where the slider stands for what is typed, the reverse of [useShare]:
-  /// the share of [available] the order uses, 0 to 1. Nothing typed, or a
-  /// Buy with no price yet, stands at 0.
-  double shareOf(String? available) {
-    final avbl = Decimal.tryParse(available ?? '');
-    if (avbl == null || avbl <= Decimal.zero) return 0;
+  /// The quote an order of [amount] spends, rounded down to the cent, as the
+  /// web's `totalOf`; null without a price or an amount.
+  Decimal? _totalOf(SpotInputs inputs, String amount) {
+    final price = _orderPrice(inputs);
+    final value = Decimal.tryParse(amount);
+    if (price == null || value == null || value <= Decimal.zero) return null;
+    return _down(price * value, '0.01');
+  }
+
+  /// [percent] of [whole], rounded down to [places] (the web's `percentOf`).
+  static Decimal _percentOf(Decimal whole, int percent, int places) {
+    final exact = (whole * Decimal.fromInt(percent) / Decimal.fromInt(100))
+        .toDecimal(scaleOnInfinitePrecision: 20);
+    return _down(exact, Decimal.ten.pow(-places).toDecimal().toString());
+  }
+
+  /// The slider: [share] (0 to 1) of what is available, as the web's
+  /// `shareOfFunds`. A Buy spends that share of the quote at the order's
+  /// price, a Sell sells that share of the coin, both rounded down to the
+  /// step; a Market by Total takes the share in the quote (a Sell's at the
+  /// last price). 0 % empties the field. The thumb then stays at the share
+  /// picked until a field is typed in.
+  void useShare(double share, {required String available}) {
+    final pair = _pair;
+    final funds = Decimal.tryParse(available);
+    if (pair == null || funds == null) return;
+    final percent = (share * 100).round().clamp(0, 100);
     final inputs = state.inputs;
-    final Decimal? used;
-    if (state.kind == SpotKind.market && inputs.byTotal) {
-      used = Decimal.tryParse(inputs.total);
+    final byTotal = state.kind == SpotKind.market && inputs.byTotal;
+    SpotInputs next = inputs;
+    if (percent == 0) {
+      next = inputs.set(byTotal ? SpotField.total : SpotField.amount, '');
+    } else if (state.side == OrderSide.sell) {
+      final amount = _down(_percentOf(funds, percent, 12), pair.stepSize);
+      if (byTotal) {
+        final last = Decimal.tryParse(_last ?? '');
+        if (last != null && last > Decimal.zero) {
+          next = inputs.set(
+            SpotField.total,
+            _down(amount * last, '0.01').toString(),
+          );
+        }
+      } else {
+        next = inputs.set(SpotField.amount, _text(amount));
+      }
     } else {
-      final amount = Decimal.tryParse(inputs.amount);
-      final price = state.side == OrderSide.sell
-          ? Decimal.one
-          : Decimal.tryParse(
-              state.kind == SpotKind.market ? (_last ?? '') : inputs.price,
-            );
-      used = amount == null || price == null ? null : amount * price;
+      final spend = _percentOf(funds, percent, 2);
+      if (byTotal) {
+        next = inputs.set(SpotField.total, _text(spend));
+      } else {
+        final price = _orderPrice(inputs);
+        if (price != null) {
+          final amount = _down(
+            (spend / price).toDecimal(scaleOnInfinitePrecision: 20),
+            pair.stepSize,
+          );
+          next = inputs.set(SpotField.amount, _text(amount));
+        }
+      }
     }
-    if (used == null || used <= Decimal.zero) return 0;
-    return (used / avbl).toDouble().clamp(0, 1);
+    _pendingKey = null;
+    final errors = {...state.errors}
+      ..remove(SpotField.amount)
+      ..remove(SpotField.total);
+    state =
+        (state.side == OrderSide.buy
+                ? state.copyWith(buy: next, errors: errors)
+                : state.copyWith(sell: next, errors: errors))
+            .copyWith(sharePicked: percent);
+  }
+
+  static String _text(Decimal value) => value > Decimal.zero ? '$value' : '';
+
+  /// Where the slider stands, 0 to 1, as the web's `shareInUse`: the share
+  /// last picked, else the share of [available] the order typed uses (a
+  /// Buy's total in the quote, a Sell's amount in the coin, a Sell by Total
+  /// at the last price), to the whole percent. Nothing typed, or a Buy with
+  /// no price yet, stands at 0.
+  double shareOf(String? available) {
+    final picked = state.sharePicked;
+    if (picked != null) return picked / 100;
+    final funds = Decimal.tryParse(available ?? '');
+    if (funds == null || funds <= Decimal.zero) return 0;
+    final inputs = state.inputs;
+    final byTotal = state.kind == SpotKind.market && inputs.byTotal;
+    final Decimal? part;
+    if (state.side == OrderSide.buy) {
+      part = byTotal
+          ? Decimal.tryParse(inputs.total)
+          : _totalOf(inputs, inputs.amount);
+    } else if (byTotal) {
+      final total = Decimal.tryParse(inputs.total);
+      final last = Decimal.tryParse(_last ?? '');
+      part = total == null || last == null || last <= Decimal.zero
+          ? null
+          : (total / last).toDecimal(scaleOnInfinitePrecision: 20);
+    } else {
+      part = Decimal.tryParse(inputs.amount);
+    }
+    if (part == null || part <= Decimal.zero) return 0;
+    final percent = ((part / funds).toDouble() * 100).round().clamp(0, 100);
+    return percent / 100;
   }
 
   void _update(SpotInputs inputs, {Map<SpotField, FieldError>? errors}) {
     state = state.side == OrderSide.buy
-        ? state.copyWith(buy: inputs, errors: errors)
-        : state.copyWith(sell: inputs, errors: errors);
+        ? state.copyWith(buy: inputs, errors: errors, clearShare: true)
+        : state.copyWith(sell: inputs, errors: errors, clearShare: true);
   }
 
   static Decimal _down(Decimal value, String step) {
@@ -532,7 +658,11 @@ class SpotFormController extends Notifier<SpotFormState> {
           (state.side == OrderSide.buy
                   ? state.copyWith(buy: cleared)
                   : state.copyWith(sell: cleared))
-              .copyWith(submitting: false, placed: state.placed + 1);
+              .copyWith(
+                submitting: false,
+                placed: state.placed + 1,
+                clearShare: true,
+              );
       return true;
     } on ApiFailure catch (failure) {
       // The server answered: the next submit is a new order. A network

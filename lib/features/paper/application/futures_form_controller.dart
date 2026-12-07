@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/auth/session_controller.dart';
 import '../../../core/errors/api_failure.dart';
+import '../../../core/format/decimal_format.dart';
 import '../../market/data/market_repository.dart';
 import '../../market/domain/market.dart';
 import '../data/futures_api.dart';
@@ -98,7 +99,13 @@ class FuturesFormState {
     this.timeInForce = FuturesTimeInForce.gtc,
     this.gtdHours = 24,
     this.closing = false,
+    this.sharePicked,
   });
+
+  /// The whole percent last picked on the slider, kept until anything else
+  /// changes, so a size rounded down to the step does not pull the thumb
+  /// off where it was put (T-169, as the Spot form).
+  final int? sharePicked;
 
   /// Hedge mode only: the Close tab (Buy closes the Short, Sell the Long).
   final bool closing;
@@ -183,7 +190,9 @@ class FuturesFormState {
     bool clearOutcome = false,
     bool? busy,
     int? placed,
+    int? sharePicked,
   }) => FuturesFormState(
+    sharePicked: sharePicked,
     callback: callback ?? this.callback,
     activation: activation ?? this.activation,
     timeInForce: timeInForce ?? this.timeInForce,
@@ -224,8 +233,47 @@ class FuturesFormController extends Notifier<FuturesFormState> {
   final String symbol;
   String? _pendingKey;
 
+  bool _prefilled = false;
+
   @override
-  FuturesFormState build() => const FuturesFormState();
+  FuturesFormState build() {
+    _prefilled = false;
+    // The limit price starts at the last price, as on the exchange and the
+    // web, once it is known; a price typed or picked first stays (T-169).
+    ref.listen(
+      marketRepositoryProvider(
+        Market.futures,
+      ).select((data) => data.tickers[symbol]?.lastPrice),
+      (_, last) => _prefill(last),
+    );
+    final price = _startPrice(_lastPrice);
+    if (price == null) return const FuturesFormState();
+    _prefilled = true;
+    return FuturesFormState(price: price);
+  }
+
+  String? get _lastPrice => ref
+      .read(marketRepositoryProvider(Market.futures))
+      .tickers[symbol]
+      ?.lastPrice;
+
+  /// [last] at the pair's tick places, or null while either is unknown.
+  String? _startPrice(String? last) {
+    final pair = _pair;
+    final value = Decimal.tryParse(last ?? '');
+    if (pair == null || value == null || value <= Decimal.zero) return null;
+    return value.toStringAsFixed(decimalPlaces(pair.tickSize));
+  }
+
+  void _prefill(String? last) {
+    if (_prefilled) return;
+    final price = _startPrice(last);
+    if (price == null) return;
+    _prefilled = true;
+    if (state.price.isEmpty) {
+      state = state.copyWith(price: price, sharePicked: state.sharePicked);
+    }
+  }
 
   MarketPair? get _pair => ref
       .read(marketRepositoryProvider(Market.futures))
@@ -247,7 +295,14 @@ class FuturesFormController extends Notifier<FuturesFormState> {
   }
 
   void selectKind(FuturesKind kind) => _set(state.copyWith(kind: kind));
-  void setSizeInUsdt(bool value) => _set(state.copyWith(sizeInUsdt: value));
+
+  /// The size is in the other unit now: it starts empty, as on the web, so
+  /// 1 BTC does not become 1 USDT (T-169).
+  void setSizeInUsdt(bool value) {
+    if (value == state.sizeInUsdt) return;
+    _set(state.copyWith(sizeInUsdt: value, size: ''));
+  }
+
   void setWorking(WorkingType value) => _set(state.copyWith(working: value));
   void setReduceOnly(bool value) => _set(state.copyWith(reduceOnly: value));
   void setTpSl(bool value) => _set(state.copyWith(tpSl: value));
@@ -442,12 +497,16 @@ class FuturesFormController extends Notifier<FuturesFormState> {
       size = rounded.toString();
     }
     edit(FuturesField.size, Decimal.parse(size) > Decimal.zero ? size : '');
+    state = state.copyWith(sharePicked: percent.clamp(0, 100));
   }
 
-  /// Where the slider stands for the size typed, the reverse of [useShare]:
-  /// its share of [max] (the coin or USDT one), 0 to 100.
+  /// Where the slider stands, 0 to 100: the share last picked, else the
+  /// share of [max] (the coin or USDT one) the size typed takes, so a size
+  /// typed in moves the thumb too (T-169).
   double shareOf(MaxOpen? max) {
     if (max == null) return 0;
+    final picked = state.sharePicked;
+    if (picked != null) return picked.toDouble();
     final whole = Decimal.tryParse(
       state.sizeInUsdt ? max.maxNotional : max.maxQuantity,
     );

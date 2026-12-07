@@ -162,7 +162,12 @@ void main() {
   ) async {
     final c = await pump(tester);
     FuturesFormState f() => container.read(form);
-    c.step(FuturesField.price, up: true);
+    // The price starts at the last price (T-169); emptied, −/+ start from
+    // the mark.
+    expect(f().price, '74000.00');
+    c
+      ..edit(FuturesField.price, '')
+      ..step(FuturesField.price, up: true);
     expect(f().price, '76000.01');
     c
       ..edit(FuturesField.price, '76000.015')
@@ -179,11 +184,16 @@ void main() {
     const max = MaxOpen(maxQuantity: '1.200', maxNotional: '90000.00');
     c.useShare(50, max);
     expect(f().size, '45000.00');
-    c
-      ..setSizeInUsdt(false)
-      ..useShare(25, max);
-    expect(f().size, '0.3');
-    // The reverse, for the slider to follow a size typed.
+    // The other unit empties the size, as on the web: 45,000 USDT is not
+    // 45,000 BTC (T-169).
+    c.setSizeInUsdt(false);
+    expect(f().size, isEmpty);
+    c.useShare(33, max);
+    // 0.396 BTC, on the step; the thumb stays at the 33 % picked.
+    expect(f().size, '0.396');
+    expect(c.shareOf(max), 33);
+    // A size typed moves the thumb to its share of the Max.
+    c.edit(FuturesField.size, '0.3');
     expect(c.shareOf(max), 25);
     expect(c.shareOf(null), 0);
     c.useShare(0, max);
