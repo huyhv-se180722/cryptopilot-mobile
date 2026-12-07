@@ -228,46 +228,50 @@ class _Header extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final header = Row(
       children: [
-        TextButton.icon(
-          key: const Key('futures-pair'),
-          onPressed: () async {
-            final chosen = await _sheet<String>(
-              context: context,
-              showDragHandle: true,
-              builder: (context) => SafeArea(
-                child: ListView(
-                  shrinkWrap: true,
-                  children: [
-                    for (final p in pairs)
-                      ListTile(
-                        key: Key('futures-pick-${p.symbol}'),
-                        leading: CoinLogo(
-                          symbol: p.baseAsset,
-                          url: p.logoUrl,
-                          size: 24,
+        // At most half the row, so a large text size leaves the mark price
+        // its room (it was squeezed to nothing at 130 %, T-167).
+        Flexible(
+          child: TextButton.icon(
+            key: const Key('futures-pair'),
+            onPressed: () async {
+              final chosen = await _sheet<String>(
+                context: context,
+                showDragHandle: true,
+                builder: (context) => SafeArea(
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: [
+                      for (final p in pairs)
+                        ListTile(
+                          key: Key('futures-pick-${p.symbol}'),
+                          leading: CoinLogo(
+                            symbol: p.baseAsset,
+                            url: p.logoUrl,
+                            size: 24,
+                          ),
+                          title: PairLabel(
+                            base: p.baseAsset,
+                            quote: p.quoteAsset,
+                            tag: l.marketPerpetual,
+                          ),
+                          selected: p.symbol == pair.symbol,
+                          onTap: () => Navigator.of(context).pop(p.symbol),
                         ),
-                        title: PairLabel(
-                          base: p.baseAsset,
-                          quote: p.quoteAsset,
-                          tag: l.marketPerpetual,
-                        ),
-                        selected: p.symbol == pair.symbol,
-                        onTap: () => Navigator.of(context).pop(p.symbol),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            );
-            if (chosen != null) {
-              ref.read(futuresPairProvider.notifier).select(chosen);
-            }
-          },
-          icon: const Icon(Icons.arrow_drop_down),
-          label: PairLabel(
-            base: pair.baseAsset,
-            quote: pair.quoteAsset,
-            tag: l.marketPerpetual,
-            style: text.titleMedium,
+              );
+              if (chosen != null) {
+                ref.read(futuresPairProvider.notifier).select(chosen);
+              }
+            },
+            icon: const Icon(Icons.arrow_drop_down),
+            label: PairLabel(
+              base: pair.baseAsset,
+              quote: pair.quoteAsset,
+              tag: l.marketPerpetual,
+              style: text.titleMedium,
+            ),
           ),
         ),
         const SizedBox(width: 8),
@@ -283,7 +287,7 @@ class _Header extends ConsumerWidget {
         IconButton(
           key: const Key('futures-calculator'),
           tooltip: l.calcOpen,
-          visualDensity: VisualDensity.compact,
+          // 48 dp: the compact density left 40.
           icon: const Icon(Icons.calculate_outlined),
           onPressed: () => showFuturesCalculator(context, pair),
         ),
@@ -805,14 +809,17 @@ class _ShareSlider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final max = this.max;
-    return Slider(
-      key: const Key('futures-share'),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      value: share,
-      max: 100,
-      divisions: 4,
-      label: '${share.round()}%',
-      onChanged: max == null ? null : (v) => onShare(v.round(), max),
+    return ShareSliderTheme(
+      child: Slider(
+        key: const Key('futures-share'),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        value: share,
+        max: 100,
+        // By 1 %, as the web's ShareSlider (was 25 % steps).
+        divisions: 100,
+        label: '${share.round()}%',
+        onChanged: max == null ? null : (v) => onShare(v.round(), max),
+      ),
     );
   }
 }

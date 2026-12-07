@@ -68,13 +68,16 @@ void main() {
   });
 
   for (final brightness in Brightness.values) {
-    testWidgets('$brightness, 360 dp: the v4 tab bar (D-168) '
+    testWidgets('$brightness, 360 dp, 130 % text: the v4 tab bar (D-168) '
         'shows the diamond Trade tab and keeps 48 dp labelled targets', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(360, 780);
       tester.view.devicePixelRatio = 1;
       tester.platformDispatcher.platformBrightnessTestValue = brightness;
+      // At 130 % since the Trade bar fits it (T-167 P5.1; it overflowed
+      // by 65 dp with the titleLarge tabs).
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
       addTearDown(tester.view.reset);
       addTearDown(tester.platformDispatcher.clearAllTestValues);
       final handle = tester.ensureSemantics();

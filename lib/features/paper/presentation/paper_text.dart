@@ -5,6 +5,7 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
 import '../application/spot_form_controller.dart';
 import '../domain/paper_refusal.dart';
 
@@ -76,19 +77,24 @@ class DemoBanner extends StatelessWidget {
     return Container(
       key: const Key('paper-demo-banner'),
       width: double.infinity,
-      // One slim strip (D-163); it wraps rather than cut the wording.
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      color: context.cp.warning.withValues(alpha: 0.12),
+      // One slim strip (D-163) in the v4 look (D-168): the shield on the
+      // warning tint; it wraps rather than cut the wording.
+      padding: const EdgeInsets.symmetric(
+        horizontal: CpSpace.page,
+        vertical: CpSpace.sm - 2,
+      ),
+      color: context.cp.warningTint,
       child: Row(
         children: [
-          Icon(Icons.science_outlined, size: 14, color: context.cp.warning),
-          const SizedBox(width: 6),
+          Icon(Icons.shield_outlined, size: 14, color: context.cp.warning),
+          const SizedBox(width: CpSpace.sm),
           Expanded(
             child: Text(
               l.paperDemoBanner,
-              style: Theme.of(
-                context,
-              ).textTheme.labelSmall?.copyWith(color: context.cp.warning),
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: context.cp.warning,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],

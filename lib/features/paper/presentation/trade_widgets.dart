@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
 
 /// Spot and Futures as text tabs in the app bar (D-163, the exchange
-/// layout): the chosen one bold, the other muted.
+/// layout), in the v4 look (D-168): the chosen one underlined. At
+/// `titleMedium` so a large text size still fits the bar (T-167).
 class TradeMarketTabs extends StatelessWidget {
   const TradeMarketTabs({
     required this.futures,
@@ -19,23 +21,36 @@ class TradeMarketTabs extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final cp = context.cp;
-    final style = Theme.of(context).textTheme.titleLarge;
+    final style = Theme.of(context).textTheme.titleMedium;
     Widget tab(String label, bool value) {
       final on = value == futures;
-      return Semantics(
-        selected: on,
-        button: true,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(6),
-          onTap: on ? null : () => onSelect(value),
-          child: Padding(
-            // 48 dp high, a whole tap target (T-155).
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
-            child: Text(
-              label,
-              style: style?.copyWith(
-                fontWeight: on ? FontWeight.w700 : FontWeight.w500,
-                color: on ? cp.text : cp.muted,
+      return Flexible(
+        child: Semantics(
+          selected: on,
+          button: true,
+          child: InkWell(
+            onTap: on ? null : () => onSelect(value),
+            child: Container(
+              // 48 dp high, a whole tap target (T-155).
+              constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    color: on ? cp.primary : Colors.transparent,
+                    width: 2,
+                  ),
+                ),
+              ),
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: style?.copyWith(
+                  fontWeight: on ? FontWeight.w600 : FontWeight.w500,
+                  color: on ? cp.text : cp.muted,
+                ),
               ),
             ),
           ),
@@ -47,7 +62,7 @@ class TradeMarketTabs extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         tab(l.tradeSpot, false),
-        const SizedBox(width: 14),
+        const SizedBox(width: CpSpace.lg),
         tab(l.tradeFutures, true),
       ],
     );
@@ -179,37 +194,79 @@ class TradeSelectBox extends StatelessWidget {
   );
 }
 
-/// 0 %, 25 %, 50 %, 75 % and 100 % under the share slider.
+/// 0 %, 25 %, 50 %, 75 % and 100 % under the share slider, each under a
+/// small diamond (v4, D-168). The slider itself moves by 1 %, as the web's.
 class PercentMarks extends StatelessWidget {
   const PercentMarks({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final cp = context.cp;
     final style = Theme.of(
       context,
-    ).textTheme.labelSmall?.copyWith(color: context.cp.muted);
+    ).textTheme.labelSmall?.copyWith(color: cp.faint);
     const marks = [0, 25, 50, 75, 100];
     // Five equal cells, so a narrow form column never overflows.
-    return Row(
-      children: [
-        for (var i = 0; i < marks.length; i++)
-          Expanded(
-            child: Text(
-              '${marks[i]}%',
-              style: style,
-              maxLines: 1,
-              softWrap: false,
-              overflow: TextOverflow.fade,
-              textAlign: i == 0
-                  ? TextAlign.start
-                  : i == marks.length - 1
-                  ? TextAlign.end
-                  : TextAlign.center,
+    return ExcludeSemantics(
+      child: Row(
+        children: [
+          for (var i = 0; i < marks.length; i++)
+            Expanded(
+              child: Column(
+                crossAxisAlignment: i == 0
+                    ? CrossAxisAlignment.start
+                    : i == marks.length - 1
+                    ? CrossAxisAlignment.end
+                    : CrossAxisAlignment.center,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: Transform.rotate(
+                      angle: 0.785398,
+                      child: Container(
+                        width: 6,
+                        height: 6,
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: cp.borderStrong,
+                            width: 1.5,
+                          ),
+                          borderRadius: BorderRadius.circular(1),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    '${marks[i]}%',
+                    style: style,
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.fade,
+                  ),
+                ],
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
+}
+
+/// A share slider as the web's ShareSlider: whole percents, with no tick
+/// drawn for each of the hundred steps.
+class ShareSliderTheme extends StatelessWidget {
+  const ShareSliderTheme({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => SliderTheme(
+    data: SliderTheme.of(
+      context,
+    ).copyWith(tickMarkShape: SliderTickMarkShape.noTickMark, trackHeight: 3),
+    child: child,
+  );
 }
 
 /// Lists under the form as text tabs with an underline.

@@ -128,7 +128,18 @@ class _OrderBookPanelState extends ConsumerState<OrderBookPanel> {
                 ),
               ),
               const SizedBox(width: 6),
-              LiveBadge(key: const Key('book-live'), delayed: book.delayed),
+              // A long word for Live (Vietnamese) at a large text size
+              // shrinks in the narrow book column rather than overflowing.
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: LiveBadge(
+                    key: const Key('book-live'),
+                    delayed: book.delayed,
+                  ),
+                ),
+              ),
             ],
           ),
         ),
