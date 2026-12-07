@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app.dart';
+import 'core/widgets/account_button.dart';
+import 'features/account/application/own_avatar.dart';
 import 'features/ai/presentation/ai_conversations_screen.dart';
 import 'features/alerts/application/alerts_controller.dart';
 import 'features/alerts/presentation/alert_sheet.dart';
@@ -40,6 +42,9 @@ void main() {
           ),
         ),
         askAiOnPairProvider.overrideWithValue(askAiOnPair),
+        ownAvatarUrlProvider.overrideWith(
+          (ref) => ref.watch(ownAvatarProvider).value,
+        ),
         watchRowActionsProvider.overrideWithValue(
           (l) => [
             WatchRowAction(

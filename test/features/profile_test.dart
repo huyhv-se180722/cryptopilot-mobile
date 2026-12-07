@@ -349,7 +349,7 @@ void main() {
         await tester.scrollUntilVisible(
           find.text('Max futures leverage'),
           200,
-          scrollable: find.byType(Scrollable).first,
+          scrollable: _tabList,
         );
         expect(find.text('5x'), findsOneWidget);
         expect(find.text('1.00 %'), findsOneWidget);
@@ -394,11 +394,7 @@ void main() {
     ) async {
       final fakes = await pump(tester);
       final aggressive = find.byKey(const Key('risk-AGGRESSIVE'));
-      await tester.scrollUntilVisible(
-        aggressive,
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
+      await tester.scrollUntilVisible(aggressive, 200, scrollable: _tabList);
       await frames(tester);
       await tester.tap(aggressive);
       await tester.pump();
@@ -429,11 +425,7 @@ void main() {
     ) async {
       final fakes = await pump(tester);
       final open = find.byKey(const Key('risk-questionnaire'));
-      await tester.scrollUntilVisible(
-        open,
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
+      await tester.scrollUntilVisible(open, 200, scrollable: _tabList);
       await frames(tester);
       await tester.tap(open);
       await frames(tester);
@@ -538,3 +530,12 @@ Future<void> frames(WidgetTester tester) async {
     await tester.pump(const Duration(milliseconds: 50));
   }
 }
+
+/// The vertical list of the open SCR-07 tab, not the tab view's own
+/// sideways pager (the first Scrollable): the avatar block of T-165 made
+/// the tab tall enough that the lower fields need a real scroll.
+final _tabList = find
+    .byWidgetPredicate(
+      (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+    )
+    .first;

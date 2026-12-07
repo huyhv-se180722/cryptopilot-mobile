@@ -3,9 +3,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/api_failure.dart';
+import '../../../core/media/media_picker.dart';
 import '../../../core/state/load_after_build.dart';
+import '../../community/data/community_api.dart'
+    show MediaRefused, communityApiProvider;
+import '../../community/domain/community.dart' show UploadForm;
 import '../data/profile_api.dart';
 import '../domain/profile.dart';
+import 'own_avatar.dart';
 
 /// The bounds MSG15 names under a trading default (`UpdateProfileRequest`:
 /// capital > 0 with 20 + 8 digits; risk % 0.1–10 with 3 decimals, BR-30).
@@ -23,6 +28,10 @@ class ProfileState {
     this.saveFailure,
     this.riskSaving = false,
     this.riskFailure,
+    this.avatarProgress,
+    this.avatarSaving = false,
+    this.avatarFailure,
+    this.avatarTooLarge,
   });
 
   /// Both null until the first read.
@@ -40,6 +49,19 @@ class ProfileState {
   final bool riskSaving;
   final ApiFailure? riskFailure;
 
+  /// 0 to 1 while the picked avatar goes to the media storage.
+  final double? avatarProgress;
+
+  /// The avatar is being saved on the profile (after the upload or for a
+  /// removal).
+  final bool avatarSaving;
+  final ApiFailure? avatarFailure;
+
+  /// The largest avatar, in bytes, when the picked one was refused (MSG32).
+  final int? avatarTooLarge;
+
+  bool get avatarBusy => avatarProgress != null || avatarSaving;
+
   ProfileState copyWith({
     Profile? profile,
     RiskProfileParams? risk,
@@ -52,6 +74,12 @@ class ProfileState {
     bool? riskSaving,
     ApiFailure? riskFailure,
     bool clearRiskFailure = false,
+    double? avatarProgress,
+    bool clearAvatarProgress = false,
+    bool? avatarSaving,
+    ApiFailure? avatarFailure,
+    int? avatarTooLarge,
+    bool clearAvatarError = false,
   }) => ProfileState(
     profile: profile ?? this.profile,
     risk: risk ?? this.risk,
@@ -61,6 +89,16 @@ class ProfileState {
     saveFailure: clearSaveFailure ? null : saveFailure ?? this.saveFailure,
     riskSaving: riskSaving ?? this.riskSaving,
     riskFailure: clearRiskFailure ? null : riskFailure ?? this.riskFailure,
+    avatarProgress: clearAvatarProgress
+        ? null
+        : avatarProgress ?? this.avatarProgress,
+    avatarSaving: avatarSaving ?? this.avatarSaving,
+    avatarFailure: clearAvatarError
+        ? null
+        : avatarFailure ?? this.avatarFailure,
+    avatarTooLarge: clearAvatarError
+        ? null
+        : avatarTooLarge ?? this.avatarTooLarge,
   );
 }
 
@@ -187,5 +225,86 @@ class ProfileController extends Notifier<ProfileState> {
     } finally {
       if (ref.mounted) state = state.copyWith(riskSaving: false);
     }
+  }
+
+  /// Picks an image, uploads it to the media storage and saves it as the
+  /// avatar at once (UC-06, D-99; web `08d337b`). True when saved; false
+  /// when cancelled or refused (the reason is in the state: MSG32 over the
+  /// size the server allows or a file the storage refused, else the call's
+  /// failure).
+  Future<bool> uploadAvatar() async {
+    final profile = state.profile;
+    if (profile == null || state.avatarBusy) return false;
+    final picked = await ref.read(mediaPickerProvider).images(limit: 1);
+    if (picked.isEmpty || !ref.mounted) return false;
+    final file = picked.single;
+    state = state.copyWith(avatarProgress: 0, clearAvatarError: true);
+    final UploadForm form;
+    try {
+      form = await ref.read(profileApiProvider).avatarForm();
+    } on ApiFailure catch (failure) {
+      _avatarRefused(failure: failure);
+      return false;
+    }
+    if (file.size > form.maxBytes) {
+      _avatarRefused(tooLarge: form.maxBytes);
+      return false;
+    }
+    try {
+      await ref
+          .read(communityApiProvider)
+          .upload(
+            form,
+            file.path,
+            onProgress: (share) {
+              if (ref.mounted) state = state.copyWith(avatarProgress: share);
+            },
+          );
+    } on MediaRefused {
+      _avatarRefused(tooLarge: form.maxBytes);
+      return false;
+    }
+    if (!ref.mounted) return false;
+    state = state.copyWith(clearAvatarProgress: true);
+    return _saveAvatar(profile, form.publicId);
+  }
+
+  /// Removes the avatar (the member page keeps its other fields).
+  Future<bool> removeAvatar() async {
+    final profile = state.profile;
+    if (profile == null || state.avatarBusy) return false;
+    state = state.copyWith(clearAvatarError: true);
+    return _saveAvatar(profile, null);
+  }
+
+  Future<bool> _saveAvatar(Profile profile, String? publicId) async {
+    state = state.copyWith(avatarSaving: true);
+    final api = ref.read(profileApiProvider);
+    try {
+      await api.saveCommunityProfile(
+        CommunityProfileUpdate.withAvatar(profile, publicId),
+      );
+      final fresh = await api.profile();
+      if (ref.mounted) {
+        state = state.copyWith(profile: fresh);
+        // The top bar reads the avatar again.
+        ref.invalidate(ownAvatarProvider);
+      }
+      return true;
+    } on ApiFailure catch (failure) {
+      if (ref.mounted) state = state.copyWith(avatarFailure: failure);
+      return false;
+    } finally {
+      if (ref.mounted) state = state.copyWith(avatarSaving: false);
+    }
+  }
+
+  void _avatarRefused({ApiFailure? failure, int? tooLarge}) {
+    if (!ref.mounted) return;
+    state = state.copyWith(
+      clearAvatarProgress: true,
+      avatarFailure: failure,
+      avatarTooLarge: tooLarge,
+    );
   }
 }
