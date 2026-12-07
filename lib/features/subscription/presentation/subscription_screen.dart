@@ -7,6 +7,8 @@ import 'package:go_router/go_router.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/widgets/brand_surfaces.dart';
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/widgets/cp_tag.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../application/billing_controllers.dart';
@@ -105,7 +107,7 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
             margin: const EdgeInsets.only(bottom: 12),
             decoration: BoxDecoration(
               color: cp.raised,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(CpRadius.card),
             ),
           ),
       ];
@@ -158,7 +160,7 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
         child: ListView(
           key: const Key('billing-plans'),
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+          padding: const EdgeInsets.fromLTRB(CpSpace.page, 4, CpSpace.page, 24),
           children: [
             Text(
               l.billingSubtitle,
@@ -218,7 +220,7 @@ class _CurrentPlan extends StatelessWidget {
       decoration: BoxDecoration(
         color: cp.surface,
         border: Border.all(color: cp.border),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(CpRadius.group),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -301,17 +303,21 @@ class PackageCard extends StatelessWidget {
       ),
     );
 
-    return Container(
+    // v4 (D-168): Premium carries the brand gradient outline; the plan held
+    // a blue one; the others a hairline.
+    final premium = p.tier == PlanTier.premium;
+    final card = Container(
       key: Key('billing-package-${p.code}'),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: cp.surface,
-        border: Border.all(
-          color: highlighted ? cp.primary : cp.border,
-          width: highlighted ? 1.5 : 1,
-        ),
-        borderRadius: BorderRadius.circular(12),
-      ),
+      padding: const EdgeInsets.all(CpSpace.lg),
+      decoration: premium
+          ? null
+          : BoxDecoration(
+              border: Border.all(
+                color: highlighted ? cp.primary : cp.border,
+                width: highlighted ? 1.5 : 1,
+              ),
+              borderRadius: BorderRadius.circular(CpRadius.card),
+            ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -334,7 +340,9 @@ class PackageCard extends StatelessWidget {
                   text: p.tier == PlanTier.free
                       ? l.billingFreePrice
                       : vnd(p.price),
-                  style: text.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+                  style: CpText.numbers(
+                    text.titleLarge?.copyWith(fontWeight: FontWeight.w600),
+                  ),
                 ),
                 if (days != null)
                   TextSpan(
@@ -406,6 +414,7 @@ class PackageCard extends StatelessWidget {
         ],
       ),
     );
+    return premium ? GradientBorder(child: card) : card;
   }
 }
 

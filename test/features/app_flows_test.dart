@@ -59,8 +59,17 @@ Future<void> signIn(WidgetTester tester) async {
     ),
     'Secret123',
   );
-  await tester.tap(find.byKey(const Key('login-submit')));
+  await tapSubmit(tester);
   await frames(tester);
+}
+
+/// The v4 sign-in screen (T-167) opens with the brand header, so on the
+/// 800 × 600 test screen the button sits below the fold: bring it into view
+/// first, as a person scrolls to it.
+Future<void> tapSubmit(WidgetTester tester) async {
+  await tester.ensureVisible(find.byKey(const Key('login-submit')));
+  await tester.pump();
+  await tester.tap(find.byKey(const Key('login-submit')));
 }
 
 void main() {
@@ -69,7 +78,7 @@ void main() {
       await Harness().pump(tester);
 
       expect(find.text('Sign in'), findsWidgets);
-      await tester.tap(find.byKey(const Key('login-submit')));
+      await tapSubmit(tester);
       await frames(tester);
 
       expect(find.text('The email field is required.'), findsOneWidget);
@@ -85,7 +94,7 @@ void main() {
       };
       await h.pump(tester);
       await tester.enterText(find.byKey(const Key('login-email')), 'nope');
-      await tester.tap(find.byKey(const Key('login-submit')));
+      await tapSubmit(tester);
       await frames(tester);
 
       expect(find.text('Please enter a valid email address.'), findsOneWidget);
