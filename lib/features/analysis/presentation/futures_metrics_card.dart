@@ -104,7 +104,7 @@ class _FuturesMetricsCardState extends ConsumerState<FuturesMetricsCard> {
         metrics != null && since != null && since.isAfter(metrics.from);
     // In the zone the chart's axis is in (BR-08), never the device locale.
     String at(DateTime instant) =>
-        DateFormat('d MMM HH:mm', 'en_US').format(instant.toUtc().add(zone));
+        DateFormat('d MMM HH:mm').format(instant.toUtc().add(zone));
 
     final Widget? cover = switch (state) {
       MetricsState(metrics: null, failure: final failure?) => Padding(

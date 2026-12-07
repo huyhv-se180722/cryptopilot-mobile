@@ -12,6 +12,8 @@
   // left: a second unit shares the chart (open interest and its value).
   function layout(t, left) {
     return {
+      // The app language (D-169), never the device's.
+      localization: { locale: t.locale || 'en' },
       layout: { background: { type: 'solid', color: t.bg }, textColor: t.text, attributionLogo: true },
       grid: { vertLines: { color: t.grid }, horzLines: { color: t.grid } },
       timeScale: { timeVisible: true, secondsVisible: false, borderColor: t.grid },
@@ -28,7 +30,6 @@
     theme = t;
     chart = L.createChart(document.getElementById('c'), Object.assign({
       autoSize: true,
-      localization: { locale: 'en-US' },
       handleScroll: { vertTouchDrag: false },
     }, layout(t, false)));
     post({ type: 'ready' });

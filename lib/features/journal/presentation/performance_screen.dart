@@ -390,7 +390,7 @@ class _DayField extends StatelessWidget {
           errorMaxLines: 2,
         ),
         child: Text(
-          value == null ? '--' : DateFormat('d MMM yyyy', 'en').format(value),
+          value == null ? '--' : DateFormat('d MMM yyyy').format(value),
         ),
       ),
     );

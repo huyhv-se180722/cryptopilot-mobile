@@ -81,11 +81,11 @@ String conditionText(AppLocalizations l, AlertRule rule) {
 
 /// "7 Nov 14:05" in the device's time zone.
 String shortTime(DateTime instant) =>
-    DateFormat('d MMM HH:mm', 'en').format(instant.toLocal());
+    DateFormat('d MMM HH:mm').format(instant.toLocal());
 
 /// "7 Nov 2026" in the device's time zone.
 String shortDate(DateTime instant) =>
-    DateFormat('d MMM yyyy', 'en').format(instant.toLocal());
+    DateFormat('d MMM yyyy').format(instant.toLocal());
 
 /// The words of a refused field, with the field's own label.
 String ruleErrorText(AppLocalizations l, RuleError error, String field) =>

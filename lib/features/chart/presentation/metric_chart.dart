@@ -65,7 +65,10 @@ class _MetricChartState extends ConsumerState<MetricChart> {
         }),
       );
     }
-    final theme = ChartTheme.of(cp);
+    final theme = ChartTheme.of(
+      cp,
+      locale: Localizations.localeOf(context).languageCode,
+    );
     if (theme != _theme) {
       _theme = theme;
       unawaited(surface.setTheme(theme));

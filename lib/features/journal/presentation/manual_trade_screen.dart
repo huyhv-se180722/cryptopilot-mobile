@@ -20,7 +20,7 @@ import '../domain/manual_trade.dart';
 import 'journal_view.dart';
 
 String _timeText(DateTime at) =>
-    DateFormat('d MMM yyyy HH:mm', 'en').format(at.toLocal());
+    DateFormat('d MMM yyyy HH:mm').format(at.toLocal());
 
 /// SCR-22 Record or Edit a Manual Trade (SRS 3.6.2, UC-24): a trade made
 /// outside CryptoPilot, source MANUAL, for the journal and the statistics.

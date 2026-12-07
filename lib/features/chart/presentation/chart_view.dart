@@ -231,7 +231,10 @@ class _ChartViewState extends ConsumerState<ChartView> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final theme = ChartTheme.of(context.cp);
+    final theme = ChartTheme.of(
+      context.cp,
+      locale: Localizations.localeOf(context).languageCode,
+    );
     if (theme != _theme) {
       _theme = theme;
       unawaited(_surface.setTheme(theme));

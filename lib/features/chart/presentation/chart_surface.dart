@@ -49,15 +49,19 @@ class ChartTheme {
     required this.up,
     required this.down,
     this.accent = '#2962FF',
+    this.locale = 'en',
   });
 
-  factory ChartTheme.of(CpColors cp) => ChartTheme(
+  /// [locale] is the app language (D-169): dates on the time scale and
+  /// the crosshair read in it, never in the device's.
+  factory ChartTheme.of(CpColors cp, {String locale = 'en'}) => ChartTheme(
     bg: _rgba(cp.surface),
     text: _rgba(cp.muted),
     grid: _rgba(cp.border),
     up: _hex(cp.positive),
     down: _hex(cp.negative),
     accent: _hex(cp.primary),
+    locale: locale,
   );
 
   final String bg;
@@ -71,6 +75,9 @@ class ChartTheme {
   /// The handles of the selected drawing.
   final String accent;
 
+  /// A language tag, `vi` or `en`.
+  final String locale;
+
   Map<String, Object?> toJson() => {
     'bg': bg,
     'text': text,
@@ -78,6 +85,7 @@ class ChartTheme {
     'up': up,
     'down': down,
     'accent': accent,
+    'locale': locale,
   };
 
   @override
@@ -88,10 +96,11 @@ class ChartTheme {
       other.grid == grid &&
       other.up == up &&
       other.down == down &&
-      other.accent == accent;
+      other.accent == accent &&
+      other.locale == locale;
 
   @override
-  int get hashCode => Object.hash(bg, text, grid, up, down, accent);
+  int get hashCode => Object.hash(bg, text, grid, up, down, accent, locale);
 }
 
 /// What the drawing layer of the page holds (D-149, T-153). The page passes

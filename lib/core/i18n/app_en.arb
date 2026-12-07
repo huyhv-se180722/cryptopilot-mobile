@@ -213,6 +213,8 @@
   "themeSystem": "System",
   "themeLight": "Light",
   "themeDark": "Dark",
+  "accountLanguage": "Language",
+  "@accountLanguage": {"description": "Account and sign-in: the interface language switch (D-169)."},
   "profileTitle": "Profile and security",
   "profileTabProfile": "Profile",
   "profileTabSecurity": "Security",

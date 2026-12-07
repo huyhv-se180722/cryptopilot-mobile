@@ -13,7 +13,7 @@ import '../domain/news.dart';
 import 'news_widgets.dart';
 
 String _published(DateTime at) =>
-    DateFormat('d MMM yyyy HH:mm', 'en').format(at.toLocal());
+    DateFormat('d MMM yyyy HH:mm').format(at.toLocal());
 
 bool _gone(Object error) => switch (error) {
   ProblemFailure(:final problem) => problem.status == 404,

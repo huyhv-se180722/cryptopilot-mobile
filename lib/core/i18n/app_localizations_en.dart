@@ -417,6 +417,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeDark => 'Dark';
 
   @override
+  String get accountLanguage => 'Language';
+
+  @override
   String get profileTitle => 'Profile and security';
 
   @override
