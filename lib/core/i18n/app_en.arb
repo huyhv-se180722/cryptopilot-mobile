@@ -2662,6 +2662,8 @@
   "mktNoReference": "No reference price for this pair.",
   "mktBookPaused": "Paused: the order book and trades return when exchange data is back.",
   "drawingOpenChart": "Draw on the chart",
+  "chartMoreTimeframes": "More timeframes",
+  "@chartMoreTimeframes": {"description": "Chart screen: the list of every timeframe beside the quick ones, as the web's TimeframePicker (T-167)."},
   "drawingChartTitle": "{symbol} chart",
   "@drawingChartTitle": {"placeholders": {"symbol": {"type": "String"}}},
   "drawingTools": "Drawing tools",

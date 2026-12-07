@@ -1314,6 +1314,7 @@
   "mktNoReference": "Cặp này không có giá tham khảo.",
   "mktBookPaused": "Tạm dừng: sổ lệnh và giao dịch sẽ hiện lại khi có dữ liệu sàn.",
   "drawingOpenChart": "Vẽ trên chart",
+  "chartMoreTimeframes": "Khung khác",
   "drawingChartTitle": "Chart {symbol}",
   "drawingTools": "Công cụ vẽ",
   "drawingGroupLines": "Đường",

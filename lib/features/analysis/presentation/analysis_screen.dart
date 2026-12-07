@@ -12,6 +12,7 @@ import '../../../core/theme/cp_tokens.dart';
 import '../../../core/widgets/change_chip.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/pair_label.dart';
+import '../../../core/widgets/underline_tab.dart';
 import '../../chart/application/chart_prefs.dart';
 import '../../chart/presentation/chart_screen.dart';
 import '../../chart/presentation/chart_surface.dart';
@@ -357,7 +358,7 @@ class _ChartBlock extends ConsumerWidget {
                       key: const Key('analysis-timeframes'),
                       children: [
                         for (final tf in chartTimeframes)
-                          _TimeframeTab(
+                          UnderlineTab(
                             label: tf.wire,
                             selected: tf == timeframe,
                             onTap: () => onTimeframe(tf),
@@ -485,52 +486,6 @@ class _ChartBlock extends ConsumerWidget {
           ),
         const SizedBox(height: CpSpace.md),
       ],
-    );
-  }
-}
-
-/// One timeframe: the label, a 2 dp line under the chosen one; a 48 dp
-/// target read as a selected button.
-class _TimeframeTab extends StatelessWidget {
-  const _TimeframeTab({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final cp = context.cp;
-    return Semantics(
-      button: true,
-      selected: selected,
-      child: InkWell(
-        onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-          padding: const EdgeInsets.symmetric(horizontal: CpSpace.sm),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(
-                color: selected ? cp.primary : Colors.transparent,
-                width: 2,
-              ),
-            ),
-          ),
-          child: Text(
-            label,
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: selected ? cp.text : cp.muted,
-              fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

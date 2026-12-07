@@ -9,6 +9,7 @@ import 'package:cryptopilot_mobile/core/settings/settings.dart';
 import 'package:cryptopilot_mobile/core/theme/app_theme.dart';
 import 'package:cryptopilot_mobile/features/chart/data/candle_repository.dart';
 import 'package:cryptopilot_mobile/features/chart/domain/chart_time.dart';
+import 'package:cryptopilot_mobile/core/widgets/underline_tab.dart';
 import 'package:cryptopilot_mobile/features/chart/presentation/chart_screen.dart';
 import 'package:cryptopilot_mobile/features/market/data/market_api.dart';
 import 'package:cryptopilot_mobile/features/market/domain/candle.dart';
@@ -450,18 +451,33 @@ void main() {
         tester,
         const ChartScreen(market: Market.spot, symbol: 'BTCUSDT'),
       );
+      // As the web's TimeframePicker (T-167): the common five as tabs, all
+      // sixteen in the list beside them.
+      for (final tf in ['1m', '15m', '1h', '4h', '1d']) {
+        expect(find.byKey(Key('chart-tf-$tf')), findsOneWidget);
+      }
+      expect(
+        tester
+            .widget<UnderlineTab>(find.byKey(const Key('chart-tf-1h')))
+            .selected,
+        isTrue,
+      );
+      await tester.tap(find.byKey(const Key('chart-tf-more')));
+      await tester.pumpAndSettle();
       final labels = tester
-          .widgetList<ChoiceChip>(find.byType(ChoiceChip))
-          .map((c) => (c.label as Text).data);
+          .widgetList<CheckedPopupMenuItem<ChartTimeframe>>(
+            find.byType(CheckedPopupMenuItem<ChartTimeframe>),
+          )
+          .map((item) => (item.child! as Text).data);
       expect(labels, hasLength(16));
       expect(labels.first, '1s');
       expect(labels.last, '1M');
-      final chosen = tester.widget<ChoiceChip>(
-        find.ancestor(of: find.text('1h'), matching: find.byType(ChoiceChip)),
-      );
-      expect(chosen.selected, isTrue);
 
-      await tester.tap(find.byKey(const Key('chart-tf-5m')));
+      // The list opens on the chosen 1h; 5m is above it.
+      await tester.ensureVisible(find.byKey(const Key('chart-tf-menu-5m')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('chart-tf-menu-5m')));
+      await tester.pumpAndSettle();
       for (var i = 0; i < 8; i++) {
         await tester.pump();
       }
@@ -484,14 +500,23 @@ void main() {
           timeframe: ChartTimeframe.s1,
         ),
       );
-      expect(find.byType(ChoiceChip), findsNWidgets(15));
+      await tester.tap(find.byKey(const Key('chart-tf-more')));
+      await tester.pumpAndSettle();
+      expect(
+        find.byType(CheckedPopupMenuItem<ChartTimeframe>),
+        findsNWidgets(15),
+      );
       expect(find.text('1s'), findsNothing);
+      await tester.tapAt(Offset.zero);
+      await tester.pumpAndSettle();
       expect(market.chartCandleCalls, ['FUTURES BTCUSDT 1m 500 forming']);
     });
 
     for (final brightness in Brightness.values) {
-      testWidgets('360 dp, ${brightness.name}: the row scrolls sideways and '
-          'shows the chosen 1M', (tester) async {
+      // The web's picker names a chosen timeframe that is not a tab on its
+      // list button (T-167).
+      testWidgets('360 dp, ${brightness.name}: the list button names the '
+          'chosen 1M', (tester) async {
         tester.view
           ..physicalSize = const Size(360 * 3, 760 * 3)
           ..devicePixelRatio = 3;

@@ -4513,6 +4513,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get drawingOpenChart => 'Vẽ trên chart';
 
   @override
+  String get chartMoreTimeframes => 'Khung khác';
+
+  @override
   String drawingChartTitle(String symbol) {
     return 'Chart $symbol';
   }

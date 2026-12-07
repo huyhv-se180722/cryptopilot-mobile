@@ -258,7 +258,8 @@ class _ChartViewState extends ConsumerState<ChartView> {
           if (first && state.failure != null)
             Positioned.fill(
               child: ColoredBox(
-                color: context.cp.surface,
+                // The chart's own ground (P1.5).
+                color: context.cp.bg,
                 child: Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,

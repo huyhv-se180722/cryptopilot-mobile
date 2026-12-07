@@ -4529,6 +4529,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get drawingOpenChart => 'Draw on the chart';
 
   @override
+  String get chartMoreTimeframes => 'More timeframes';
+
+  @override
   String drawingChartTitle(String symbol) {
     return '$symbol chart';
   }

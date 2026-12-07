@@ -7988,6 +7988,12 @@ abstract class AppLocalizations {
   /// **'Draw on the chart'**
   String get drawingOpenChart;
 
+  /// Chart screen: the list of every timeframe beside the quick ones, as the web's TimeframePicker (T-167).
+  ///
+  /// In en, this message translates to:
+  /// **'More timeframes'**
+  String get chartMoreTimeframes;
+
   /// No description provided for @drawingChartTitle.
   ///
   /// In en, this message translates to:

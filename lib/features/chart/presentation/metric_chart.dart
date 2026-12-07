@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
 import '../application/chart_prefs.dart';
 import '../domain/chart_time.dart';
 import 'chart_surface.dart';
@@ -83,7 +84,7 @@ class _MetricChartState extends ConsumerState<MetricChart> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(CpRadius.chip),
           child: SizedBox(
             key: const Key('metric-chart'),
             height: MetricChart.height,
@@ -99,7 +100,7 @@ class _MetricChartState extends ConsumerState<MetricChart> {
                 ),
                 if (widget.cover case final cover?)
                   Positioned.fill(
-                    child: ColoredBox(color: cp.surface, child: cover),
+                    child: ColoredBox(color: cp.bg, child: cover),
                   ),
               ],
             ),
