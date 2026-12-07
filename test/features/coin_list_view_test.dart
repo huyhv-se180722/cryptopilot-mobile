@@ -71,8 +71,13 @@ void main() {
     }
     container.read(appRouterProvider).go('/markets');
     await frames(tester);
+    // The tab bar scrolls: at 360 dp and large text Coins starts off
+    // screen, and a tap there would leave the Spot board shown.
+    await tester.ensureVisible(find.byKey(const Key('markets-coins')));
+    await tester.pump();
     await tester.tap(find.byKey(const Key('markets-coins')));
     await frames(tester);
+    expect(find.byKey(const Key('coins-header')), findsOneWidget);
     transport.last.push('/topic/overview.SPOT', {
       'market': 'SPOT',
       'serverTime': '2026-11-20T03:00:00Z',
@@ -127,17 +132,22 @@ void main() {
       );
   });
 
-  testWidgets('by rank with the live price, the cap and the 7 d change '
-      'from it', (tester) async {
-    await open(tester);
-    expect(order(tester), ['coin-BTC', 'coin-ETH', 'coin-SOL']);
-    expect(find.text('110.00'), findsOneWidget);
-    expect(find.text('+5.00%'), findsOneWidget);
-    expect(find.textContaining('Mkt cap \$110.00M'), findsOneWidget);
-    expect(find.textContaining('7d +10.00%'), findsOneWidget);
-    expect(find.byKey(const Key('coin-line-BTC')), findsOneWidget);
-    await unmount(tester);
-  });
+  // Top is by the live market cap, as the web's sortCoins (T-167 P3.2d):
+  // BTC 110M, SOL 100M, ETH 90M here.
+  testWidgets(
+    'Top by the live market cap, with the live price, the cap and the 7 d change '
+    'from it',
+    (tester) async {
+      await open(tester);
+      expect(order(tester), ['coin-BTC', 'coin-SOL', 'coin-ETH']);
+      expect(find.text('110.00'), findsOneWidget);
+      expect(find.text('+5.00%'), findsOneWidget);
+      expect(find.textContaining('Mkt cap \$110.00M'), findsOneWidget);
+      expect(find.textContaining('7d +10.00%'), findsOneWidget);
+      expect(find.byKey(const Key('coin-line-BTC')), findsOneWidget);
+      await unmount(tester);
+    },
+  );
 
   testWidgets('Gainers and Losers sort by the 24 h change', (tester) async {
     await open(tester);
