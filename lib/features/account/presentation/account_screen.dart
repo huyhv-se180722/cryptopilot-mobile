@@ -9,7 +9,9 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/widgets/language_switch.dart';
+import '../../../core/widgets/section_header.dart';
 import '../../community/domain/community.dart' show Author;
 import '../../community/presentation/community_widgets.dart' show MemberAvatar;
 import '../../paper/application/trade_controller.dart';
@@ -77,26 +79,31 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     final plan = ref.watch(currentSubscriptionProvider).value;
     return Scaffold(
       appBar: AppBar(title: Text(l.accountTitle)),
+      // v4 (D-168): groups at the full width between bands, each under its
+      // label, rows at the page margin.
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        padding: const EdgeInsets.only(bottom: CpSpace.xl + 8),
         children: [
           if (profile != null)
             ListTile(
-              contentPadding: EdgeInsets.zero,
+              contentPadding: _row,
               leading: MemberAvatar(
                 author: Author(
                   userId: '',
                   displayName: profile.displayName,
                   avatarUrl: profile.avatarUrl,
                 ),
-                size: 40,
+                size: 48,
               ),
-              title: Text(profile.displayName, style: text.titleMedium),
+              title: Text(
+                profile.displayName,
+                style: CpText.title.copyWith(color: context.cp.text),
+              ),
               subtitle: Text(profile.email),
             )
           else if (state.loadFailure case final failure?)
             ListTile(
-              contentPadding: EdgeInsets.zero,
+              contentPadding: _row,
               title: Text(failureText(l, failure)),
               trailing: TextButton(
                 onPressed: ref.read(accountControllerProvider.notifier).load,
@@ -105,12 +112,12 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
             )
           else
             const Padding(
-              padding: EdgeInsets.all(16),
+              padding: EdgeInsets.all(CpSpace.lg),
               child: Center(child: CircularProgressIndicator()),
             ),
           ListTile(
             key: const Key('open-profile'),
-            contentPadding: EdgeInsets.zero,
+            contentPadding: _row,
             leading: const Icon(Icons.person_outline),
             title: Text(l.accountProfileLink),
             trailing: const Icon(Icons.chevron_right),
@@ -124,7 +131,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
           ),
           ListTile(
             key: const Key('open-subscription'),
-            contentPadding: EdgeInsets.zero,
+            contentPadding: _row,
             leading: const Icon(Icons.workspace_premium_outlined),
             title: Text(l.accountSubscriptionLink),
             subtitle: plan == null
@@ -143,12 +150,17 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/subscription'),
           ),
-          const SizedBox(height: 16),
-          _Section(title: l.accountNotifications),
-          Text(l.accountNotificationsHint, style: text.bodySmall),
+          const SectionBand(),
+          SectionHeader(l.accountNotifications),
+          _Padded(
+            Text(
+              l.accountNotificationsHint,
+              style: text.bodySmall?.copyWith(color: context.cp.muted),
+            ),
+          ),
           SwitchListTile(
             key: const Key('notify-email'),
-            contentPadding: EdgeInsets.zero,
+            contentPadding: _row,
             title: Text(l.accountNotifyEmail),
             value: profile?.notifyEmail ?? false,
             onChanged: profile == null || state.saving
@@ -157,51 +169,56 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
           ),
           SwitchListTile(
             key: const Key('notify-push'),
-            contentPadding: EdgeInsets.zero,
+            contentPadding: _row,
             title: Text(l.accountNotifyPush),
             value: profile?.notifyPush ?? false,
             onChanged: profile == null || state.saving
                 ? null
                 : (value) => _save(profile.copyWith(notifyPush: value)),
           ),
-          const SizedBox(height: 16),
-          _Section(title: l.accountAppearance),
-          const SizedBox(height: 8),
-          SegmentedButton<ThemeMode>(
-            showSelectedIcon: false,
-            segments: [
-              ButtonSegment(
-                value: ThemeMode.system,
-                label: Text(l.themeSystem),
-              ),
-              ButtonSegment(value: ThemeMode.light, label: Text(l.themeLight)),
-              ButtonSegment(value: ThemeMode.dark, label: Text(l.themeDark)),
-            ],
-            selected: {themeMode},
-            onSelectionChanged: (selection) =>
-                ref.read(themeModeProvider.notifier).select(selection.first),
+          const SectionBand(),
+          SectionHeader(l.accountAppearance),
+          const SizedBox(height: CpSpace.sm),
+          _Padded(
+            SegmentedButton<ThemeMode>(
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(
+                  value: ThemeMode.system,
+                  label: Text(l.themeSystem),
+                ),
+                ButtonSegment(
+                  value: ThemeMode.light,
+                  label: Text(l.themeLight),
+                ),
+                ButtonSegment(value: ThemeMode.dark, label: Text(l.themeDark)),
+              ],
+              selected: {themeMode},
+              onSelectionChanged: (selection) =>
+                  ref.read(themeModeProvider.notifier).select(selection.first),
+            ),
           ),
-          const SizedBox(height: 16),
           // Beside the theme, as the web's VI / EN switch (D-169).
-          _Section(title: l.accountLanguage),
-          const SizedBox(height: 8),
-          const LanguageSwitch(),
-          const SizedBox(height: 16),
+          const SectionBand(),
+          SectionHeader(l.accountLanguage),
+          const SizedBox(height: CpSpace.sm),
+          const _Padded(LanguageSwitch()),
           // Each group under its own heading (T-151, inventory k02).
-          _Section(title: l.accountDemoTrading),
+          const SectionBand(),
+          SectionHeader(l.accountDemoTrading),
           SwitchListTile(
             key: const Key('confirm-orders'),
-            contentPadding: EdgeInsets.zero,
+            contentPadding: _row,
             title: Text(l.accountConfirmOrders),
             value: ref.watch(confirmOrdersProvider),
             onChanged: (value) =>
                 ref.read(confirmOrdersProvider.notifier).set(value),
           ),
-          const SizedBox(height: 8),
-          _Section(title: l.accountLearnShare),
+          const SectionBand(),
+          SectionHeader(l.accountLearnShare),
           ListTile(
             key: const Key('open-academy'),
-            contentPadding: EdgeInsets.zero,
+            contentPadding: _row,
             leading: const Icon(Icons.school_outlined),
             title: Text(l.accountAcademy),
             trailing: const Icon(Icons.chevron_right),
@@ -209,7 +226,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
           ),
           ListTile(
             key: const Key('open-news'),
-            contentPadding: EdgeInsets.zero,
+            contentPadding: _row,
             leading: const Icon(Icons.newspaper_outlined),
             title: Text(l.accountNews),
             trailing: const Icon(Icons.chevron_right),
@@ -217,22 +234,23 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
           ),
           ListTile(
             key: const Key('open-community'),
-            contentPadding: EdgeInsets.zero,
+            contentPadding: _row,
             leading: const Icon(Icons.forum_outlined),
             title: Text(l.communityTitle),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/community'),
           ),
-          const SizedBox(height: 16),
-          _Section(title: l.accountAbout),
-          const SizedBox(height: 8),
-          Text(
-            l.msg42,
-            style: text.bodySmall?.copyWith(color: context.cp.muted),
+          const SectionBand(),
+          SectionHeader(l.accountAbout),
+          _Padded(
+            Text(
+              l.msg42,
+              style: text.bodySmall?.copyWith(color: context.cp.muted),
+            ),
           ),
           ListTile(
             key: const Key('open-licences'),
-            contentPadding: EdgeInsets.zero,
+            contentPadding: _row,
             leading: const Icon(Icons.description_outlined),
             title: Text(l.accountLicences),
             trailing: const Icon(Icons.chevron_right),
@@ -243,12 +261,14 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
               applicationName: l.productName,
             ),
           ),
-          const SizedBox(height: 32),
-          OutlinedButton.icon(
-            key: const Key('sign-out'),
-            onPressed: _signOut,
-            icon: const Icon(Icons.logout),
-            label: Text(l.accountSignOut),
+          const SizedBox(height: CpSpace.xl),
+          _Padded(
+            OutlinedButton.icon(
+              key: const Key('sign-out'),
+              onPressed: _signOut,
+              icon: const Icon(Icons.logout),
+              label: Text(l.accountSignOut),
+            ),
           ),
         ],
       ),
@@ -256,17 +276,15 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
   }
 }
 
-class _Section extends StatelessWidget {
-  const _Section({required this.title});
+/// A row of the page at its margin (v4, D-168).
+const _row = EdgeInsets.symmetric(horizontal: CpSpace.page);
 
-  final String title;
+/// A widget that is not a row, at the page margin.
+class _Padded extends StatelessWidget {
+  const _Padded(this.child);
+
+  final Widget child;
 
   @override
-  Widget build(BuildContext context) => Text(
-    title.toUpperCase(),
-    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-      color: context.cp.muted,
-      letterSpacing: 0.8,
-    ),
-  );
+  Widget build(BuildContext context) => Padding(padding: _row, child: child);
 }
