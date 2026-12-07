@@ -14,6 +14,7 @@ import '../../market/presentation/market_widgets.dart';
 import '../application/plan_lists.dart';
 import '../domain/plan.dart';
 import 'plan_widgets.dart';
+import '../../../core/widgets/account_button.dart';
 
 /// The Plans tab (D-154; A-61: read only): Positions, Active with the
 /// drafts, History and the journal ([journal], composed by the router so
@@ -55,12 +56,7 @@ class PlansScreen extends StatelessWidget {
               ),
             ),
             ...actions,
-            IconButton(
-              key: const Key('open-account'),
-              tooltip: l.navAccount,
-              icon: const Icon(Icons.account_circle_outlined),
-              onPressed: () => context.push('/account'),
-            ),
+            const AccountButton(),
           ],
           bottom: TabBar(
             key: const Key('plans-tabs'),

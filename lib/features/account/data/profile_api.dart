@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/api_failure.dart';
 import '../../../core/http/http_providers.dart';
+import '../../community/domain/community.dart' show UploadForm;
 import '../domain/profile.dart';
 
 /// The Trader's `/me` profile calls of SCR-07 (UC-06, UC-08, BR-66, BR-67;
@@ -35,6 +36,16 @@ abstract interface class ProfileApi {
   /// `POST /me/risk-questionnaire`: question code → option code; scores the
   /// answers and saves nothing.
   Future<RiskSuggestion> suggest(Map<String, String> answers);
+
+  /// `POST /me/profile-images/upload-signature` (D-99): a signed form for
+  /// one avatar, posted straight to the media storage. 503 MSG43 without a
+  /// storage.
+  Future<UploadForm> avatarForm();
+
+  /// `PUT /me/community-profile` (D-99): MSG14; 400 MSG01 (a field too long,
+  /// a link that is not https) or MSG32 (an image key not signed for the
+  /// caller, too large or of another format); 503 MSG43.
+  Future<void> saveCommunityProfile(CommunityProfileUpdate update);
 }
 
 class DioProfileApi implements ProfileApi {
@@ -92,6 +103,18 @@ class DioProfileApi implements ProfileApi {
     () =>
         _dio.post<Object?>('me/risk-questionnaire', data: {'answers': answers}),
     decodeSuggestion,
+  );
+
+  @override
+  Future<UploadForm> avatarForm() => apiCall(
+    () => _dio.post<Object?>('me/profile-images/upload-signature'),
+    decodeProfileImageForm,
+  );
+
+  @override
+  Future<void> saveCommunityProfile(CommunityProfileUpdate update) => apiCall(
+    () => _dio.put<Object?>('me/community-profile', data: update.toJson()),
+    (_) {},
   );
 }
 

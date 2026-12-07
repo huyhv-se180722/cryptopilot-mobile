@@ -5,6 +5,8 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../community/domain/community.dart' show Author;
+import '../../community/presentation/community_widgets.dart' show MemberAvatar;
 import '../application/profile_controller.dart';
 import '../domain/profile.dart';
 import 'profile_labels.dart';
@@ -111,6 +113,115 @@ class _Heading extends StatelessWidget {
 }
 
 /// A failed save, in the place of the form it belongs to.
+/// The avatar of the Profile tab (UC-06, SRS 3.2.5, D-99; web `08d337b`):
+/// picked, uploaded and saved at once; removed the same way. The member
+/// page's other fields stay as they are.
+class _AvatarBlock extends ConsumerWidget {
+  const _AvatarBlock({required this.profile, required this.state});
+
+  final Profile profile;
+  final ProfileState state;
+
+  static String _megabytes(int bytes) {
+    final mb = bytes / (1024 * 1024);
+    return '${mb == mb.roundToDouble() ? mb.round() : mb.toStringAsFixed(1)} MB';
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final controller = ref.read(profileControllerProvider.notifier);
+    final messenger = ScaffoldMessenger.of(context);
+    final busy = state.avatarBusy;
+    final progress = state.avatarProgress;
+    final error = switch ((state.avatarTooLarge, state.avatarFailure)) {
+      (final int max, _) => l.msg32(_megabytes(max)),
+      (_, final failure?) => failureText(l, failure),
+      _ => null,
+    };
+    Future<void> run(Future<bool> Function() action, String done) async {
+      if (await action()) {
+        messenger.showSnackBar(SnackBar(content: Text(done)));
+      }
+    }
+
+    return Row(
+      key: const Key('profile-avatar'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        MemberAvatar(
+          author: Author(
+            userId: '',
+            displayName: profile.displayName,
+            avatarUrl: profile.avatarUrl,
+          ),
+          size: 72,
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  OutlinedButton.icon(
+                    key: const Key('profile-avatar-upload'),
+                    onPressed: busy
+                        ? null
+                        : () => run(
+                            controller.uploadAvatar,
+                            l.profileAvatarSaved,
+                          ),
+                    icon: const Icon(Icons.add_photo_alternate_outlined),
+                    label: Text(
+                      progress != null
+                          ? l.profileAvatarUploading((progress * 100).round())
+                          : profile.hasAvatar
+                          ? l.profileAvatarChange
+                          : l.profileAvatarUpload,
+                    ),
+                  ),
+                  if (profile.hasAvatar)
+                    TextButton.icon(
+                      key: const Key('profile-avatar-remove'),
+                      onPressed: busy
+                          ? null
+                          : () => run(
+                              controller.removeAvatar,
+                              l.profileAvatarRemoved,
+                            ),
+                      icon: const Icon(Icons.delete_outline),
+                      label: Text(l.profileAvatarRemove),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                l.profileAvatarFormats,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              if (error != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      error,
+                      key: const Key('profile-avatar-error'),
+                      style: TextStyle(color: context.cp.negative),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _Failure extends StatelessWidget {
   const _Failure({required this.message});
 
@@ -207,21 +318,16 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
       final code => messageText(l, code, field: label),
     };
 
-    final initial = profile.displayName.trim().isEmpty
-        ? '?'
-        : profile.displayName.trim().characters.first.toUpperCase();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _Heading(title: l.profileIdentityTitle),
         if (state.saveFailure case final failure?)
           _Failure(message: failureText(l, failure)),
+        _AvatarBlock(profile: profile, state: state),
+        const SizedBox(height: 16),
         Row(
           children: [
-            ExcludeSemantics(
-              child: CircleAvatar(radius: 24, child: Text(initial)),
-            ),
-            const SizedBox(width: 16),
             Expanded(
               child: TextField(
                 key: const Key('profile-name'),

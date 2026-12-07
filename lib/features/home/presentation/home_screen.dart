@@ -34,6 +34,7 @@ import '../application/home_providers.dart';
 import '../../../core/widgets/cp_tag.dart';
 import '../../../core/widgets/pair_label.dart';
 import '../../../core/widgets/price_ladder.dart';
+import '../../../core/widgets/account_button.dart';
 
 /// SCR-08 Trader Dashboard, the home tab (SRS: watchlist snapshot, active
 /// plans and open positions, recent notifications, performance summary,
@@ -67,12 +68,7 @@ class HomeScreen extends ConsumerWidget {
             onPressed: () => context.push('/ai'),
           ),
           const NotificationBell(),
-          IconButton(
-            key: const Key('open-account'),
-            tooltip: l.navAccount,
-            icon: const Icon(Icons.account_circle_outlined),
-            onPressed: () => context.push('/account'),
-          ),
+          const AccountButton(),
         ],
       ),
       body: RefreshIndicator(

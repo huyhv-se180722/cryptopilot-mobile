@@ -429,6 +429,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileIdentityTitle => 'Account';
 
   @override
+  String get profileAvatar => 'Avatar';
+
+  @override
+  String get profileAvatarUpload => 'Upload';
+
+  @override
+  String get profileAvatarChange => 'Change';
+
+  @override
+  String get profileAvatarRemove => 'Remove';
+
+  @override
+  String get profileAvatarFormats => 'JPG, PNG or WEBP.';
+
+  @override
+  String get profileAvatarSaved => 'Avatar updated.';
+
+  @override
+  String get profileAvatarRemoved => 'Avatar removed.';
+
+  @override
+  String profileAvatarUploading(int percent) {
+    return 'Uploading… $percent%';
+  }
+
+  @override
   String get profileEmailHint => 'The sign-in email cannot be changed here.';
 
   @override

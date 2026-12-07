@@ -25,6 +25,7 @@ import '../domain/paper.dart';
 import 'paper_text.dart';
 import 'reset_sheet.dart';
 import 'trade_widgets.dart';
+import '../../../core/widgets/account_button.dart';
 
 /// The Assets tab (D-154, plan 9.3): the estimated total with a switch to
 /// hide amounts, the Spot coins (small ones can be hidden), the Futures
@@ -300,12 +301,7 @@ class AssetsScreen extends ConsumerWidget {
               builder: (_) => const ResetSheet(),
             ),
           ),
-          IconButton(
-            key: const Key('open-account'),
-            tooltip: l.navAccount,
-            icon: const Icon(Icons.account_circle_outlined),
-            onPressed: () => context.push('/account'),
-          ),
+          const AccountButton(),
         ],
       ),
       body: Column(

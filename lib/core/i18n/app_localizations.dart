@@ -808,6 +808,54 @@ abstract class AppLocalizations {
   /// **'Account'**
   String get profileIdentityTitle;
 
+  /// No description provided for @profileAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar'**
+  String get profileAvatar;
+
+  /// No description provided for @profileAvatarUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get profileAvatarUpload;
+
+  /// No description provided for @profileAvatarChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get profileAvatarChange;
+
+  /// No description provided for @profileAvatarRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get profileAvatarRemove;
+
+  /// No description provided for @profileAvatarFormats.
+  ///
+  /// In en, this message translates to:
+  /// **'JPG, PNG or WEBP.'**
+  String get profileAvatarFormats;
+
+  /// No description provided for @profileAvatarSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar updated.'**
+  String get profileAvatarSaved;
+
+  /// No description provided for @profileAvatarRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar removed.'**
+  String get profileAvatarRemoved;
+
+  /// No description provided for @profileAvatarUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading… {percent}%'**
+  String profileAvatarUploading(int percent);
+
   /// No description provided for @profileEmailHint.
   ///
   /// In en, this message translates to:
