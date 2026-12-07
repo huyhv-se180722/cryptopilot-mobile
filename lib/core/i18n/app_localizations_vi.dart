@@ -1009,9 +1009,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get alertShort => 'Cảnh báo';
-
-  @override
   String msg25(String pair) {
     return 'Đã thêm $pair vào watchlist.';
   }

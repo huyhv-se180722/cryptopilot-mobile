@@ -749,8 +749,9 @@ Future<bool> openAlertSheetFor(BuildContext context, MarketPair pair) =>
     showAlertSheet(context, pair: alertPairOf(pair), market: pair.market);
 
 /// "Create alert" in the bar of a pair's analysis screen (SRS 3.4.2: from
-/// SCR-10, SCR-11, SCR-12 and SCR-13): "Alert" there, the full words as the
-/// tooltip.
+/// SCR-10, SCR-11, SCR-12 and SCR-13): an icon as its neighbours, the words
+/// as the tooltip and the label. With the word "Alert" beside it the bar
+/// left "Create plan" about 37 dp, cut to "Cre…" (device check, T-167).
 class CreateAlertButton extends StatelessWidget {
   const CreateAlertButton({required this.pair, super.key});
 
@@ -759,14 +760,11 @@ class CreateAlertButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return Tooltip(
-      message: l.alertCreate,
-      child: OutlinedButton.icon(
-        key: const Key('create-alert'),
-        onPressed: () => openAlertSheetFor(context, pair),
-        icon: const Icon(Icons.alarm_add, size: 18),
-        label: Text(l.alertShort),
-      ),
+    return IconButton.outlined(
+      key: const Key('create-alert'),
+      tooltip: l.alertCreate,
+      onPressed: () => openAlertSheetFor(context, pair),
+      icon: const Icon(Icons.alarm_add),
     );
   }
 }

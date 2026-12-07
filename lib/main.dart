@@ -45,9 +45,9 @@ Future<void> main() async {
             mainAxisSize: MainAxisSize.min,
             children: [
               WatchToggle(pair: pair),
-              const SizedBox(width: 8),
+              const SizedBox(width: 4),
               CreateAlertButton(pair: pair),
-              const SizedBox(width: 8),
+              const SizedBox(width: 4),
               TradeDemoButton(pair: pair),
             ],
           ),

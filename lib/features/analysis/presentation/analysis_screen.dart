@@ -550,9 +550,12 @@ class _ActionBar extends StatelessWidget {
           ),
           child: Row(
             children: [
+              // Icons 4 dp apart and the plan button's words shrunk to fit
+              // rather than cut: on a 411 dp phone "Create plan" read
+              // "Cre…" (device check, T-167).
               if (pairActions case final actions?) ...[
                 actions,
-                const SizedBox(width: 8),
+                const SizedBox(width: CpSpace.xs),
               ],
               if (onAskAi case final ask?) ...[
                 IconButton.outlined(
@@ -561,7 +564,7 @@ class _ActionBar extends StatelessWidget {
                   onPressed: ask,
                   icon: const Icon(Icons.auto_awesome),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: CpSpace.xs),
               ],
               Expanded(
                 child: Tooltip(
@@ -569,11 +572,15 @@ class _ActionBar extends StatelessWidget {
                   // In the app since T-157: no "opens elsewhere" mark.
                   child: FilledButton(
                     key: const Key('create-plan'),
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: CpSpace.md,
+                      ),
+                    ),
                     onPressed: onCreatePlan,
-                    child: Text(
-                      l.analysisCreatePlan,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(l.analysisCreatePlan, maxLines: 1),
                     ),
                   ),
                 ),

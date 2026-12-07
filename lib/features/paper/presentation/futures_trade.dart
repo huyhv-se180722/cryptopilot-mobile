@@ -226,72 +226,80 @@ class _Header extends ConsumerWidget {
         );
     final next = ticker?.nextFundingTime;
     final text = Theme.of(context).textTheme;
-    final header = Row(
-      children: [
-        // At most half the row, so a large text size leaves the mark price
-        // its room (it was squeezed to nothing at 130 %, T-167).
-        Flexible(
-          child: TextButton.icon(
-            key: const Key('futures-pair'),
-            onPressed: () async {
-              final chosen = await _sheet<String>(
-                context: context,
-                showDragHandle: true,
-                builder: (context) => SafeArea(
-                  child: ListView(
-                    shrinkWrap: true,
-                    children: [
-                      for (final p in pairs)
-                        ListTile(
-                          key: Key('futures-pick-${p.symbol}'),
-                          leading: CoinLogo(
-                            symbol: p.baseAsset,
-                            url: p.logoUrl,
-                            size: 24,
+    final header = LayoutBuilder(
+      builder: (context, box) => Row(
+        children: [
+          // The pair at its own width, up to 60 % of the row: shared half and
+          // half it lost its quote ("BTC/U…") at the normal text size, and
+          // at 130 % the mark price was squeezed to nothing before (T-167).
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: box.maxWidth * 0.6),
+            child: TextButton.icon(
+              key: const Key('futures-pair'),
+              onPressed: () async {
+                final chosen = await _sheet<String>(
+                  context: context,
+                  showDragHandle: true,
+                  builder: (context) => SafeArea(
+                    child: ListView(
+                      shrinkWrap: true,
+                      children: [
+                        for (final p in pairs)
+                          ListTile(
+                            key: Key('futures-pick-${p.symbol}'),
+                            leading: CoinLogo(
+                              symbol: p.baseAsset,
+                              url: p.logoUrl,
+                              size: 24,
+                            ),
+                            title: PairLabel(
+                              base: p.baseAsset,
+                              quote: p.quoteAsset,
+                              tag: l.marketPerpetual,
+                            ),
+                            selected: p.symbol == pair.symbol,
+                            onTap: () => Navigator.of(context).pop(p.symbol),
                           ),
-                          title: PairLabel(
-                            base: p.baseAsset,
-                            quote: p.quoteAsset,
-                            tag: l.marketPerpetual,
-                          ),
-                          selected: p.symbol == pair.symbol,
-                          onTap: () => Navigator.of(context).pop(p.symbol),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              );
-              if (chosen != null) {
-                ref.read(futuresPairProvider.notifier).select(chosen);
-              }
-            },
-            icon: const Icon(Icons.arrow_drop_down),
-            label: PairLabel(
-              base: pair.baseAsset,
-              quote: pair.quoteAsset,
-              tag: l.marketPerpetual,
-              style: text.titleMedium,
+                );
+                if (chosen != null) {
+                  ref.read(futuresPairProvider.notifier).select(chosen);
+                }
+              },
+              icon: const Icon(Icons.arrow_drop_down),
+              label: PairLabel(
+                base: pair.baseAsset,
+                quote: pair.quoteAsset,
+                tag: l.marketPerpetual,
+                style: text.titleMedium,
+              ),
             ),
           ),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Text(
-            '${l.futMark} ${formatPrice(mark, pair.tickSize)}',
-            key: const Key('futures-mark'),
-            style: text.bodyMedium,
-            textAlign: TextAlign.end,
-            overflow: TextOverflow.ellipsis,
+          const SizedBox(width: 8),
+          // The rest; a long one shrinks rather than cuts.
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerEnd,
+              child: Text(
+                '${l.futMark} ${formatPrice(mark, pair.tickSize)}',
+                key: const Key('futures-mark'),
+                style: text.bodyMedium,
+                maxLines: 1,
+              ),
+            ),
           ),
-        ),
-        IconButton(
-          key: const Key('futures-calculator'),
-          tooltip: l.calcOpen,
-          // 48 dp: the compact density left 40.
-          icon: const Icon(Icons.calculate_outlined),
-          onPressed: () => showFuturesCalculator(context, pair),
-        ),
-      ],
+          IconButton(
+            key: const Key('futures-calculator'),
+            tooltip: l.calcOpen,
+            // 48 dp: the compact density left 40.
+            icon: const Icon(Icons.calculate_outlined),
+            onPressed: () => showFuturesCalculator(context, pair),
+          ),
+        ],
+      ),
     );
     if (funding == null) return header;
     return Column(

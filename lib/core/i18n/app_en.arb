@@ -549,7 +549,6 @@
       }
     }
   },
-  "alertShort": "Alert",
   "msg25": "{pair} added to watchlist.",
   "@msg25": {
     "placeholders": {

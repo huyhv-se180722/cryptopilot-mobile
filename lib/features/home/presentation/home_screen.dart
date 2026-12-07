@@ -973,7 +973,11 @@ class _DemoCard extends ConsumerWidget {
                           ),
                           TextSpan(
                             text: ' USDT',
+                            // Its own colour: the theme's title style brought
+                            // the dark text colour, faint on the blue in the
+                            // light theme (device check, T-167).
                             style: text.titleSmall?.copyWith(
+                              color: context.cp.onBrandFill,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -1003,6 +1007,10 @@ class _DemoCard extends ConsumerWidget {
                       child: ExcludeSemantics(
                         child: SizedBox(
                           key: const Key('home-demo-line'),
+                          // The full width: in this start-aligned column
+                          // the painter got none and drew the week as one
+                          // upright stroke (device check, T-167).
+                          width: double.infinity,
                           height: 44,
                           child: CustomPaint(
                             painter: _EquityLine(

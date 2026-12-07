@@ -17,6 +17,7 @@ import 'package:cryptopilot_mobile/features/news/domain/news.dart';
 import 'package:cryptopilot_mobile/features/paper/domain/paper.dart'
     show EquityPoint, PaperEquity;
 import 'package:cryptopilot_mobile/features/plans/domain/plan.dart';
+import 'package:cryptopilot_mobile/core/theme/cp_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -454,6 +455,32 @@ void main() {
       );
       expect(find.text('Today +412.18 (+3.42%)'), findsOneWidget);
       expect(find.byKey(const Key('home-demo-line')), findsOneWidget);
+      // Across the card: on the device it had no width and the week drew
+      // as one upright stroke.
+      expect(
+        tester.getSize(find.byKey(const Key('home-demo-line'))).width,
+        greaterThan(200),
+      );
+      // Every word on the blue in the card's own colour: " USDT" took the
+      // theme's dark text colour in the light theme (device check).
+      final worth = tester.widget<RichText>(
+        find.textContaining('12,480.32 USDT', findRichText: true),
+      );
+      final onBrand = Theme.of(
+        tester.element(find.byKey(const Key('home-demo'))),
+      ).extension<CpColors>()!.onBrandFill;
+      void check(InlineSpan span, Color? inherited) {
+        if (span is! TextSpan) return;
+        final color = span.style?.color ?? inherited;
+        if (span.text case final words?) {
+          expect(color, onBrand, reason: words);
+        }
+        for (final child in span.children ?? const <InlineSpan>[]) {
+          check(child, color);
+        }
+      }
+
+      check(worth.text, null);
 
       for (final (key, page) in [
         ('home-demo-trade', 'TRADE TAB'),

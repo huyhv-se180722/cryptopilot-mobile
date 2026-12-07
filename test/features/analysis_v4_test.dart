@@ -6,8 +6,14 @@ import 'package:cryptopilot_mobile/core/theme/cp_colors.dart';
 import 'package:cryptopilot_mobile/features/analysis/presentation/analysis_screen.dart';
 import 'package:cryptopilot_mobile/features/chart/presentation/chart_surface.dart';
 import 'package:cryptopilot_mobile/features/market/domain/market.dart';
+import 'package:cryptopilot_mobile/features/market/presentation/pair_actions.dart';
+import 'package:cryptopilot_mobile/features/alerts/presentation/alert_sheet.dart';
+import 'package:cryptopilot_mobile/features/watchlist/presentation/watchlist_view.dart';
+import 'package:cryptopilot_mobile/features/paper/presentation/trade_entry.dart';
+import 'package:cryptopilot_mobile/features/ai/presentation/ai_conversations_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/chart_fakes.dart';
@@ -33,21 +39,25 @@ void main() {
     Market on = Market.spot,
     Brightness brightness = Brightness.light,
     Locale locale = const Locale('en'),
+    List<Override> extra = const [],
   }) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: baseOverrides(
-          store: MemoryTokenStore(storedFor('saved')),
-          tokens: FakeAuthTokenApi(),
-          transport: transport,
-          market: market,
-          analysis: analysis,
-          news: FakeNewsApi(),
-          chart: FakeChartSurface(),
-          metricChart: FakeMetricSurface(),
-          settings: MemorySettingsStore(),
-          locale: locale.languageCode,
-        ),
+        overrides: [
+          ...baseOverrides(
+            store: MemoryTokenStore(storedFor('saved')),
+            tokens: FakeAuthTokenApi(),
+            transport: transport,
+            market: market,
+            analysis: analysis,
+            news: FakeNewsApi(),
+            chart: FakeChartSurface(),
+            metricChart: FakeMetricSurface(),
+            settings: MemorySettingsStore(),
+            locale: locale.languageCode,
+          ),
+          ...extra,
+        ],
         retry: (_, _) => null,
         child: MaterialApp(
           theme: appTheme(brightness),
@@ -66,6 +76,58 @@ void main() {
   Future<void> unmount(WidgetTester tester) async {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 31));
+  }
+
+  // The bar as main.dart composes it: watch, alert, trade, ask AI, plan.
+  final bar = <Override>[
+    pairActionsProvider.overrideWithValue(
+      (_, pair) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          WatchToggle(pair: pair),
+          const SizedBox(width: 4),
+          CreateAlertButton(pair: pair),
+          const SizedBox(width: 4),
+          TradeDemoButton(pair: pair),
+        ],
+      ),
+    ),
+    askAiOnPairProvider.overrideWithValue(askAiOnPair),
+  ];
+
+  for (final (width, scale) in [(411.0, 1.0), (360.0, 1.0), (360.0, 1.3)]) {
+    testWidgets('the action bar at $width dp and ${(scale * 100).round()} % '
+        'text leaves "Create plan" its room, never cut (it read "Cre…" on '
+        'a 411 dp phone)', (tester) async {
+      tester.view
+        ..physicalSize = Size(width * 3, 800 * 3)
+        ..devicePixelRatio = 3;
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await mount(tester, extra: bar);
+      expect(tester.takeException(), isNull);
+      final words = find.descendant(
+        of: find.byKey(const Key('create-plan')),
+        matching: find.text('Create plan'),
+      );
+      expect(words, findsOneWidget);
+      // Never cut: the words sit in a scale-down box.
+      expect(
+        find.ancestor(of: words, matching: find.byType(FittedBox)),
+        findsOneWidget,
+      );
+      // Room for the words in the app's font (Inter at 14 is about 80 dp,
+      // plus 24 of padding); before, a 411 dp phone left it about 37.
+      // (The test font draws every letter 1 em wide, so the words' own
+      // width here says nothing about the phone.)
+      expect(
+        tester.getSize(find.byKey(const Key('create-plan'))).width,
+        greaterThanOrEqualTo(104),
+      );
+      expect(find.byKey(const Key('create-alert')), findsOneWidget);
+      await unmount(tester);
+    });
   }
 
   test('the chart runs on the screen ground, not on a card surface', () {

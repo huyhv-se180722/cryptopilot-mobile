@@ -1844,12 +1844,6 @@ abstract class AppLocalizations {
   /// **'Every 5 minutes · latest {time}'**
   String metricsUpdated(String time);
 
-  /// No description provided for @alertShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Alert'**
-  String get alertShort;
-
   /// No description provided for @msg25.
   ///
   /// In en, this message translates to:

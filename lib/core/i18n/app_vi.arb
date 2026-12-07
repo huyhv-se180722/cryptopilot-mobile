@@ -291,7 +291,6 @@
   "metricsPartial": "Dữ liệu chỉ được lưu từ {from}, ngắn hơn khoảng thời gian đã chọn.",
   "metricsEmpty": "Chưa có dữ liệu cho khoảng thời gian này.",
   "metricsUpdated": "Cập nhật mỗi 5 phút · mới nhất {time}",
-  "alertShort": "Cảnh báo",
   "msg25": "Đã thêm {pair} vào watchlist.",
   "msg26": "Xóa {pair} cũng sẽ xóa {n} cảnh báo. Tiếp tục?",
   "msg27": "Bạn đã đạt giới hạn {max} {items} của gói {plan}. Nâng cấp để tăng giới hạn?",

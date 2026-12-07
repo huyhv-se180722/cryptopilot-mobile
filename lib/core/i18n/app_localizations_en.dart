@@ -1011,9 +1011,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get alertShort => 'Alert';
-
-  @override
   String msg25(String pair) {
     return '$pair added to watchlist.';
   }
