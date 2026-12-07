@@ -32,6 +32,20 @@ abstract interface class MarketApi {
     DateTime? to,
   });
 
+  /// The candles of a timeframe the backend does not store (TR-35): read
+  /// from the exchange, oldest first, the latest [limit] (1–1000) opened
+  /// before [to] (default now); with [forming] the one still forming comes
+  /// last (`closed` false). 400 MSG01 for an unknown timeframe (1s on
+  /// Futures), 404 MSG41, 503 MSG43 when the exchange cannot be read.
+  Future<List<Candle>> chartCandles(
+    Market market,
+    String symbol,
+    ChartTimeframe tf, {
+    int limit = 500,
+    DateTime? to,
+    bool forming = true,
+  });
+
   /// The latest top levels (TR-03); empty before the first depth arrives.
   Future<DepthSnapshot> depth(Market market, String symbol);
 
@@ -87,6 +101,27 @@ class DioMarketApi implements MarketApi {
         'tf': tf.wire,
         'limit': limit,
         if (to != null) 'to': to.toUtc().toIso8601String(),
+      },
+    ),
+    decodeCandles,
+  );
+
+  @override
+  Future<List<Candle>> chartCandles(
+    Market market,
+    String symbol,
+    ChartTimeframe tf, {
+    int limit = 500,
+    DateTime? to,
+    bool forming = true,
+  }) => apiCall(
+    () => _dio.get<Object?>(
+      'market/${market.path}/$symbol/chart-candles',
+      queryParameters: {
+        'tf': tf.wire,
+        'limit': limit,
+        if (to != null) 'to': to.toUtc().toIso8601String(),
+        'forming': forming,
       },
     ),
     decodeCandles,

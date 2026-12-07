@@ -75,7 +75,7 @@ class _ChartViewState extends ConsumerState<ChartView> {
 
   /// What the axis adds to UTC for this timeframe (BR-08).
   Duration get _offset =>
-      chartOffset(widget.candleKey.tf, ref.read(chartZoneProvider));
+      chartOffsetOf(widget.candleKey.tf, ref.read(chartZoneProvider));
 
   @override
   void initState() {

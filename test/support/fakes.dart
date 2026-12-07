@@ -701,6 +701,43 @@ class FakeMarketApi implements MarketApi {
   /// While set, `candles()` waits for it.
   Future<void>? candlesHold;
 
+  /// `chart-candles` (T-166): by `'SPOT BTCUSDT 5m'`; the calls as
+  /// `'SPOT BTCUSDT 5m 500 forming'`.
+  final Map<String, List<Candle>> chartCandlesBy = {};
+  final List<String> chartCandleCalls = [];
+
+  @override
+  Future<List<Candle>> chartCandles(
+    Market market,
+    String symbol,
+    ChartTimeframe tf, {
+    int limit = 500,
+    DateTime? to,
+    bool forming = true,
+  }) async {
+    chartCandleCalls.add(
+      '${market.wire} $symbol ${tf.wire} $limit'
+      '${to == null ? '' : ' to'}${forming ? ' forming' : ''}',
+    );
+    if (candlesError case final error?) throw error;
+    final all = chartCandlesBy['${market.wire} $symbol ${tf.wire}'] ?? const [];
+    final before = to == null
+        ? all
+        : [
+            for (final c in all)
+              if (c.openTime.isBefore(to)) c,
+          ];
+    final page = before.length > limit
+        ? before.sublist(before.length - limit)
+        : before;
+    return forming
+        ? page
+        : [
+            for (final c in page)
+              if (c.closed) c,
+          ];
+  }
+
   @override
   Future<List<Candle>> candles(
     Market market,

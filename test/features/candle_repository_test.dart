@@ -19,7 +19,7 @@ void main() {
   late FakeMarketApi api;
   late MemorySettingsStore settings;
   late ProviderContainer container;
-  const key = (market: Market.spot, symbol: 'BTCUSDT', tf: Timeframe.h1);
+  const key = (market: Market.spot, symbol: 'BTCUSDT', tf: ChartTimeframe.h1);
   const topic = '/topic/kline.SPOT.BTCUSDT.1h';
   final end = DateTime.utc(2026, 11, 7, 6);
 

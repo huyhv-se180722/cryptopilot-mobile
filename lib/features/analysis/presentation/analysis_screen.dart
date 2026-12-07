@@ -381,7 +381,7 @@ class _ChartBlock extends ConsumerWidget {
             candleKey: (
               market: pair.market,
               symbol: pair.symbol,
-              tf: timeframe,
+              tf: ChartTimeframe.ofStored(timeframe),
             ),
             precision: decimalsOf(pair.tickSize),
             indicators: ref.watch(chartIndicatorsProvider),
