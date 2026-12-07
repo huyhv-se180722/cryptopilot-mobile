@@ -258,6 +258,11 @@ class NotificationsController extends Notifier<NotificationsState> {
     if (state.unreadOnly) await load();
   }
 
+  /// A notification read elsewhere (a tapped push, T-092): its row follows.
+  void showRead(AppNotification read) {
+    if (state.items?.any((n) => n.id == read.id) ?? false) _replace(read);
+  }
+
   void _replace(AppNotification read) {
     final items = state.items;
     if (items == null) return;
