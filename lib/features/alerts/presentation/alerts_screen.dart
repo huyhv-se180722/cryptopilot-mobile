@@ -5,6 +5,8 @@ import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
+import '../../../core/widgets/empty_state.dart';
 import '../../market/domain/market.dart';
 import '../../market/presentation/market_widgets.dart';
 import '../application/alerts_controller.dart';
@@ -47,29 +49,43 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen> {
 
     Widget body;
     if (items == null && state.failure != null) {
-      body = _Message(
-        icon: Icons.cloud_off,
-        title: failureText(l, state.failure!),
-        action: TextButton(
-          onPressed: controller.load,
-          child: Text(l.commonRetry),
+      body = _Scrollable(
+        child: ErrorState(
+          message: failureText(l, state.failure!),
+          onRetry: controller.load,
         ),
       );
     } else if (items == null) {
       body = const ListSkeleton();
     } else if (items.isEmpty) {
-      body = state.filtered
-          ? _Message(icon: Icons.filter_alt_off, title: l.alertsEmptyFiltered)
-          : _Message(
-              icon: Icons.alarm_add,
-              title: l.alertsEmpty,
-              body: l.alertsEmptyBody,
-              action: FilledButton.icon(
-                onPressed: () => showAlertSheet(context),
-                icon: const Icon(Icons.add),
-                label: Text(l.alertsNew),
+      body = _Scrollable(
+        child: state.filtered
+            ? EmptyState(
+                message: l.alertsEmptyFiltered,
+                icon: Icons.filter_alt_off,
+              )
+            : EmptyState(
+                message: l.alertsEmpty,
+                icon: Icons.alarm_add,
+                action: Column(
+                  children: [
+                    Text(
+                      l.alertsEmptyBody,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodySmall?.copyWith(color: context.cp.muted),
+                    ),
+                    const SizedBox(height: CpSpace.lg),
+                    FilledButton.icon(
+                      onPressed: () => showAlertSheet(context),
+                      icon: const Icon(Icons.add),
+                      label: Text(l.alertsNew),
+                    ),
+                  ],
+                ),
               ),
-            );
+      );
     } else {
       body = NotificationListener<ScrollNotification>(
         onNotification: (notification) {
@@ -87,7 +103,10 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen> {
                 child: Center(child: CircularProgressIndicator()),
               );
             }
-            return AlertRow(alert: items[index]);
+            return AlertRow(
+              alert: items[index],
+              divider: index < items.length - 1 || state.hasMore,
+            );
           },
         ),
       );
@@ -100,7 +119,12 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen> {
           _Filters(state: state),
           if (items != null && state.failure != null)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+              padding: const EdgeInsets.fromLTRB(
+                CpSpace.page,
+                CpSpace.xs,
+                CpSpace.page,
+                0,
+              ),
               child: Text(
                 failureText(l, state.failure!),
                 style: TextStyle(color: context.cp.negative),
@@ -137,7 +161,12 @@ class _Filters extends ConsumerWidget {
     // as "dismissed", so "All types" must not be a bare null.
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+      padding: const EdgeInsets.fromLTRB(
+        CpSpace.page,
+        CpSpace.sm,
+        CpSpace.page,
+        CpSpace.xs,
+      ),
       child: Row(
         children: [
           Padding(
@@ -186,9 +215,12 @@ class _Filters extends ConsumerWidget {
 }
 
 class AlertRow extends ConsumerWidget {
-  const AlertRow({required this.alert, super.key});
+  const AlertRow({required this.alert, this.divider = true, super.key});
 
   final Alert alert;
+
+  /// The hairline under the row; off for the last one.
+  final bool divider;
 
   Future<void> _run(
     BuildContext context,
@@ -275,76 +307,108 @@ class AlertRow extends ConsumerWidget {
       background: Container(
         color: context.cp.negative,
         alignment: Alignment.centerRight,
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: const Icon(Icons.delete_outline, color: Colors.white),
+        padding: const EdgeInsets.symmetric(horizontal: CpSpace.xl),
+        child: Icon(Icons.delete_outline, color: context.cp.onNegative),
       ),
       child: InkWell(
         key: Key('alert-row-${alert.id}'),
         onTap: () => showAlertSheet(context, alert: alert),
+        // v4 (D-168): a 60 dp row under a hairline, as the market rows.
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 10, 4, 10),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          padding: const EdgeInsets.only(left: CpSpace.page),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              border: divider
+                  ? Border(bottom: BorderSide(color: context.cp.border))
+                  : null,
+            ),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 60),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(0, 10, 4, 10),
+                child: Row(
                   children: [
-                    Row(
-                      children: [
-                        Flexible(
-                          child: PairLabel.symbol(
-                            alert.symbol,
-                            style: text.titleSmall,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Flexible(
+                                child: PairLabel.symbol(
+                                  alert.symbol,
+                                  style: text.titleSmall,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              _Tag(
+                                text: alert.market == Market.spot
+                                    ? l.marketSpot
+                                    : l.marketFutures,
+                              ),
+                              const SizedBox(width: 6),
+                              StatusTag(status: alert.status),
+                            ],
                           ),
-                        ),
-                        const SizedBox(width: 6),
-                        _Tag(
-                          text: alert.market == Market.spot
-                              ? l.marketSpot
-                              : l.marketFutures,
-                        ),
-                        const SizedBox(width: 6),
-                        StatusTag(status: alert.status),
-                      ],
+                          const SizedBox(height: 2),
+                          Text(
+                            conditionText(l, alert.rule),
+                            style: CpText.numbers(
+                              text.bodyMedium?.copyWith(
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            details,
+                            style: text.bodySmall?.copyWith(
+                              color: context.cp.muted,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                    const SizedBox(height: 2),
-                    Text(conditionText(l, alert.rule), style: text.bodyMedium),
-                    const SizedBox(height: 2),
-                    Text(
-                      details,
-                      style: text.bodySmall?.copyWith(color: context.cp.muted),
+                    PopupMenuButton<String>(
+                      key: Key('alert-menu-${alert.id}'),
+                      onSelected: (action) => switch (action) {
+                        'pause' => _run(
+                          context,
+                          ref,
+                          () => controller.pause(alert),
+                          l.alertPaused,
+                        ),
+                        'resume' => _run(
+                          context,
+                          ref,
+                          () => controller.resume(alert),
+                          l.alertResumed,
+                        ),
+                        'edit' => showAlertSheet(context, alert: alert),
+                        _ => _delete(context, ref),
+                      },
+                      itemBuilder: (_) => [
+                        PopupMenuItem(value: 'edit', child: Text(l.alertEdit)),
+                        if (alert.status == AlertStatus.active)
+                          PopupMenuItem(
+                            value: 'pause',
+                            child: Text(l.alertPause),
+                          ),
+                        if (alert.status == AlertStatus.paused)
+                          PopupMenuItem(
+                            value: 'resume',
+                            child: Text(l.alertResume),
+                          ),
+                        PopupMenuItem(
+                          value: 'delete',
+                          child: Text(l.alertDelete),
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
-              PopupMenuButton<String>(
-                key: Key('alert-menu-${alert.id}'),
-                onSelected: (action) => switch (action) {
-                  'pause' => _run(
-                    context,
-                    ref,
-                    () => controller.pause(alert),
-                    l.alertPaused,
-                  ),
-                  'resume' => _run(
-                    context,
-                    ref,
-                    () => controller.resume(alert),
-                    l.alertResumed,
-                  ),
-                  'edit' => showAlertSheet(context, alert: alert),
-                  _ => _delete(context, ref),
-                },
-                itemBuilder: (_) => [
-                  PopupMenuItem(value: 'edit', child: Text(l.alertEdit)),
-                  if (alert.status == AlertStatus.active)
-                    PopupMenuItem(value: 'pause', child: Text(l.alertPause)),
-                  if (alert.status == AlertStatus.paused)
-                    PopupMenuItem(value: 'resume', child: Text(l.alertResume)),
-                  PopupMenuItem(value: 'delete', child: Text(l.alertDelete)),
-                ],
-              ),
-            ],
+            ),
           ),
         ),
       ),
@@ -364,7 +428,7 @@ class StatusTag extends StatelessWidget {
     final color = switch (status) {
       AlertStatus.active => cp.positive,
       AlertStatus.paused => cp.muted,
-      AlertStatus.triggered => Theme.of(context).colorScheme.primary,
+      AlertStatus.triggered => cp.primary,
       AlertStatus.expired => cp.muted,
     };
     return _Tag(
@@ -386,42 +450,16 @@ class _Tag extends StatelessWidget {
   }
 }
 
-class _Message extends StatelessWidget {
-  const _Message({
-    required this.icon,
-    required this.title,
-    this.body,
-    this.action,
-  });
+/// A state (empty, failed) that still pulls to refresh.
+class _Scrollable extends StatelessWidget {
+  const _Scrollable({required this.child});
 
-  final IconData icon;
-  final String title;
-  final String? body;
-  final Widget? action;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) => ListView(
     physics: const AlwaysScrollableScrollPhysics(),
-    children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(32, 64, 32, 32),
-        child: Column(
-          children: [
-            Icon(icon, size: 36, color: context.cp.muted),
-            const SizedBox(height: 12),
-            Text(
-              title,
-              style: Theme.of(context).textTheme.titleMedium,
-              textAlign: TextAlign.center,
-            ),
-            if (body != null) ...[
-              const SizedBox(height: 4),
-              Text(body!, textAlign: TextAlign.center),
-            ],
-            if (action != null) ...[const SizedBox(height: 16), action!],
-          ],
-        ),
-      ),
-    ],
+    padding: const EdgeInsets.only(top: CpSpace.xl * 2),
+    children: [child],
   );
 }

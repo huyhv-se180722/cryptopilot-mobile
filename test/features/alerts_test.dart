@@ -430,6 +430,10 @@ void main() {
       expect(find.text('Crosses above 68,000.00'), findsNothing);
       expect(find.text('RSI (14) 4h · Less than 30'), findsOneWidget);
 
+      // The chips scroll sideways; with the v4 page margin (T-167) Expired
+      // starts past an 800 dp screen.
+      await tester.ensureVisible(find.byKey(const Key('alert-filter-EXPIRED')));
+      await tester.pump();
       await tester.tap(find.byKey(const Key('alert-filter-EXPIRED')));
       await tester.pump();
       await tester.pump();
