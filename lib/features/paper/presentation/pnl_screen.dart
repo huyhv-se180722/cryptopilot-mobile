@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
@@ -67,7 +68,12 @@ class PnlScreen extends ConsumerWidget {
               child: ListView(
                 key: const Key('pnl-page'),
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                padding: const EdgeInsets.fromLTRB(
+                  CpSpace.page,
+                  8,
+                  CpSpace.page,
+                  24,
+                ),
                 children: [
                   Text(
                     l.pnlPageSubtitle,
@@ -440,7 +446,7 @@ class _Stat extends StatelessWidget {
           decoration: BoxDecoration(
             color: cp.surface,
             border: Border.all(color: cp.border),
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(CpRadius.group),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

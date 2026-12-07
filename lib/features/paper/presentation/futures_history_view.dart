@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
@@ -162,7 +163,7 @@ class FuturesHistoryView extends ConsumerWidget {
 
     return ListView(
       key: Key('fh-${kind.name}'),
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: const EdgeInsets.fromLTRB(CpSpace.page, 8, CpSpace.page, 24),
       children: [...filters, list],
     );
   }

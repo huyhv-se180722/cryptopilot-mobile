@@ -8,6 +8,7 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../chart/presentation/metric_chart.dart';
 import '../../chart/presentation/metric_surface.dart';
@@ -76,13 +77,24 @@ class AssetsScreen extends ConsumerWidget {
         onRefresh: controller.refresh,
         child: ListView(
           key: const Key('assets-list'),
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+          padding: const EdgeInsets.fromLTRB(
+            CpSpace.page,
+            CpSpace.md,
+            CpSpace.page,
+            CpSpace.xl,
+          ),
           children: [
             Row(
               children: [
-                Text(
-                  l.assetsTotal,
-                  style: text.bodyMedium?.copyWith(color: context.cp.muted),
+                // v4 (D-168): the section label over the screen's one large
+                // figure.
+                Flexible(
+                  child: Text(
+                    l.assetsTotal.toUpperCase(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: CpText.label.copyWith(color: context.cp.faint),
+                  ),
                 ),
                 IconButton(
                   key: const Key('assets-eye'),
@@ -105,10 +117,7 @@ class AssetsScreen extends ConsumerWidget {
                 children: [
                   TextSpan(
                     text: money(total ?? spot.estimatedUsdt),
-                    style: text.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
+                    style: CpText.display.copyWith(color: context.cp.text),
                   ),
                   TextSpan(
                     text: ' USDT',
@@ -745,20 +754,21 @@ class _RoundAction extends StatelessWidget {
       label: label,
       excludeSemantics: true,
       child: InkWell(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(CpRadius.button),
         onTap: () => onTap(context),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 4),
           child: Column(
             children: [
+              // v4 (D-168): the brand blue on a quiet tint.
               Container(
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: context.cp.raised,
-                  borderRadius: BorderRadius.circular(12),
+                  color: context.cp.primary.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(CpRadius.button),
                 ),
-                child: Icon(icon, size: 22),
+                child: Icon(icon, size: 22, color: context.cp.primary),
               ),
               const SizedBox(height: 6),
               Text(
@@ -847,9 +857,10 @@ class _SplitCard extends StatelessWidget {
 
     return Container(
       key: const Key('assets-split'),
+      // A hairline group, as the metric strips (v4).
       decoration: BoxDecoration(
         border: Border.all(color: context.cp.border),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(CpRadius.group),
       ),
       child: Column(
         children: [
