@@ -23,6 +23,12 @@ void main() {
       'TradingView Lightweight Charts',
     ], await rootBundle.loadString('assets/chart/LICENSE.txt'));
   });
+  // The app font (D-168): SIL Open Font License 1.1 asks for its notice.
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(const [
+      'Inter',
+    ], await rootBundle.loadString('assets/fonts/Inter-OFL.txt'));
+  });
   runApp(
     // Failed calls are retried by the user ("Try again"), never silently.
     ProviderScope(

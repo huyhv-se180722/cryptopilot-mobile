@@ -43,3 +43,14 @@ flutter:
   assets:
     - assets/brand/
     - assets/chart/
+    - assets/fonts/Inter-OFL.txt
+  # Visual language v4 (D-168): Inter 4.1, SIL OFL 1.1 (assets/fonts/Inter-OFL.txt).
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
