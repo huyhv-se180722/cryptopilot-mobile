@@ -78,6 +78,8 @@ void main() {
   testWidgets('a Limit Long: required fields, then the warnings, then the '
       'order with a key; the size empties', (tester) async {
     final c = await pump(tester);
+    // The price starts at the last price (T-169): emptied, both are asked.
+    c.edit(FuturesField.price, '');
     expect(await c.review(OrderSide.buy), isFalse);
     expect(state().issues.keys, {FuturesField.price, FuturesField.size});
 
