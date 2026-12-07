@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
 import '../../market/data/market_repository.dart';
 import '../../market/domain/market.dart';
 import '../domain/plan.dart';
@@ -19,7 +20,7 @@ class PlanDisclaimer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+    padding: const EdgeInsets.fromLTRB(CpSpace.page, 16, CpSpace.page, 0),
     child: Text(
       AppLocalizations.of(context).msg42,
       style: Theme.of(

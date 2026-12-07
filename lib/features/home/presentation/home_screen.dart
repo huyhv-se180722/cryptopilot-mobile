@@ -478,32 +478,6 @@ String _planStatus(AppLocalizations l, PlanSummary plan) =>
       },
     };
 
-/// Where [now] sits on a plan's track, the share of the track from SL to
-/// the entry, and the side the track reads from (D-168): null when a level
-/// is not a number or SL and TP coincide.
-({double position, double loss, bool short})? _trackOf(
-  PlanSummary plan,
-  String? now,
-) {
-  final stop = double.tryParse(plan.stopLoss ?? '');
-  final target = double.tryParse(plan.takeProfit ?? '');
-  final entry = double.tryParse(plan.entryPrice ?? '');
-  if (stop == null || target == null || entry == null || stop == target) {
-    return null;
-  }
-  final short = plan.direction == PlanDirection.short;
-  // A short plan reads TP on the left, SL on the right (PlanTrack).
-  final left = short ? target : stop;
-  final right = short ? stop : target;
-  double share(double value) => ((value - left) / (right - left)).clamp(0, 1);
-  final entryShare = share(entry);
-  return (
-    position: share(double.tryParse(now ?? '') ?? entry),
-    loss: (short ? 1 - entryShare : entryShare).clamp(0.1, 0.6),
-    short: short,
-  );
-}
-
 class _PlanRow extends ConsumerWidget {
   const _PlanRow({required this.plan, this.divider = true});
 
@@ -530,7 +504,13 @@ class _PlanRow extends ConsumerWidget {
             ).select((s) => s.tickers[pair.symbol]?.displayPrice),
           );
     final long = plan.direction == PlanDirection.long;
-    final track = _trackOf(plan, now);
+    final track = planTrackPlacement(
+      stop: plan.stopLoss,
+      entry: plan.entryPrice,
+      target: plan.takeProfit,
+      now: now,
+      short: plan.direction == PlanDirection.short,
+    );
     return InkWell(
       key: Key('home-plan-${plan.id}'),
       // SCR-18 (T-091).
@@ -605,7 +585,7 @@ class _PlanRow extends ConsumerWidget {
                     position: track.position,
                     short: track.short,
                     lossZone: track.loss,
-                    profitZone: ((1 - track.loss) * 0.4).clamp(0.1, 0.4),
+                    profitZone: track.profit,
                     semanticLabel: l.planLadderLabel(
                       price(plan.stopLoss),
                       price(plan.entryPrice),

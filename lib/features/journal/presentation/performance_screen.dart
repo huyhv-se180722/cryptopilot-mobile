@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
@@ -87,7 +88,7 @@ class PerformanceScreen extends ConsumerWidget {
               margin: const EdgeInsets.only(bottom: 10),
               decoration: BoxDecoration(
                 color: context.cp.raised,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(CpRadius.group),
               ),
             ),
         ],
@@ -161,7 +162,7 @@ class PerformanceScreen extends ConsumerWidget {
         onRefresh: controller.load,
         child: ListView(
           key: const Key('performance'),
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          padding: const EdgeInsets.fromLTRB(CpSpace.page, 8, CpSpace.page, 24),
           children: [
             Text(l.perfSubtitle, style: muted),
             const SizedBox(height: 12),
@@ -372,7 +373,7 @@ class _DayField extends StatelessWidget {
     final value = day;
     return InkWell(
       key: Key(fieldKey),
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(CpRadius.chip),
       onTap: () async {
         final now = DateTime.now();
         final picked = await showDatePicker(
@@ -420,7 +421,7 @@ class _Card extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         border: Border.all(color: cp.border),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(CpRadius.group),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -564,7 +565,7 @@ class _Lock extends ConsumerWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         border: Border.all(color: cp.border),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(CpRadius.group),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
@@ -307,7 +308,7 @@ class _PlanFormScreenState extends ConsumerState<PlanFormScreen> {
 
     return ListView(
       key: const Key('plan-form'),
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: const EdgeInsets.fromLTRB(CpSpace.page, 8, CpSpace.page, 24),
       children: [
         _Section(l.planFormSectionPair),
         if (state.editing)
@@ -734,7 +735,7 @@ class _Banner extends StatelessWidget {
       decoration: BoxDecoration(
         color: tone.withValues(alpha: 0.08),
         border: Border.all(color: tone.withValues(alpha: 0.4)),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(CpRadius.input),
       ),
       child: Semantics(
         liveRegion: true,
@@ -791,7 +792,7 @@ class _PairField extends StatelessWidget {
     return InkWell(
       key: const Key('plan-form-pair'),
       onTap: !enabled || list == null ? null : () => _open(context, list),
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(CpRadius.chip),
       child: InputDecorator(
         decoration: InputDecoration(
           labelText: l.planFormPair,
@@ -839,7 +840,12 @@ class _PairSheetState extends State<_PairSheet> {
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            padding: const EdgeInsets.fromLTRB(
+              CpSpace.page,
+              0,
+              CpSpace.page,
+              8,
+            ),
             child: TextField(
               key: const Key('plan-form-pair-search'),
               autofocus: false,
@@ -986,7 +992,7 @@ class _ExpiryField extends StatelessWidget {
     return InkWell(
       key: const Key('plan-form-expiry'),
       onTap: enabled ? () => unawaited(_pick(context)) : null,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(CpRadius.chip),
       child: InputDecorator(
         decoration: InputDecoration(
           labelText: l.planFormExpiry,
@@ -1067,7 +1073,7 @@ class _RiskPanel extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         border: Border.all(color: cp.border),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(CpRadius.group),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1110,7 +1116,7 @@ class _RiskPanel extends StatelessWidget {
                 height: 96,
                 decoration: BoxDecoration(
                   color: cp.raised,
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(CpRadius.chip),
                 ),
               ),
               null when !calcFailed => Text(
@@ -1352,7 +1358,7 @@ class _SaveBar extends StatelessWidget {
     final l = AppLocalizations.of(context);
     return SafeArea(
       child: Container(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+        padding: const EdgeInsets.fromLTRB(CpSpace.page, 8, CpSpace.page, 8),
         decoration: BoxDecoration(
           border: Border(top: BorderSide(color: context.cp.border)),
         ),

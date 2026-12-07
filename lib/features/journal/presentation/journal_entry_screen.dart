@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
@@ -186,9 +187,12 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
     final strategies = ref.watch(strategiesProvider).value ?? const [];
     final long = entry.direction == PlanDirection.long;
 
+    // A long value ("76,500.00 · Closed manually") wraps in its half of the
+    // row rather than overflowing it at a large text size (T-167).
     Widget fact(String label, Widget value) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
             child: Text(
@@ -196,7 +200,18 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
               style: text.bodySmall?.copyWith(color: cp.muted),
             ),
           ),
-          value,
+          const SizedBox(width: CpSpace.sm),
+          Flexible(
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              widthFactor: 1,
+              child: DefaultTextStyle.merge(
+                textAlign: TextAlign.end,
+                style: CpText.numbers(null),
+                child: value,
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -285,7 +300,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
       ),
       body: ListView(
         key: const Key('journal-entry'),
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        padding: const EdgeInsets.fromLTRB(CpSpace.page, 8, CpSpace.page, 24),
         children: [
           Wrap(
             spacing: 8,
@@ -413,7 +428,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(CpRadius.chip),
                   child: Image.network(
                     url,
                     key: const Key('journal-chart-image'),
@@ -527,7 +542,7 @@ class _ReviewImageSection extends StatelessWidget {
                     color: failed ? cp.negative : cp.border,
                     width: failed ? 2 : 1,
                   ),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(CpRadius.chip),
                 ),
                 child: picture,
               ),
@@ -536,7 +551,7 @@ class _ReviewImageSection extends StatelessWidget {
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       color: Colors.black45,
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(CpRadius.chip),
                     ),
                     child: Center(
                       child: Text(

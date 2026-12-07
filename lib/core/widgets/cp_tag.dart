@@ -23,7 +23,11 @@ class CpTag extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
-        color: tint.withValues(alpha: 0.14),
+        // Light: 10 % keeps the brand blue word at 4.5:1 or more on its
+        // tint (14 % gave 4.2:1); dark keeps 14 % (T-167).
+        color: tint.withValues(
+          alpha: Theme.of(context).brightness == Brightness.light ? 0.10 : 0.14,
+        ),
         borderRadius: BorderRadius.circular(CpRadius.tag),
       ),
       child: Text(

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../theme/cp_colors.dart';
@@ -139,4 +141,34 @@ class PlanTrackLabels extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Where [now] sits on a plan's track and the share of the loss and profit
+/// zones (D-168), from the plan's levels as decimal strings: the loss zone
+/// runs from SL to the entry, the profit zone is the last part before TP. A
+/// short plan reads TP on the left. Null when a level is not a number or SL
+/// and TP coincide. For drawing only: no money is worked out with doubles.
+({double position, double loss, double profit, bool short})?
+planTrackPlacement({
+  required String? stop,
+  required String? entry,
+  required String? target,
+  required bool short,
+  String? now,
+}) {
+  final sl = double.tryParse(stop ?? '');
+  final tp = double.tryParse(target ?? '');
+  final en = double.tryParse(entry ?? '');
+  if (sl == null || tp == null || en == null || sl == tp) return null;
+  final left = short ? tp : sl;
+  final right = short ? sl : tp;
+  double share(double value) => ((value - left) / (right - left)).clamp(0, 1);
+  final entryShare = share(en);
+  final loss = (short ? 1 - entryShare : entryShare).clamp(0.1, 0.6);
+  return (
+    position: share(double.tryParse(now ?? '') ?? en),
+    loss: loss,
+    profit: math.max(0.1, math.min(0.4, (1 - loss) * 0.4)),
+    short: short,
+  );
 }

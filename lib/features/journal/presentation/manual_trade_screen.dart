@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
@@ -206,7 +207,12 @@ class _ManualTradeScreenState extends ConsumerState<ManualTradeScreen> {
       bottomNavigationBar: ready
           ? SafeArea(
               child: Container(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                padding: const EdgeInsets.fromLTRB(
+                  CpSpace.page,
+                  8,
+                  CpSpace.page,
+                  8,
+                ),
                 decoration: BoxDecoration(
                   border: Border(top: BorderSide(color: context.cp.border)),
                 ),
@@ -313,7 +319,7 @@ class _ManualTradeScreenState extends ConsumerState<ManualTradeScreen> {
     final strategyKnown = strategies.any((s) => s.id == draft.strategyId);
     return ListView(
       key: const Key('manual-form'),
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: const EdgeInsets.fromLTRB(CpSpace.page, 8, CpSpace.page, 24),
       children: [
         Text(l.manualSubtitle, style: muted),
         if (state.saveFailure case final failure?) ...[
@@ -584,7 +590,7 @@ class _TimeField extends StatelessWidget {
     return InkWell(
       key: Key(fieldKey),
       onTap: enabled ? () => unawaited(_pick(context)) : null,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(CpRadius.chip),
       child: InputDecorator(
         decoration: InputDecoration(
           labelText: label,

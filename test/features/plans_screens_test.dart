@@ -138,9 +138,23 @@ void main() {
     await tester.pump();
   }
 
+  // The tab bar scrolls: at 360 dp Journal starts off screen, and a tap
+  // there left the first tab shown (T-167), so scroll to it first and make
+  // sure it is the one chosen.
   Future<void> tab(WidgetTester tester, String key) async {
+    await tester.ensureVisible(find.byKey(Key(key)));
+    await tester.pump();
     await tester.tap(find.byKey(Key(key)));
     await frames(tester);
+    final tabs = find.byKey(const Key('plans-tabs'));
+    final controller = DefaultTabController.of(tester.element(tabs));
+    const order = [
+      'plans-tab-positions',
+      'plans-tab-active',
+      'plans-tab-history',
+      'plans-tab-journal',
+    ];
+    expect(controller.index, order.indexOf(key), reason: key);
   }
 
   setUp(() {
@@ -165,7 +179,7 @@ void main() {
 
       await tab(tester, 'plans-tab-active');
       expect(find.byKey(const Key('plan-row-p1')), findsOneWidget);
-      expect(find.text('Drafts'), findsOneWidget);
+      expect(find.text('DRAFTS'), findsOneWidget);
       expect(find.byKey(const Key('plan-row-d1')), findsOneWidget);
 
       await tab(tester, 'plans-tab-history');

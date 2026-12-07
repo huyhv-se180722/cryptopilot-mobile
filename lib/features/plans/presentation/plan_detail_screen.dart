@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
@@ -126,7 +127,7 @@ class PlanDetailScreen extends ConsumerWidget {
         onRefresh: onRefresh,
         child: ListView(
           key: const Key('plan-detail'),
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          padding: const EdgeInsets.fromLTRB(CpSpace.page, 8, CpSpace.page, 24),
           children: [
             _StatusLine(plan: plan),
             // A live position comes first; the plan's summary follows it.
@@ -219,7 +220,7 @@ class _PositionCard extends ConsumerWidget {
       decoration: BoxDecoration(
         color: cp.surface,
         border: Border.all(color: cp.border),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(CpRadius.group),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -377,7 +378,7 @@ class _SummaryCard extends ConsumerWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         border: Border.all(color: cp.border),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(CpRadius.group),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -677,7 +678,7 @@ class _ActionBar extends ConsumerWidget {
           decoration: BoxDecoration(
             border: Border(top: BorderSide(color: context.cp.border)),
           ),
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          padding: const EdgeInsets.fromLTRB(CpSpace.page, 8, CpSpace.page, 8),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -849,7 +850,7 @@ class _ClosePositionSheetState extends ConsumerState<ClosePositionSheet> {
     final estimate = state.estimate;
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        padding: const EdgeInsets.fromLTRB(CpSpace.page, 0, CpSpace.page, 16),
         child: Column(
           key: const Key('plan-close-sheet'),
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1060,7 +1061,7 @@ class _SetLevelsSheetState extends ConsumerState<SetLevelsSheet> {
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          padding: const EdgeInsets.fromLTRB(CpSpace.page, 0, CpSpace.page, 16),
           child: Column(
             key: const Key('plan-levels-sheet'),
             crossAxisAlignment: CrossAxisAlignment.start,
