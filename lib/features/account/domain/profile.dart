@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:decimal/decimal.dart';
 
 import '../../../core/json/json_read.dart';
+import '../../community/domain/community.dart' show MediaKind, UploadForm;
 
 /// The trading style of the profile; the AI assistant explains things for
 /// it (T-074). Null on a profile until the Trader chooses one.
@@ -39,6 +41,11 @@ class Profile {
     this.tradingStyle,
     this.defaultCapital,
     this.defaultRiskPercent,
+    this.avatarUrl,
+    this.avatarPublicId,
+    this.bio,
+    this.websiteUrl,
+    this.bannerPublicId,
   });
 
   final String email;
@@ -50,6 +57,20 @@ class Profile {
   final String? defaultCapital;
   final String? defaultRiskPercent;
 
+  /// Where the avatar is stored; null without one (D-99).
+  final String? avatarUrl;
+
+  /// The avatar's key, sent back unchanged to keep it.
+  final String? avatarPublicId;
+
+  /// The member page's introduction, link and banner key: sent back as they
+  /// are when the avatar changes (`PUT /me/community-profile` replaces all).
+  final String? bio;
+  final String? websiteUrl;
+  final String? bannerPublicId;
+
+  bool get hasAvatar => avatarPublicId != null || avatarUrl != null;
+
   Profile copyWith({bool? notifyEmail, bool? notifyPush}) => Profile(
     email: email,
     displayName: displayName,
@@ -59,7 +80,47 @@ class Profile {
     riskProfile: riskProfile,
     defaultCapital: defaultCapital,
     defaultRiskPercent: defaultRiskPercent,
+    avatarUrl: avatarUrl,
+    avatarPublicId: avatarPublicId,
+    bio: bio,
+    websiteUrl: websiteUrl,
+    bannerPublicId: bannerPublicId,
   );
+}
+
+/// What `PUT /me/community-profile` takes (D-99): a replacement, so the
+/// introduction, link and banner the profile holds go back unchanged with a
+/// new or removed avatar (as the web's Profile tab, `08d337b`).
+@immutable
+class CommunityProfileUpdate {
+  const CommunityProfileUpdate({
+    this.bio,
+    this.websiteUrl,
+    this.avatarPublicId,
+    this.bannerPublicId,
+  });
+
+  /// [profile] as it is, with [avatarPublicId] in place of its avatar
+  /// (null removes it).
+  CommunityProfileUpdate.withAvatar(Profile profile, String? avatarPublicId)
+    : this(
+        bio: profile.bio,
+        websiteUrl: profile.websiteUrl,
+        avatarPublicId: avatarPublicId,
+        bannerPublicId: profile.bannerPublicId,
+      );
+
+  final String? bio;
+  final String? websiteUrl;
+  final String? avatarPublicId;
+  final String? bannerPublicId;
+
+  Map<String, Object?> toJson() => {
+    'bio': bio,
+    'websiteUrl': websiteUrl,
+    'avatarPublicId': avatarPublicId,
+    'bannerPublicId': bannerPublicId,
+  };
 }
 
 /// What `PUT /me/profile` replaces: every field is sent, an empty one as
@@ -185,6 +246,45 @@ Profile decodeProfile(Object? body) {
     riskProfile: _riskProfile(json, 'riskProfile'),
     defaultCapital: _optionalDecimal(json, 'defaultCapital'),
     defaultRiskPercent: _optionalDecimal(json, 'defaultRiskPercent'),
+    avatarUrl: readOptionalString(json, 'avatarUrl'),
+    avatarPublicId: readOptionalString(json, 'avatarPublicId'),
+    bio: readOptionalString(json, 'bio'),
+    websiteUrl: readOptionalString(json, 'websiteUrl'),
+    bannerPublicId: readOptionalString(json, 'bannerPublicId'),
+  );
+}
+
+/// `POST /me/profile-images/upload-signature` (D-99) in the shape the media
+/// upload takes: an image, signed with `overwrite=false` (no field of its
+/// own), no duration.
+UploadForm decodeProfileImageForm(Object? body) {
+  final json = asJsonObject(body, 'profile image form');
+  final url = readString(json, 'uploadUrl');
+  if (!url.startsWith('https://')) {
+    throw const DecodeException('uploadUrl must be https');
+  }
+  final formats = switch (json['allowedFormats']) {
+    final List<Object?> list => [
+      for (final f in list)
+        switch (f) {
+          final String format => format,
+          _ => throw const DecodeException('allowedFormats holds a non-string'),
+        },
+    ],
+    _ => throw const DecodeException('allowedFormats is not a list'),
+  };
+  final maxBytes = _int(json, 'maxBytes');
+  if (maxBytes <= 0) throw const DecodeException('maxBytes must be positive');
+  return UploadForm(
+    uploadUrl: url,
+    apiKey: readString(json, 'apiKey'),
+    timestamp: _int(json, 'timestamp'),
+    signature: readString(json, 'signature'),
+    publicId: readString(json, 'publicId'),
+    allowedFormats: formats,
+    overwrite: false,
+    kind: MediaKind.image,
+    maxBytes: maxBytes,
   );
 }
 
