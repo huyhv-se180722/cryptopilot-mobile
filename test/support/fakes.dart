@@ -94,6 +94,9 @@ class FakeAuthTokenApi implements AuthTokenApi {
   int refreshCalls = 0;
   int logoutCalls = 0;
   final List<String> refreshedWith = [];
+
+  /// The push token sent with each sign-out (null: none).
+  final List<String?> logoutFcmTokens = [];
   Future<Session> Function(String refreshToken) onRefresh = (token) async =>
       sessionFor('rotated');
   Object? logoutError;
@@ -108,6 +111,7 @@ class FakeAuthTokenApi implements AuthTokenApi {
   @override
   Future<void> logout(String refreshToken, {String? fcmToken}) async {
     logoutCalls++;
+    logoutFcmTokens.add(fcmToken);
     if (logoutError != null) throw logoutError!;
   }
 }

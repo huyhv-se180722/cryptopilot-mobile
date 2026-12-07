@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../errors/api_failure.dart';
 import '../http/http_providers.dart';
+import '../push/push_messaging.dart';
 import 'auth_token_api.dart';
 import 'session.dart';
 import 'token_store.dart';
@@ -170,11 +171,16 @@ class SessionController extends Notifier<SessionState> {
   Future<void> signIn(Session session) => _keep(session);
 
   /// `POST /auth/logout`, best effort; local tokens go whatever the answer.
+  /// The push token goes with it, so this installation stops receiving the
+  /// account's notifications (SRS 3.2.5).
   Future<void> signOut() async {
     final session = _session;
     if (session != null) {
       try {
-        await _api.logout(session.refreshToken);
+        await _api.logout(
+          session.refreshToken,
+          fcmToken: ref.read(pushTokenProvider),
+        );
       } on ApiFailure {
         // The server ends a session it never hears about at its expiry.
       }
