@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
 import 'cp_colors.dart';
+import 'cp_tokens.dart';
 
+/// The Material theme of visual language v4 (D-168): flat surfaces,
+/// hairlines, Inter, the brand blue for text and the deeper brand fill for
+/// primary buttons.
 ThemeData appTheme(Brightness brightness) {
   final cp = brightness == Brightness.dark ? CpColors.dark : CpColors.light;
   final scheme =
@@ -11,21 +15,38 @@ ThemeData appTheme(Brightness brightness) {
       ).copyWith(
         primary: cp.primary,
         onPrimary: cp.onPrimary,
-        surface: cp.surface,
+        surface: cp.bg,
         onSurface: cp.text,
         onSurfaceVariant: cp.muted,
+        surfaceContainerLowest: cp.bg,
+        surfaceContainerLow: cp.alt,
+        surfaceContainer: cp.surface,
+        surfaceContainerHigh: cp.surface,
+        surfaceContainerHighest: cp.raised,
         error: cp.negative,
-        outline: cp.border,
+        outline: cp.borderStrong,
         outlineVariant: cp.border,
       );
+  final base = ThemeData(brightness: brightness, colorScheme: scheme);
   final border = OutlineInputBorder(
-    borderRadius: BorderRadius.circular(8),
-    borderSide: BorderSide(color: cp.border),
+    borderRadius: BorderRadius.circular(CpRadius.input),
+    borderSide: BorderSide(color: cp.borderStrong),
+  );
+  final buttonShape = RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(CpRadius.button),
+  );
+  const buttonText = TextStyle(
+    fontFamily: CpText.family,
+    fontSize: 15,
+    fontWeight: FontWeight.w600,
   );
   return ThemeData(
     brightness: brightness,
     colorScheme: scheme,
+    fontFamily: CpText.family,
+    textTheme: CpText.textTheme(base.textTheme, cp.text),
     scaffoldBackgroundColor: cp.bg,
+    canvasColor: cp.bg,
     extensions: [cp],
     appBarTheme: AppBarTheme(
       backgroundColor: cp.bg,
@@ -33,13 +54,14 @@ ThemeData appTheme(Brightness brightness) {
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
+      surfaceTintColor: Colors.transparent,
     ),
     cardTheme: CardThemeData(
       color: cp.surface,
       elevation: 0,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(CpRadius.group),
         side: BorderSide(color: cp.border),
       ),
     ),
@@ -59,20 +81,71 @@ ThemeData appTheme(Brightness brightness) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
+        backgroundColor: cp.brandFill,
+        foregroundColor: cp.onBrandFill,
         minimumSize: const Size(64, 48),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        shape: buttonShape,
+        textStyle: buttonText,
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
+        foregroundColor: cp.text,
         minimumSize: const Size(64, 48),
-        side: BorderSide(color: cp.border),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        side: BorderSide(color: cp.borderStrong),
+        shape: buttonShape,
+        textStyle: buttonText,
       ),
     ),
-    navigationBarTheme: NavigationBarThemeData(
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: cp.primary,
+        minimumSize: const Size(48, 48),
+        shape: buttonShape,
+      ),
+    ),
+    chipTheme: ChipThemeData(
       backgroundColor: cp.surface,
+      side: BorderSide(color: cp.border),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(CpRadius.chip),
+      ),
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: SegmentedButton.styleFrom(
+        side: BorderSide(color: cp.borderStrong),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(CpRadius.chip),
+        ),
+      ),
+    ),
+    tabBarTheme: TabBarThemeData(
+      labelColor: cp.text,
+      unselectedLabelColor: cp.muted,
+      indicatorColor: cp.primary,
+      indicatorSize: TabBarIndicatorSize.label,
+      dividerColor: cp.border,
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: cp.bg,
+      surfaceTintColor: Colors.transparent,
       indicatorColor: cp.primary.withValues(alpha: 0.15),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: cp.bg,
+      surfaceTintColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(CpRadius.card),
+        ),
+      ),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: cp.bg,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(CpRadius.card),
+      ),
     ),
     dividerTheme: DividerThemeData(color: cp.border, space: 1),
   );
