@@ -9,6 +9,7 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/widgets/language_switch.dart';
 import '../../community/domain/community.dart' show Author;
 import '../../community/presentation/community_widgets.dart' show MemberAvatar;
 import '../../paper/application/trade_controller.dart';
@@ -135,7 +136,6 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                             plan.packageName ?? plan.tier.wire,
                             DateFormat(
                               'd MMM yyyy',
-                              'en',
                             ).format(plan.endAt!.toLocal()),
                           ),
                     key: const Key('account-plan'),
@@ -181,6 +181,11 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
             onSelectionChanged: (selection) =>
                 ref.read(themeModeProvider.notifier).select(selection.first),
           ),
+          const SizedBox(height: 16),
+          // Beside the theme, as the web's VI / EN switch (D-169).
+          _Section(title: l.accountLanguage),
+          const SizedBox(height: 8),
+          const LanguageSwitch(),
           const SizedBox(height: 16),
           // Each group under its own heading (T-151, inventory k02).
           _Section(title: l.accountDemoTrading),

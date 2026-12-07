@@ -10,5 +10,5 @@ String formatAge(AppLocalizations l, DateTime at, DateTime now) {
   if (elapsed.inHours < 1) return l.notificationAgeMinutes(elapsed.inMinutes);
   if (elapsed.inDays < 1) return l.notificationAgeHours(elapsed.inHours);
   if (elapsed.inDays < 7) return l.notificationAgeDays(elapsed.inDays);
-  return DateFormat('d MMM yyyy', 'en_US').format(at.toLocal());
+  return DateFormat('d MMM yyyy').format(at.toLocal());
 }

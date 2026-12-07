@@ -12,11 +12,10 @@ import '../domain/billing.dart';
 String vnd(String amount) => '${formatDecimal(amount, 0)} ₫';
 
 /// A day in the app's locale (English), never the device's.
-String billingDay(DateTime at) =>
-    DateFormat('d MMM yyyy', 'en').format(at.toLocal());
+String billingDay(DateTime at) => DateFormat('d MMM yyyy').format(at.toLocal());
 
 String billingTime(DateTime at) =>
-    DateFormat('d MMM yyyy HH:mm', 'en').format(at.toLocal());
+    DateFormat('d MMM yyyy HH:mm').format(at.toLocal());
 
 String gatewayName(AppLocalizations l, GatewayCode code) => switch (code) {
   GatewayCode.sepay => l.billingGatewaySepay,

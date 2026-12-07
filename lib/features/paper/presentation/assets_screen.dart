@@ -233,7 +233,8 @@ class AssetsScreen extends ConsumerWidget {
                   IconButton(
                     key: const Key('assets-futures-history'),
                     tooltip: l.assetsHistory,
-                    visualDensity: VisualDensity.compact,
+                    // 48 dp: the compact density left 40 (seen with the
+                    // Vietnamese copy, T-168).
                     icon: const Icon(Icons.history),
                     onPressed: () {
                       ref
@@ -245,8 +246,9 @@ class AssetsScreen extends ConsumerWidget {
                   Flexible(
                     child: TextButton(
                       key: const Key('assets-trade-futures'),
+                      // 48 dp high, as the History button beside it.
                       style: TextButton.styleFrom(
-                        visualDensity: VisualDensity.compact,
+                        minimumSize: const Size(48, 48),
                       ),
                       onPressed: () {
                         ref
