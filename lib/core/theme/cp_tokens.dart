@@ -60,11 +60,12 @@ abstract final class CpGradients {
     colors: [Color(0xFF0076FB), Color(0xFF7C5CFF), Color(0xFF22D3EE)],
   );
 
-  /// The Demo account card on Home: deep brand navy under white text.
+  /// The Demo account card on Home: white text reads at least 4.6:1 on its
+  /// brightest stop and 7:1 or more on the rest.
   static const hero = RadialGradient(
     center: Alignment.topRight,
     radius: 1.35,
-    colors: [Color(0xFF1C7CFF), Color(0xFF0A4FB8), Color(0xFF01224A)],
+    colors: [Color(0xFF1570E6), Color(0xFF0A4FB8), Color(0xFF01224A)],
     stops: [0, 0.38, 0.8],
   );
 
@@ -78,6 +79,19 @@ abstract final class CpGradients {
 
   /// The logo navy.
   static const navy = Color(0xFF01224A);
+
+  /// The faint diamond facets on the Demo card and the sign-in screen
+  /// (outline and fill; the painter sets their low alpha).
+  static const facetLine = Color(0xFF7FB8FF);
+  static const facetFill = Color(0xFF3D9BFF);
+
+  /// The drop shadow under the diamond Trade tab (v4 mockup:
+  /// `0 6px 16px rgba(0,118,251,.32)`); a shadow, not a glow.
+  static const brandShadow = BoxShadow(
+    color: Color(0x520076FB),
+    blurRadius: 14,
+    offset: Offset(0, 5),
+  );
 }
 
 /// Type of visual language v4 (D-168): Inter, one large figure a screen.

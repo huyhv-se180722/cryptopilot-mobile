@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/cp_colors.dart';
+import '../theme/cp_tokens.dart';
 
 /// A short status or market word on a tinted ground, coloured text, sentence
 /// case: one look for plan, position, alert and journal states (D-163). The
@@ -23,7 +24,7 @@ class CpTag extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
         color: tint.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(CpRadius.tag),
       ),
       child: Text(
         text,
