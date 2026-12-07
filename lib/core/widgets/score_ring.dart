@@ -134,7 +134,7 @@ class ScoreBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final cp = context.cp;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(3),
+      borderRadius: BorderRadius.circular(CpRadius.bar),
       child: SizedBox(
         height: 5,
         child: Stack(

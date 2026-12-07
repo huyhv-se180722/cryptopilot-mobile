@@ -32,7 +32,7 @@ class UnderlineTab extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border(
               bottom: BorderSide(
-                color: selected ? cp.primary : Colors.transparent,
+                color: selected ? cp.primary : CpOverlay.clear,
                 width: 2,
               ),
             ),

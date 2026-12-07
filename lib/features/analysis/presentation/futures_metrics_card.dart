@@ -12,6 +12,7 @@ import '../../market/domain/market.dart';
 import '../application/analysis_controller.dart';
 import '../domain/analysis.dart';
 import 'analysis_card.dart';
+import '../../../core/theme/cp_tokens.dart';
 
 enum _Metric { openInterest, longShort }
 
@@ -286,7 +287,7 @@ class _Figure extends StatelessWidget {
                 height: 2,
                 decoration: BoxDecoration(
                   color: color,
-                  borderRadius: BorderRadius.circular(1),
+                  borderRadius: BorderRadius.circular(CpRadius.bar),
                 ),
               ),
               const SizedBox(width: 6),

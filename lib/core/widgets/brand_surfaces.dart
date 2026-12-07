@@ -225,7 +225,7 @@ class DiamondTabIcon extends StatelessWidget {
             height: 36,
             decoration: BoxDecoration(
               gradient: CpGradients.brand,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(CpRadius.input),
               boxShadow: const [CpGradients.brandShadow],
             ),
             child: Transform.rotate(

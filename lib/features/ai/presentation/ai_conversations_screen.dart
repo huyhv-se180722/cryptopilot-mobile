@@ -325,7 +325,7 @@ class _ConversationRow extends ConsumerWidget {
         color: cp.negative,
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 24),
-        child: const Icon(Icons.delete_outline, color: Colors.white),
+        child: Icon(Icons.delete_outline, color: cp.onNegative),
       ),
       confirmDismiss: (_) async {
         if (!await confirmDelete(context)) return false;

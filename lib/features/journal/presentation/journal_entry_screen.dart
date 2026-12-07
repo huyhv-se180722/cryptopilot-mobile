@@ -550,14 +550,14 @@ class _ReviewImageSection extends StatelessWidget {
                 Positioned.fill(
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: Colors.black45,
+                      color: CpOverlay.caption,
                       borderRadius: BorderRadius.circular(CpRadius.chip),
                     ),
                     child: Center(
                       child: Text(
                         l.journalUploading(((a!.progress ?? 0) * 100).round()),
                         key: const Key('journal-image-progress'),
-                        style: const TextStyle(color: Colors.white),
+                        style: const TextStyle(color: CpOverlay.onOverlay),
                       ),
                     ),
                   ),
@@ -569,8 +569,8 @@ class _ReviewImageSection extends StatelessWidget {
                   key: const Key('journal-image-remove'),
                   tooltip: l.journalRemoveImage,
                   style: IconButton.styleFrom(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.white,
+                    backgroundColor: CpOverlay.control,
+                    foregroundColor: CpOverlay.onOverlay,
                   ),
                   iconSize: 18,
                   icon: const Icon(Icons.close),

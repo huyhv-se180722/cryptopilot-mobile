@@ -9,6 +9,7 @@ import '../../../core/theme/cp_colors.dart';
 import '../application/market_overview.dart';
 import '../domain/coin_market.dart';
 import 'market_widgets.dart';
+import '../../../core/theme/cp_tokens.dart';
 
 String fearGreedLabel(AppLocalizations l, FearGreedBand band) => switch (band) {
   FearGreedBand.extremeFear => l.overviewFgExtremeFear,
@@ -161,7 +162,7 @@ class MarketOverviewStrip extends ConsumerWidget {
             const Spacer(),
             if (season != null) ...[
               ClipRRect(
-                borderRadius: BorderRadius.circular(2),
+                borderRadius: BorderRadius.circular(CpRadius.bar),
                 child: LinearProgressIndicator(
                   value: season.index / 100,
                   minHeight: 4,
@@ -213,7 +214,7 @@ class _CardFrame extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
       decoration: BoxDecoration(
         color: cp.surface,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(CpRadius.input),
         border: Border.all(color: cp.border),
       ),
       child: child,

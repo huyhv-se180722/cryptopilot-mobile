@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 /// Corner radii of visual language v4 (D-168).
 abstract final class CpRadius {
+  /// Thin bars: tracks, depth and ratio bars, the tab marker.
+  static const double bar = 2;
+
   /// Tags and small badges.
   static const double tag = 6;
 
@@ -146,4 +149,23 @@ abstract final class CpText {
         displaySmall: display.copyWith(color: text),
         headlineMedium: title.copyWith(color: text),
       );
+}
+
+/// Colours over photos, videos and the chart's web view (D-168): the same in
+/// both themes, since a photo is as light or dark as it is.
+abstract final class CpOverlay {
+  /// Nothing drawn: an unselected tab's marker, a web view's own ground.
+  static const Color clear = Color(0x00000000);
+
+  /// Behind a control on a photo or video (play, remove).
+  static const Color control = Color(0x8A000000);
+
+  /// Behind a caption on a photo.
+  static const Color caption = Color(0x73000000);
+
+  /// The full-screen photo viewer.
+  static const Color viewer = Color(0xFF000000);
+
+  /// Icons and words over the colours above.
+  static const Color onOverlay = Color(0xFFFFFFFF);
 }

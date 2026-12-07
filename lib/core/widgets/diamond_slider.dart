@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../theme/cp_colors.dart';
+import '../theme/cp_tokens.dart';
 
 /// The share of a balance an order uses, in fixed steps (0, 25, 50, 75,
 /// 100 %) marked by diamonds (D-168). One slider for screen readers; each
@@ -103,7 +104,9 @@ class DiamondSlider extends StatelessWidget {
                                 height: 11,
                                 decoration: BoxDecoration(
                                   color: i <= current ? fill : cp.bg,
-                                  borderRadius: BorderRadius.circular(2),
+                                  borderRadius: BorderRadius.circular(
+                                    CpRadius.bar,
+                                  ),
                                   border: Border.all(
                                     color: i <= current
                                         ? fill

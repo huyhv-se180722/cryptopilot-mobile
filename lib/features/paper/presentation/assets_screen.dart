@@ -840,7 +840,7 @@ class _SplitCard extends StatelessWidget {
               if (!hidden && sum > 0) ...[
                 const SizedBox(height: 6),
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(2),
+                  borderRadius: BorderRadius.circular(CpRadius.bar),
                   child: LinearProgressIndicator(
                     value: share,
                     minHeight: 4,

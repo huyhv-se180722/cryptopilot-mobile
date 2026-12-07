@@ -55,7 +55,7 @@ class PlanTrack extends StatelessWidget {
                   top: 4.5,
                   height: 5,
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(3),
+                    borderRadius: BorderRadius.circular(CpRadius.bar),
                     child: Row(
                       children: [
                         Expanded(

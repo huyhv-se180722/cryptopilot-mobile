@@ -11,6 +11,7 @@ import '../application/drawing_board_controller.dart';
 import '../domain/drawing.dart';
 import '../domain/drawing_tools.dart';
 import 'drawing_labels.dart';
+import '../../../core/theme/cp_tokens.dart';
 
 /// A horseshoe magnet: Material has no icon for it.
 class MagnetIcon extends StatelessWidget {
@@ -204,7 +205,7 @@ class DrawingHint extends StatelessWidget {
       key: const Key('drawing-hint'),
       color: cp.raised,
       elevation: 2,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(CpRadius.chip),
       child: Padding(
         padding: const EdgeInsets.only(left: 12),
         child: Row(
@@ -252,7 +253,7 @@ class DrawingFloatingBar extends ConsumerWidget {
       key: const Key('drawing-floating-bar'),
       color: cp.surface,
       elevation: 3,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(CpRadius.chip),
       child: Semantics(
         label: l.drawingSelected,
         container: true,
@@ -269,7 +270,7 @@ class DrawingFloatingBar extends ConsumerWidget {
                   height: 18,
                   decoration: BoxDecoration(
                     color: colorOf(style.lineColor),
-                    borderRadius: BorderRadius.circular(4),
+                    borderRadius: BorderRadius.circular(CpRadius.tag),
                     border: Border.all(color: cp.border),
                   ),
                 ),
@@ -292,7 +293,7 @@ class DrawingFloatingBar extends ConsumerWidget {
                             height: 20,
                             decoration: BoxDecoration(
                               color: colorOf(color),
-                              borderRadius: BorderRadius.circular(4),
+                              borderRadius: BorderRadius.circular(CpRadius.tag),
                               border: Border.all(color: cp.border),
                             ),
                           ),

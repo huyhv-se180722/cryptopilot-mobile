@@ -447,8 +447,8 @@ class MediaFrame extends StatelessWidget {
               const Center(
                 child: CircleAvatar(
                   radius: 22,
-                  backgroundColor: Colors.black54,
-                  child: Icon(Icons.play_arrow, color: Colors.white),
+                  backgroundColor: CpOverlay.control,
+                  child: Icon(Icons.play_arrow, color: CpOverlay.onOverlay),
                 ),
               ),
           ],

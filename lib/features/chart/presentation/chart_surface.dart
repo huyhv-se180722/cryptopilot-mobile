@@ -11,6 +11,7 @@ import '../../../core/theme/cp_colors.dart';
 import '../../market/domain/candle.dart';
 import '../domain/drawing.dart';
 import '../domain/drawing_tools.dart';
+import '../../../core/theme/cp_tokens.dart';
 
 /// A horizontal line on the price axis: BR-14 support and resistance now;
 /// plan entry, stop loss and take profit later (cp-paper-trading-boundary:
@@ -309,7 +310,7 @@ class WebViewChartSurface implements ChartSurface {
     final loaded = Completer<void>();
     final web = WebViewController();
     await web.setJavaScriptMode(JavaScriptMode.unrestricted);
-    await web.setBackgroundColor(const Color(0x00000000));
+    await web.setBackgroundColor(CpOverlay.clear);
     await web.addJavaScriptChannel('Host', onMessageReceived: _onMessage);
     await web.setNavigationDelegate(
       NavigationDelegate(

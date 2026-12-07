@@ -399,14 +399,14 @@ class _AttachmentTile extends StatelessWidget {
               if (a.status == AttachmentStatus.uploading)
                 Positioned.fill(
                   child: ColoredBox(
-                    color: Colors.black45,
+                    color: CpOverlay.caption,
                     child: Center(
                       child: Text(
                         l.composerUploading((a.progress * 100).round()),
                         key: Key('composer-progress-${a.key}'),
                         textAlign: TextAlign.center,
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: CpOverlay.onOverlay,
                           fontSize: 12,
                         ),
                       ),
@@ -420,8 +420,8 @@ class _AttachmentTile extends StatelessWidget {
                   key: Key('composer-remove-${a.key}'),
                   tooltip: l.composerRemove,
                   style: IconButton.styleFrom(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.white,
+                    backgroundColor: CpOverlay.control,
+                    foregroundColor: CpOverlay.onOverlay,
                   ),
                   iconSize: 16,
                   icon: const Icon(Icons.close),

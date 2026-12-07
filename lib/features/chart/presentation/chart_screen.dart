@@ -591,7 +591,7 @@ class _TimeframeBar extends StatelessWidget {
               decoration: BoxDecoration(
                 border: Border(
                   bottom: BorderSide(
-                    color: other ? cp.primary : Colors.transparent,
+                    color: other ? cp.primary : CpOverlay.clear,
                     width: 2,
                   ),
                 ),

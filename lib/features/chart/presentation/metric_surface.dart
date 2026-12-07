@@ -9,6 +9,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../../core/theme/cp_colors.dart';
 import 'chart_surface.dart';
+import '../../../core/theme/cp_tokens.dart';
 
 /// The axis a line is read on: two units can share one chart.
 enum MetricScale { left, right }
@@ -105,7 +106,7 @@ class WebViewMetricSurface implements MetricSurface {
     final loaded = Completer<void>();
     final web = WebViewController();
     await web.setJavaScriptMode(JavaScriptMode.unrestricted);
-    await web.setBackgroundColor(const Color(0x00000000));
+    await web.setBackgroundColor(CpOverlay.clear);
     await web.addJavaScriptChannel('Host', onMessageReceived: _onMessage);
     await web.setNavigationDelegate(
       NavigationDelegate(

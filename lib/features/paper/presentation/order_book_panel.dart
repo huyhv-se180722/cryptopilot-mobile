@@ -11,6 +11,7 @@ import '../../market/data/order_book_repository.dart';
 import '../../market/domain/market.dart';
 import '../../market/domain/order_book.dart';
 import '../../market/presentation/market_widgets.dart';
+import '../../../core/theme/cp_tokens.dart';
 
 /// The order book of a pair beside a Trade form (TR-03, plan 9.2): 7 + 7
 /// levels grouped by a chosen tick, the last price between them and the
@@ -146,7 +147,7 @@ class _OrderBookPanelState extends ConsumerState<OrderBookPanel> {
         for (final level in bids) row(level, context.cp.positive),
         const SizedBox(height: 4),
         ClipRRect(
-          borderRadius: BorderRadius.circular(2),
+          borderRadius: BorderRadius.circular(CpRadius.bar),
           child: LinearProgressIndicator(
             value: share,
             minHeight: 4,

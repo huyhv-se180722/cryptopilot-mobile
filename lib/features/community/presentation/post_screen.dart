@@ -517,7 +517,7 @@ class _ImageViewer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Dialog.fullscreen(
-    backgroundColor: Colors.black,
+    backgroundColor: CpOverlay.viewer,
     child: Stack(
       children: [
         Center(
@@ -529,7 +529,7 @@ class _ImageViewer extends StatelessWidget {
         SafeArea(
           child: IconButton(
             tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-            color: Colors.white,
+            color: CpOverlay.onOverlay,
             icon: const Icon(Icons.close),
             onPressed: () => Navigator.of(context).pop(),
           ),

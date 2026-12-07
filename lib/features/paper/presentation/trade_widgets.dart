@@ -38,7 +38,7 @@ class TradeMarketTabs extends StatelessWidget {
               decoration: BoxDecoration(
                 border: Border(
                   bottom: BorderSide(
-                    color: on ? cp.primary : Colors.transparent,
+                    color: on ? cp.primary : CpOverlay.clear,
                     width: 2,
                   ),
                 ),
@@ -94,7 +94,7 @@ class SideToggle extends StatelessWidget {
     Widget half(String label, bool value, Key? key) {
       final on = value == buy;
       final shape = RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(CpRadius.tag),
       );
       const text = TextStyle(fontWeight: FontWeight.w700);
       // 48 dp high, a whole tap target (T-155; was 36).
@@ -136,7 +136,7 @@ class SideToggle extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: cp.raised,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(CpRadius.tag),
       ),
       child: Row(
         children: [
@@ -154,7 +154,7 @@ Widget tradeInputs(BuildContext context, {required Widget child}) {
   final theme = Theme.of(context);
   final cp = context.cp;
   final none = OutlineInputBorder(
-    borderRadius: BorderRadius.circular(6),
+    borderRadius: BorderRadius.circular(CpRadius.tag),
     borderSide: BorderSide.none,
   );
   return Theme(
@@ -188,7 +188,7 @@ class TradeSelectBox extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 10),
     decoration: BoxDecoration(
       color: context.cp.raised,
-      borderRadius: BorderRadius.circular(6),
+      borderRadius: BorderRadius.circular(CpRadius.tag),
     ),
     child: DropdownButtonHideUnderline(child: child),
   );
@@ -231,7 +231,7 @@ class PercentMarks extends StatelessWidget {
                             color: cp.borderStrong,
                             width: 1.5,
                           ),
-                          borderRadius: BorderRadius.circular(1),
+                          borderRadius: BorderRadius.circular(CpRadius.bar),
                         ),
                       ),
                     ),
@@ -321,7 +321,7 @@ class TradeListTabs extends StatelessWidget {
           border: Border(
             bottom: BorderSide(
               width: 2,
-              color: i == selected ? cp.primary : Colors.transparent,
+              color: i == selected ? cp.primary : CpOverlay.clear,
             ),
           ),
         ),
@@ -349,7 +349,9 @@ ButtonStyle settingBoxStyle(BuildContext context) {
     minimumSize: const Size(0, 36),
     padding: const EdgeInsets.symmetric(horizontal: 4),
     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(CpRadius.tag),
+    ),
   );
 }
 
@@ -390,7 +392,7 @@ class TradeCheck extends StatelessWidget {
     child: Semantics(
       checked: value,
       child: InkWell(
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(CpRadius.tag),
         onTap: () => onChanged(!value),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48),

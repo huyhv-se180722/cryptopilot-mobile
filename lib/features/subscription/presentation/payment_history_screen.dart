@@ -61,7 +61,7 @@ class PaymentHistoryScreen extends ConsumerWidget {
               margin: const EdgeInsets.only(bottom: 12),
               decoration: BoxDecoration(
                 color: cp.raised,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(CpRadius.group),
               ),
             ),
         ],
@@ -216,11 +216,11 @@ class OrderCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: cp.surface,
         border: Border.all(color: cp.border),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(CpRadius.group),
       ),
       child: o.status == OrderStatus.pending
           ? InkWell(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(CpRadius.group),
               onTap: () =>
                   unawaited(context.push(BillingRoutes.resultOf(o.orderCode))),
               child: card,

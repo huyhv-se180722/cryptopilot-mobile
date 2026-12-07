@@ -115,7 +115,7 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: cp.raised,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(CpRadius.group),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
