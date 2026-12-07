@@ -165,10 +165,21 @@ class WebPage extends NotificationTarget {
 }
 
 /// Null when the notification references nothing the Trader can open.
-NotificationTarget? targetOf(AppNotification notification) {
-  final id = notification.referenceId;
+NotificationTarget? targetOf(AppNotification notification) => targetFor(
+  type: notification.type,
+  reference: notification.referenceType,
+  id: notification.referenceId,
+);
+
+/// Where a notification of [type] about [reference] [id] opens; shared by
+/// SCR-15, the in-app banner and a tapped push (T-092).
+NotificationTarget? targetFor({
+  required NotificationType type,
+  required NotificationReference? reference,
+  required String? id,
+}) {
   final encoded = id == null ? '' : Uri.encodeComponent(id);
-  return switch (notification.referenceType) {
+  return switch (reference) {
     null => null,
     // Alerts have no page of their own: the list opens, as on the web.
     NotificationReference.alert => const AppScreen('/alerts'),
@@ -191,7 +202,7 @@ NotificationTarget? targetOf(AppNotification notification) {
     // A demo order filled, triggered, cancelled or expired (backend #113):
     // the side of the Trade tab it belongs to, FUTURES or else Spot.
     NotificationReference.paperOrder => AppScreen(
-      notification.type == NotificationType.futures
+      type == NotificationType.futures
           ? '/trade?market=futures'
           : '/trade?market=spot',
       tab: true,
@@ -199,4 +210,44 @@ NotificationTarget? targetOf(AppNotification notification) {
     // An administrator's object; a Trader has nothing to open.
     NotificationReference.newsSource => null,
   };
+}
+
+/// A tapped push notification (T-092): the `data` the backend's
+/// `PushDispatcher` sends (`notificationId` only when the push has an in-app
+/// notification, which an alert's has not).
+class PushTap {
+  const PushTap({
+    required this.type,
+    this.notificationId,
+    this.referenceType,
+    this.referenceId,
+  });
+
+  final NotificationType type;
+  final String? notificationId;
+  final NotificationReference? referenceType;
+  final String? referenceId;
+
+  NotificationTarget? get target =>
+      targetFor(type: type, reference: referenceType, id: referenceId);
+}
+
+/// Null when [data] is not one of the backend's pushes (no `type`).
+PushTap? decodePushTap(Map<String, String> data) {
+  final type = data['type'];
+  if (type == null || type.isEmpty) return null;
+  final reference = data['referenceType'];
+  String? present(String key) {
+    final value = data[key];
+    return value == null || value.isEmpty ? null : value;
+  }
+
+  return PushTap(
+    type: NotificationType.decode(type),
+    notificationId: present('notificationId'),
+    referenceType: reference == null
+        ? null
+        : NotificationReference.decode(reference),
+    referenceId: present('referenceId'),
+  );
 }

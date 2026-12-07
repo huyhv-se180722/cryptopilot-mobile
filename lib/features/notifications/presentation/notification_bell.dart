@@ -9,6 +9,7 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/web/web_links.dart';
 import '../application/notifications_controller.dart';
+import '../application/push_controller.dart';
 import '../domain/notification.dart';
 import 'notification_format.dart';
 
@@ -36,6 +37,14 @@ Future<void> openNotification(
           }
         }),
   );
+  await _open(router, web, target);
+}
+
+Future<void> _open(
+  GoRouter router,
+  WebLinks web,
+  NotificationTarget? target,
+) async {
   switch (target) {
     case AppScreen(:final location, tab: true):
       router.go(location);
@@ -78,7 +87,9 @@ class NotificationBell extends ConsumerWidget {
 const bannerDuration = Duration(seconds: 5);
 
 /// Shows a notification pushed while the app is open as a snackbar with
-/// View (no push service until T-092). Placed once, around the tabs.
+/// View, and opens a tapped push notification (T-092; while the app is open
+/// the realtime queue, not the push service, announces them). Placed once,
+/// around the tabs.
 class NotificationBanner extends ConsumerStatefulWidget {
   const NotificationBanner({required this.child, super.key});
 
@@ -97,6 +108,8 @@ class _NotificationBannerState extends ConsumerState<NotificationBanner> {
     // Starts the bell (and so the push channel) with the signed-in shell.
     ref.read(unreadCountProvider);
     _arrivals = ref.read(notificationArrivalsProvider).stream.listen(_show);
+    // A tap that started the app, or came while the tabs were away.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _openPush());
   }
 
   @override
@@ -127,10 +140,27 @@ class _NotificationBannerState extends ConsumerState<NotificationBanner> {
       );
   }
 
+  /// Marks the tapped notification read and opens what it references.
+  void _openPush() {
+    if (!mounted) return;
+    final tap = ref.read(pushControllerProvider.notifier).consume();
+    if (tap == null) return;
+    final push = ref.read(pushControllerProvider.notifier);
+    final id = tap.notificationId;
+    if (id != null) unawaited(push.markRead(id));
+    unawaited(
+      _open(GoRouter.of(context), ref.read(webLinksProvider), tap.target),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     // Keeps the bell's count alive while the tabs are shown.
-    ref.watch(unreadCountProvider);
+    ref
+      ..watch(unreadCountProvider)
+      ..listen(pushControllerProvider, (_, tap) {
+        if (tap != null) _openPush();
+      });
     return widget.child;
   }
 }

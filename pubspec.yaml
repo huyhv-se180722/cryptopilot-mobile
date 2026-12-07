@@ -25,6 +25,9 @@ dependencies:
   # D-144 (ADR-012): the chart page
   webview_flutter: ^4.14.1
   image_picker: 1.2.4
+  # D-153 (ADR-023), D-167: push notifications on Android (T-092)
+  firebase_core: ^5.2.0
+  firebase_messaging: ^17.1.0
 
 dev_dependencies:
   flutter_lints: ^6.0.0

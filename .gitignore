@@ -61,3 +61,7 @@ android/key.properties
 
 # Test evidence of T-154 (D-165): kept as CI artifacts or exported, never committed
 /test-evidence/
+
+# Firebase settings of the app (D-167): passed with --dart-define-from-file, never committed
+/firebase.local.json
+android/app/google-services.json
