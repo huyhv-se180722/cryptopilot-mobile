@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app.dart';
+import 'core/settings/settings.dart';
 import 'core/widgets/account_button.dart';
 import 'features/account/application/own_avatar.dart';
 import 'features/ai/presentation/ai_conversations_screen.dart';
@@ -15,7 +16,10 @@ import 'features/notifications/domain/notification.dart';
 import 'features/paper/presentation/trade_entry.dart';
 import 'features/watchlist/presentation/watchlist_view.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // The language is read before the first frame (D-169).
+  final savedLocale = await readSavedLocale(PreferencesSettingsStore());
   // Third-party notices shown by Account › Open-source licenses; the chart
   // library's attribution is a licence condition (ADR-012 item 7).
   LicenseRegistry.addLicense(() async* {
@@ -34,6 +38,7 @@ void main() {
     ProviderScope(
       retry: (_, _) => null,
       overrides: [
+        savedLocaleProvider.overrideWithValue(savedLocale),
         // Composition root: features meet here, not inside each other.
         pairActionsProvider.overrideWithValue(
           (_, pair) => Row(

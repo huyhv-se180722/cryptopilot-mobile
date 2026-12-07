@@ -265,7 +265,7 @@ String _group(AppLocalizations l, DateTime at, DateTime now) {
 String conversationTime(DateTime at, DateTime now) {
   final local = at.toLocal();
   final sameDay = DateUtils.isSameDay(local, now.toLocal());
-  return DateFormat(sameDay ? 'HH:mm' : 'd MMM', 'en').format(local);
+  return DateFormat(sameDay ? 'HH:mm' : 'd MMM').format(local);
 }
 
 Future<bool> confirmDelete(BuildContext context) async {

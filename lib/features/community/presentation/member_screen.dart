@@ -318,10 +318,7 @@ class _Head extends ConsumerWidget {
                         ),
                         Text(
                           l.memberJoined(
-                            DateFormat(
-                              'MMM yyyy',
-                              'en',
-                            ).format(p.joinedAt.toLocal()),
+                            DateFormat('MMM yyyy').format(p.joinedAt.toLocal()),
                           ),
                           style: text.bodySmall?.copyWith(color: cp.muted),
                         ),

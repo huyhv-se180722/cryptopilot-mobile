@@ -447,7 +447,10 @@ List<Override> baseOverrides({
   Duration zone = Duration.zero,
   DateTime Function()? clock,
   double Function()? jitter,
+  // Tests read the English copy unless they ask for Vietnamese (D-169).
+  String? locale = 'en',
 }) => [
+  savedLocaleProvider.overrideWithValue(locale),
   tokenStoreProvider.overrideWithValue(store),
   authTokenApiProvider.overrideWithValue(tokens),
   clockProvider.overrideWithValue(clock ?? () => now),

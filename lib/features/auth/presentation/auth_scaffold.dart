@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
 import '../../../core/widgets/brand_logo.dart';
+import '../../../core/widgets/language_switch.dart';
 
 /// The frame of SCR-04…06: logo, title, subtitle, form, disclaimer (BR-60).
 class AuthScaffold extends StatelessWidget {
@@ -35,9 +36,14 @@ class AuthScaffold extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (!showBack) ...[
-                    const Align(
-                      alignment: Alignment.centerLeft,
-                      child: BrandLogo(height: 36),
+                    // The language can change before sign-in, as on the
+                    // web's public header (D-169).
+                    const Row(
+                      children: [
+                        BrandLogo(height: 36),
+                        Spacer(),
+                        LanguageSwitch(compact: true),
+                      ],
                     ),
                     const SizedBox(height: 32),
                   ],

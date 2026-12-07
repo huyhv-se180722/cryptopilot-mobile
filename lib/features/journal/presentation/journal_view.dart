@@ -36,7 +36,7 @@ String tradeSourceName(AppLocalizations l, TradeSource source) =>
     };
 
 String journalTime(DateTime at) =>
-    DateFormat('d MMM HH:mm', 'en').format(at.toLocal());
+    DateFormat('d MMM HH:mm').format(at.toLocal());
 
 /// SCR-20 Trading Journal (SRS 3.6.1): simulated and manual trades with
 /// filters and results, inside the Plans tab (D-154). It opens Record a

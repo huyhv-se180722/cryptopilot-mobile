@@ -22,7 +22,7 @@ import '../domain/plan_form.dart';
 import 'plan_widgets.dart';
 
 String _expiryText(DateTime at) =>
-    DateFormat('d MMM yyyy HH:mm', 'en').format(at.toLocal());
+    DateFormat('d MMM yyyy HH:mm').format(at.toLocal());
 
 /// A plan field error in words; MSG16 fills its rule itself (M-11).
 String planFieldErrorText(

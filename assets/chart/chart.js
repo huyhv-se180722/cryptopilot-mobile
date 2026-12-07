@@ -14,6 +14,8 @@
 
   function layout(t) {
     return {
+      // The app language (D-169), never the device's.
+      localization: { locale: t.locale || 'en' },
       layout: {
         background: { type: 'solid', color: t.bg },
         textColor: t.text,
@@ -34,7 +36,6 @@
     theme = t;
     chart = L.createChart(document.getElementById('c'), Object.assign({
       autoSize: true,
-      localization: { locale: 'en-US' },
       handleScroll: { vertTouchDrag: false },
     }, layout(t)));
     candles = chart.addSeries(L.CandlestickSeries, candleColors(t));
