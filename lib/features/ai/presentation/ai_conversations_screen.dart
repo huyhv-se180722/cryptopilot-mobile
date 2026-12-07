@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/auth/session_controller.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
@@ -158,7 +159,12 @@ class AiConversationsScreen extends ConsumerWidget {
           group = label;
           rows.add(
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+              padding: const EdgeInsets.fromLTRB(
+                CpSpace.page,
+                16,
+                CpSpace.page,
+                4,
+              ),
               child: Text(
                 label,
                 style: Theme.of(
@@ -173,7 +179,7 @@ class AiConversationsScreen extends ConsumerWidget {
       if (state.hasMore) {
         rows.add(
           const Padding(
-            padding: EdgeInsets.all(16),
+            padding: EdgeInsets.all(CpSpace.lg),
             child: Center(child: CircularProgressIndicator()),
           ),
         );
@@ -205,7 +211,12 @@ class AiConversationsScreen extends ConsumerWidget {
         children: [
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+            padding: const EdgeInsets.fromLTRB(
+              CpSpace.page,
+              8,
+              CpSpace.page,
+              4,
+            ),
             child: Row(
               children: [
                 for (final topic in <ConversationTopic?>[
@@ -228,7 +239,12 @@ class AiConversationsScreen extends ConsumerWidget {
           ),
           if (items != null && state.failure != null)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+              padding: const EdgeInsets.fromLTRB(
+                CpSpace.page,
+                0,
+                CpSpace.page,
+                4,
+              ),
               child: Text(
                 failureText(l, state.failure!),
                 style: TextStyle(color: cp.negative),
@@ -372,7 +388,12 @@ class AiModeSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              padding: const EdgeInsets.fromLTRB(
+                CpSpace.page,
+                0,
+                CpSpace.page,
+                8,
+              ),
               child: Text(
                 l.aiChooseMode,
                 style: Theme.of(context).textTheme.titleMedium,

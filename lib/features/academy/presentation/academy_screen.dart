@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
 import '../application/academy_controller.dart';
 import '../data/academy_progress_repository.dart';
 import '../domain/academy.dart';
@@ -49,7 +50,12 @@ class AcademyScreen extends ConsumerWidget {
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                padding: const EdgeInsets.fromLTRB(
+                  CpSpace.page,
+                  8,
+                  CpSpace.page,
+                  0,
+                ),
                 sliver: SliverList.list(
                   children: [
                     Text(
@@ -120,7 +126,7 @@ class AcademyScreen extends ConsumerWidget {
                 ),
               ),
               SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(horizontal: CpSpace.page),
                 sliver: switch ((lessons, state.failure)) {
                   (null, final failure?) => SliverToBoxAdapter(
                     child: AcademyFailure(
@@ -149,12 +155,17 @@ class AcademyScreen extends ConsumerWidget {
                 },
               ),
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                padding: const EdgeInsets.fromLTRB(
+                  CpSpace.page,
+                  0,
+                  CpSpace.page,
+                  24,
+                ),
                 sliver: SliverList.list(
                   children: [
                     if (state.loadingMore)
                       const Padding(
-                        padding: EdgeInsets.all(16),
+                        padding: EdgeInsets.all(CpSpace.lg),
                         child: Center(child: CircularProgressIndicator()),
                       ),
                     const AcademyDisclaimer(),
@@ -230,7 +241,9 @@ class _PathStrip extends ConsumerWidget {
         Text(l.academyPathTitle, style: text.titleMedium),
         const SizedBox(height: 8),
         SizedBox(
-          height: 112,
+          // The card's padding plus its text, which grows with the text
+          // size (it overflowed by 14 dp at 130 %, T-167).
+          height: 24 + MediaQuery.textScalerOf(context).scale(88),
           child: ListView.separated(
             key: const Key('academy-path'),
             scrollDirection: Axis.horizontal,

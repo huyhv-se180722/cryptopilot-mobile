@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
@@ -87,7 +88,7 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
               // minimum filled it edge to edge.
               style: FilledButton.styleFrom(
                 minimumSize: const Size(64, 36),
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(horizontal: CpSpace.page),
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
               onPressed: state.canPublish ? _publish : null,
@@ -381,7 +382,7 @@ class _AttachmentTile extends StatelessWidget {
           Stack(
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(CpRadius.chip),
                 child: Container(
                   width: 100,
                   height: 100,
@@ -390,7 +391,7 @@ class _AttachmentTile extends StatelessWidget {
                       color: failed ? cp.negative : cp.border,
                       width: failed ? 2 : 1,
                     ),
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(CpRadius.chip),
                   ),
                   child: ExcludeSemantics(child: picture),
                 ),

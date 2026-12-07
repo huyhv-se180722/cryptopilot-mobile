@@ -151,7 +151,7 @@ class _AiAnswerState extends ConsumerState<AiAnswer> {
         switch (span) {
           PlainSpan(:final text, :final bold) => TextSpan(
             text: text,
-            style: bold ? const TextStyle(fontWeight: FontWeight.w700) : null,
+            style: bold ? const TextStyle(fontWeight: FontWeight.w600) : null,
           ),
           CitationSpan(:final sources) => TextSpan(
             children: [
@@ -160,7 +160,7 @@ class _AiAnswerState extends ConsumerState<AiAnswer> {
                   text: ' ${source.ref}',
                   style: TextStyle(
                     color: link,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     fontSize: 11,
                   ),
                   recognizer: _tapFor(source),

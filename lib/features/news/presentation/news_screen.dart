@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/auth/session_controller.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
@@ -35,7 +36,7 @@ class NewsScreen extends ConsumerWidget {
       body = ListView(
         key: const Key('news-failure'),
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(CpSpace.lg),
         children: [
           NewsFailure(failure: state.failure!, onRetry: controller.load),
         ],
@@ -72,7 +73,12 @@ class NewsScreen extends ConsumerWidget {
               return NewsCard(article: items[index], now: now);
             }
             return Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              padding: const EdgeInsets.fromLTRB(
+                CpSpace.page,
+                8,
+                CpSpace.page,
+                0,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -196,7 +202,7 @@ class _FiltersState extends State<_Filters> {
           ),
         );
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      padding: const EdgeInsets.fromLTRB(CpSpace.page, 4, CpSpace.page, 8),
       child: Column(
         key: const Key('news-filters'),
         crossAxisAlignment: CrossAxisAlignment.stretch,

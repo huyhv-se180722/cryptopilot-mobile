@@ -19,6 +19,10 @@ abstract final class CpRadius {
 
   /// The Demo hero card, plan tiers, sheets and dialogs.
   static const double card = 18;
+
+  /// Round ends, half the height of what it shapes (the 48 dp reaction
+  /// buttons' ink).
+  static const double pill = 999;
 }
 
 /// Spacing steps of visual language v4 (D-168).

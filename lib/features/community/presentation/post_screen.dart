@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/auth/session_controller.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
@@ -324,7 +325,7 @@ class _PostBody extends ConsumerWidget {
     final cp = context.cp;
     final text = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 8, 0),
+      padding: const EdgeInsets.fromLTRB(CpSpace.page, 8, 8, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -347,7 +348,7 @@ class _PostBody extends ConsumerWidget {
                 Text(
                   post.title,
                   style: text.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -579,7 +580,7 @@ class _Comments extends StatelessWidget {
       children: [
         Divider(height: 1, color: cp.border),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+          padding: const EdgeInsets.fromLTRB(CpSpace.page, 12, CpSpace.page, 4),
           child: Text(
             l.communityCommentsCount(count),
             style: Theme.of(context).textTheme.titleSmall,
@@ -587,7 +588,7 @@ class _Comments extends StatelessWidget {
         ),
         if (comments == null && state.commentsFailure != null)
           Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(CpSpace.lg),
             child: Row(
               children: [
                 Expanded(child: Text(failureText(l, state.commentsFailure!))),
@@ -597,13 +598,13 @@ class _Comments extends StatelessWidget {
           )
         else if (comments == null)
           const Padding(
-            padding: EdgeInsets.all(16),
+            padding: EdgeInsets.all(CpSpace.lg),
             child: Center(child: CircularProgressIndicator()),
           )
         else if (comments.isEmpty)
           Padding(
             key: const Key('comments-empty'),
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(CpSpace.lg),
             child: Text(
               l.communityNoComments,
               style: TextStyle(color: cp.muted),
@@ -654,7 +655,12 @@ class _CommentTile extends StatelessWidget {
     final gone = comment.deleted || comment.hidden;
     return Padding(
       key: Key('comment-${comment.id}'),
-      padding: EdgeInsets.fromLTRB(reply ? 52 : 16, 8, 4, 0),
+      padding: EdgeInsets.fromLTRB(
+        reply ? CpSpace.page + 36 : CpSpace.page,
+        8,
+        4,
+        0,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -756,7 +762,7 @@ class _GuestComposer extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border(top: BorderSide(color: cp.border)),
           ),
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          padding: const EdgeInsets.fromLTRB(CpSpace.page, 8, CpSpace.page, 8),
           child: OutlinedButton.icon(
             key: const Key('post-guest-sign-in'),
             onPressed: onSignIn,
@@ -964,7 +970,12 @@ class _MentionSheetState extends ConsumerState<_MentionSheet> {
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                padding: const EdgeInsets.fromLTRB(
+                  CpSpace.page,
+                  0,
+                  CpSpace.page,
+                  8,
+                ),
                 child: TextField(
                   key: const Key('mention-search'),
                   autofocus: true,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
@@ -171,7 +172,7 @@ class LessonCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(CpRadius.chip),
               child: SizedBox.square(
                 dimension: 72,
                 child: LessonCover(url: lesson.coverImageUrl),
@@ -219,7 +220,7 @@ class LessonSkeleton extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
         color: context.cp.raised,
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(CpRadius.tag),
       ),
     );
     return Column(

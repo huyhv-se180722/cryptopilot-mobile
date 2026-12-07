@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/auth/session_controller.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
@@ -103,11 +104,11 @@ class _LessonBody extends ConsumerWidget {
     final muted = text.bodySmall?.copyWith(color: context.cp.muted);
     return ListView(
       key: const Key('lesson-page'),
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: const EdgeInsets.fromLTRB(CpSpace.page, 8, CpSpace.page, 24),
       children: [
         if (summary.coverImageUrl != null) ...[
           ClipRRect(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(CpRadius.group),
             child: AspectRatio(
               aspectRatio: 16 / 9,
               child: LessonCover(url: summary.coverImageUrl),
@@ -131,7 +132,7 @@ class _LessonBody extends ConsumerWidget {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: context.cp.raised,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(CpRadius.chip),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
