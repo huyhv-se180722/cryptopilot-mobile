@@ -495,6 +495,128 @@ void main() {
       await unmount(tester);
     });
 
+    group('candles another screen already holds', () {
+      // The analysis screen under the Chart screen keeps the 1h candles of
+      // the pair; a kline last changed them, so their change is an update.
+      const m15 = (
+        market: Market.spot,
+        symbol: 'BTCUSDT',
+        tf: ChartTimeframe.m15,
+      );
+
+      Future<ValueNotifier<CandleKey?>> pumpHeld(WidgetTester tester) async {
+        transport = FakeTransport();
+        surface = FakeChartSurface();
+        market = FakeMarketApi()
+          ..candlesBy['SPOT BTCUSDT 1h'] = candleRun(
+            800,
+            end: DateTime.utc(2026, 11, 7, 6),
+          )
+          ..candlesBy['SPOT BTCUSDT 15m'] = candleRun(
+            800,
+            end: DateTime.utc(2026, 11, 7, 6, 45),
+            step: const Duration(minutes: 15),
+          );
+        final shown = ValueNotifier<CandleKey?>(null);
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: baseOverrides(
+              store: MemoryTokenStore(storedFor('saved')),
+              tokens: FakeAuthTokenApi(),
+              transport: transport,
+              market: market,
+              chart: surface,
+              settings: MemorySettingsStore(),
+            ),
+            retry: (_, _) => null,
+            child: MaterialApp(
+              theme: appTheme(Brightness.light),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: Scaffold(
+                body: Column(
+                  children: [
+                    Consumer(
+                      builder: (_, ref, _) {
+                        ref.watch(candlesControllerProvider(key));
+                        return const SizedBox.shrink();
+                      },
+                    ),
+                    Expanded(
+                      child: ValueListenableBuilder<CandleKey?>(
+                        valueListenable: shown,
+                        builder: (_, chosen, _) => chosen == null
+                            ? const SizedBox.shrink()
+                            : ListView(
+                                children: [
+                                  ChartView(
+                                    candleKey: chosen,
+                                    precision: 2,
+                                    indicators: ChartIndicator.defaults,
+                                    lines: const [],
+                                  ),
+                                ],
+                              ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        for (var i = 0; i < 6; i++) {
+          await tester.pump();
+        }
+        transport.last.onConnected();
+        await tester.pump();
+        await push(tester, kline('900.50', closed: false));
+        return shown;
+      }
+
+      Future<void> settleChart(WidgetTester tester) async {
+        for (var i = 0; i < 6; i++) {
+          await tester.pump();
+        }
+      }
+
+      testWidgets('a chart that opens on them draws the whole list, not '
+          'the last update', (tester) async {
+        final shown = await pumpHeld(tester);
+        shown.value = key;
+        await settleChart(tester);
+
+        expect(surface.calls, contains('candles 501 shift 0'));
+        expect(surface.calls, isNot(contains('update 900.50 forming')));
+        expect(surface.candles!.last.close, '900.50');
+        expect(surface.calls.last, 'indicators');
+        await unmount(tester);
+      });
+
+      testWidgets('switching to their timeframe draws them in place of the '
+          'old ones', (tester) async {
+        final shown = await pumpHeld(tester)
+          ..value = m15;
+        await settleChart(tester);
+        expect(
+          surface.candles!.last.openTime,
+          DateTime.utc(2026, 11, 7, 6, 30),
+        );
+        surface.calls.clear();
+
+        shown.value = key;
+        await settleChart(tester);
+
+        expect(
+          surface.calls,
+          containsAllInOrder(['offset 0', 'candles 501 shift 0']),
+        );
+        expect(surface.candles!.last.openTime, DateTime.utc(2026, 11, 7, 6));
+        expect(surface.calls.last, 'indicators');
+        await unmount(tester);
+      });
+    });
+
     testWidgets('the dark theme reaches the page', (tester) async {
       await pump(tester, brightness: Brightness.dark);
       expect(surface.theme!.bg, contains('13,20,36'));
