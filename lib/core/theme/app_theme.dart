@@ -126,10 +126,27 @@ ThemeData appTheme(Brightness brightness) {
       indicatorSize: TabBarIndicatorSize.label,
       dividerColor: cp.border,
     ),
+    // v4 (D-168): a flat bar under a hairline; the selected icon takes the
+    // brand blue and its label the text colour, no pill behind the icon.
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: cp.bg,
       surfaceTintColor: Colors.transparent,
-      indicatorColor: cp.primary.withValues(alpha: 0.15),
+      indicatorColor: Colors.transparent,
+      height: 68,
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(
+          size: 24,
+          color: states.contains(WidgetState.selected) ? cp.primary : cp.faint,
+        ),
+      ),
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => TextStyle(
+          fontFamily: CpText.family,
+          fontSize: 11,
+          fontWeight: FontWeight.w500,
+          color: states.contains(WidgetState.selected) ? cp.text : cp.faint,
+        ),
+      ),
     ),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: cp.bg,

@@ -1,5 +1,6 @@
 import 'package:cryptopilot_mobile/app.dart';
 import 'package:cryptopilot_mobile/core/auth/token_store.dart';
+import 'package:cryptopilot_mobile/core/widgets/brand_surfaces.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -65,4 +66,64 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 31));
   });
+
+  for (final brightness in Brightness.values) {
+    testWidgets('$brightness, 360 dp: the v4 tab bar (D-168) '
+        'shows the diamond Trade tab and keeps 48 dp labelled targets', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(360, 780);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.platformBrightnessTestValue = brightness;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      final handle = tester.ensureSemantics();
+      final transport = FakeTransport();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: baseOverrides(
+            store: MemoryTokenStore(storedFor('saved')),
+            tokens: FakeAuthTokenApi(),
+            transport: transport,
+          ),
+          retry: (_, _) => null,
+          child: const CryptoPilotApp(),
+        ),
+      );
+      await frames(tester);
+      transport.last.onConnected();
+      await frames(tester);
+
+      final bar = find.byType(NavigationBar);
+      expect(
+        find.descendant(of: bar, matching: find.byType(DiamondTabIcon)),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+      for (final label in ['Home', 'Markets', 'Trade', 'Plans', 'Assets']) {
+        final target = tester.getSize(
+          find
+              .ancestor(
+                of: find.descendant(of: bar, matching: find.text(label)),
+                matching: find.byType(NavigationDestination),
+              )
+              .first,
+        );
+        expect(target.height, greaterThanOrEqualTo(48), reason: label);
+        expect(target.width, greaterThanOrEqualTo(48), reason: label);
+        expect(find.bySemanticsLabel(RegExp(label)), findsWidgets);
+      }
+
+      // The diamond does not move the tab: a tap on Trade still opens it.
+      await tester.tap(
+        find.descendant(of: bar, matching: find.byType(DiamondTabIcon)),
+      );
+      await frames(tester);
+      expect(tester.widget<NavigationBar>(bar).selectedIndex, 2);
+
+      handle.dispose();
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 31));
+    });
+  }
 }
