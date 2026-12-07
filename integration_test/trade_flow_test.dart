@@ -6,11 +6,14 @@
 //   flutter test integration_test/trade_flow_test.dart -d emulator-5554 \
 //     --dart-define=LOGIN_EMAIL=... --dart-define=LOGIN_PASSWORD=...
 //
-// The rules checked are the backend's (`origin/develop` `c1803226`): a Spot
+// The rules checked are the backend's (`origin/develop` `0631362b`): a Spot
 // order that takes liquidity walks the book level by level (`BookSweep`), its
-// commission is 0.1 % of each fill taken in the coin the fill brings in
-// (`PaperOrderProperties`); Futures commission is zero until configured
-// (`FuturesCommissionPolicy`), so a position closes for (exit − entry) × size.
+// commission is the system setting `SPOT_TAKER_FEE` (0.1 % on the SRS
+// database) of each fill, taken in the coin the fill brings in (`SpotFeeRates`);
+// a Futures fill pays the setting `FUTURES_TAKER_FEE` of its value
+// (`SettingFuturesCommissionPolicy`, read off the fills, not assumed), a
+// position closes for (exit − entry) × size and the wallet moves by that less
+// the fees.
 // Prices come from the live book, so the checks are the invariants, never a
 // guessed price. Each line is printed as `CHECK:` for the report.
 import 'dart:async';
@@ -24,6 +27,7 @@ import 'package:cryptopilot_mobile/features/market/domain/market.dart';
 import 'package:cryptopilot_mobile/features/paper/application/trade_controller.dart';
 import 'package:cryptopilot_mobile/features/paper/data/futures_api.dart';
 import 'package:cryptopilot_mobile/features/paper/data/paper_api.dart';
+import 'package:cryptopilot_mobile/features/paper/domain/futures_history.dart';
 import 'package:cryptopilot_mobile/features/paper/domain/paper.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
@@ -463,10 +467,23 @@ void main() {
         (entry - entryVwap).abs() <= Decimal.parse('0.01'),
         'entry $entry, VWAP $entryVwap of ${opens.length} fill(s)',
       );
+      // The commission is the system setting FUTURES_TAKER_FEE of the fill
+      // value (backend #120), not a fixed rate: read it off the first fill.
+      final feeRate = opens.isEmpty || d(opens.first.quoteQty) == Decimal.zero
+          ? Decimal.zero
+          : (d(opens.first.commission) / d(opens.first.quoteQty)).toDecimal(
+              scaleOnInfinitePrecision: 12,
+            );
+      bool paysFeeRate(List<FuturesTrade> fills) => fills.every(
+        (t) =>
+            d(t.commission) >= Decimal.zero &&
+            (d(t.commission) - d(t.quoteQty) * feeRate).abs() <=
+                Decimal.parse('0.00000002'),
+      );
       check(
-        'futures commission zero',
-        opens.every((t) => d(t.commission) == Decimal.zero),
-        [for (final t in opens) t.commission].join(', '),
+        'futures commission = fee rate × fill value',
+        opens.isNotEmpty && paysFeeRate(opens),
+        'rate $feeRate; ${[for (final t in opens) '${t.commission} of ${t.quoteQty}'].join(', ')}',
       );
       final screenCard = find.byKey(Key('position-$symbol-BOTH'));
       check(
@@ -502,12 +519,18 @@ void main() {
         'realised $realized, expected $expected '
             '(exit ${closeQty == Decimal.zero ? '-' : (closeQuote / closeQty).toDecimal(scaleOnInfinitePrecision: 8)}, entry $entry)',
       );
+      check(
+        'futures close pays the same fee rate',
+        closes.isNotEmpty && paysFeeRate(closes),
+        'rate $feeRate; ${[for (final t in closes) '${t.commission} of ${t.quoteQty}'].join(', ')}',
+      );
+      final fees = sum([...opens, ...closes].map((t) => d(t.commission)));
       final a1 = await io(futures.account());
       final dWallet = d(a1.walletBalance) - d(a0.walletBalance);
       check(
-        'futures wallet moves by the realised PnL',
-        (dWallet - realized).abs() <= Decimal.parse('0.0001'),
-        'Δwallet $dWallet, realised $realized',
+        'futures wallet moves by the realised PnL less fees',
+        (dWallet - (realized - fees)).abs() <= Decimal.parse('0.0001'),
+        'Δwallet $dWallet, realised $realized, fees $fees',
       );
     }
 
