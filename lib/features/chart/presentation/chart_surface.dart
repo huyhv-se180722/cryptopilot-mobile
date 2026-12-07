@@ -55,7 +55,8 @@ class ChartTheme {
   /// [locale] is the app language (D-169): dates on the time scale and
   /// the crosshair read in it, never in the device's.
   factory ChartTheme.of(CpColors cp, {String locale = 'en'}) => ChartTheme(
-    bg: _rgba(cp.surface),
+    // v4 (D-168): the chart runs edge to edge on the screen's own ground.
+    bg: _rgba(cp.bg),
     text: _rgba(cp.muted),
     grid: _rgba(cp.border),
     up: _hex(cp.positive),

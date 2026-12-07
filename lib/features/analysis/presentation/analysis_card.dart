@@ -4,9 +4,12 @@ import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
+import '../../../core/widgets/section_header.dart';
 
 /// A titled block of the analysis screen; each one loads, fails and empties
-/// on its own.
+/// on its own. v4 (D-168): a flat section under a band and an upper-case
+/// label, not a framed card.
 class AnalysisCard extends StatelessWidget {
   const AnalysisCard({
     required this.title,
@@ -20,31 +23,30 @@ class AnalysisCard extends StatelessWidget {
   final Widget? trailing;
 
   @override
-  Widget build(BuildContext context) => Card(
-    margin: const EdgeInsets.only(bottom: 12),
-    child: Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 40),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    title,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                ),
-                ?trailing,
-              ],
-            ),
-          ),
-          child,
-        ],
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      const SectionBand(),
+      SectionHeader(
+        title,
+        action: trailing,
+        padding: const EdgeInsets.fromLTRB(
+          CpSpace.page,
+          CpSpace.md,
+          CpSpace.sm,
+          0,
+        ),
       ),
-    ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(
+          CpSpace.page,
+          CpSpace.xs,
+          CpSpace.page,
+          CpSpace.lg,
+        ),
+        child: child,
+      ),
+    ],
   );
 }
 
@@ -89,7 +91,7 @@ class BlockSkeleton extends StatelessWidget {
           height: 14,
           decoration: BoxDecoration(
             color: context.cp.raised,
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(CpRadius.tag),
           ),
         ),
     ],

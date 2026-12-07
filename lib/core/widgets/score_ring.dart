@@ -14,8 +14,12 @@ class ScoreRing extends StatelessWidget {
     required this.semanticLabel,
     this.size = 40,
     this.large = false,
+    this.valueKey,
     super.key,
   });
+
+  /// A key on the number, for a caller that reads it back.
+  final Key? valueKey;
 
   /// 0–100, or null when there is no score.
   final int? score;
@@ -46,6 +50,7 @@ class ScoreRing extends StatelessWidget {
               children: [
                 Text(
                   value?.toString() ?? '–',
+                  key: valueKey,
                   style: CpText.numbers(
                     TextStyle(
                       fontFamily: CpText.family,

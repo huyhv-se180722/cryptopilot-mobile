@@ -269,7 +269,8 @@ void main() {
 
       // News of the base coin.
       expect(news.coinCalls, ['BTC']);
-      expect(find.text('Latest BTC news'), findsOneWidget);
+      // v4 section labels are upper case (D-168, T-167).
+      expect(find.text('LATEST BTC NEWS'), findsOneWidget);
       expect(
         find.text('Bitcoin holds above 75,000 as funding cools'),
         findsOneWidget,

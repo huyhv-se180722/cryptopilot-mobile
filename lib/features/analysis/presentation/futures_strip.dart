@@ -5,6 +5,7 @@ import '../../../core/auth/session_controller.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
 import '../../market/domain/market.dart';
 import '../../market/presentation/market_widgets.dart';
 
@@ -26,10 +27,11 @@ class FuturesStrip extends ConsumerWidget {
     final next = ticker?.nextFundingTime;
     return Container(
       key: const Key('futures-strip'),
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+      padding: const EdgeInsets.all(CpSpace.md),
+      // v4 (D-168): a hairline group, as the metric strips.
       decoration: BoxDecoration(
-        color: context.cp.raised,
-        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: context.cp.border),
+        borderRadius: BorderRadius.circular(CpRadius.group),
       ),
       child: Column(
         children: [
@@ -99,7 +101,7 @@ class _Cell extends StatelessWidget {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: text.bodySmall?.copyWith(color: context.cp.muted),
+            style: text.bodySmall?.copyWith(color: context.cp.faint),
           ),
           const SizedBox(height: 2),
           FittedBox(

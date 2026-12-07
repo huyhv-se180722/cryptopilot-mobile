@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
+import '../../../core/widgets/score_ring.dart';
 import '../../market/domain/market.dart';
 import '../application/analysis_controller.dart';
 import '../domain/analysis.dart';
@@ -41,7 +43,7 @@ class ScoreCard extends ConsumerWidget {
             BlockFailure(error: failure, onRetry: onRetry)
           else
             const BlockSkeleton(key: Key('score-loading')),
-          const Divider(height: 24),
+          const SizedBox(height: CpSpace.md),
           Text(
             l.msg42,
             key: const Key('analysis-disclaimer'),
@@ -66,51 +68,69 @@ class ScoreCard extends ConsumerWidget {
         analysis.market == Market.futures &&
         (setup?.scoredSide != null || setup?.dominantSide != null);
 
+    final Widget parts;
+    if (analysis.componentsLocked) {
+      parts = _Locked(onOpen: () => context.push<void>('/subscription'));
+    } else if (components != null) {
+      parts = Column(
+        children: [
+          _Component(l.componentTrend, components.trend),
+          _Component(l.componentMomentum, components.momentum),
+          _Component(l.componentVolume, components.volume),
+          _Component(l.componentLevel, components.level),
+          if (analysis.market == Market.futures)
+            _Component(l.componentDerivatives, components.derivatives),
+        ],
+      );
+    } else {
+      parts = Text(
+        l.analysisInsufficient,
+        style: text.bodySmall?.copyWith(color: cp.muted),
+      );
+    }
+
+    // v4 (D-168): the score as the brand ring, the components beside it.
     return [
-      if (score == null)
-        Text(
-          l.analysisInsufficient,
-          key: const Key('score-insufficient'),
-          style: text.titleMedium?.copyWith(color: cp.muted),
-        )
-      else ...[
-        Semantics(
-          // One node, read as a sentence instead of "56" then "/ 100".
-          container: true,
-          label: l.analysisScoreLabel('$score'),
-          excludeSemantics: true,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text(
-                '$score',
-                key: const Key('score-value'),
-                style: text.displaySmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  fontFeatures: const [FontFeature.tabularFigures()],
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ScoreRing(
+            score: score,
+            large: true,
+            size: 92,
+            // Keyed only for a real score: no score shows a dash.
+            valueKey: score == null ? null : const Key('score-value'),
+            semanticLabel: score == null
+                ? l.analysisInsufficient
+                : l.analysisScoreLabel('$score'),
+          ),
+          const SizedBox(width: CpSpace.lg),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (score == null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: CpSpace.xs),
+                    child: Text(
+                      l.analysisInsufficient,
+                      key: const Key('score-insufficient'),
+                      style: text.titleSmall?.copyWith(color: cp.muted),
+                    ),
+                  ),
+                Text(
+                  l.analysisComponents.toUpperCase(),
+                  style: CpText.label.copyWith(color: cp.faint),
                 ),
-              ),
-              const SizedBox(width: 6),
-              Text(
-                l.analysisScoreOutOf,
-                style: text.bodyMedium?.copyWith(color: cp.muted),
-              ),
-            ],
+                const SizedBox(height: CpSpace.xs),
+                parts,
+              ],
+            ),
           ),
-        ),
-        const SizedBox(height: 6),
-        ExcludeSemantics(
-          child: LinearProgressIndicator(
-            value: score / 100,
-            minHeight: 4,
-            borderRadius: BorderRadius.circular(2),
-            backgroundColor: cp.raised,
-          ),
-        ),
-      ],
+        ],
+      ),
       if (hasSides) ...[
-        const SizedBox(height: 8),
+        const SizedBox(height: CpSpace.md),
         _Sides(setup: setup),
         const SizedBox(height: 2),
         Text(
@@ -120,7 +140,7 @@ class ScoreCard extends ConsumerWidget {
         ),
       ],
       if (setup != null) ...[
-        const SizedBox(height: 8),
+        const SizedBox(height: CpSpace.sm),
         Text(
           l.analysisPresetLine(
             _presetName(l, setup.preset),
@@ -128,11 +148,11 @@ class ScoreCard extends ConsumerWidget {
             setup.timeframe,
           ),
           key: const Key('score-preset'),
-          style: text.bodySmall?.copyWith(color: cp.muted),
+          style: text.bodySmall?.copyWith(color: cp.faint),
         ),
       ],
       if (setup?.capReason == CapReason.lowRoom) ...[
-        const SizedBox(height: 8),
+        const SizedBox(height: CpSpace.sm),
         Row(
           key: const Key('score-capped'),
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,23 +168,6 @@ class ScoreCard extends ConsumerWidget {
           ],
         ),
       ],
-      const SizedBox(height: 12),
-      Text(l.analysisComponents, style: text.labelLarge),
-      const SizedBox(height: 4),
-      if (analysis.componentsLocked)
-        _Locked(onOpen: () => context.push<void>('/subscription'))
-      else if (components != null) ...[
-        _Component(l.componentTrend, components.trend),
-        _Component(l.componentMomentum, components.momentum),
-        _Component(l.componentVolume, components.volume),
-        _Component(l.componentLevel, components.level),
-        if (analysis.market == Market.futures)
-          _Component(l.componentDerivatives, components.derivatives),
-      ] else
-        Text(
-          l.analysisInsufficient,
-          style: text.bodySmall?.copyWith(color: cp.muted),
-        ),
     ];
   }
 }
@@ -217,7 +220,13 @@ class _Sides extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(label, style: text.bodySmall?.copyWith(color: cp.muted)),
+                  // A long label wraps in the line rather than overflowing.
+                  Flexible(
+                    child: Text(
+                      label,
+                      style: text.bodySmall?.copyWith(color: cp.muted),
+                    ),
+                  ),
                   const SizedBox(width: 6),
                   Text(
                     value,
@@ -258,7 +267,7 @@ class _Locked extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 10, 4, 2),
       decoration: BoxDecoration(
         border: Border.all(color: cp.border),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(CpRadius.input),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -311,35 +320,32 @@ class _Component extends StatelessWidget {
     final part = ((double.tryParse(value ?? '') ?? 0) / 100).clamp(0.0, 1.0);
     return MergeSemantics(
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 5),
+        padding: const EdgeInsets.symmetric(vertical: 4),
         child: Row(
           children: [
             SizedBox(
-              width: 96,
+              width: 84,
               child: Text(
                 label,
-                style: text.bodyMedium?.copyWith(color: cp.muted),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: text.bodySmall?.copyWith(color: cp.muted),
               ),
             ),
             Expanded(
-              child: ExcludeSemantics(
-                child: LinearProgressIndicator(
-                  value: part,
-                  minHeight: 4,
-                  borderRadius: BorderRadius.circular(2),
-                  backgroundColor: cp.raised,
-                ),
-              ),
+              child: ExcludeSemantics(child: ScoreBar(fraction: part)),
             ),
             SizedBox(
-              width: 40,
+              width: 32,
               child: Text(
                 shown ?? '—',
                 semanticsLabel: shown ?? l.analysisInsufficient,
                 textAlign: TextAlign.end,
-                style: text.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  fontFeatures: const [FontFeature.tabularFigures()],
+                style: CpText.numbers(
+                  text.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: cp.text,
+                  ),
                 ),
               ),
             ),
