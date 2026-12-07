@@ -439,8 +439,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           market: _marketOf(state)!,
           symbol: state.pathParameters['symbol']!,
           timeframe:
-              Timeframe.fromWire(state.uri.queryParameters['tf']) ??
-              Timeframe.h1,
+              ChartTimeframe.fromWire(state.uri.queryParameters['tf']) ??
+              ChartTimeframe.h1,
         ),
       ),
       StatefulShellRoute.indexedStack(
