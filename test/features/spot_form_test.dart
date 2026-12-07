@@ -83,6 +83,8 @@ void main() {
     tester,
   ) async {
     final c = await pump(tester);
+    // The price starts at the last price (T-169): emptied, both are asked.
+    c.edit(SpotField.price, '');
     expect(await c.submit(), isFalse);
     expect(state().errors.keys, {SpotField.price, SpotField.amount});
     expect(api.placed, isEmpty);
@@ -101,7 +103,8 @@ void main() {
     expect(container.read(openOrdersProvider).of('pair-BTC'), hasLength(1));
 
     c.selectSide(OrderSide.sell);
-    expect(state().inputs.price, isEmpty);
+    // The Sell price is its own, from the last price (T-169).
+    expect(state().inputs.price, '76000.00');
     c.selectSide(OrderSide.buy);
     expect(state().inputs.price, '75000.00');
     await unmount(tester);
@@ -269,37 +272,127 @@ void main() {
     await unmount(tester);
   });
 
-  testWidgets('the slider: a share of what is available, down to the step', (
-    tester,
-  ) async {
+  testWidgets('the price starts at the last price on both sides, once; a '
+      'price typed first stays (the web F6, T-169)', (tester) async {
+    final c = await pump(tester);
+    expect(state().buy.price, '76000.00');
+    expect(state().sell.price, '76000.00');
+    c.edit(SpotField.price, '75000');
+    transport.last.push('/topic/overview.SPOT', {
+      'market': 'SPOT',
+      'serverTime': '2026-11-19T02:00:05Z',
+      'tickers': [
+        {
+          'market': 'SPOT',
+          'symbol': 'BTCUSDT',
+          'sourceTime': '2026-11-19T02:00:05Z',
+          'lastPrice': '77000.00',
+          'changePercent24h': '1',
+          'quoteVolume24h': '1',
+          'markPrice': null,
+        },
+      ],
+    });
+    await tester.pump();
+    expect(state().buy.price, '75000');
+    expect(state().sell.price, '76000.00');
+    await unmount(tester);
+  });
+
+  testWidgets('the slider: a share of what is available, down to the step, '
+      'and the thumb stays at the share picked', (tester) async {
     final c = await pump(tester);
     c
       ..edit(SpotField.price, '30000.00')
       ..useShare(0.5, available: '10000');
-    // 5,000 / 30,000 = 0.1666… → 0.16666 on a 0.00001 step.
+    // 5,000.00 / 30,000 = 0.1666… → 0.16666 on a 0.00001 step.
     expect(state().buy.amount, '0.16666');
+    // 0.16666 × 30,000 = 4,999.80 is 49.998 %: the thumb stays at 50.
+    expect(c.shareOf('10000'), 0.5);
     c
       ..selectSide(OrderSide.sell)
       ..useShare(0.25, available: '0.10000000');
     expect(state().sell.amount, '0.025');
     expect(c.shareOf('0.10000000'), 0.25);
+    // 0 % empties the field, as on the web (it was "0", an error).
+    c.useShare(0, available: '0.10000000');
+    expect(state().sell.amount, isEmpty);
     await unmount(tester);
   });
 
-  testWidgets('the slider stands at the share the amount typed uses; a '
-      'Market Buy prices it at the last price', (tester) async {
+  testWidgets('an amount typed moves the slider: a Limit Buy at the price '
+      'that starts at the last one (device check, T-169)', (tester) async {
     final c = await pump(tester);
     expect(c.shareOf('10000'), 0);
     c.edit(SpotField.amount, '0.05');
-    // A Limit Buy with no price yet uses nothing.
-    expect(c.shareOf('10000'), 0);
+    // 0.05 × 76,000.00 = 3,800 of 10,000. It stood at 0 with no price.
+    expect(c.shareOf('10000'), 0.38);
     c.edit(SpotField.price, '50000');
     expect(c.shareOf('10000'), 0.25);
     expect(c.shareOf(null), 0);
     expect(c.shareOf('0'), 0);
     c.selectKind(SpotKind.market);
-    // 0.05 × 76,000 of 10,000.
-    expect(c.shareOf('10000'), closeTo(0.38, 1e-9));
+    expect(c.shareOf('10000'), 0.38);
+    // A share picked, then an amount typed: the slider follows the amount.
+    c
+      ..useShare(0.5, available: '10000')
+      ..edit(SpotField.amount, '0.01');
+    expect(c.shareOf('10000'), 0.08);
+    await unmount(tester);
+  });
+
+  testWidgets('a Stop Market is valued at its stop, else the last price; an '
+      'OCO at its take profit', (tester) async {
+    final c = await pump(tester);
+    c
+      ..selectKind(SpotKind.stopMarket)
+      ..edit(SpotField.amount, '0.05');
+    expect(c.shareOf('10000'), 0.38);
+    c.edit(SpotField.stop, '80000');
+    expect(c.shareOf('10000'), 0.4);
+    c
+      ..selectKind(SpotKind.oco)
+      ..edit(SpotField.takeProfit, '60000');
+    expect(c.shareOf('10000'), 0.3);
+    c.useShare(0.6, available: '10000');
+    // 6,000.00 / 60,000 = 0.1.
+    expect(state().buy.amount, '0.1');
+    await unmount(tester);
+  });
+
+  testWidgets('a Market Sell by Total takes the share in USDT at the last '
+      'price, not in BTC (T-169)', (tester) async {
+    final c = await pump(tester);
+    c
+      ..selectSide(OrderSide.sell)
+      ..selectKind(SpotKind.market)
+      ..setByTotal(true)
+      ..useShare(0.5, available: '0.10000000');
+    // 0.05 BTC × 76,000.00 = 3,800.00 USDT (it put 0.05 in the USDT field).
+    expect(state().sell.total, '3800');
+    c.edit(SpotField.total, '760');
+    // 760 / 76,000 = 0.01 of 0.1 BTC.
+    expect(c.shareOf('0.10000000'), 0.1);
+    // A Market Buy by Total takes the share of the USDT, to the cent.
+    c
+      ..selectSide(OrderSide.buy)
+      ..setByTotal(true)
+      ..useShare(0.33, available: '1234.56');
+    expect(state().buy.total, '407.4');
+    await unmount(tester);
+  });
+
+  testWidgets('a picked share goes with a side or kind change', (tester) async {
+    final c = await pump(tester);
+    c.useShare(0.5, available: '10000');
+    expect(state().sharePicked, 50);
+    c.selectSide(OrderSide.sell);
+    expect(state().sharePicked, isNull);
+    c
+      ..selectSide(OrderSide.buy)
+      ..useShare(0.5, available: '10000')
+      ..selectKind(SpotKind.market);
+    expect(state().sharePicked, isNull);
     await unmount(tester);
   });
 }

@@ -196,12 +196,14 @@ void main() {
     await unmount(tester);
   });
 
-  testWidgets('−/+ step the price from the mark and the size by its step; '
+  testWidgets('−/+ step the price by its tick and the size by its step; '
       'the slider takes a share of the smaller Max', (tester) async {
     await open(tester);
+    // The price starts at the last price (T-169), + takes it a tick up.
+    expect(fieldText(tester, 'price'), '75990.00');
     await tester.tap(find.byKey(const Key('futures-plus-price')));
     await tester.pump();
-    expect(fieldText(tester, 'price'), '76000.01');
+    expect(fieldText(tester, 'price'), '75990.01');
     await tester.tap(find.byKey(const Key('futures-minus-size')));
     await tester.pump();
     expect(fieldText(tester, 'size'), '0.00001');

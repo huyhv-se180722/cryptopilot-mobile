@@ -407,6 +407,22 @@ void main() {
       await unmount(tester);
     });
 
+    testWidgets('an amount typed with the price left alone moves it: the '
+        'price starts at the last price, as on the web (T-169)', (
+      tester,
+    ) async {
+      await open(tester);
+      expect(
+        tester.widget<TextField>(field('price')).controller!.text,
+        '76000.00',
+      );
+      await tester.enterText(field('amount'), '0.05');
+      await tester.pump();
+      // 0.05 × 76,000 of 10,000 USDT; it stood at 0 on the device.
+      expect(share(tester), 0.38);
+      await unmount(tester);
+    });
+
     testWidgets('a drag still fills the amount and leaves the price as typed', (
       tester,
     ) async {
