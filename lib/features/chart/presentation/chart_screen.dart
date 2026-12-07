@@ -28,20 +28,25 @@ class ChartScreen extends ConsumerStatefulWidget {
   const ChartScreen({
     required this.market,
     required this.symbol,
-    this.timeframe = Timeframe.h1,
+    this.timeframe = ChartTimeframe.h1,
     super.key,
   });
 
   final Market market;
   final String symbol;
-  final Timeframe timeframe;
+
+  /// Any of the sixteen; 1s asked for a Futures pair opens at 1m (web).
+  final ChartTimeframe timeframe;
 
   @override
   ConsumerState<ChartScreen> createState() => _ChartScreenState();
 }
 
 class _ChartScreenState extends ConsumerState<ChartScreen> {
-  late Timeframe _tf = widget.timeframe;
+  late ChartTimeframe _tf =
+      widget.market == Market.futures && widget.timeframe == ChartTimeframe.s1
+      ? ChartTimeframe.m1
+      : widget.timeframe;
 
   @override
   Widget build(BuildContext context) {
@@ -92,8 +97,8 @@ class _DrawingScreen extends ConsumerWidget {
   });
 
   final MarketPair pair;
-  final Timeframe timeframe;
-  final ValueChanged<Timeframe> onTimeframe;
+  final ChartTimeframe timeframe;
+  final ValueChanged<ChartTimeframe> onTimeframe;
   final ChartSurface surface;
 
   String get _pairId => pair.pairId;
@@ -146,18 +151,12 @@ class _DrawingScreen extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
-              child: SegmentedButton<Timeframe>(
-                key: const Key('chart-timeframes'),
-                showSelectedIcon: false,
-                segments: [
-                  for (final tf in chartTimeframes)
-                    ButtonSegment(value: tf, label: Text(tf.wire)),
-                ],
-                selected: {timeframe},
-                onSelectionChanged: (picked) => onTimeframe(picked.first),
+            _TimeframeBar(
+              timeframes: ChartTimeframe.offeredOn(
+                spot: pair.market == Market.spot,
               ),
+              selected: timeframe,
+              onSelected: onTimeframe,
             ),
             if (state.failure != null && !state.ready)
               MaterialBanner(
@@ -501,4 +500,65 @@ Future<bool> _confirm(
     ),
   );
   return sure ?? false;
+}
+
+/// The sixteen intervals of TR-35 in one row that scrolls sideways (as an
+/// exchange's chart), the chosen one brought into view when the screen
+/// opens.
+class _TimeframeBar extends StatefulWidget {
+  const _TimeframeBar({
+    required this.timeframes,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final List<ChartTimeframe> timeframes;
+  final ChartTimeframe selected;
+  final ValueChanged<ChartTimeframe> onSelected;
+
+  @override
+  State<_TimeframeBar> createState() => _TimeframeBarState();
+}
+
+class _TimeframeBarState extends State<_TimeframeBar> {
+  final _chosen = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final chosen = _chosen.currentContext;
+      if (mounted && chosen != null) {
+        unawaited(
+          Scrollable.ensureVisible(
+            chosen,
+            alignment: 0.5,
+            duration: Duration.zero,
+          ),
+        );
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+    key: const Key('chart-timeframes'),
+    scrollDirection: Axis.horizontal,
+    padding: const EdgeInsets.fromLTRB(8, 4, 2, 4),
+    child: Row(
+      children: [
+        for (final tf in widget.timeframes)
+          Padding(
+            padding: const EdgeInsets.only(right: 6),
+            child: ChoiceChip(
+              key: tf == widget.selected ? _chosen : Key('chart-tf-${tf.wire}'),
+              label: Text(tf.wire),
+              showCheckmark: false,
+              selected: tf == widget.selected,
+              onSelected: (_) => widget.onSelected(tf),
+            ),
+          ),
+      ],
+    ),
+  );
 }

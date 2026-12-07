@@ -9,6 +9,7 @@ import '../application/futures_history_controller.dart';
 import '../application/history_controller.dart';
 import '../domain/paper.dart';
 import 'futures_history_view.dart';
+import 'order_labels.dart';
 import 'paper_text.dart';
 import '../../../core/widgets/empty_state.dart';
 
@@ -133,7 +134,10 @@ class _History extends ConsumerWidget {
           items: [
             DropdownMenuItem(child: Text(l.historyAllStatuses)),
             for (final status in OrderStatus.values)
-              DropdownMenuItem(value: status, child: Text(status.wire)),
+              DropdownMenuItem(
+                value: status,
+                child: Text(orderStatusText(l, status)),
+              ),
           ],
         ),
       if (kind == HistoryKind.ledger)
@@ -216,15 +220,19 @@ class _Row extends StatelessWidget {
         contentPadding: EdgeInsets.zero,
         dense: true,
         title: Text(
-          '${o.symbol} · ${sideText(o.side)} · ${o.type.wire}',
+          '${o.symbol} · ${sideText(o.side)} · ${spotTypeText(l, o.type)}',
           style: TextStyle(color: sideColor(o.side)),
         ),
         subtitle: Text(
-          '${formatTrimmed(o.price ?? o.avgPrice)} · '
-          '${formatTrimmed(o.executedQuantity)}/${formatTrimmed(o.quantity)} · '
-          '${_when(o.placedAt)}',
+          [
+            '${orderPriceText(l, price: o.price, avgPrice: o.avgPrice, market: isMarketType(o.type.wire))} · '
+                '${formatTrimmed(o.executedQuantity)}/${formatTrimmed(o.quantity)} · '
+                '${_when(o.placedAt)}',
+            ?orderReasonText(l, o.statusReason),
+          ].join('\n'),
         ),
-        trailing: Text(o.status.wire),
+        isThreeLine: orderReasonText(l, o.statusReason) != null,
+        trailing: Text(orderStatusText(l, o.status)),
       ),
       final PaperFill f => ListTile(
         key: Key('history-fill-${f.fillId}'),

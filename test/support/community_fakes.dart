@@ -78,6 +78,7 @@ Comment commentOf(
   bool mine = false,
   bool deleted = false,
   List<Comment> replies = const [],
+  DateTime? editedAt,
 }) => Comment(
   id: id,
   postId: 'p1',
@@ -91,6 +92,7 @@ Comment commentOf(
   mine: mine,
   createdAt: communityNow.subtract(const Duration(hours: 1)),
   updatedAt: communityNow.subtract(const Duration(hours: 1)),
+  editedAt: editedAt,
   replies: replies,
 );
 
@@ -258,7 +260,14 @@ class FakeCommunityApi implements CommunityApi {
   Future<Comment> editComment(String id, String content) async {
     calls.add('edit $id "$content"');
     _maybeFail('edit');
-    return commentOf(id, content: content, author: 'Chi', mine: true);
+    // As the server: the author's edit stamps editedAt (backend 759588a6).
+    return commentOf(
+      id,
+      content: content,
+      author: 'Chi',
+      mine: true,
+      editedAt: communityNow,
+    );
   }
 
   @override

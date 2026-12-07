@@ -14,6 +14,7 @@ import '../domain/futures_history.dart';
 import '../domain/paper.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/pair_label.dart';
+import 'order_labels.dart';
 
 /// The Futures tabs of the history screen (plan 9.3, T-123).
 List<Tab> futuresHistoryTabs(AppLocalizations l) => [
@@ -231,15 +232,15 @@ class _FuturesRow extends StatelessWidget {
         contentPadding: EdgeInsets.zero,
         dense: true,
         title: Text(
-          '${o.symbol} · ${sideText(o.side)} · ${o.type}',
+          '${o.symbol} · ${sideText(o.side)} · ${futuresTypeText(l, o.type)}',
           style: TextStyle(color: sideColor(o.side)),
         ),
         subtitle: Text(
-          '${formatTrimmed(o.price)} · ${formatTrimmed(o.executedQty)}/'
-          '${formatTrimmed(o.origQty)}'
+          '${orderPriceText(l, price: o.price, avgPrice: o.avgPrice, market: isMarketType(o.type))}'
+          ' · ${formatTrimmed(o.executedQty)}/${formatTrimmed(o.origQty)}'
           ' · ${_when(o.time)}',
         ),
-        trailing: Text(o.status.wire),
+        trailing: Text(orderStatusText(l, o.status)),
       ),
       final FuturesTrade t => ListTile(
         key: Key('fh-trade-${t.id}'),

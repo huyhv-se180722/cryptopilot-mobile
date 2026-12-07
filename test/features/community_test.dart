@@ -41,6 +41,8 @@ Map<String, Object?> summaryJson({
   'savedByMe': false,
   'createdAt': '2026-11-20T01:00:00Z',
   'updatedAt': '2026-11-20T01:05:00Z',
+  // Sent by every post response since backend 759588a6.
+  'editedAt': '2026-11-20T01:05:00Z',
 };
 
 Map<String, Object?> detailJson() {
@@ -81,6 +83,7 @@ Map<String, Object?> commentJson(
   'mine': false,
   'createdAt': '2026-11-20T02:00:00Z',
   'updatedAt': '2026-11-20T02:00:00Z',
+  'editedAt': null,
   'replies': replies,
 };
 
@@ -110,6 +113,40 @@ void main() {
       expect(post.likedByMe, isTrue);
       expect(post.mine, isFalse);
       expect(post.edited, isTrue);
+    });
+
+    test('edited from editedAt, not updatedAt: a hidden then restored post '
+        'is not edited; a comment shows its edit too (T-164)', () {
+      // updatedAt moved by a hide and restore, never edited by its author.
+      final restored = decodePost({
+        ...summaryJson(),
+        'updatedAt': '2026-11-21T09:00:00Z',
+        'editedAt': null,
+      });
+      expect(restored.edited, isFalse);
+      final quick = decodePost({
+        ...summaryJson(),
+        'editedAt': '2026-11-20T01:00:30Z',
+      });
+      expect(quick.edited, isFalse);
+      final edited = decodePost({
+        ...summaryJson(),
+        'editedAt': '2026-11-20T03:00:00Z',
+      });
+      expect(edited.edited, isTrue);
+      expect(edited.copyWith(likeCount: 13).edited, isTrue);
+
+      final comment = decodeComment({
+        ...commentJson('c1'),
+        'editedAt': '2026-11-20T02:30:00Z',
+      });
+      expect(comment.edited, isTrue);
+      expect(comment.copyWith(likeCount: 3).edited, isTrue);
+      expect(decodeComment(commentJson('c2')).edited, isFalse);
+      expect(
+        () => decodeComment({...commentJson('c3'), 'editedAt': 'soon'}),
+        throwsA(isA<DecodeException>()),
+      );
     });
 
     test('the detail: the whole content, every medium and mine', () {

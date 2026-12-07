@@ -13,6 +13,7 @@ import 'coin_list_view.dart';
 import 'market_overview_strip.dart';
 import 'market_widgets.dart';
 import 'pair_actions.dart';
+import '../../../core/widgets/account_button.dart';
 
 /// The segments of the Markets tab.
 /// In tab order; Coins last so the earlier indexes stay (T-137).
@@ -81,13 +82,7 @@ class MarketsScreen extends StatelessWidget {
                 onPressed: () => context.push('/alerts'),
               ),
             ...actions,
-            if (!guest)
-              IconButton(
-                key: const Key('open-account'),
-                tooltip: l.navAccount,
-                icon: const Icon(Icons.account_circle_outlined),
-                onPressed: () => context.push('/account'),
-              ),
+            if (!guest) const AccountButton(),
           ],
           bottom: TabBar(
             isScrollable: true,

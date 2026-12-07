@@ -221,7 +221,12 @@ void main() {
       expect(api.calls, contains('add p1 "Same" parent=c1'));
       expect(find.byKey(const Key('replying-to')), findsNothing);
 
+      Finder editedOn(String id) => find.descendant(
+        of: find.byKey(Key('comment-$id')),
+        matching: find.textContaining('· edited'),
+      );
       await tester.ensureVisible(find.byKey(const Key('comment-menu-c2')));
+      expect(editedOn('c2'), findsNothing);
       await menu(tester, 'comment-menu-c2', 'comment-edit-c2');
       await tester.enterText(
         find.byKey(const Key('comment-edit-field')),
@@ -230,6 +235,8 @@ void main() {
       await tester.tap(find.byKey(const Key('comment-edit-save')));
       await frames(tester);
       expect(api.calls, contains('edit c2 "Edited"'));
+      // The edit came an hour after the comment: labelled (T-164).
+      expect(editedOn('c2'), findsOneWidget);
 
       await tester.ensureVisible(find.byKey(const Key('comment-menu-c2')));
       await menu(tester, 'comment-menu-c2', 'comment-delete-c2');

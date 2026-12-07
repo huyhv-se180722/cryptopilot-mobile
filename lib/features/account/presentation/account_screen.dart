@@ -9,6 +9,8 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../community/domain/community.dart' show Author;
+import '../../community/presentation/community_widgets.dart' show MemberAvatar;
 import '../../paper/application/trade_controller.dart';
 import '../../subscription/application/billing_controllers.dart';
 import '../../subscription/domain/billing.dart';
@@ -80,12 +82,13 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
           if (profile != null)
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: CircleAvatar(
-                child: Text(
-                  profile.displayName.isEmpty
-                      ? '?'
-                      : profile.displayName.characters.first.toUpperCase(),
+              leading: MemberAvatar(
+                author: Author(
+                  userId: '',
+                  displayName: profile.displayName,
+                  avatarUrl: profile.avatarUrl,
                 ),
+                size: 40,
               ),
               title: Text(profile.displayName, style: text.titleMedium),
               subtitle: Text(profile.email),

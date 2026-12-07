@@ -10,7 +10,11 @@ import 'package:cryptopilot_mobile/core/errors/api_problem.dart';
 import 'package:cryptopilot_mobile/core/realtime/realtime_hub.dart';
 import 'package:cryptopilot_mobile/core/settings/settings.dart';
 import 'package:cryptopilot_mobile/core/web/web_links.dart';
+import 'package:cryptopilot_mobile/core/widgets/account_button.dart';
+import 'package:cryptopilot_mobile/features/account/application/own_avatar.dart';
 import 'package:cryptopilot_mobile/features/community/data/community_api.dart';
+import 'package:cryptopilot_mobile/features/community/domain/community.dart'
+    show MediaKind, UploadForm;
 import 'package:cryptopilot_mobile/features/academy/data/academy_api.dart';
 import 'package:cryptopilot_mobile/features/account/data/profile_api.dart';
 import 'package:cryptopilot_mobile/features/account/domain/profile.dart';
@@ -268,6 +272,54 @@ class FakeProfileApi implements ProfileApi {
   Object? questionnaireError;
   Object? suggestError;
 
+  /// T-165: the avatar form and the member page saves.
+  int avatarMaxBytes = 2 * 1024 * 1024;
+  Object? avatarFormError;
+  Object? communityError;
+  int avatarForms = 0;
+  final List<CommunityProfileUpdate> communityUpdates = [];
+
+  @override
+  Future<UploadForm> avatarForm() async {
+    avatarForms++;
+    if (avatarFormError case final error?) throw error;
+    return UploadForm(
+      uploadUrl: 'https://api.cloudinary.com/v1_1/cp/image/upload',
+      apiKey: 'key',
+      timestamp: 1765000000,
+      signature: 'sig',
+      publicId: 'cryptopilot/profiles/u1/new-$avatarForms',
+      allowedFormats: const ['jpg', 'png', 'webp'],
+      overwrite: false,
+      kind: MediaKind.image,
+      maxBytes: avatarMaxBytes,
+    );
+  }
+
+  @override
+  Future<void> saveCommunityProfile(CommunityProfileUpdate update) async {
+    communityUpdates.add(update);
+    if (communityError case final error?) throw error;
+    final key = update.avatarPublicId;
+    current = Profile(
+      email: current.email,
+      displayName: current.displayName,
+      notifyEmail: current.notifyEmail,
+      notifyPush: current.notifyPush,
+      riskProfile: current.riskProfile,
+      tradingStyle: current.tradingStyle,
+      defaultCapital: current.defaultCapital,
+      defaultRiskPercent: current.defaultRiskPercent,
+      avatarPublicId: key,
+      avatarUrl: key == null
+          ? null
+          : 'https://res.cloudinary.com/cp/image/upload/$key.png',
+      bio: update.bio,
+      websiteUrl: update.websiteUrl,
+      bannerPublicId: update.bannerPublicId,
+    );
+  }
+
   @override
   Future<Profile> profile() async {
     if (loadError case final error?) throw error;
@@ -287,6 +339,11 @@ class FakeProfileApi implements ProfileApi {
       tradingStyle: update.tradingStyle,
       defaultCapital: update.defaultCapital,
       defaultRiskPercent: update.defaultRiskPercent,
+      avatarUrl: current.avatarUrl,
+      avatarPublicId: current.avatarPublicId,
+      bio: current.bio,
+      websiteUrl: current.websiteUrl,
+      bannerPublicId: current.bannerPublicId,
     );
   }
 
@@ -312,6 +369,11 @@ class FakeProfileApi implements ProfileApi {
       tradingStyle: current.tradingStyle,
       defaultCapital: current.defaultCapital,
       defaultRiskPercent: current.defaultRiskPercent,
+      avatarUrl: current.avatarUrl,
+      avatarPublicId: current.avatarPublicId,
+      bio: current.bio,
+      websiteUrl: current.websiteUrl,
+      bannerPublicId: current.bannerPublicId,
     );
   }
 
@@ -393,6 +455,10 @@ List<Override> baseOverrides({
   authApiProvider.overrideWithValue(auth ?? FakeAuthApi()),
   passwordApiProvider.overrideWithValue(password ?? FakePasswordApi()),
   profileApiProvider.overrideWithValue(profile ?? FakeProfileApi()),
+  // As main.dart composes it (T-165).
+  ownAvatarUrlProvider.overrideWith(
+    (ref) => ref.watch(ownAvatarProvider).value,
+  ),
   webLinksProvider.overrideWithValue(web ?? FakeWebLinks()),
   realtimeTransportProvider.overrideWithValue(transport ?? FakeTransport()),
   // The whole step by default, so reconnect times stay exact in tests.
@@ -638,6 +704,43 @@ class FakeMarketApi implements MarketApi {
 
   /// While set, `candles()` waits for it.
   Future<void>? candlesHold;
+
+  /// `chart-candles` (T-166): by `'SPOT BTCUSDT 5m'`; the calls as
+  /// `'SPOT BTCUSDT 5m 500 forming'`.
+  final Map<String, List<Candle>> chartCandlesBy = {};
+  final List<String> chartCandleCalls = [];
+
+  @override
+  Future<List<Candle>> chartCandles(
+    Market market,
+    String symbol,
+    ChartTimeframe tf, {
+    int limit = 500,
+    DateTime? to,
+    bool forming = true,
+  }) async {
+    chartCandleCalls.add(
+      '${market.wire} $symbol ${tf.wire} $limit'
+      '${to == null ? '' : ' to'}${forming ? ' forming' : ''}',
+    );
+    if (candlesError case final error?) throw error;
+    final all = chartCandlesBy['${market.wire} $symbol ${tf.wire}'] ?? const [];
+    final before = to == null
+        ? all
+        : [
+            for (final c in all)
+              if (c.openTime.isBefore(to)) c,
+          ];
+    final page = before.length > limit
+        ? before.sublist(before.length - limit)
+        : before;
+    return forming
+        ? page
+        : [
+            for (final c in page)
+              if (c.closed) c,
+          ];
+  }
 
   @override
   Future<List<Candle>> candles(

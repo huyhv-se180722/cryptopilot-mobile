@@ -256,6 +256,87 @@ void main() {
     });
   });
 
+  group('History rows (T-164, web R1-11)', () {
+    testWidgets('a Market order shows its average or Market, the status in '
+        'words with its reason; an unknown reason shows nothing', (
+      tester,
+    ) async {
+      paper.history = [
+        paperOrderOf(
+          'm-1',
+          type: SpotOrderType.market,
+          price: null,
+          avgPrice: '76012.5',
+          executedQuantity: '0.01',
+          status: OrderStatus.filled,
+        ),
+        paperOrderOf(
+          'm-2',
+          type: SpotOrderType.stopLossLimit,
+          status: OrderStatus.canceled,
+          statusReason: 'PAIR_NOT_TRADING',
+        ),
+        paperOrderOf(
+          'm-3',
+          type: SpotOrderType.market,
+          price: null,
+          status: OrderStatus.expired,
+          statusReason: 'SOMETHING_NEW',
+        ),
+      ];
+      await open(tester, '/assets');
+      await tester.tap(find.byKey(const Key('assets-history')));
+      await frames(tester);
+      String row(String id) => tester
+          .widgetList<Text>(
+            find.descendant(
+              of: find.byKey(Key('history-order-$id')),
+              matching: find.byType(Text),
+            ),
+          )
+          .map((t) => t.data)
+          .join(' | ');
+      expect(row('m-1'), contains('BTCUSDT · Buy · Market'));
+      expect(row('m-1'), contains('76,012.5 · 0.01/0.01'));
+      expect(row('m-1'), contains('Filled'));
+      expect(row('m-2'), contains('Stop limit'));
+      expect(row('m-2'), contains('Cancelled'));
+      expect(
+        row('m-2'),
+        contains('Cancelled: the pair stopped trading on the exchange.'),
+      );
+      expect(row('m-3'), contains('Market · 0/0.01'));
+      expect(row('m-3'), contains('Expired'));
+      expect(row('m-3'), isNot(contains('SOMETHING_NEW')));
+      await unmount(tester);
+    });
+
+    for (final brightness in Brightness.values) {
+      testWidgets('360 dp, ${brightness.name}: a row with its reason fits', (
+        tester,
+      ) async {
+        tester.view
+          ..physicalSize = const Size(360 * 3, 760 * 3)
+          ..devicePixelRatio = 3;
+        addTearDown(tester.view.reset);
+        paper.history = [
+          paperOrderOf(
+            'm-2',
+            type: SpotOrderType.stopLossLimit,
+            status: OrderStatus.canceled,
+            statusReason: 'POST_ONLY_WOULD_TAKE',
+          ),
+        ];
+        await open(tester, '/assets', brightness: brightness);
+        await tester.tap(find.byKey(const Key('assets-history')));
+        await frames(tester);
+        expect(find.byKey(const Key('history-order-m-2')), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await unmount(tester);
+      });
+    }
+  });
+
   test('shown coins: held ones, USDT first then by value; under 1 USDT left '
       'out when asked, an unvalued coin kept', () {
     final wallet = FakePaperApi().spot;

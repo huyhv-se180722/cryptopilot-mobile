@@ -236,7 +236,7 @@ void main() {
     late FakeMarketApi market;
     late FakeChartSurface surface;
     late MemorySettingsStore settings;
-    const key = (market: Market.spot, symbol: 'BTCUSDT', tf: Timeframe.h1);
+    const key = (market: Market.spot, symbol: 'BTCUSDT', tf: ChartTimeframe.h1);
 
     Future<void> pump(
       WidgetTester tester, {
@@ -377,7 +377,11 @@ void main() {
       await pump(
         tester,
         zone: const Duration(hours: 7),
-        candleKey: (market: Market.spot, symbol: 'BTCUSDT', tf: Timeframe.d1),
+        candleKey: (
+          market: Market.spot,
+          symbol: 'BTCUSDT',
+          tf: ChartTimeframe.d1,
+        ),
       );
 
       expect(surface.calls, contains('offset 0'));

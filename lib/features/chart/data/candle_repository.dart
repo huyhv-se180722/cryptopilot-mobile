@@ -11,9 +11,10 @@ import '../../../core/state/load_after_build.dart';
 import '../../market/data/market_api.dart';
 import '../../market/domain/candle.dart';
 import '../../market/domain/market.dart';
+import '../../market/domain/order_book.dart';
 import 'candle_cache.dart';
 
-typedef CandleKey = ({Market market, String symbol, Timeframe tf});
+typedef CandleKey = ({Market market, String symbol, ChartTimeframe tf});
 
 /// How the last state differs from the one before, so the chart page gets
 /// one `update` per kline instead of the whole list again.
@@ -75,37 +76,77 @@ final candleRepositoryProvider = NotifierProvider.autoDispose
 /// while the socket was away are read again on the next connection and
 /// joined to the older ones already drawn, so the chart never has a hole
 /// (T-138).
+///
+/// A timeframe the backend does not store (TR-35, T-166) has no kline
+/// topic: its candles come from `chart-candles`, the forming one built from
+/// `/topic/trades.{M}.{S}` (folded at most every [tradeRepaint]), and the
+/// page is read again every [pageRefresh] to correct what the trades built,
+/// as the web does. Nothing of it is kept on the device.
 class CandleRepository extends Notifier<CandlesState> {
   CandleRepository(this.key);
 
   /// The page size when the Trader reaches the left edge.
   static const olderPage = 300;
 
+  /// How often trades are folded into the chart of an unstored timeframe.
+  static const tradeRepaint = Duration(milliseconds: 250);
+
+  /// How often the page of an unstored timeframe is read again.
+  static const pageRefresh = Duration(minutes: 1);
+
   final CandleKey key;
 
   bool _catchingUp = false;
+  final List<({String price, String quantity, DateTime time})> _pending = [];
+  Timer? _flush;
 
   MarketApi get _api => ref.read(marketApiProvider);
   CandleCache get _cache => ref.read(candleCacheProvider);
 
+  /// The stored timeframe, or null for one read from the exchange.
+  Timeframe? get _stored => key.tf.stored;
+
   @override
   CandlesState build() {
-    final kline = ref
-        .read(realtimeHubProvider.notifier)
-        .watch('/topic/kline.${key.market.wire}.${key.symbol}.${key.tf.wire}')
-        .listen(_onKline);
+    final hub = ref.read(realtimeHubProvider.notifier);
+    final suffix = '${key.market.wire}.${key.symbol}';
+    final stored = _stored;
+    final StreamSubscription<Object?> live;
+    Timer? refresh;
+    if (stored != null) {
+      live = hub.watch('/topic/kline.$suffix.${stored.wire}').listen(_onKline);
+    } else {
+      live = hub.watch('/topic/trades.$suffix').listen(_onTrades);
+      refresh = Timer.periodic(pageRefresh, (_) => unawaited(_catchUp()));
+    }
     ref
-      ..onDispose(() => unawaited(kline.cancel()))
+      ..onDispose(() {
+        _flush?.cancel();
+        refresh?.cancel();
+        unawaited(live.cancel());
+      })
       ..reloadOnReconnect(() => unawaited(_catchUp()));
     ref.loadAfterBuild(load);
     return const CandlesState();
   }
 
+  /// The latest page: closed candles of a stored timeframe, or the
+  /// exchange's with the forming one last.
+  Future<List<Candle>> _latest() {
+    final stored = _stored;
+    return stored != null
+        ? _api.candles(key.market, key.symbol, stored)
+        : _api.chartCandles(key.market, key.symbol, key.tf);
+  }
+
   Future<void> load() async {
     // A provider read with no listener is gone before its first load.
     if (!ref.mounted) return;
-    final cached = _cache.read(key.market, key.symbol, key.tf);
-    final fresh = _api.candles(key.market, key.symbol, key.tf);
+    final stored = _stored;
+    final cached = stored == null
+        ? Future<List<Candle>?>.value()
+        : _cache.read(key.market, key.symbol, stored);
+    final fresh = _latest();
     // Whichever comes first draws; the cache never replaces fresh candles.
     unawaited(
       cached.then((list) {
@@ -128,9 +169,17 @@ class CandleRepository extends Notifier<CandlesState> {
         change: CandleChange.reset,
         olderDone: false,
       );
-      unawaited(_cache.write(key.market, key.symbol, key.tf, list));
+      _keep(list);
     } on ApiFailure catch (failure) {
       if (ref.mounted) state = state.copyWith(failure: failure);
+    }
+  }
+
+  /// Only the stored timeframes are kept on the device.
+  void _keep(List<Candle> list) {
+    final stored = _stored;
+    if (stored != null) {
+      unawaited(_cache.write(key.market, key.symbol, stored, list));
     }
   }
 
@@ -143,7 +192,7 @@ class CandleRepository extends Notifier<CandlesState> {
     if (drawn == null || drawn.isEmpty || state.fromCache) return load();
     _catchingUp = true;
     try {
-      final fresh = await _api.candles(key.market, key.symbol, key.tf);
+      final fresh = await _latest();
       if (!ref.mounted || fresh.isEmpty) return;
       final now = state.candles ?? drawn;
       final first = fresh.first.openTime;
@@ -153,7 +202,7 @@ class CandleRepository extends Notifier<CandlesState> {
       ];
       final joined =
           older.isEmpty ||
-          !older.last.openTime.add(key.tf.step).isBefore(first);
+          !key.tf.nextOpen(older.last.openTime).isBefore(first);
       final forming = now.last;
       state = state.copyWith(
         candles: [
@@ -166,7 +215,7 @@ class CandleRepository extends Notifier<CandlesState> {
         change: CandleChange.reset,
         olderDone: joined && state.olderDone,
       );
-      unawaited(_cache.write(key.market, key.symbol, key.tf, fresh));
+      _keep(fresh);
     } on ApiFailure {
       // What is drawn stays; the next connection tries again.
     } finally {
@@ -199,7 +248,7 @@ class CandleRepository extends Notifier<CandlesState> {
         candles: [...list.sublist(0, list.length - 1), candle],
         change: CandleChange.update,
       );
-    } else if (candle.openTime.isAfter(last.openTime.add(key.tf.step))) {
+    } else if (candle.openTime.isAfter(key.tf.nextOpen(last.openTime))) {
       // Candles are missing in between: read them before drawing this one.
       unawaited(_catchUp());
     } else if (candle.openTime.isAfter(last.openTime)) {
@@ -208,6 +257,47 @@ class CandleRepository extends Notifier<CandlesState> {
         change: CandleChange.update,
       );
     }
+  }
+
+  void _onTrades(Object? body) {
+    final List<MarketTrade> trades;
+    try {
+      trades = decodeMarketTrades(body);
+    } on DecodeException {
+      return;
+    }
+    _pending.addAll([
+      for (final t in trades)
+        (price: t.price, quantity: t.quantity, time: t.time),
+    ]);
+    _flush ??= Timer(tradeRepaint, _fold);
+  }
+
+  /// The trades since the last repaint folded in: one update per changed
+  /// candle, so a candle that closed is drawn whole before the next opens.
+  void _fold() {
+    _flush = null;
+    if (!ref.mounted) return;
+    final trades = List.of(_pending);
+    _pending.clear();
+    final list = state.candles;
+    if (list == null || list.isEmpty || state.fromCache) return;
+    final folded = foldTrades(list, trades, key.tf);
+    if (identical(folded, list)) return;
+    final opened = folded.length - list.length;
+    if (opened > 0) {
+      // The candle that was forming, closed with its last trades.
+      final closing = folded[list.length - 1];
+      state = state.copyWith(
+        candles: [...list.sublist(0, list.length - 1), closing],
+        change: CandleChange.update,
+      );
+      if (opened > 1) {
+        state = state.copyWith(candles: folded, change: CandleChange.reset);
+        return;
+      }
+    }
+    state = state.copyWith(candles: folded, change: CandleChange.update);
   }
 
   /// Older closed candles in front of the first one (the left edge).
@@ -223,14 +313,25 @@ class CandleRepository extends Notifier<CandlesState> {
     state = state.copyWith(loadingOlder: true);
     try {
       final first = list.first.openTime;
+      final stored = _stored;
+      final page = stored != null
+          ? await _api.candles(
+              key.market,
+              key.symbol,
+              stored,
+              limit: olderPage,
+              to: first,
+            )
+          : await _api.chartCandles(
+              key.market,
+              key.symbol,
+              key.tf,
+              limit: olderPage,
+              to: first,
+              forming: false,
+            );
       final older = [
-        for (final c in await _api.candles(
-          key.market,
-          key.symbol,
-          key.tf,
-          limit: olderPage,
-          to: first,
-        ))
+        for (final c in page)
           if (c.openTime.isBefore(first)) c,
       ];
       if (!ref.mounted) return;

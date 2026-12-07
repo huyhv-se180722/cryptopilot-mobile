@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
@@ -24,6 +23,7 @@ import 'paper_text.dart';
 import '../../../core/widgets/empty_state.dart';
 import 'trade_widgets.dart';
 import '../../../core/widgets/pair_label.dart';
+import '../../../core/widgets/account_button.dart';
 
 /// The Trade tab (D-154, plan 9.2): the demo banner, Spot or Futures, and
 /// for Spot the pair, the order form beside the order book, then the open
@@ -55,7 +55,6 @@ class _TradeScreenState extends ConsumerState<TradeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
     final futures = ref.watch(tradeFuturesProvider);
     return Scaffold(
       appBar: AppBar(
@@ -66,14 +65,7 @@ class _TradeScreenState extends ConsumerState<TradeScreen> {
           onSelect: (value) =>
               ref.read(tradeFuturesProvider.notifier).show(futures: value),
         ),
-        actions: [
-          IconButton(
-            key: const Key('open-account'),
-            tooltip: l.navAccount,
-            icon: const Icon(Icons.account_circle_outlined),
-            onPressed: () => context.push('/account'),
-          ),
-        ],
+        actions: [const AccountButton()],
       ),
       body: Column(
         children: [

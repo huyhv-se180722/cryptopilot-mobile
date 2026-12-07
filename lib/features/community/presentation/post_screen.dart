@@ -661,6 +661,7 @@ class _CommentTile extends StatelessWidget {
           AuthorLine(
             author: comment.author,
             createdAt: comment.createdAt,
+            edited: comment.edited,
             avatar: 28,
             trailing: gone
                 ? null

@@ -103,6 +103,31 @@ void main() {
 
   setUp(() => c = Contract());
 
+  group('journal list', () {
+    test('sends the business days as they are, `to` the first day not '
+        'counted (T-164)', () async {
+      expectRequest(
+        await c.sent(
+          () => DioJournalApi(c.dio).list(
+            filter: const JournalFilter(source: TradeSource.manual),
+            from: DateTime(2026, 11, 8),
+            to: DateTime(2026, 12, 8),
+          ),
+          body: {'items': <Object?>[], 'page': 1, 'pageSize': 20, 'total': 0},
+        ),
+        'GET',
+        'journal',
+        query: {
+          'source': 'MANUAL',
+          'from': '2026-11-08',
+          'to': '2026-12-08',
+          'page': 1,
+          'pageSize': 20,
+        },
+      );
+    });
+  });
+
   group('manual trade', () {
     test(
       'record sends every field, nulls included; the trade is read',
