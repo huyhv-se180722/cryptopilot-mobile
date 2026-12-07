@@ -51,6 +51,41 @@ void main() {
     );
   });
 
+  test('an order reads its average price; a MARKET one has price 0 '
+      '(T-164)', () {
+    final order = decodeFuturesOrder({
+      'orderId': '42',
+      'symbol': 'BTCUSDT',
+      'side': 'BUY',
+      'positionSide': 'BOTH',
+      'type': 'MARKET',
+      'price': '0',
+      'avgPrice': '76012.50',
+      'origQty': '0.010',
+      'executedQty': '0.010',
+      'stopPrice': '0',
+      'status': 'FILLED',
+      'time': '2026-11-19T02:00:00Z',
+    });
+    expect(order.price, '0');
+    expect(order.avgPrice, '76012.50');
+    expect(
+      () => decodeFuturesOrder({
+        'orderId': '42',
+        'symbol': 'BTCUSDT',
+        'side': 'BUY',
+        'positionSide': 'BOTH',
+        'type': 'MARKET',
+        'avgPrice': 'lots',
+        'origQty': '0.010',
+        'executedQty': '0.010',
+        'status': 'FILLED',
+        'time': '2026-11-19T02:00:00Z',
+      }),
+      throwsA(isA<DecodeException>()),
+    );
+  });
+
   test('a closed position, a fill and a margin change', () {
     final closed = decodeClosedPosition({
       'positionId': 'p1',

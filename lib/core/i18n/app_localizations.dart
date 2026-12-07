@@ -6826,6 +6826,114 @@ abstract class AppLocalizations {
   /// **'Any type'**
   String get historyAllTypes;
 
+  /// No description provided for @orderStatusNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get orderStatusNew;
+
+  /// No description provided for @orderStatusPendingNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get orderStatusPendingNew;
+
+  /// No description provided for @orderStatusPartiallyFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Partially filled'**
+  String get orderStatusPartiallyFilled;
+
+  /// No description provided for @orderStatusFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled'**
+  String get orderStatusFilled;
+
+  /// No description provided for @orderStatusCanceled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get orderStatusCanceled;
+
+  /// No description provided for @orderStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get orderStatusExpired;
+
+  /// No description provided for @orderStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get orderStatusRejected;
+
+  /// No description provided for @orderTypeLimitMaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit maker'**
+  String get orderTypeLimitMaker;
+
+  /// No description provided for @orderTypeStopLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop loss'**
+  String get orderTypeStopLoss;
+
+  /// No description provided for @orderTypeStopLossLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop limit'**
+  String get orderTypeStopLossLimit;
+
+  /// No description provided for @orderTypeTakeProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Take profit'**
+  String get orderTypeTakeProfit;
+
+  /// No description provided for @orderTypeTakeProfitLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Take profit limit'**
+  String get orderTypeTakeProfitLimit;
+
+  /// No description provided for @orderReasonOcoOtherExecuted.
+  ///
+  /// In en, this message translates to:
+  /// **'The other order of the OCO executed.'**
+  String get orderReasonOcoOtherExecuted;
+
+  /// No description provided for @orderReasonPairNotTrading.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled: the pair stopped trading on the exchange.'**
+  String get orderReasonPairNotTrading;
+
+  /// No description provided for @orderReasonNotFillableOnArrival.
+  ///
+  /// In en, this message translates to:
+  /// **'It could not fill when it arrived, so it expired.'**
+  String get orderReasonNotFillableOnArrival;
+
+  /// No description provided for @orderReasonPostOnlyWouldTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Post only: at its price it would have filled at once as a taker.'**
+  String get orderReasonPostOnlyWouldTake;
+
+  /// No description provided for @orderReasonInsufficientBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough available balance when it was to be placed.'**
+  String get orderReasonInsufficientBalance;
+
+  /// No description provided for @orderReasonDepthExhausted.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of it filled beyond the visible order book, at its last price.'**
+  String get orderReasonDepthExhausted;
+
   /// No description provided for @homeDemo.
   ///
   /// In en, this message translates to:

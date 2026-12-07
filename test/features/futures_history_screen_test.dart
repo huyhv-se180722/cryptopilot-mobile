@@ -6,6 +6,7 @@ import 'package:cryptopilot_mobile/core/router/app_router.dart';
 import 'package:cryptopilot_mobile/core/settings/settings.dart';
 import 'package:cryptopilot_mobile/features/paper/domain/futures.dart';
 import 'package:cryptopilot_mobile/features/paper/domain/futures_history.dart';
+import 'package:cryptopilot_mobile/features/paper/domain/paper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -166,6 +167,50 @@ void main() {
     await frames(tester);
     expect(find.text('Ledger'), findsOneWidget);
     expect(find.text('Liquidations'), findsNothing);
+    await unmount(tester);
+  });
+
+  testWidgets('an order without a price shows Market or its average, never '
+      '0; type and status in words (T-164, web R1-11)', (tester) async {
+    FuturesOrder order(String id, String type, String price, String avg) =>
+        FuturesOrder(
+          orderId: id,
+          symbol: 'BTCUSDT',
+          side: OrderSide.buy,
+          positionSide: PositionSide.both,
+          type: type,
+          price: price,
+          avgPrice: avg,
+          origQty: '0.010',
+          executedQty: avg == '0' ? '0' : '0.010',
+          status: avg == '0' ? OrderStatus.canceled : OrderStatus.filled,
+          time: DateTime.utc(2026, 11, 6),
+        );
+    futures.allOrderList = [
+      order('o-1', 'MARKET', '0', '76012.5'),
+      order('o-2', 'STOP_MARKET', '0', '0'),
+      order('o-3', 'LIMIT', '75000', '0'),
+    ];
+    await open(tester);
+    await tester.tap(find.text('Orders'));
+    await frames(tester);
+    String row(String id) => tester
+        .widgetList<Text>(
+          find.descendant(
+            of: find.byKey(Key('fh-order-$id')),
+            matching: find.byType(Text),
+          ),
+        )
+        .map((t) => t.data)
+        .join(' | ');
+    expect(row('o-1'), contains('BTCUSDT · Buy · Market'));
+    expect(row('o-1'), contains('76,012.5 · 0.01/0.01'));
+    expect(row('o-1'), contains('Filled'));
+    expect(row('o-2'), contains('Stop Market'));
+    expect(row('o-2'), contains('Market · 0/0.01'));
+    expect(row('o-2'), contains('Cancelled'));
+    expect(row('o-3'), contains('75,000 · 0/0.01'));
+    expect(find.textContaining(RegExp(r'^0 · ')), findsNothing);
     await unmount(tester);
   });
 

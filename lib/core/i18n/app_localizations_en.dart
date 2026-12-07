@@ -3845,6 +3845,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String get historyAllTypes => 'Any type';
 
   @override
+  String get orderStatusNew => 'Open';
+
+  @override
+  String get orderStatusPendingNew => 'Pending';
+
+  @override
+  String get orderStatusPartiallyFilled => 'Partially filled';
+
+  @override
+  String get orderStatusFilled => 'Filled';
+
+  @override
+  String get orderStatusCanceled => 'Cancelled';
+
+  @override
+  String get orderStatusExpired => 'Expired';
+
+  @override
+  String get orderStatusRejected => 'Rejected';
+
+  @override
+  String get orderTypeLimitMaker => 'Limit maker';
+
+  @override
+  String get orderTypeStopLoss => 'Stop loss';
+
+  @override
+  String get orderTypeStopLossLimit => 'Stop limit';
+
+  @override
+  String get orderTypeTakeProfit => 'Take profit';
+
+  @override
+  String get orderTypeTakeProfitLimit => 'Take profit limit';
+
+  @override
+  String get orderReasonOcoOtherExecuted =>
+      'The other order of the OCO executed.';
+
+  @override
+  String get orderReasonPairNotTrading =>
+      'Cancelled: the pair stopped trading on the exchange.';
+
+  @override
+  String get orderReasonNotFillableOnArrival =>
+      'It could not fill when it arrived, so it expired.';
+
+  @override
+  String get orderReasonPostOnlyWouldTake =>
+      'Post only: at its price it would have filled at once as a taker.';
+
+  @override
+  String get orderReasonInsufficientBalance =>
+      'Not enough available balance when it was to be placed.';
+
+  @override
+  String get orderReasonDepthExhausted =>
+      'Part of it filled beyond the visible order book, at its last price.';
+
+  @override
   String get homeDemo => 'Demo account';
 
   @override

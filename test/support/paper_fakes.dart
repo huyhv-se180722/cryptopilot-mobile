@@ -13,10 +13,13 @@ PaperOrder paperOrderOf(
   OrderSide side = OrderSide.buy,
   SpotOrderType type = SpotOrderType.limit,
   OrderStatus status = OrderStatus.newOrder,
-  String price = '70000.00',
+  String? price = '70000.00',
   String quantity = '0.01000',
   String? listId,
   DateTime? placedAt,
+  String? avgPrice,
+  String? statusReason,
+  String executedQuantity = '0',
 }) => PaperOrder(
   orderId: id,
   pairId: pairId,
@@ -25,11 +28,13 @@ PaperOrder paperOrderOf(
   type: type,
   price: price,
   quantity: quantity,
-  executedQuantity: '0',
+  executedQuantity: executedQuantity,
   cumQuote: '0',
   status: status,
   placedAt: placedAt ?? DateTime.utc(2026, 11, 19, 2),
   listId: listId,
+  avgPrice: avgPrice,
+  statusReason: statusReason,
 );
 
 Wallet walletOf(
