@@ -166,6 +166,7 @@ class FuturesOrder {
     required this.status,
     required this.time,
     this.price,
+    this.avgPrice,
     this.stopPrice,
   });
 
@@ -174,7 +175,12 @@ class FuturesOrder {
   final OrderSide side;
   final PositionSide positionSide;
   final String type;
+
+  /// The limit price; zero for a MARKET order (as the exchange sends it).
   final String? price;
+
+  /// The average price of what executed; zero before anything did.
+  final String? avgPrice;
   final String origQty;
   final String executedQty;
   final String? stopPrice;
@@ -552,6 +558,7 @@ FuturesOrder decodeFuturesOrder(Object? body) {
     positionSide: PositionSide.decode(readString(json, 'positionSide')),
     type: readString(json, 'type'),
     price: _optionalDecimal(json, 'price'),
+    avgPrice: _optionalDecimal(json, 'avgPrice'),
     origQty: _decimal(json, 'origQty'),
     executedQty: _decimal(json, 'executedQty'),
     stopPrice: _optionalDecimal(json, 'stopPrice'),

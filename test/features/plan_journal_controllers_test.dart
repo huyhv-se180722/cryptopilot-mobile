@@ -30,8 +30,9 @@ void main() {
 
   Future<void> pump(
     WidgetTester tester,
-    List<ProviderListenable<Object?>> watched,
-  ) async {
+    List<ProviderListenable<Object?>> watched, {
+    DateTime Function()? clock,
+  }) async {
     transport = FakeTransport();
     await tester.pumpWidget(
       ProviderScope(
@@ -41,6 +42,7 @@ void main() {
             tokens: FakeAuthTokenApi(),
             transport: transport,
             plans: plans,
+            clock: clock,
           ),
           planDetailApiProvider.overrideWithValue(details),
           journalApiProvider.overrideWithValue(journal),
@@ -270,8 +272,9 @@ void main() {
         journalOf('m1', source: TradeSource.manual),
       ];
       await pump(tester, [journalControllerProvider]);
-      // The fake clock is 2026-11-06: 30 days from 2026-10-08.
-      expect(journal.calls.first, 'list null null 2026-10-08 1');
+      // The fake clock is 2026-11-06 17:00 in UTC+7: 30 days from
+      // 2026-10-08, today included, so `to` is the day after (T-164).
+      expect(journal.calls.first, 'list null null 2026-10-08 2026-11-07 1');
       final controller = container.read(journalControllerProvider.notifier);
       expect(container.read(journalControllerProvider).hasMore, isTrue);
       await controller.loadMore();
@@ -285,7 +288,20 @@ void main() {
         ['m1'],
       );
       await controller.setFilter(const JournalFilter(days: null));
-      expect(journal.calls.last, 'list null null null 1');
+      expect(journal.calls.last, 'list null null null null 1');
+      await unmount(tester);
+    });
+    testWidgets('the days are UTC+7 ones: at 01:00 in Viet Nam the UTC '
+        'date is still yesterday (T-164)', (tester) async {
+      await pump(tester, [
+        journalControllerProvider,
+      ], clock: () => DateTime.utc(2026, 11, 6, 18));
+      // 2026-11-07 01:00 in UTC+7: today is the 7th, counted.
+      expect(journal.calls.first, 'list null null 2026-10-09 2026-11-08 1');
+      await container
+          .read(journalControllerProvider.notifier)
+          .setFilter(const JournalFilter(days: 7));
+      expect(journal.calls.last, 'list null null 2026-11-01 2026-11-08 1');
       await unmount(tester);
     });
   });

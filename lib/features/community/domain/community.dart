@@ -145,6 +145,7 @@ class Post {
     required this.mine,
     required this.createdAt,
     required this.updatedAt,
+    this.editedAt,
     this.market,
     this.officialCategory,
     this.sentiment,
@@ -180,8 +181,13 @@ class Post {
   final DateTime createdAt;
   final DateTime updatedAt;
 
-  /// Edited when its last change is a minute past its creation (web).
-  bool get edited => updatedAt.difference(createdAt).inSeconds > 60;
+  /// When the author last saved an edit; null when never (backend
+  /// `759588a6`: a hide and restore moves [updatedAt], not this).
+  final DateTime? editedAt;
+
+  /// Edited when the author's edit came a minute after the creation (web
+  /// `wasEdited`, `9eac942`).
+  bool get edited => wasEdited(createdAt, editedAt);
 
   Post copyWith({
     bool? likedByMe,
@@ -212,6 +218,7 @@ class Post {
     mine: mine,
     createdAt: createdAt,
     updatedAt: updatedAt,
+    editedAt: editedAt,
   );
 }
 
@@ -229,6 +236,7 @@ class Comment {
     required this.mine,
     required this.createdAt,
     required this.updatedAt,
+    this.editedAt,
     this.parentId,
     this.replies = const [],
   });
@@ -245,6 +253,11 @@ class Comment {
   final bool mine;
   final DateTime createdAt;
   final DateTime updatedAt;
+
+  /// When the author last changed the text; null when never.
+  final DateTime? editedAt;
+
+  bool get edited => wasEdited(createdAt, editedAt);
 
   /// One level: a reply has none.
   final List<Comment> replies;
@@ -268,6 +281,7 @@ class Comment {
     mine: mine,
     createdAt: createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
+    editedAt: editedAt,
     replies: replies ?? this.replies,
   );
 }
@@ -395,8 +409,17 @@ Post decodePost(Object? body) {
     mine: detail && readBool(json, 'mine'),
     createdAt: readInstant(json, 'createdAt'),
     updatedAt: readInstant(json, 'updatedAt'),
+    editedAt: _optionalInstant(json, 'editedAt'),
   );
 }
+
+/// A minute or more between the creation and the author's last edit: a
+/// save right after posting is not shown as an edit (web `wasEdited`).
+bool wasEdited(DateTime createdAt, DateTime? editedAt) =>
+    editedAt != null && editedAt.difference(createdAt).inSeconds > 60;
+
+DateTime? _optionalInstant(Map<String, Object?> json, String key) =>
+    json[key] == null ? null : readInstant(json, key);
 
 Comment decodeComment(Object? body) {
   final json = asJsonObject(body, 'comment');
@@ -413,6 +436,7 @@ Comment decodeComment(Object? body) {
     mine: readBool(json, 'mine'),
     createdAt: readInstant(json, 'createdAt'),
     updatedAt: readInstant(json, 'updatedAt'),
+    editedAt: _optionalInstant(json, 'editedAt'),
     replies: [for (final reply in _list(json, 'replies')) decodeComment(reply)],
   );
 }

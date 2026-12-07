@@ -9,6 +9,7 @@ import '../../../core/media/media_picker.dart';
 import '../../../core/state/load_after_build.dart';
 import '../data/journal_api.dart';
 import '../domain/journal.dart';
+import 'performance_controller.dart' show businessDay;
 
 @immutable
 class JournalState {
@@ -69,11 +70,16 @@ class JournalController extends Notifier<JournalState> {
 
   JournalApi get _api => ref.read(journalApiProvider);
 
+  /// The last [JournalFilter.days] business days (UTC+7), today included:
+  /// `to` is the first day not counted, tomorrow (web R1-05).
   (DateTime?, DateTime?) _period(JournalFilter filter) {
     final days = filter.days;
     if (days == null) return (null, null);
-    final today = ref.read(clockProvider)().toUtc();
-    return (today.subtract(Duration(days: days - 1)), today);
+    final today = businessDay(ref.read(clockProvider)());
+    return (
+      DateTime(today.year, today.month, today.day - (days - 1)),
+      DateTime(today.year, today.month, today.day + 1),
+    );
   }
 
   Future<void> load() => _loadFirst(state.filter);
