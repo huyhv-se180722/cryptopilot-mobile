@@ -104,7 +104,8 @@ void main() {
       paper.calls.indexOf('open'),
       lessThan(paper.calls.indexOf('wallet SPOT')),
     );
-    expect(paper.calls.first, 'equity');
+    // Seven days for the line on the v4 Demo card (T-167).
+    expect(paper.calls.first, 'equity days=7');
     await unmount(tester);
   });
 

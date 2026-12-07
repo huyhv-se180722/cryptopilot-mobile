@@ -12,7 +12,8 @@ final homeDemoProvider = FutureProvider.autoDispose<PaperEquity?>((ref) async {
   // Read again once Trade or Assets opened the account.
   ref.watch(paperOpenedProvider);
   try {
-    return await ref.watch(paperApiProvider).equity();
+    // Seven days of history draw the line on the Home card (T-167, D-168).
+    return await ref.watch(paperApiProvider).equity(days: 7);
   } on ProblemFailure catch (failure) {
     if (failure.problem.messageCode == 'MSG41') return null;
     rethrow;

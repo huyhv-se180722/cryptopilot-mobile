@@ -73,7 +73,8 @@ void main() {
       scrollable: homeList(),
     );
     expect(find.text('Practise trading with virtual funds'), findsOneWidget);
-    expect(paper.calls, contains('equity'));
+    // Seven days for the line on the v4 Demo card (T-167).
+    expect(paper.calls, contains('equity days=7'));
     expect(paper.calls, isNot(contains('open')));
 
     await tester.tap(find.byKey(const Key('home-demo')));
