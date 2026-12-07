@@ -103,7 +103,7 @@ class _ChartViewState extends ConsumerState<ChartView> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final state = ref.read(candlesControllerProvider(widget.candleKey));
-      if (state.candles != null) unawaited(_push(state));
+      if (state.candles != null) unawaited(_push(state, whole: true));
       final pairId = widget.drawingPairId;
       if (pairId != null) _pushBoard(ref.read(drawingBoardProvider(pairId)));
     });
@@ -177,6 +177,10 @@ class _ChartViewState extends ConsumerState<ChartView> {
       // Before the candles of the new timeframe go to the page.
       unawaited(_surface.setTimeOffset(_offset.inSeconds));
       unawaited(_surface.setBarSeconds(widget.candleKey.tf.step.inSeconds));
+      // Candles another screen already holds (the analysis screen under the
+      // Chart screen keeps its timeframe): no change will announce them.
+      final held = ref.read(candlesControllerProvider(widget.candleKey));
+      if (held.candles != null) unawaited(_push(held, whole: true));
     } else if (!_sameSet(old.indicators, widget.indicators) &&
         candles != null) {
       // New candles carry their own indicators; the same ones get the set.
@@ -200,11 +204,13 @@ class _ChartViewState extends ConsumerState<ChartView> {
   static bool _sameSet(Set<ChartIndicator> a, Set<ChartIndicator> b) =>
       a.length == b.length && a.containsAll(b);
 
-  Future<void> _push(CandlesState state) async {
+  /// [whole]: the page has none of these candles yet, so the list goes
+  /// whole whatever its last change was (a kline's update would draw one).
+  Future<void> _push(CandlesState state, {bool whole = false}) async {
     final candles = state.candles;
     if (candles == null || candles.isEmpty) return;
     final closed = candles.where((c) => c.closed).length;
-    switch (state.change) {
+    switch (whole ? CandleChange.reset : state.change) {
       case CandleChange.reset:
         final list = ++_lists;
         await _surface.setCandles(candles);
