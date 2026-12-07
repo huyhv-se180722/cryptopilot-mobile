@@ -169,6 +169,11 @@ class MarketBoard extends Notifier<MarketBoardState> {
 
   void search(String query) => _set(state.copyWith(query: query));
 
+  /// Sets the order at once: the Top / Gainers / Losers chips (as the web's
+  /// coin list views), on the same state as the header.
+  void preset(BoardSort key, {bool descending = true}) =>
+      _set(state.copyWith(sort: key, descending: descending));
+
   /// Binance-style header: first tap sorts descending, then ascending, then
   /// back to the display order.
   void toggleSort(BoardSort key) {
@@ -180,4 +185,44 @@ class MarketBoard extends Notifier<MarketBoardState> {
       _set(state.copyWith(sort: BoardSort.none, descending: true));
     }
   }
+}
+
+/// One pair of the movers strip with the figure it is shown for.
+typedef BoardMover = ({MarketPair pair, String value});
+
+/// The movers of a market, as the web's `topMovers` and `byVolume` work
+/// them out (web `market-movers.ts`): the largest 24 h rise among pairs
+/// that rose, the largest fall among pairs that fell (a calm market can
+/// have neither), and the largest 24 h quote volume. Pairs without the
+/// figure are left out; decimals are compared, never floats.
+({BoardMover? gainer, BoardMover? loser, BoardMover? volume}) boardMovers(
+  List<MarketPair> pairs,
+  Map<String, Ticker> tickers,
+) {
+  BoardMover? gainer, loser, volume;
+  Decimal? up, down, most;
+  for (final pair in pairs) {
+    final ticker = tickers[pair.symbol];
+    final change = ticker?.changePercent24h;
+    final parsed = change == null ? null : Decimal.tryParse(change);
+    if (parsed != null &&
+        parsed > Decimal.zero &&
+        (up == null || parsed > up)) {
+      up = parsed;
+      gainer = (pair: pair, value: change!);
+    }
+    if (parsed != null &&
+        parsed < Decimal.zero &&
+        (down == null || parsed < down)) {
+      down = parsed;
+      loser = (pair: pair, value: change!);
+    }
+    final quote = ticker?.quoteVolume24h;
+    final traded = quote == null ? null : Decimal.tryParse(quote);
+    if (traded != null && (most == null || traded > most)) {
+      most = traded;
+      volume = (pair: pair, value: quote!);
+    }
+  }
+  return (gainer: gainer, loser: loser, volume: volume);
 }

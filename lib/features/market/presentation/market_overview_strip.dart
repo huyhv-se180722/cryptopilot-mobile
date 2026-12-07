@@ -38,7 +38,8 @@ class MarketOverviewStrip extends ConsumerWidget {
         : _cards(context, l, cp, o);
     return SizedBox(
       key: const Key('market-overview'),
-      height: height,
+      // Grows with the system text size, so 130 % text still fits (T-167).
+      height: MediaQuery.textScalerOf(context).scale(height),
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 2),
@@ -257,9 +258,14 @@ class _Stat extends StatelessWidget {
           const Spacer(),
           // The change with its arrow (D-163).
           if (percent != null)
-            ChangeText(
-              percent: change,
-              style: Theme.of(context).textTheme.labelMedium,
+            // A large text size shrinks it rather than overflowing the card.
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: ChangeText(
+                percent: change,
+                style: Theme.of(context).textTheme.labelMedium,
+              ),
             ),
         ],
       ),

@@ -6,6 +6,11 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
+import '../../../core/widgets/change_chip.dart';
+import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/list_row.dart';
+import '../../../core/widgets/pair_label.dart';
 import '../application/market_overview.dart';
 import '../application/market_board.dart';
 import '../domain/market.dart';
@@ -181,76 +186,307 @@ class MarketBoardView extends ConsumerWidget {
     final notifier = ref.read(provider.notifier);
     final rows = board.rows;
 
-    Widget body;
+    final Widget body;
     if (board.pairs == null && board.failure != null) {
-      body = _Message(
-        text: failureText(l, board.failure!),
-        action: TextButton(
-          onPressed: notifier.load,
-          child: Text(l.commonRetry),
+      body = SliverFillRemaining(
+        hasScrollBody: false,
+        child: ErrorState(
+          message: failureText(l, board.failure!),
+          onRetry: notifier.load,
         ),
       );
     } else if (board.pairs == null) {
-      body = const ListSkeleton();
+      body = const SliverFillRemaining(child: ListSkeleton());
     } else if (rows.isEmpty) {
-      body = _Message(text: l.msg41);
+      body = SliverFillRemaining(
+        hasScrollBody: false,
+        child: EmptyState(message: l.msg41, icon: Icons.search_off),
+      );
     } else {
-      body = ListView.builder(
-        key: PageStorageKey('board-${market.path}'),
-        physics: const AlwaysScrollableScrollPhysics(),
+      body = SliverList.builder(
         itemCount: rows.length,
         itemBuilder: (_, index) => MarketRow(pair: rows[index]),
       );
     }
 
-    return Column(
-      children: [
-        const MarketOverviewStrip(),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-          child: Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  key: Key('search-${market.path}'),
-                  onChanged: notifier.search,
-                  textInputAction: TextInputAction.search,
-                  decoration: InputDecoration(
-                    isDense: true,
-                    filled: true,
-                    fillColor: context.cp.raised,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(24),
-                      borderSide: BorderSide.none,
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(24),
-                      borderSide: BorderSide.none,
-                    ),
-                    prefixIcon: const Icon(Icons.search, size: 20),
-                    hintText: l.marketSearch,
-                  ),
-                ),
+    // v4 (D-168): the market's figures, the search, the movers and the
+    // presets scroll away with the list; the column heads stay pinned.
+    return RefreshIndicator(
+      onRefresh: () async {
+        ref.invalidate(marketOverviewProvider);
+        await notifier.refresh();
+      },
+      child: CustomScrollView(
+        key: PageStorageKey('board-${market.path}'),
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          const SliverToBoxAdapter(child: MarketOverviewStrip()),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                CpSpace.page,
+                CpSpace.md,
+                CpSpace.page,
+                CpSpace.xs,
               ),
-              const SizedBox(width: 12),
-              LiveBadge(delayed: board.delayed),
-            ],
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      key: Key('search-${market.path}'),
+                      onChanged: notifier.search,
+                      textInputAction: TextInputAction.search,
+                      decoration: InputDecoration(
+                        isDense: true,
+                        prefixIcon: const Icon(Icons.search, size: 20),
+                        hintText: l.marketSearch,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: CpSpace.md),
+                  LiveBadge(delayed: board.delayed),
+                ],
+              ),
+            ),
           ),
-        ),
-        _SortHeader(board: board, onSort: notifier.toggleSort, market: market),
-        const Divider(),
-        Expanded(
-          child: RefreshIndicator(
-            onRefresh: () async {
-              ref.invalidate(marketOverviewProvider);
-              await notifier.refresh();
-            },
-            child: body,
+          // The web works its movers out of the Spot pairs only: a Futures
+          // update carries no 24 h change unless its trading streams are on.
+          if (market == Market.spot && board.pairs != null)
+            SliverToBoxAdapter(child: _MoversStrip(market: market)),
+          SliverToBoxAdapter(
+            child: _Presets(
+              market: market,
+              sort: board.sort,
+              descending: board.descending,
+              onPreset: notifier.preset,
+            ),
           ),
-        ),
-      ],
+          SliverPersistentHeader(
+            pinned: true,
+            delegate: _PinnedHead(
+              child: _SortHeader(
+                board: board,
+                onSort: notifier.toggleSort,
+                market: market,
+              ),
+            ),
+          ),
+          body,
+        ],
+      ),
     );
   }
+}
+
+/// The largest rise, the largest fall and the most traded pair of the
+/// market (as the web's `topMovers`), each a way into its analysis.
+class _MoversStrip extends ConsumerWidget {
+  const _MoversStrip({required this.market});
+
+  final Market market;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final cp = context.cp;
+    final text = Theme.of(context).textTheme;
+    // Rebuilt only when a mover or its figure changes, not on every push.
+    final movers = ref.watch(
+      marketBoardProvider(market).select((b) {
+        final m = boardMovers(b.pairs ?? const [], b.tickers);
+        return (m.gainer, m.loser, m.volume);
+      }),
+    );
+    final (gainer, loser, volume) = movers;
+
+    Widget cell(
+      String label,
+      BoardMover? mover,
+      String Function(String) figure,
+      Color? color,
+      Key key,
+    ) {
+      final pair = mover?.pair;
+      final content = Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: CpSpace.md,
+          vertical: CpSpace.sm + 2,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: text.bodySmall?.copyWith(color: cp.faint),
+            ),
+            const SizedBox(height: 3),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: mover == null
+                  ? Text('--', style: text.titleSmall)
+                  : Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(text: '${mover.pair.baseAsset} '),
+                          TextSpan(
+                            text: figure(mover.value),
+                            style: TextStyle(color: color),
+                          ),
+                        ],
+                      ),
+                      maxLines: 1,
+                      style: CpText.numbers(
+                        text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                    ),
+            ),
+          ],
+        ),
+      );
+      return Expanded(
+        child: pair == null
+            ? content
+            : InkWell(
+                key: key,
+                onTap: () => openPairAnalysis(context, pair),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: content,
+                ),
+              ),
+      );
+    }
+
+    return Padding(
+      key: const Key('market-movers'),
+      padding: const EdgeInsets.fromLTRB(
+        CpSpace.page,
+        CpSpace.sm,
+        CpSpace.page,
+        0,
+      ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border.all(color: cp.border),
+          borderRadius: BorderRadius.circular(CpRadius.group),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(CpRadius.group),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                cell(
+                  l.coinsGainers,
+                  gainer,
+                  formatSignedPercent,
+                  cp.positive,
+                  const Key('mover-gainer'),
+                ),
+                VerticalDivider(width: 1, color: cp.border),
+                cell(
+                  l.coinsLosers,
+                  loser,
+                  formatSignedPercent,
+                  cp.negative,
+                  const Key('mover-loser'),
+                ),
+                VerticalDivider(width: 1, color: cp.border),
+                cell(
+                  l.overviewVolume,
+                  volume,
+                  formatCompact,
+                  null,
+                  const Key('mover-volume'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Top / Gainers / Losers, the web's coin list views, as preset orders on
+/// the board's own sort: Top is the administrator's order, Gainers the
+/// 24 h change falling, Losers rising. A header sort selects none of them.
+class _Presets extends StatelessWidget {
+  const _Presets({
+    required this.market,
+    required this.sort,
+    required this.descending,
+    required this.onPreset,
+  });
+
+  final Market market;
+  final BoardSort sort;
+  final bool descending;
+  final void Function(BoardSort, {bool descending}) onPreset;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final presets = [
+      ('top', l.coinsTop, BoardSort.none, true),
+      ('gainers', l.coinsGainers, BoardSort.change, true),
+      ('losers', l.coinsLosers, BoardSort.change, false),
+    ];
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        CpSpace.page,
+        CpSpace.sm,
+        CpSpace.page,
+        0,
+      ),
+      child: Wrap(
+        spacing: CpSpace.sm,
+        runSpacing: CpSpace.xs,
+        children: [
+          for (final (id, label, key, down) in presets)
+            ChoiceChip(
+              key: Key('preset-$id-${market.path}'),
+              label: Text(label),
+              showCheckmark: false,
+              selected:
+                  sort == key && (key == BoardSort.none || descending == down),
+              onSelected: (_) => onPreset(key, descending: down),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The column heads, pinned at the top of the list while it scrolls.
+class _PinnedHead extends SliverPersistentHeaderDelegate {
+  _PinnedHead({required this.child});
+
+  final Widget child;
+
+  static const _height = 49.0;
+
+  @override
+  double get minExtent => _height;
+
+  @override
+  double get maxExtent => _height;
+
+  @override
+  Widget build(BuildContext context, double shrinkOffset, bool overlaps) =>
+      DecoratedBox(
+        decoration: BoxDecoration(
+          color: context.cp.bg,
+          border: Border(bottom: BorderSide(color: context.cp.border)),
+        ),
+        child: child,
+      );
+
+  @override
+  bool shouldRebuild(_PinnedHead old) => old.child != child;
 }
 
 class _SortHeader extends StatelessWidget {
@@ -277,13 +513,16 @@ class _SortHeader extends StatelessWidget {
           ? Icons.unfold_more
           : (board.descending ? Icons.arrow_downward : Icons.arrow_upward);
       final style = Theme.of(context).textTheme.labelSmall?.copyWith(
-        color: active ? context.cp.text : context.cp.muted,
+        color: active ? context.cp.text : context.cp.faint,
+        fontWeight: active ? FontWeight.w600 : FontWeight.w500,
       );
       return InkWell(
         key: Key('sort-${key.name}-${market.path}'),
         onTap: () => onSort(key),
-        // 48 dp high, a whole tap target (T-155; was 32).
-        child: Padding(
+        // 48 dp high and wide, a whole tap target (T-155; was 32), also
+        // when a large text size leaves the column little room.
+        child: Container(
+          constraints: const BoxConstraints(minWidth: 48),
           padding: const EdgeInsets.symmetric(vertical: 16),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -305,7 +544,7 @@ class _SortHeader extends StatelessWidget {
     }
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: CpSpace.page),
       child: Row(
         children: [
           Expanded(
@@ -314,10 +553,20 @@ class _SortHeader extends StatelessWidget {
               child: head(l.marketSortVolume, BoardSort.volume),
             ),
           ),
-          // Price over change in the rows: both sorts at the right edge.
-          head(l.marketSortPrice, BoardSort.price),
-          const SizedBox(width: 8),
-          head(l.marketSortChange, BoardSort.change),
+          // Price over change in the rows: both sorts at the right edge, in
+          // at most half the row, so the pair column keeps its room at any
+          // text size.
+          Flexible(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Flexible(child: head(l.marketSortPrice, BoardSort.price)),
+                const SizedBox(width: 8),
+                Flexible(child: head(l.marketSortChange, BoardSort.change)),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -372,97 +621,33 @@ class _MarketRowState extends ConsumerState<MarketRow> {
     final secondary = futures
         ? l.marketFundingShort(formatFractionAsPercent(ticker?.fundingRate))
         : l.marketVolumeShort(formatCompact(ticker?.quoteVolume24h));
-    return InkWell(
+    // v4 (D-168): a 60 dp row under a hairline, the price over its change
+    // on a quiet tint.
+    return ListRow(
       key: Key('row-${pair.market.path}-${pair.symbol}'),
       onTap: () => openPairAnalysis(context, pair),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        child: Row(
-          children: [
-            CoinLogo(symbol: pair.baseAsset, url: pair.logoUrl),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text: pair.baseAsset,
-                          style: text.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        TextSpan(
-                          text: '/${pair.quoteAsset}',
-                          style: text.bodySmall?.copyWith(
-                            color: context.cp.muted,
-                          ),
-                        ),
-                        if (futures)
-                          TextSpan(
-                            text: '  ${l.marketPerpetual}',
-                            style: text.labelSmall?.copyWith(
-                              color: context.cp.muted,
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    secondary,
-                    style: text.bodySmall?.copyWith(color: context.cp.muted),
-                  ),
-                ],
-              ),
+      leading: CoinLogo(symbol: pair.baseAsset, url: pair.logoUrl, size: 32),
+      title: PairLabel(
+        base: pair.baseAsset,
+        quote: pair.quoteAsset,
+        tag: futures ? l.marketPerpetual : null,
+        style: text.titleSmall,
+      ),
+      subtitle: Text(secondary, maxLines: 1, overflow: TextOverflow.ellipsis),
+      trailing: Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Text(
+            formatPrice(ticker?.displayPrice, pair.tickSize),
+            textAlign: TextAlign.right,
+            style: CpText.numbers(
+              text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
             ),
-            const SizedBox(width: 8),
-            // Price over its 24 h change, right-aligned (D-163).
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(
-                  formatPrice(ticker?.displayPrice, pair.tickSize),
-                  textAlign: TextAlign.right,
-                  style: text.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                ),
-                const SizedBox(height: 2),
-                ChangeText(percent: ticker?.changePercent24h),
-              ],
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: CpSpace.xs),
+          ChangeChip.percent(ticker?.changePercent24h, minWidth: 72),
+        ],
       ),
     );
   }
-}
-
-class _Message extends StatelessWidget {
-  const _Message({required this.text, this.action});
-
-  final String text;
-  final Widget? action;
-
-  @override
-  Widget build(BuildContext context) => ListView(
-    physics: const AlwaysScrollableScrollPhysics(),
-    children: [
-      Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          children: [
-            Icon(Icons.search_off, size: 32, color: context.cp.muted),
-            const SizedBox(height: 8),
-            Text(text, textAlign: TextAlign.center),
-            ?action,
-          ],
-        ),
-      ),
-    ],
-  );
 }
