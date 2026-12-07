@@ -215,6 +215,37 @@ void main() {
   });
 
   for (final brightness in Brightness.values) {
+    testWidgets('360 dp, ${brightness.name}: order rows in words fit '
+        '(T-164)', (tester) async {
+      tester.view
+        ..physicalSize = const Size(360 * 3, 760 * 3)
+        ..devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      futures.allOrderList = [
+        FuturesOrder(
+          orderId: 'o-1',
+          symbol: '1000SHIBUSDT',
+          side: OrderSide.sell,
+          positionSide: PositionSide.both,
+          type: 'TAKE_PROFIT_MARKET',
+          price: '0',
+          avgPrice: '0.012345',
+          origQty: '1000000',
+          executedQty: '1000000',
+          status: OrderStatus.partiallyFilled,
+          time: DateTime.utc(2026, 11, 6),
+        ),
+      ];
+      await open(tester, brightness: brightness);
+      await tester.tap(find.text('Orders'));
+      await frames(tester);
+      expect(find.byKey(const Key('fh-order-o-1')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await unmount(tester);
+    });
+  }
+
+  for (final brightness in Brightness.values) {
     testWidgets('360 dp, ${brightness.name}: the Futures history fits', (
       tester,
     ) async {
