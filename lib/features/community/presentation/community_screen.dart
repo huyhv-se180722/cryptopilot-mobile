@@ -135,6 +135,15 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
                 }
               },
             ),
+            // D-99: the caller's own member page, as the web's "My Page".
+            if (ref.watch(ownAccountIdProvider) case final me?)
+              IconButton(
+                key: const Key('community-my-page'),
+                tooltip: l.communityMyPage,
+                icon: const Icon(Icons.person_outline),
+                onPressed: () =>
+                    unawaited(context.push('/community/members/$me')),
+              ),
             IconButton(
               key: const Key('community-new-post'),
               tooltip: l.composerNew,

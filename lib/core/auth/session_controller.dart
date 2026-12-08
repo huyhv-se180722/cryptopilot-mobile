@@ -60,6 +60,13 @@ final isGuestProvider = Provider<bool>(
   (ref) => ref.watch(sessionControllerProvider) is SignedOut,
 );
 
+/// The signed-in caller's account id, which is also their member id (D-99:
+/// "My Page"); null signed out or when the token says nothing.
+final ownAccountIdProvider = Provider<String?>((ref) {
+  if (ref.watch(sessionControllerProvider) is! SignedIn) return null;
+  return ref.read(sessionControllerProvider.notifier).accountId;
+});
+
 /// Owns the token pair. One refresh at a time (two refreshes with the same
 /// token read as reuse and revoke the whole session, TD 7.15), a refresh about
 /// 60 s before the access token expires, and a resume from secure storage at
@@ -82,6 +89,12 @@ class SessionController extends Notifier<SessionState> {
 
   /// Signed out: calls go without a token, as a guest's (T-161).
   bool get isGuest => state is SignedOut;
+
+  /// The account the current access token was issued to (its `sub`).
+  String? get accountId {
+    final session = _session;
+    return session == null ? null : tokenSubject(session.accessToken);
+  }
 
   /// The current access token, refreshed first when it is about to expire.
   Future<String> accessToken() async {

@@ -1647,5 +1647,18 @@
   "pnlPageFuturesFundingFees": "Funding và phí",
   "pnlPageFuturesSplit": "Funding {funding} · phí {fees} USDT",
   "pnlPageFuturesNet": "Ròng của các biến động số dư",
-  "pnlPageClosedPositions": "Vị thế đã đóng"
+  "pnlPageClosedPositions": "Vị thế đã đóng",
+  "communityMyPage": "Trang của tôi",
+  "memberEditProfile": "Sửa hồ sơ",
+  "editProfileTitle": "Sửa hồ sơ",
+  "editProfileDescription": "Những gì cộng đồng thấy trên trang của bạn.",
+  "editProfileAvatar": "Ảnh đại diện",
+  "editProfileBanner": "Ảnh bìa",
+  "editProfileBio": "Giới thiệu",
+  "editProfileBioHint": "Vài dòng về bạn và cách bạn giao dịch",
+  "editProfileLink": "Link",
+  "editProfileLinkHint": "https://x.com/tencuaban",
+  "editProfileLinkInvalid": "Hãy nhập một link bắt đầu bằng https://",
+  "editProfileNameElsewhere": "Tên hiển thị được đổi trong",
+  "editProfileSettings": "Cài đặt hồ sơ"
 }

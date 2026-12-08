@@ -818,6 +818,84 @@ abstract class AppLocalizations {
   /// **'Account'**
   String get profileIdentityTitle;
 
+  /// No description provided for @communityMyPage.
+  ///
+  /// In en, this message translates to:
+  /// **'My Page'**
+  String get communityMyPage;
+
+  /// No description provided for @memberEditProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get memberEditProfile;
+
+  /// No description provided for @editProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfileTitle;
+
+  /// No description provided for @editProfileDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'What the community sees on your page.'**
+  String get editProfileDescription;
+
+  /// No description provided for @editProfileAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar'**
+  String get editProfileAvatar;
+
+  /// No description provided for @editProfileBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Banner'**
+  String get editProfileBanner;
+
+  /// No description provided for @editProfileBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio'**
+  String get editProfileBio;
+
+  /// No description provided for @editProfileBioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A few words about you and how you trade'**
+  String get editProfileBioHint;
+
+  /// No description provided for @editProfileLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get editProfileLink;
+
+  /// No description provided for @editProfileLinkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'https://x.com/yourname'**
+  String get editProfileLinkHint;
+
+  /// No description provided for @editProfileLinkInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter one link starting with https://'**
+  String get editProfileLinkInvalid;
+
+  /// No description provided for @editProfileNameElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Your display name is changed in'**
+  String get editProfileNameElsewhere;
+
+  /// No description provided for @editProfileSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile settings'**
+  String get editProfileSettings;
+
   /// No description provided for @profileAvatar.
   ///
   /// In en, this message translates to:

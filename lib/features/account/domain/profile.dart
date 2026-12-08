@@ -46,6 +46,7 @@ class Profile {
     this.bio,
     this.websiteUrl,
     this.bannerPublicId,
+    this.bannerUrl,
   });
 
   final String email;
@@ -69,6 +70,9 @@ class Profile {
   final String? websiteUrl;
   final String? bannerPublicId;
 
+  /// Where the banner is stored; null for the default one (D-99).
+  final String? bannerUrl;
+
   bool get hasAvatar => avatarPublicId != null || avatarUrl != null;
 
   Profile copyWith({bool? notifyEmail, bool? notifyPush}) => Profile(
@@ -85,6 +89,7 @@ class Profile {
     bio: bio,
     websiteUrl: websiteUrl,
     bannerPublicId: bannerPublicId,
+    bannerUrl: bannerUrl,
   );
 }
 
@@ -251,6 +256,7 @@ Profile decodeProfile(Object? body) {
     bio: readOptionalString(json, 'bio'),
     websiteUrl: readOptionalString(json, 'websiteUrl'),
     bannerPublicId: readOptionalString(json, 'bannerPublicId'),
+    bannerUrl: readOptionalString(json, 'bannerUrl'),
   );
 }
 
