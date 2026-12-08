@@ -405,9 +405,8 @@ class _AttachmentTile extends StatelessWidget {
                         l.composerUploading((a.progress * 100).round()),
                         key: Key('composer-progress-${a.key}'),
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: CpOverlay.onOverlay,
-                          fontSize: 12,
                         ),
                       ),
                     ),

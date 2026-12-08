@@ -24,9 +24,13 @@ List<InlineSpan> pairSpans(
   required String quote,
   TextStyle? style,
 }) {
-  final strong = (style ?? Theme.of(context).textTheme.titleSmall)?.copyWith(
-    fontWeight: FontWeight.w700,
+  final text = Theme.of(context).textTheme;
+  final strong = (style ?? text.titleSmall)?.copyWith(
+    fontWeight: FontWeight.w600,
   );
+  final quoteSize = (strong?.fontSize ?? 14) >= 16
+      ? text.bodySmall?.fontSize
+      : text.labelSmall?.fontSize;
   return [
     TextSpan(text: base, style: strong),
     if (quote.isNotEmpty)
@@ -34,7 +38,7 @@ List<InlineSpan> pairSpans(
         text: '/$quote',
         style: strong?.copyWith(
           fontWeight: FontWeight.w400,
-          fontSize: strong.fontSize == null ? null : strong.fontSize! * 0.85,
+          fontSize: quoteSize,
           color: context.cp.muted,
         ),
       ),

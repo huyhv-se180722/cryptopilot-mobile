@@ -149,7 +149,7 @@ class PlanHeadline extends ConsumerWidget {
             TextSpan(
               text: '…',
               style: (style ?? text.titleSmall)?.copyWith(
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
               ),
             )
           else
@@ -167,7 +167,7 @@ class PlanHeadline extends ConsumerWidget {
             text: directionName(l, direction),
             style: text.bodySmall?.copyWith(
               color: long ? cp.positive : cp.negative,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
             ),
           ),
           if (leverage != null)

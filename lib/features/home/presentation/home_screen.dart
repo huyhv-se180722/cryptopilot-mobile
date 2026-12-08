@@ -333,11 +333,11 @@ class _WatchRow extends ConsumerWidget {
         size: 32,
       ),
       title: pair == null
-          ? PairLabel.symbol(item.symbol, style: text.titleSmall)
+          ? PairLabel.symbol(item.symbol, style: text.titleMedium)
           : PairLabel(
               base: pair.baseAsset,
               quote: pair.quoteAsset,
-              style: text.titleSmall,
+              style: text.titleMedium,
             ),
       // A Futures-only pair has no Spot price (M-09): a dash. Price over
       // its change (D-163); the change is coloured text with its sign.
@@ -347,7 +347,7 @@ class _WatchRow extends ConsumerWidget {
           Text(
             formatPrice(ticker?.lastPrice, pair?.tickSize),
             style: CpText.numbers(
-              text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+              text.titleMedium?.copyWith(fontWeight: FontWeight.w500),
             ),
           ),
           const SizedBox(height: 2),

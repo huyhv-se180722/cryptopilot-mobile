@@ -936,7 +936,7 @@ class _CoinRow extends ConsumerWidget {
               children: [
                 Text(
                   coin.asset,
-                  style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                  style: text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
                 ),
                 Text(
                   l.assetsLocked(
@@ -954,7 +954,7 @@ class _CoinRow extends ConsumerWidget {
               Text(
                 hidden ? l.assetsHidden : formatTrimmed(coin.total),
                 style: text.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),

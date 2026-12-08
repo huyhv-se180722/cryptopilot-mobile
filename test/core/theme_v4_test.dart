@@ -137,6 +137,85 @@ void main() {
     });
   }
 
+  group('type scale (T-172)', () {
+    final theme = appTheme(Brightness.light);
+    final t = theme.textTheme;
+    final roles = <String, TextStyle?>{
+      'displayLarge': t.displayLarge,
+      'displayMedium': t.displayMedium,
+      'displaySmall': t.displaySmall,
+      'headlineLarge': t.headlineLarge,
+      'headlineMedium': t.headlineMedium,
+      'headlineSmall': t.headlineSmall,
+      'titleLarge': t.titleLarge,
+      'titleMedium': t.titleMedium,
+      'titleSmall': t.titleSmall,
+      'bodyLarge': t.bodyLarge,
+      'bodyMedium': t.bodyMedium,
+      'bodySmall': t.bodySmall,
+      'labelLarge': t.labelLarge,
+      'labelMedium': t.labelMedium,
+      'labelSmall': t.labelSmall,
+    };
+
+    test('every role sits on the eight sizes, 11 the smallest', () {
+      final scale = {32.0, 28.0, 20.0, 18.0, 16.0, 14.0, 12.0, 11.0};
+      for (final MapEntry(:key, :value) in roles.entries) {
+        expect(scale, contains(value!.fontSize), reason: key);
+        expect(value.fontFamily, CpText.family, reason: key);
+      }
+    });
+
+    test('weights are 400, 500 or 600 only (Inter is bundled without 700)', () {
+      final weights = {FontWeight.w400, FontWeight.w500, FontWeight.w600};
+      for (final MapEntry(:key, :value) in roles.entries) {
+        expect(weights, contains(value!.fontWeight), reason: key);
+      }
+      expect(CpText.button.fontWeight, FontWeight.w600);
+      expect(CpText.label.fontWeight, FontWeight.w600);
+    });
+
+    test('the sizes of each kind of text', () {
+      expect(t.displaySmall!.fontSize, 32);
+      expect(CpText.display.fontSize, 32);
+      expect(t.headlineMedium!.fontSize, 28);
+      expect(t.headlineSmall!.fontSize, 20);
+      expect(t.titleLarge!.fontSize, 18);
+      expect(t.titleMedium!.fontSize, 16);
+      expect(t.bodyLarge!.fontSize, 16);
+      expect(t.bodyMedium!.fontSize, 14);
+      expect(t.bodySmall!.fontSize, 12);
+      expect(t.labelSmall!.fontSize, 11);
+      expect(CpText.button.fontSize, 16);
+    });
+
+    test('the large figures use figures of equal width', () {
+      expect(t.displaySmall!.fontFeatures, CpText.tabular);
+      expect(t.headlineSmall!.fontFeatures, CpText.tabular);
+    });
+
+    test('no extra letter spacing on the Material roles', () {
+      for (final role in [
+        'titleMedium',
+        'titleSmall',
+        'bodySmall',
+        'labelSmall',
+      ]) {
+        expect(roles[role]!.letterSpacing, 0, reason: role);
+      }
+    });
+
+    test('app bars, dialogs, buttons and the tab bar take the scale', () {
+      expect(theme.appBarTheme.titleTextStyle!.fontSize, 18);
+      expect(theme.dialogTheme.titleTextStyle!.fontSize, 18);
+      final button = theme.filledButtonTheme.style!.textStyle!.resolve({})!;
+      expect(button.fontSize, 16);
+      final nav = theme.navigationBarTheme.labelTextStyle!.resolve({})!;
+      expect(nav.fontSize, 11);
+      expect(nav.fontWeight, FontWeight.w500);
+    });
+  });
+
   test('the Inter weights and their licence are bundled', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     for (final weight in ['Regular', 'Medium', 'SemiBold']) {

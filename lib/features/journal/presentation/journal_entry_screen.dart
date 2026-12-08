@@ -265,7 +265,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                 text: long ? l.planLong : l.planShort,
                 style: text.bodySmall?.copyWith(
                   color: long ? cp.positive : cp.negative,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ],
@@ -314,7 +314,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                 Text(
                   tradeResultName(l, result),
                   style: text.labelMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: switch (result) {
                       TradeResult.win => cp.positive,
                       TradeResult.loss => cp.negative,
@@ -333,7 +333,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
               style: text.labelMedium?.copyWith(color: cp.muted),
             ),
             DefaultTextStyle.merge(
-              style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+              style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w600),
               child: signed(entry.netPnl),
             ),
             const Divider(height: 20),

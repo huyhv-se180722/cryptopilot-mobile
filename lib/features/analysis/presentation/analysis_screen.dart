@@ -260,10 +260,7 @@ class _Header extends StatelessWidget {
                   child: Text(
                     formatPrice(ticker?.displayPrice, pair.tickSize),
                     key: const Key('analysis-price'),
-                    style: CpText.display.copyWith(
-                      fontSize: 32,
-                      color: context.cp.text,
-                    ),
+                    style: CpText.display.copyWith(color: context.cp.text),
                   ),
                 ),
               ),

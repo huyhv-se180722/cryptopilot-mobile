@@ -1032,7 +1032,9 @@ class _Red extends StatelessWidget {
     child: Text(
       text,
       key: const Key('futures-notice'),
-      style: TextStyle(color: context.cp.negative, fontSize: 12),
+      style: Theme.of(
+        context,
+      ).textTheme.bodySmall?.copyWith(color: context.cp.negative),
     ),
   );
 }
@@ -1196,9 +1198,9 @@ class _PositionCard extends ConsumerWidget {
     final tp = priceOf(true);
     final sl = priceOf(false);
     final text = Theme.of(context).textTheme;
-    final big = text.titleLarge?.copyWith(
+    final big = text.headlineSmall?.copyWith(
       color: pnlColor,
-      fontWeight: FontWeight.w700,
+      fontWeight: FontWeight.w600,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
     final (base, quote) = splitSymbol(position.symbol);

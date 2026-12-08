@@ -112,9 +112,7 @@ class PlanTrackLabels extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = CpText.numbers(
-      Theme.of(
-        context,
-      ).textTheme.bodySmall?.copyWith(fontSize: 11, color: context.cp.faint),
+      Theme.of(context).textTheme.labelSmall?.copyWith(color: context.cp.faint),
     );
     return Padding(
       padding: const EdgeInsets.only(top: 6),

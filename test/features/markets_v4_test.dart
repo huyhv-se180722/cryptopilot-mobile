@@ -147,6 +147,32 @@ void main() {
       await unmount(tester);
     });
 
+    testWidgets('a row names the pair and its price at 16 (T-172)', (
+      tester,
+    ) async {
+      await pump(tester);
+      final row = find.byKey(const Key('row-spot-BTCUSDT'));
+      final sizes = <double?>[];
+      for (final element
+          in find
+              .descendant(of: row, matching: find.byType(RichText))
+              .evaluate()) {
+        final text = (element.widget as RichText).text;
+        text.visitChildren((span) {
+          if (span is TextSpan && span.text == 'BTC') {
+            sizes.add(span.style?.fontSize);
+          }
+          return true;
+        });
+        if (text.toPlainText().contains(RegExp(r'^[0-9][0-9,]*\.[0-9]+$'))) {
+          sizes.add(text.style?.fontSize);
+        }
+      }
+      // The base asset and the price, both 16.
+      expect(sizes, [16, 16]);
+      await unmount(tester);
+    });
+
     testWidgets('the presets and the header share one order', (tester) async {
       await pump(tester);
       double y(String base) =>

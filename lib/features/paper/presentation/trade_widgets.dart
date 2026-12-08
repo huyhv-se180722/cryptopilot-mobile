@@ -96,7 +96,7 @@ class SideToggle extends StatelessWidget {
       final shape = RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(CpRadius.tag),
       );
-      const text = TextStyle(fontWeight: FontWeight.w700);
+      const text = TextStyle(fontWeight: FontWeight.w600);
       // 48 dp high, a whole tap target (T-155; was 36).
       const size = Size.fromHeight(48);
       return Expanded(
@@ -330,7 +330,7 @@ class TradeListTabs extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: style?.copyWith(
-            fontWeight: i == selected ? FontWeight.w700 : FontWeight.w500,
+            fontWeight: i == selected ? FontWeight.w600 : FontWeight.w500,
             color: i == selected ? cp.text : cp.muted,
           ),
         ),
@@ -367,7 +367,7 @@ class SettingText extends StatelessWidget {
     child: Text(
       text,
       maxLines: 1,
-      style: const TextStyle(fontWeight: FontWeight.w700),
+      style: const TextStyle(fontWeight: FontWeight.w600),
     ),
   );
 }
@@ -449,7 +449,7 @@ class TradeSectionHeader extends StatelessWidget {
             title,
             style: Theme.of(
               context,
-            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
           ),
         ),
         const SizedBox(width: 8),

@@ -71,7 +71,7 @@ class _OrderBookPanelState extends ConsumerState<OrderBookPanel> {
       ).select((s) => s.tickers[pair.symbol]?.lastPrice),
     );
     final depth = book.depth;
-    final small = Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 11);
+    final small = CpText.numbers(Theme.of(context).textTheme.bodySmall);
     final places = decimalPlaces(_step);
 
     Widget row(BookLevel level, Color color) => InkWell(
@@ -84,7 +84,7 @@ class _OrderBookPanelState extends ConsumerState<OrderBookPanel> {
             Expanded(
               child: Text(
                 formatDecimal(level.price, places),
-                style: small?.copyWith(color: color),
+                style: small.copyWith(color: color),
               ),
             ),
             Text(

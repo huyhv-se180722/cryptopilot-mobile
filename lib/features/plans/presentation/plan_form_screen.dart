@@ -1214,7 +1214,7 @@ class _Figures extends StatelessWidget {
                     rr == null ? '--' : '1 : ${formatDecimal(rr, 2)}',
                     key: const Key('plan-form-rr'),
                     style: text.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ],

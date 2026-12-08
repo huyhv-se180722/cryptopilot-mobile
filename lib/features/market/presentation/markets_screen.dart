@@ -520,9 +520,10 @@ class _SortHeader extends StatelessWidget {
         key: Key('sort-${key.name}-${market.path}'),
         onTap: () => onSort(key),
         // 48 dp high and wide, a whole tap target (T-155; was 32), also
-        // when a large text size leaves the column little room.
+        // when a large text size leaves the column little room; the height
+        // is set, not left to the line height (T-172).
         child: Container(
-          constraints: const BoxConstraints(minWidth: 48),
+          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
           padding: const EdgeInsets.symmetric(vertical: 16),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -631,7 +632,7 @@ class _MarketRowState extends ConsumerState<MarketRow> {
         base: pair.baseAsset,
         quote: pair.quoteAsset,
         tag: futures ? l.marketPerpetual : null,
-        style: text.titleSmall,
+        style: text.titleMedium,
       ),
       subtitle: Text(secondary, maxLines: 1, overflow: TextOverflow.ellipsis),
       trailing: Column(
@@ -641,7 +642,7 @@ class _MarketRowState extends ConsumerState<MarketRow> {
             formatPrice(ticker?.displayPrice, pair.tickSize),
             textAlign: TextAlign.right,
             style: CpText.numbers(
-              text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+              text.titleMedium?.copyWith(fontWeight: FontWeight.w500),
             ),
           ),
           const SizedBox(height: CpSpace.xs),

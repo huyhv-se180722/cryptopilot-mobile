@@ -48,9 +48,30 @@ void main() {
         return true;
       });
       expect(spans.first.text, 'BTC');
-      expect(spans.first.style!.fontWeight, FontWeight.w700);
+      expect(spans.first.style!.fontWeight, FontWeight.w600);
       expect(spans.last.text, '/USDT');
       expect(spans.last.style!.color, CpColors.light.muted);
+      // The quote one step down the scale (T-172): 14 -> 11.
+      expect(spans.last.style!.fontSize, 11);
+    });
+
+    testWidgets('a 16 pair name has a 12 quote (T-172)', (tester) async {
+      await tester.pumpWidget(
+        _host(
+          const PairLabel(
+            base: 'BTC',
+            quote: 'USDT',
+            style: TextStyle(fontSize: 16),
+          ),
+        ),
+      );
+      final spans = <TextSpan>[];
+      tester.widget<RichText>(find.byType(RichText)).text.visitChildren((span) {
+        if (span is TextSpan && span.text != null) spans.add(span);
+        return true;
+      });
+      expect(spans.first.style!.fontSize, 16);
+      expect(spans.last.style!.fontSize, 12);
     });
 
     testWidgets('a market tag beside the name', (tester) async {

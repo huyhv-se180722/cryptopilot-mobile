@@ -101,7 +101,11 @@ abstract final class CpGradients {
   );
 }
 
-/// Type of visual language v4 (D-168): Inter, one large figure a screen.
+/// Type of visual language v4 (D-168), amended by T-172 after the
+/// principles of large exchange apps: eight sizes (32 · 28 · 20 · 18 · 16 ·
+/// 14 · 12 · 11), one size per kind of text, weights 400 / 500 / 600 only
+/// (the bundled Inter has no 700) and figures of equal width wherever
+/// numbers line up or change live. 11 is the smallest size.
 abstract final class CpText {
   /// The bundled family (`assets/fonts`, SIL OFL 1.1).
   static const family = 'Inter';
@@ -112,14 +116,33 @@ abstract final class CpText {
   static TextStyle numbers(TextStyle? base) =>
       (base ?? const TextStyle()).copyWith(fontFeatures: tabular);
 
-  /// The one large figure of a screen (equity, price).
+  /// The one large figure of a screen (equity, total, price).
   static const display = TextStyle(
     fontFamily: family,
-    fontSize: 34,
+    fontSize: 32,
     fontWeight: FontWeight.w600,
-    letterSpacing: -0.85,
+    letterSpacing: -0.8,
     height: 1.15,
     fontFeatures: tabular,
+  );
+
+  /// A second large figure: a plan's result, a position's PnL, a price to
+  /// pay (`headlineSmall`).
+  static const figure = TextStyle(
+    fontFamily: family,
+    fontSize: 20,
+    fontWeight: FontWeight.w600,
+    letterSpacing: -0.3,
+    height: 1.3,
+    fontFeatures: tabular,
+  );
+
+  /// Buttons.
+  static const button = TextStyle(
+    fontFamily: family,
+    fontSize: 16,
+    fontWeight: FontWeight.w600,
+    height: 1.25,
   );
 
   /// Screen titles.
@@ -140,15 +163,38 @@ abstract final class CpText {
     height: 1.3,
   );
 
-  /// The Material text theme in Inter. Sizes stay Material's so screens not
-  /// yet restyled keep their layout; restyled screens use [display],
-  /// [title] and [label] (T-167 P3…P8).
-  static TextTheme textTheme(TextTheme base, Color text) => base
-      .apply(fontFamily: family, bodyColor: text, displayColor: text)
-      .copyWith(
-        displaySmall: display.copyWith(color: text),
-        headlineMedium: title.copyWith(color: text),
-      );
+  /// Every Material role on the scale above, in Inter, with no extra
+  /// letter spacing (Material's +0.1…0.5 px lengthens Vietnamese lines).
+  static TextTheme textTheme(Color text) {
+    TextStyle role(double size, FontWeight weight, double lineHeight) =>
+        TextStyle(
+          fontFamily: family,
+          fontSize: size,
+          fontWeight: weight,
+          height: lineHeight / size,
+          letterSpacing: 0,
+        );
+    return TextTheme(
+      displayLarge: display,
+      displayMedium: display,
+      displaySmall: display,
+      headlineLarge: title,
+      headlineMedium: title,
+      headlineSmall: figure,
+      // Pushed screens' app bars, sheets and dialogs.
+      titleLarge: role(18, FontWeight.w600, 24).copyWith(letterSpacing: -0.2),
+      // Section titles and list rows.
+      titleMedium: role(16, FontWeight.w600, 22),
+      titleSmall: role(14, FontWeight.w600, 20),
+      // Text typed into a field.
+      bodyLarge: role(16, FontWeight.w400, 24),
+      bodyMedium: role(14, FontWeight.w400, 20),
+      bodySmall: role(12, FontWeight.w400, 16),
+      labelLarge: role(14, FontWeight.w600, 20),
+      labelMedium: role(12, FontWeight.w500, 16),
+      labelSmall: role(11, FontWeight.w500, 14),
+    ).apply(bodyColor: text, displayColor: text);
+  }
 }
 
 /// Colours over photos, videos and the chart's web view (D-168): the same in

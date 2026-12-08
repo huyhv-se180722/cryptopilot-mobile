@@ -456,7 +456,7 @@ class _Stat extends StatelessWidget {
               Text(
                 shown,
                 style: text.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: color,
                 ),
               ),

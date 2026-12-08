@@ -232,7 +232,7 @@ class _PairHeader extends ConsumerWidget {
             overflow: TextOverflow.ellipsis,
             style: text.titleMedium?.copyWith(
               color: color,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
@@ -609,7 +609,9 @@ class _Notice extends StatelessWidget {
     child: Text(
       text,
       key: const Key('trade-notice'),
-      style: TextStyle(color: context.cp.negative, fontSize: 12),
+      style: Theme.of(
+        context,
+      ).textTheme.bodySmall?.copyWith(color: context.cp.negative),
     ),
   );
 }

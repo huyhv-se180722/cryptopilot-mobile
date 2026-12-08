@@ -256,12 +256,7 @@ class _CoinRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    coin.symbol,
-                    style: text.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                  Text(coin.symbol, style: text.titleMedium),
                   Text.rich(
                     TextSpan(
                       children: [
@@ -305,7 +300,7 @@ class _CoinRow extends StatelessWidget {
                 Text(
                   formatPrice(f.price, pair?.tickSize),
                   style: CpText.numbers(
-                    text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                    text.titleMedium?.copyWith(fontWeight: FontWeight.w500),
                   ),
                 ),
                 const SizedBox(height: CpSpace.xs),

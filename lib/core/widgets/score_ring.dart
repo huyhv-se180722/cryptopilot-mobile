@@ -64,11 +64,9 @@ class ScoreRing extends StatelessWidget {
                 if (large && value != null)
                   Text(
                     '/ 100',
-                    style: TextStyle(
-                      fontFamily: CpText.family,
-                      fontSize: 10,
-                      color: cp.muted,
-                    ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.labelSmall?.copyWith(color: cp.muted),
                   ),
               ],
             ),

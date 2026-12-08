@@ -109,6 +109,24 @@ void main() {
     await unmount(tester);
   });
 
+  testWidgets('the book is 12 with figures of equal width (T-172)', (
+    tester,
+  ) async {
+    await open(tester);
+    final level = find.byKey(const Key('book-76000')).first;
+    final texts = tester
+        .widgetList<Text>(
+          find.descendant(of: level, matching: find.byType(Text)),
+        )
+        .toList();
+    expect(texts, hasLength(2));
+    for (final text in texts) {
+      expect(text.style?.fontSize, 12);
+      expect(text.style?.fontFeatures, [const FontFeature.tabularFigures()]);
+    }
+    await unmount(tester);
+  });
+
   testWidgets('a Limit Buy: a level fills the price, the sheet confirms, the '
       'order is listed and can be cancelled', (tester) async {
     await open(tester);
