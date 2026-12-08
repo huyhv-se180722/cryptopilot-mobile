@@ -186,7 +186,7 @@ class OrderCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   vnd(o.amount),
-                  style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                  style: text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
                 ),
               ),
               Text(

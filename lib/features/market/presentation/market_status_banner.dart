@@ -229,7 +229,9 @@ class TradingBlockNotice extends StatelessWidget {
     child: Text(
       text,
       key: const Key('trading-block'),
-      style: TextStyle(color: context.cp.negative, fontSize: 12),
+      style: Theme.of(
+        context,
+      ).textTheme.bodySmall?.copyWith(color: context.cp.negative),
     ),
   );
 }

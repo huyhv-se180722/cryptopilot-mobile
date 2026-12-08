@@ -434,7 +434,7 @@ class _Card extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: text.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
               color: tone,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),

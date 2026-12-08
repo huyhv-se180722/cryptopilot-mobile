@@ -247,7 +247,7 @@ class CoinLogo extends StatelessWidget {
         symbol.length > 2 ? symbol.substring(0, 2) : symbol,
         style: TextStyle(
           fontSize: size * 0.36,
-          fontWeight: FontWeight.w700,
+          fontWeight: FontWeight.w600,
           color: cp.muted,
         ),
       ),

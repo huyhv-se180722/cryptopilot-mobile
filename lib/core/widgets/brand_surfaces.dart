@@ -182,12 +182,7 @@ class GradientButton extends StatelessWidget {
                                 label,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontFamily: CpText.family,
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w600,
-                                  color: on,
-                                ),
+                                style: CpText.button.copyWith(color: on),
                               ),
                             ),
                           ],

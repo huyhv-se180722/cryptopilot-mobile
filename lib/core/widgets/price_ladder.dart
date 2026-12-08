@@ -41,9 +41,8 @@ class PriceLadder extends StatelessWidget {
     if (span <= 0) return const SizedBox.shrink();
     double at(double v) => (v - low) / span;
     final cp = context.cp;
-    final label = Theme.of(context).textTheme.labelSmall?.copyWith(
-      color: cp.primary,
-      fontWeight: FontWeight.w700,
+    final label = CpText.numbers(
+      Theme.of(context).textTheme.labelSmall?.copyWith(color: cp.primary),
     );
     return Semantics(
       key: const Key('plan-ladder'),

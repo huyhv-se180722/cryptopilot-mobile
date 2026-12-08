@@ -241,7 +241,7 @@ class _PositionCard extends ConsumerWidget {
           SignedAmount(
             position.open ? position.unrealizedPnl : position.netPnl,
             suffix: ' USDT',
-            style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+            style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w600),
           ),
           if (position.open)
             Text(
@@ -409,7 +409,7 @@ class _SummaryCard extends ConsumerWidget {
                       rr == null ? '--' : '1 : ${formatDecimal(rr, 2)}',
                       key: const Key('plan-summary-rr'),
                       style: text.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ],
@@ -703,7 +703,9 @@ class _ActionBar extends ConsumerWidget {
                   child: Text(
                     closed,
                     key: const Key('plan-trading-block'),
-                    style: TextStyle(color: context.cp.warning, fontSize: 12),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodySmall?.copyWith(color: context.cp.warning),
                   ),
                 ),
               Row(
@@ -913,7 +915,7 @@ class _ClosePositionSheetState extends ConsumerState<ClosePositionSheet> {
                   estimate.estimatedNetPnl,
                   suffix: ' USDT',
                   style: text.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),

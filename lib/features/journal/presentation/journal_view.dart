@@ -210,7 +210,7 @@ class JournalRow extends ConsumerWidget {
                           TextSpan(
                             text: '…',
                             style: text.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w600,
                             ),
                           )
                         else
@@ -228,7 +228,7 @@ class JournalRow extends ConsumerWidget {
                           text: long ? l.planLong : l.planShort,
                           style: text.bodySmall?.copyWith(
                             color: long ? cp.positive : cp.negative,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ],

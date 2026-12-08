@@ -126,8 +126,8 @@ class DiamondSlider extends StatelessWidget {
                                 '$step%',
                                 maxLines: 1,
                                 softWrap: false,
-                                style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(fontSize: 10, color: cp.faint),
+                                style: Theme.of(context).textTheme.labelSmall
+                                    ?.copyWith(color: cp.faint),
                               ),
                             ),
                           ],

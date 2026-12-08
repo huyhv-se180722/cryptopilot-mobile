@@ -27,7 +27,7 @@ ThemeData appTheme(Brightness brightness) {
         outline: cp.borderStrong,
         outlineVariant: cp.border,
       );
-  final base = ThemeData(brightness: brightness, colorScheme: scheme);
+  final text = CpText.textTheme(cp.text);
   final border = OutlineInputBorder(
     borderRadius: BorderRadius.circular(CpRadius.input),
     borderSide: BorderSide(color: cp.borderStrong),
@@ -35,16 +35,12 @@ ThemeData appTheme(Brightness brightness) {
   final buttonShape = RoundedRectangleBorder(
     borderRadius: BorderRadius.circular(CpRadius.button),
   );
-  const buttonText = TextStyle(
-    fontFamily: CpText.family,
-    fontSize: 15,
-    fontWeight: FontWeight.w600,
-  );
+  const buttonText = CpText.button;
   return ThemeData(
     brightness: brightness,
     colorScheme: scheme,
     fontFamily: CpText.family,
-    textTheme: CpText.textTheme(base.textTheme, cp.text),
+    textTheme: text,
     scaffoldBackgroundColor: cp.bg,
     canvasColor: cp.bg,
     extensions: [cp],
@@ -55,6 +51,7 @@ ThemeData appTheme(Brightness brightness) {
       scrolledUnderElevation: 0,
       centerTitle: false,
       surfaceTintColor: Colors.transparent,
+      titleTextStyle: text.titleLarge,
     ),
     cardTheme: CardThemeData(
       color: cp.surface,
@@ -140,10 +137,7 @@ ThemeData appTheme(Brightness brightness) {
         ),
       ),
       labelTextStyle: WidgetStateProperty.resolveWith(
-        (states) => TextStyle(
-          fontFamily: CpText.family,
-          fontSize: 11,
-          fontWeight: FontWeight.w500,
+        (states) => text.labelSmall!.copyWith(
           color: states.contains(WidgetState.selected) ? cp.text : cp.faint,
         ),
       ),
@@ -160,6 +154,7 @@ ThemeData appTheme(Brightness brightness) {
     dialogTheme: DialogThemeData(
       backgroundColor: cp.bg,
       surfaceTintColor: Colors.transparent,
+      titleTextStyle: text.titleLarge,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(CpRadius.card),
       ),

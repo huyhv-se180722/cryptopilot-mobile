@@ -301,12 +301,12 @@ class _ReorderList extends ConsumerWidget {
                           child: pair == null
                               ? PairLabel.symbol(
                                   item.symbol,
-                                  style: text.titleSmall,
+                                  style: text.titleMedium,
                                 )
                               : PairLabel(
                                   base: pair.baseAsset,
                                   quote: pair.quoteAsset,
-                                  style: text.titleSmall,
+                                  style: text.titleMedium,
                                 ),
                         ),
                         ReorderableDragStartListener(
@@ -464,12 +464,12 @@ class WatchRow extends ConsumerWidget {
                           pair == null
                               ? PairLabel.symbol(
                                   item.symbol,
-                                  style: text.titleSmall,
+                                  style: text.titleMedium,
                                 )
                               : PairLabel(
                                   base: pair.baseAsset,
                                   quote: pair.quoteAsset,
-                                  style: text.titleSmall,
+                                  style: text.titleMedium,
                                 ),
                           const SizedBox(height: 2),
                           // One line at 360 dp: the price column takes less.
@@ -503,8 +503,8 @@ class WatchRow extends ConsumerWidget {
                         Text(
                           formatPrice(ticker?.displayPrice, pair?.tickSize),
                           style: CpText.numbers(
-                            text.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w600,
+                            text.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                         ),

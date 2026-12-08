@@ -340,9 +340,7 @@ class PackageCard extends StatelessWidget {
                   text: p.tier == PlanTier.free
                       ? l.billingFreePrice
                       : vnd(p.price),
-                  style: CpText.numbers(
-                    text.titleLarge?.copyWith(fontWeight: FontWeight.w600),
-                  ),
+                  style: CpText.numbers(text.headlineSmall),
                 ),
                 if (days != null)
                   TextSpan(

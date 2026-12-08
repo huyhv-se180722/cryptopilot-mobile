@@ -140,7 +140,7 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
                   vnd(quote.amount),
                   key: const Key('billing-quote-amount'),
                   style: text.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ],
