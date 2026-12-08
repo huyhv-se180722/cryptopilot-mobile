@@ -121,6 +121,30 @@ void main() {
     await unmount(tester);
   });
 
+  testWidgets('the total and the Futures wallet count its ledger, not the '
+      'open loss: as Home, the web and the backend (T-170)', (tester) async {
+    await open(tester);
+    // Spot 10,000 + the Futures wallet 5,000; the open loss of 12.40 (margin
+    // balance 4,987.60) is not taken off.
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('assets-total')),
+        matching: find.text('15,000.00 USDT', findRichText: true),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('assets-split-futures')),
+        matching: find.text('5,000.00 USDT'),
+      ),
+      findsOneWidget,
+    );
+    await show(tester, find.byKey(const Key('futures-available')));
+    expect(trailingOf(tester, 'futures-margin-balance'), '4,987.60');
+    await unmount(tester);
+  });
+
   testWidgets('out of Futures at most its max withdraw amount, though the '
       'wallet holds more', (tester) async {
     await open(tester);

@@ -64,8 +64,13 @@ class AssetsScreen extends ConsumerWidget {
     } else {
       final coins = shownCoins(spot, hideSmall: assets.hideSmall);
       final pnl = ref.watch(assetsPnlProvider.select((s) => s.pnl));
+      // The Futures wallet as its ledger has it, without the open
+      // positions' unrealized profit: the worth the backend's equity
+      // (Home's Demo card) and the web's wallet page count (T-170; the
+      // margin balance made this total differ from Home's by the open
+      // loss). The margin balance stays in the Futures part below.
       final futuresWorth = ref.watch(
-        futuresProvider.select((s) => s.account?.marginBalance),
+        futuresProvider.select((s) => s.account?.walletBalance),
       );
       final total = addDecimal(spot.estimatedUsdt, futuresWorth);
       final week = sevenDayChange(
