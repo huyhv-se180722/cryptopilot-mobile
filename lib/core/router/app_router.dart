@@ -25,6 +25,7 @@ import '../../features/academy/presentation/academy_screen.dart';
 import '../../features/academy/presentation/glossary_screen.dart';
 import '../../features/academy/presentation/lesson_screen.dart';
 import '../../features/account/presentation/account_screen.dart';
+import '../../features/account/presentation/community_profile_screen.dart';
 import '../../features/account/presentation/profile_screen.dart';
 import '../../features/alerts/presentation/alerts_screen.dart';
 import '../../features/analysis/presentation/analysis_screen.dart';
@@ -228,6 +229,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.profile,
         builder: (_, _) => const ProfileScreen(security: ChangePasswordForm()),
+      ),
+      // Edit profile of the member page (D-99), opened from that page.
+      GoRoute(
+        path: communityProfileLocation,
+        builder: (_, _) => const CommunityProfileScreen(),
       ),
       // SCR-13 is pushed from Markets and Home, not a tab (D-142).
       GoRoute(path: Routes.alerts, builder: (_, _) => const AlertsScreen()),

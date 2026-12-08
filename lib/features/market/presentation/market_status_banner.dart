@@ -28,7 +28,7 @@ String marketTime(DateTime? at, {DateTime? now}) {
 /// Why [symbol] of [health]'s market cannot be traded now, or null (I7):
 /// the market is closed, or the pair's own data is lost while it is open
 /// (E5). The order forms show it and keep their button off; the backend is
-/// still the real gate (MSG57).
+/// still the real gate (MSG63).
 String? tradingBlockText(
   AppLocalizations l,
   MarketHealth health,

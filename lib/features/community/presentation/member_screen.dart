@@ -102,6 +102,19 @@ class MemberScreen extends ConsumerWidget {
         appBar: AppBar(
           title: Text(profile == null ? '' : name),
           actions: [
+            // D-99: on one's own page, as the web's Edit beside the menu.
+            if (profile != null && profile.me)
+              IconButton(
+                key: const Key('member-edit'),
+                tooltip: l.memberEditProfile,
+                icon: const Icon(Icons.edit_outlined),
+                onPressed: () async {
+                  final saved = await context.push<bool>('/profile/community');
+                  if ((saved ?? false) && context.mounted) {
+                    unawaited(ref.read(memberProvider(id).notifier).load());
+                  }
+                },
+              ),
             if (profile != null && (profile.me || state.relationsAllowed))
               PopupMenuButton<String>(
                 key: const Key('member-menu'),

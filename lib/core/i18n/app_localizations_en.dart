@@ -432,6 +432,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileIdentityTitle => 'Account';
 
   @override
+  String get communityMyPage => 'My Page';
+
+  @override
+  String get memberEditProfile => 'Edit profile';
+
+  @override
+  String get editProfileTitle => 'Edit profile';
+
+  @override
+  String get editProfileDescription => 'What the community sees on your page.';
+
+  @override
+  String get editProfileAvatar => 'Avatar';
+
+  @override
+  String get editProfileBanner => 'Banner';
+
+  @override
+  String get editProfileBio => 'Bio';
+
+  @override
+  String get editProfileBioHint => 'A few words about you and how you trade';
+
+  @override
+  String get editProfileLink => 'Link';
+
+  @override
+  String get editProfileLinkHint => 'https://x.com/yourname';
+
+  @override
+  String get editProfileLinkInvalid => 'Enter one link starting with https://';
+
+  @override
+  String get editProfileNameElsewhere => 'Your display name is changed in';
+
+  @override
+  String get editProfileSettings => 'Profile settings';
+
+  @override
   String get profileAvatar => 'Avatar';
 
   @override
@@ -1756,6 +1795,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planUnrealized => 'Unrealized P/L';
+
+  @override
+  String get planManageOnTrade => 'Manage on the trading screen';
 
   @override
   String get planUnrealizedHint =>

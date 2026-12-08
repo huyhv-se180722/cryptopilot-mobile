@@ -93,7 +93,7 @@ class MarketStatusRepository extends Notifier<MarketStatus> {
       final status = await ref.read(marketStatusApiProvider).status();
       if (ref.mounted) state = status;
     } on ApiFailure {
-      // The last status stands; the server still refuses with MSG57.
+      // The last status stands; the server still refuses with MSG63.
     } finally {
       _loading = false;
     }

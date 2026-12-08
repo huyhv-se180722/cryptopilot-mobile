@@ -430,6 +430,47 @@ class AppLocalizationsVi extends AppLocalizations {
   String get profileIdentityTitle => 'Tài khoản';
 
   @override
+  String get communityMyPage => 'Trang của tôi';
+
+  @override
+  String get memberEditProfile => 'Sửa hồ sơ';
+
+  @override
+  String get editProfileTitle => 'Sửa hồ sơ';
+
+  @override
+  String get editProfileDescription =>
+      'Những gì cộng đồng thấy trên trang của bạn.';
+
+  @override
+  String get editProfileAvatar => 'Ảnh đại diện';
+
+  @override
+  String get editProfileBanner => 'Ảnh bìa';
+
+  @override
+  String get editProfileBio => 'Giới thiệu';
+
+  @override
+  String get editProfileBioHint => 'Vài dòng về bạn và cách bạn giao dịch';
+
+  @override
+  String get editProfileLink => 'Link';
+
+  @override
+  String get editProfileLinkHint => 'https://x.com/tencuaban';
+
+  @override
+  String get editProfileLinkInvalid =>
+      'Hãy nhập một link bắt đầu bằng https://';
+
+  @override
+  String get editProfileNameElsewhere => 'Tên hiển thị được đổi trong';
+
+  @override
+  String get editProfileSettings => 'Cài đặt hồ sơ';
+
+  @override
   String get profileAvatar => 'Ảnh đại diện';
 
   @override
@@ -1750,6 +1791,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get planUnrealized => 'P/L chưa chốt';
+
+  @override
+  String get planManageOnTrade => 'Quản lý ở màn hình giao dịch';
 
   @override
   String get planUnrealizedHint =>
