@@ -51,6 +51,12 @@ void main() {
 
   test('backend decimals lose their trailing zeros (device check)', () {
     expect(formatTrimmed('73852.320000000000'), '73,852.32');
+    // Signed (release check 2026-12-08): − and +, none at zero.
+    expect(formatSignedTrimmed('-0.500000000000'), '−0.50');
+    expect(formatSignedTrimmed('1234.567000'), '+1,234.567');
+    expect(formatSignedTrimmed('0.000000'), '0.00');
+    expect(formatSignedTrimmed(null), '--');
+    expect(formatSignedPercent('-1070.756'), '−1,070.76%');
     expect(formatTrimmed('0.002000000000'), '0.002');
     expect(formatTrimmed('5.000000000000'), '5');
     expect(formatTrimmed(null), '--');

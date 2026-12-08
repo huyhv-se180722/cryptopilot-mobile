@@ -16,7 +16,9 @@
       localization: { locale: t.locale || 'en' },
       layout: { background: { type: 'solid', color: t.bg }, textColor: t.text, attributionLogo: true },
       grid: { vertLines: { color: t.grid }, horzLines: { color: t.grid } },
-      timeScale: { timeVisible: true, secondsVisible: false, borderColor: t.grid },
+      // A few days of bars stay bars, not blocks across the chart (emulator
+      // release check 2026-12-08).
+      timeScale: { timeVisible: true, secondsVisible: false, borderColor: t.grid, maxBarSpacing: 40 },
       rightPriceScale: { borderColor: t.grid },
       leftPriceScale: { visible: left, borderColor: t.grid },
     };
@@ -32,6 +34,11 @@
       autoSize: true,
       handleScroll: { vertTouchDrag: false },
     }, layout(t, false)));
+    // The WebView may lay the page out after the lines arrive: a fit made at
+    // width 0 left every point at the right edge (release check 2026-12-08).
+    chart.timeScale().subscribeSizeChange(function () {
+      if (data) chart.timeScale().fitContent();
+    });
     post({ type: 'ready' });
   };
 

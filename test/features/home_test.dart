@@ -420,6 +420,25 @@ void main() {
 
     // ---- v4 (T-167 P3.1, D-168) ----
 
+    testWidgets('a loss today is told with − on both figures (release '
+        'check 2026-12-08)', (tester) async {
+      await pump(
+        tester,
+        setUp: () {
+          paper
+            ..opened = true
+            ..equityAnswer = const PaperEquity(
+              totalEquity: '20640.76',
+              todayPnl: '-1817.86',
+              todayPnlPercent: '-8.09',
+              history: [],
+            );
+        },
+      );
+      expect(find.text('Today −1,817.86 (−8.09%)'), findsOneWidget);
+      await unmount(tester);
+    });
+
     void openDemo() {
       paper
         ..opened = true

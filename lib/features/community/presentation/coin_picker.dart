@@ -34,6 +34,7 @@ Future<String?> showCoinPicker(
   final l = AppLocalizations.of(context);
   return showModalBottomSheet<String>(
     context: context,
+    useRootNavigator: true,
     showDragHandle: true,
     isScrollControlled: true,
     builder: (context) => SafeArea(

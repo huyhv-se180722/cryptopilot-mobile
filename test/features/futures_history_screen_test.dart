@@ -134,7 +134,7 @@ void main() {
     await tester.tap(find.text('Income'));
     await frames(tester);
     expect(find.byKey(const Key('fh-income-i-1')), findsOneWidget);
-    expect(find.text('-0.50 USDT'), findsOneWidget);
+    expect(find.text('−0.50 USDT'), findsOneWidget);
     await tester.tap(find.byKey(const Key('fh-income-type')));
     await frames(tester);
     await tester.tap(find.text('FUNDING_FEE').last);

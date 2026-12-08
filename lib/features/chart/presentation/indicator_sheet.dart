@@ -10,6 +10,7 @@ import '../domain/chart_indicators.dart';
 Future<void> showIndicatorSheet(BuildContext context) =>
     showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       showDragHandle: true,
       builder: (_) => const IndicatorSheet(),

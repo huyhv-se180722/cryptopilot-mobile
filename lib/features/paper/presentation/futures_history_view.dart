@@ -39,8 +39,8 @@ String _when(DateTime at) {
   return '${t.year}-${two(t.month)}-${two(t.day)} ${two(t.hour)}:${two(t.minute)}';
 }
 
-String _signed(String value) =>
-    '${value.startsWith('-') ? '' : '+'}${formatTrimmed(value, keep: 2)}';
+/// − and + (no sign at zero), trailing zeros dropped past two decimals.
+String _signed(String value) => formatSignedTrimmed(value);
 
 /// One Futures history with the filters its endpoint has.
 class FuturesHistoryView extends ConsumerWidget {

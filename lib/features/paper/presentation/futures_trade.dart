@@ -1,3 +1,4 @@
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,6 +22,7 @@ import '../domain/futures.dart';
 import '../domain/paper.dart';
 import 'futures_calculator_sheet.dart';
 import 'order_book_panel.dart';
+import 'order_labels.dart';
 import 'trade_widgets.dart';
 import 'paper_text.dart';
 import '../../../core/widgets/empty_state.dart';
@@ -150,17 +152,25 @@ Future<T?> _sheet<T>({
   bool isScrollControlled = false,
 }) {
   ScaffoldMessenger.of(context).hideCurrentSnackBar();
+  // The field typed in last would take the focus back, and the keyboard with
+  // it, when the sheet closes (release check 2026-12-08).
+  FocusManager.instance.primaryFocus?.unfocus();
   return showModalBottomSheet<T>(
     context: context,
+    useRootNavigator: true,
     showDragHandle: showDragHandle,
     isScrollControlled: isScrollControlled,
     builder: builder,
   );
 }
 
+/// A decimal that is zero ("0", "0.000"): the backend's "none" for a price.
+bool _zero(String value) => Decimal.tryParse(value.trim()) == Decimal.zero;
+
 /// A yes / no before an action that cannot be taken back (plan 9.2).
 Future<bool> _confirm(BuildContext context, String question) async {
   final l = AppLocalizations.of(context);
+  FocusManager.instance.primaryFocus?.unfocus();
   final yes = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
@@ -972,6 +982,7 @@ class _ReviewSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final review = this.review;
+    final english = Localizations.localeOf(context).languageCode == 'en';
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -988,7 +999,9 @@ class _ReviewSheet extends StatelessWidget {
             const DemoBanner(),
             if (review?.cost case final cost?)
               Text(l.futCost(formatDecimal(cost, 2))),
-            if (review?.liquidationPrice case final liq?)
+            // 0 is no liquidation price (a Cross position the wallet
+            // carries), shown as the web: none (release check 2026-12-08).
+            if (review?.liquidationPrice case final liq? when !_zero(liq))
               Text(l.futLiq(groupThousands(liq))),
             for (final w in review?.warnings ?? const <OrderWarning>[])
               ListTile(
@@ -1005,7 +1018,11 @@ class _ReviewSheet extends StatelessWidget {
                       ? context.cp.negative
                       : context.cp.warning,
                 ),
-                title: Text(w.message),
+                // The warning by its code in the app language, as the web;
+                // the server's sentence (English) under it in English only
+                // (release check 2026-12-08).
+                title: Text(warningName(l, w.type)),
+                subtitle: english ? Text(w.message) : null,
               ),
             if (blocked) _Red(l.futBlocked),
             const SizedBox(height: 8),
@@ -1089,6 +1106,9 @@ class _InputState extends State<_Input> {
     decoration: InputDecoration(
       isDense: true,
       labelText: widget.label,
+      // Above the field at all times: between − and + a resting label was
+      // cut ("Size (B…", release check 2026-12-08).
+      floatingLabelBehavior: FloatingLabelBehavior.always,
       errorText: widget.error,
       errorMaxLines: 3,
       prefixIcon: _stepButton(up: false),
@@ -1184,9 +1204,18 @@ class _PositionCard extends ConsumerWidget {
     };
     final small = Theme.of(context).textTheme.bodySmall;
     final key = '${position.symbol}-${position.side.wire}';
-    String signed(String value) =>
-        '${value.startsWith('-') ? '' : '+'}${formatDecimal(value, 2)}';
     final roe = position.roePercent;
+    // Prices at the pair's tick, as the web's position table.
+    final tick = ref.watch(
+      marketRepositoryProvider(Market.futures).select(
+        (s) => s.pairs
+            ?.where((p) => p.symbol == position.symbol)
+            .firstOrNull
+            ?.tickSize,
+      ),
+    );
+    String price(String value) =>
+        tick == null ? formatTrimmed(value) : formatPrice(value, tick);
     // The TP and SL waiting on this position (plan 9.2).
     final guards = ref
         .watch(futuresProvider.select((s) => s.algoOrders))
@@ -1254,14 +1283,14 @@ class _PositionCard extends ConsumerWidget {
               children: [
                 Expanded(
                   child: Text(
-                    signed(pnl),
+                    formatSignedDecimal(pnl),
                     key: Key('position-pnl-$key'),
                     style: big,
                   ),
                 ),
                 if (roe != null)
                   Text(
-                    '${roe.startsWith('-') ? '' : '+'}$roe%',
+                    formatSignedPercent(roe),
                     key: Key('position-roi-$key'),
                     style: big,
                   ),
@@ -1270,11 +1299,15 @@ class _PositionCard extends ConsumerWidget {
             const SizedBox(height: 8),
             _Figures(
               cells: [
-                (l.futCardSize(base), position.size, null),
+                (l.futCardSize(base), formatTrimmed(position.size), null),
                 (
                   l.futCardMargin,
+                  // By the margin type, as the web: a Cross position's
+                  // isolated margin is "0" (release check 2026-12-08).
                   formatDecimal(
-                    position.isolatedMargin ?? position.positionInitialMargin,
+                    position.marginType == MarginType.isolated
+                        ? position.isolatedMargin
+                        : position.positionInitialMargin,
                     2,
                   ),
                   null,
@@ -1284,9 +1317,13 @@ class _PositionCard extends ConsumerWidget {
                   ratio == null ? '--' : formatRatioAsPercent(ratio, places: 2),
                   Key('margin-line-$key'),
                 ),
-                (l.futCardEntry, groupThousands(position.entryPrice), null),
-                (l.futCardMark, groupThousands(position.markPrice), null),
-                (l.futCardLiq, liq == null ? '--' : groupThousands(liq), null),
+                (l.futCardEntry, price(position.entryPrice), null),
+                (l.futCardMark, price(position.markPrice), null),
+                (
+                  l.futCardLiq,
+                  liq == null || _zero(liq) ? '--' : price(liq),
+                  null,
+                ),
               ],
               liquidation: context.cp.warning,
             ),
@@ -1684,7 +1721,12 @@ class _Orders extends ConsumerWidget {
             key: Key('futures-order-${order.orderId}'),
             contentPadding: EdgeInsets.zero,
             dense: true,
-            title: Text('${order.symbol} · ${order.side.wire} · ${order.type}'),
+            // In words, as History (release check 2026-12-08).
+            title: Text(
+              '${order.symbol} · '
+              '${order.side == OrderSide.buy ? l.tradeBuy : l.tradeSell} · '
+              '${futuresTypeText(l, order.type)}',
+            ),
             subtitle: Text(
               '${groupThousands(order.price ?? '--')} · ${order.executedQty}/${order.origQty}',
             ),
@@ -1727,7 +1769,12 @@ class _Orders extends ConsumerWidget {
             key: Key('futures-algo-${order.algoId}'),
             contentPadding: EdgeInsets.zero,
             dense: true,
-            title: Text('${order.symbol} · ${order.side.wire} · ${order.type}'),
+            // In words, as History (release check 2026-12-08).
+            title: Text(
+              '${order.symbol} · '
+              '${order.side == OrderSide.buy ? l.tradeBuy : l.tradeSell} · '
+              '${futuresTypeText(l, order.type)}',
+            ),
             subtitle: Text(groupThousands(order.triggerPrice)),
             trailing: TextButton(
               key: Key('futures-cancel-algo-${order.algoId}'),

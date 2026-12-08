@@ -154,6 +154,9 @@ void main() {
     await tester.tap(find.byKey(const Key('trade-submit')));
     await frames(tester);
     expect(find.byKey(const Key('trade-confirm-sheet')), findsOneWidget);
+    // The fields by their names, not "amount: 0.01" (release check).
+    expect(find.text('Amount (BTC): 0.01'), findsOneWidget);
+    expect(find.text('Price: 76,000'), findsOneWidget);
     await tester.tap(find.byKey(const Key('trade-confirm')));
     await frames(tester);
     expect(paper.placed.single.type, SpotOrderType.limit);
@@ -301,6 +304,22 @@ void main() {
     await frames(tester);
     expect(
       find.text('Demo fill: Buy 0.01 BTCUSDT at 76,000.00'),
+      findsOneWidget,
+    );
+    // The server's 12 decimals: trimmed, the price at the tick (release
+    // check 2026-12-08).
+    ScaffoldMessenger.of(
+      tester.element(find.byKey(const Key('trade-spot'))),
+    ).removeCurrentSnackBar();
+    await frames(tester);
+    transport.last.push('/user/queue/fills', {
+      ...fill('f-2'),
+      'price': '76000.000000000000',
+      'quantity': '0.001000000000',
+    });
+    await frames(tester);
+    expect(
+      find.text('Demo fill: Buy 0.001 BTCUSDT at 76,000.00'),
       findsOneWidget,
     );
     await unmount(tester);

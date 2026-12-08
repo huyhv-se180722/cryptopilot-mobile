@@ -159,6 +159,7 @@ class DrawingRail extends ConsumerWidget {
     final current = ref.read(drawingBoardProvider(pairId)).tool;
     final picked = await showModalBottomSheet<DrawingTool>(
       context: context,
+      useRootNavigator: true,
       showDragHandle: true,
       builder: (context) => SafeArea(
         child: ListView(
@@ -383,6 +384,7 @@ Future<void> showDrawingSettings(
 ) async {
   final change = await showModalBottomSheet<DrawingChange>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     showDragHandle: true,
     builder: (context) => _SettingsSheet(drawing: drawing),

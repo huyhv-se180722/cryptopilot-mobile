@@ -3857,6 +3857,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get historyLedger => 'Ledger';
 
   @override
+  String get historyLedgerInitialGrant => 'Initial grant';
+
+  @override
+  String get historyLedgerTrade => 'Trade';
+
+  @override
+  String get historyLedgerFee => 'Fee';
+
+  @override
+  String get historyLedgerRealizedPnl => 'Realized P/L';
+
+  @override
+  String get historyLedgerFundingFee => 'Funding fee';
+
+  @override
+  String get historyLedgerTransfer => 'Transfer';
+
+  @override
+  String get historyLedgerLiquidationFee => 'Liquidation fee';
+
+  @override
+  String get historyLedgerInsuranceCover => 'Insurance fund cover';
+
+  @override
+  String get historyLedgerReset => 'Wallet reset';
+
+  @override
   String get historyTransfers => 'Transfers';
 
   @override

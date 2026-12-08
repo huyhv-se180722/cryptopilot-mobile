@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The CryptoPilot mark (assets/brand/mark-light.png) traced as paths, in the
+     108 dp adaptive icon canvas with the mark inside the 66 dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FF01224A"
+        android:pathData="M48.29,33.94 L48.67,34.13 L45.55,48.24 L38.40,55.54 L25.39,55.54 Z" />
+    <path
+        android:fillColor="#FF01224A"
+        android:pathData="M59.71,33.94 L59.33,34.13 L62.45,48.24 L69.60,55.54 L82.61,55.54 Z" />
+    <path
+        android:fillColor="#FF01224A"
+        android:pathData="M25.25,56.88 L38.21,56.88 L48.67,67.34 L52.27,84.43 L51.94,84.43 Z" />
+    <path
+        android:fillColor="#FF01224A"
+        android:pathData="M82.75,56.88 L69.79,56.88 L59.33,67.34 L55.73,84.43 L56.06,84.43 Z" />
+    <path
+        android:fillColor="#FF0075FC"
+        android:pathData="M54.00,23.57 L60.05,55.54 L47.95,55.54 Z" />
+    <path
+        android:fillColor="#FF0075FC"
+        android:pathData="M47.95,56.88 Q51.96,65.93 54.00,76.46 Q56.04,65.93 60.05,56.88 Z" />
+</vector>

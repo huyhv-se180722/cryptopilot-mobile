@@ -291,6 +291,17 @@ void main() {
       await unmount(tester);
     });
 
+    testWidgets('the average realized R is signed, − for a loss (release '
+        'check 2026-12-08)', (tester) async {
+      performance.summaryValue = _advanced;
+      await open(tester, '/performance');
+      expect(find.textContaining('Average realized R +0.84'), findsOneWidget);
+      await reach(tester, find.byKey(const Key('performance-row-pair-ETH')));
+      expect(find.textContaining('avg R −0.60'), findsOneWidget);
+      expect(find.textContaining('avg R -0.60'), findsNothing);
+      await unmount(tester);
+    });
+
     testWidgets('the max drawdown is a plain amount, neither gain nor loss', (
       tester,
     ) async {

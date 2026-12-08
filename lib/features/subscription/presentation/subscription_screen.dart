@@ -62,6 +62,7 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
     if (quote == null) return;
     final next = await showModalBottomSheet<CheckoutOutcome>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,

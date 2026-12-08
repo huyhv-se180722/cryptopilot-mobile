@@ -97,7 +97,11 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
               ),
               title: Text(
                 profile.displayName,
-                style: CpText.title.copyWith(color: context.cp.text),
+                // A title of 18, not the root tab's 28 next to a 48 dp
+                // avatar (release check 2026-12-08).
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge?.copyWith(color: context.cp.text),
               ),
               subtitle: Text(profile.email),
             )

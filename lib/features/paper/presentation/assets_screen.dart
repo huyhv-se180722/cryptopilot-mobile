@@ -152,6 +152,7 @@ class AssetsScreen extends ConsumerWidget {
                   label: l.assetsTransfer,
                   onTap: (_) => showModalBottomSheet<void>(
                     context: context,
+                    useRootNavigator: true,
                     isScrollControlled: true,
                     showDragHandle: true,
                     builder: (_) => const _TransferSheet(),
@@ -311,6 +312,7 @@ class AssetsScreen extends ConsumerWidget {
             icon: const Icon(Icons.restart_alt),
             onPressed: () => showModalBottomSheet<void>(
               context: context,
+              useRootNavigator: true,
               isScrollControlled: true,
               useSafeArea: true,
               showDragHandle: true,
@@ -455,9 +457,9 @@ class _EquityCard extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(
+              // − and + (release check 2026-12-08).
               l.assetsSpotUpnl(
-                '${state.pnl!.totalUnrealizedPnl!.startsWith('-') ? '' : '+'}'
-                '${formatDecimal(state.pnl!.totalUnrealizedPnl, 2)}',
+                formatSignedDecimal(state.pnl!.totalUnrealizedPnl),
               ),
               key: const Key('assets-spot-upnl'),
               style: small,
@@ -499,9 +501,9 @@ class _FuturesAccountRows extends ConsumerWidget {
     final hidden = ref.watch(
       assetsControllerProvider.select((s) => s.hideBalances),
     );
-    String signed(String value) => hidden
-        ? money(value)
-        : '${value.startsWith('-') ? '' : '+'}${money(value)}';
+    // − and +, no sign at zero ("+0.00", release check 2026-12-08).
+    String signed(String value) =>
+        hidden ? money(value) : formatSignedDecimal(value);
     Widget row(String key, String title, String value, {Color? color}) =>
         ListTile(
           key: Key(key),

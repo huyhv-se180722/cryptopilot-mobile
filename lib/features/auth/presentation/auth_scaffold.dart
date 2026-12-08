@@ -136,7 +136,9 @@ class _BrandHeader extends StatelessWidget {
             SizedBox(height: CpSpace.lg),
             BrandLogo(height: 64, markOnly: true),
             SizedBox(height: CpSpace.lg),
-            BrandLogo(height: 30),
+            // The lettering only: the full logo repeated the mark above
+            // (owner 2026-12-08).
+            BrandLogo(height: 26, wordmarkOnly: true),
           ],
         ),
       ),
