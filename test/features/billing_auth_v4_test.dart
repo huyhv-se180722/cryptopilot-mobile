@@ -53,6 +53,21 @@ void main() {
       'app is light', (tester) async {
     await open(tester, '/login');
     expect(find.byKey(const Key('auth-brand')), findsOneWidget);
+    // The large mark and the lettering only: the full logo repeated the
+    // mark (owner 2026-12-08).
+    final assets = tester
+        .widgetList<Image>(
+          find.descendant(
+            of: find.byKey(const Key('auth-brand')),
+            matching: find.byType(Image),
+          ),
+        )
+        .map((image) => (image.image as AssetImage).assetName)
+        .toList();
+    expect(assets, [
+      'assets/brand/mark-dark.png',
+      'assets/brand/wordmark-dark.png',
+    ]);
     expect(
       Theme.of(tester.element(find.byKey(const Key('login-email')))).brightness,
       Brightness.dark,

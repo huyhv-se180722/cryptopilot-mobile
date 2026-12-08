@@ -6854,6 +6854,60 @@ abstract class AppLocalizations {
   /// **'Ledger'**
   String get historyLedger;
 
+  /// No description provided for @historyLedgerInitialGrant.
+  ///
+  /// In en, this message translates to:
+  /// **'Initial grant'**
+  String get historyLedgerInitialGrant;
+
+  /// No description provided for @historyLedgerTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade'**
+  String get historyLedgerTrade;
+
+  /// No description provided for @historyLedgerFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee'**
+  String get historyLedgerFee;
+
+  /// No description provided for @historyLedgerRealizedPnl.
+  ///
+  /// In en, this message translates to:
+  /// **'Realized P/L'**
+  String get historyLedgerRealizedPnl;
+
+  /// No description provided for @historyLedgerFundingFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Funding fee'**
+  String get historyLedgerFundingFee;
+
+  /// No description provided for @historyLedgerTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get historyLedgerTransfer;
+
+  /// No description provided for @historyLedgerLiquidationFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Liquidation fee'**
+  String get historyLedgerLiquidationFee;
+
+  /// No description provided for @historyLedgerInsuranceCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance fund cover'**
+  String get historyLedgerInsuranceCover;
+
+  /// No description provided for @historyLedgerReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet reset'**
+  String get historyLedgerReset;
+
   /// No description provided for @historyTransfers.
   ///
   /// In en, this message translates to:

@@ -224,7 +224,11 @@ class _AiAnswerState extends ConsumerState<AiAnswer> {
         if (message.sources.isNotEmpty) ...[
           const SizedBox(height: 4),
           Text(l.aiSources, style: text.labelMedium?.copyWith(color: cp.muted)),
-          for (final source in message.sources)
+          // By their number, as the answer cites them ([2], [5], [3] came in
+          // the server's order, release check 2026-12-08).
+          for (final source in [
+            ...message.sources,
+          ]..sort((a, b) => a.ref.compareTo(b.ref)))
             InkWell(
               key: Key('ai-source-${message.id}-${source.ref}'),
               onTap: () => _open(source),

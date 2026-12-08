@@ -98,6 +98,7 @@ class _PostScreenState extends ConsumerState<PostScreen> {
   Future<void> _mention() async {
     final author = await showModalBottomSheet<Author>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       showDragHandle: true,
       builder: (_) => const _MentionSheet(),

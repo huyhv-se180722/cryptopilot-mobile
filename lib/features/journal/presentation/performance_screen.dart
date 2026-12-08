@@ -483,7 +483,10 @@ class _Cards extends StatelessWidget {
           label: l.perfProfitFactor,
           value: _plain(a.profitFactor),
           note: l.perfFactorNote(
-            _plain(a.averageRealizedR),
+            // A signed figure: − and + (release check 2026-12-08).
+            a.averageRealizedR == null
+                ? '--'
+                : formatSignedDecimal(a.averageRealizedR),
             _plain(a.averagePlannedRiskReward),
           ),
         ),
@@ -872,7 +875,9 @@ class _Breakdowns extends StatelessWidget {
                       '${row.wins}/${row.losses}/${row.breakeven}',
                       _percent(row.winRate),
                       _plain(row.profitFactor),
-                      _plain(row.averageRealizedR),
+                      row.averageRealizedR == null
+                          ? '--'
+                          : formatSignedDecimal(row.averageRealizedR),
                     ),
                     style: text.bodySmall?.copyWith(color: cp.muted),
                   ),

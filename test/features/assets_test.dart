@@ -245,10 +245,10 @@ void main() {
       await tester.tap(find.text('Ledger'));
       await frames(tester);
       expect(find.byKey(const Key('history-ledger-e-1')), findsOneWidget);
-      expect(find.text('-0.76 USDT'), findsOneWidget);
+      expect(find.text('−0.76 USDT'), findsOneWidget);
       await tester.tap(find.byKey(const Key('history-type')));
       await frames(tester);
-      await tester.tap(find.text('TRANSFER').last);
+      await tester.tap(find.text('Transfer').last);
       await frames(tester);
       expect(paper.calls.last, 'ledger page=1 type=TRANSFER');
       expect(find.byKey(const Key('history-empty-ledger')), findsOneWidget);

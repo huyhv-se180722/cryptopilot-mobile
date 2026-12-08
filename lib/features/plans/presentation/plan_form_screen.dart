@@ -808,6 +808,7 @@ class _PairField extends StatelessWidget {
   Future<void> _open(BuildContext context, List<MarketPair> list) async {
     final chosen = await showModalBottomSheet<MarketPair>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       showDragHandle: true,
       builder: (context) => _PairSheet(pairs: list),

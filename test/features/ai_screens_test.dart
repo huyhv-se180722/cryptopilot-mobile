@@ -252,6 +252,32 @@ void main() {
       await unmount(tester);
     });
 
+    testWidgets('sources are listed by their number (release check '
+        '2026-12-08)', (tester) async {
+      AiSource source(int ref) => AiSource(
+        ref: ref,
+        origin: 'NEWS',
+        headline: 'Story $ref',
+        outlet: 'Example News',
+        publishedAt: aiNow,
+        url: 'https://news.example/$ref',
+      );
+      api.messagesOf['c1'] = [
+        messageOf('q0', role: AiSenderRole.user, content: 'News?'),
+        messageOf(
+          'a0',
+          content: 'Up [2], then down [1].',
+          sources: [source(2), source(1)],
+        ),
+      ];
+      await open(tester, '/ai/c/c1', extra: api.conversationList.first);
+      expect(
+        tester.getTopLeft(find.byKey(const Key('ai-source-a0-1'))).dy,
+        lessThan(tester.getTopLeft(find.byKey(const Key('ai-source-a0-2'))).dy),
+      );
+      await unmount(tester);
+    });
+
     testWidgets('an answer with sources: citations and Sources open the '
         'article; Copy copies', (tester) async {
       api.messagesOf['c1'] = [

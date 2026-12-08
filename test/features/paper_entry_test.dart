@@ -96,7 +96,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.textContaining('Today -12.50', findRichText: true),
+      find.textContaining('Today −12.50', findRichText: true),
       findsOneWidget,
     );
     await unmount(tester);

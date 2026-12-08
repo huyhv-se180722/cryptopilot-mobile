@@ -890,6 +890,15 @@ void main() {
       );
       await tester.pump();
       expect(find.text('Entry type'), findsOneWidget);
+      // The form's name, not the wire value (release check 2026-12-08).
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('plan-inputs')),
+          matching: find.text('Limit'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('LIMIT'), findsNothing);
       await unmount(tester);
     });
 

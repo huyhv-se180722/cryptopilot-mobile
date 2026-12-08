@@ -928,8 +928,6 @@ class _DemoCard extends ConsumerWidget {
     final paper.PaperEquity? equity = ref.watch(homeDemoProvider).value;
     final pnl = equity?.todayPnl;
     final percent = equity?.todayPnlPercent;
-    String signed(String value) =>
-        '${value.startsWith('-') ? '' : '+'}${formatDecimal(value, 2)}';
     final line = [
       for (final point in equity?.history ?? const <paper.EquityPoint>[])
         ?double.tryParse(point.totalEquity),
@@ -992,7 +990,8 @@ class _DemoCard extends ConsumerWidget {
                     l.homeDemoToday(
                       pnl == null
                           ? '--'
-                          : '${signed(pnl)}${percent == null ? '' : ' (${signed(percent)}%)'}',
+                          // − and +, no sign at zero (release check).
+                          : '${formatSignedDecimal(pnl)}${percent == null ? '' : ' (${formatSignedPercent(percent)})'}',
                     ),
                     style: CpText.numbers(
                       text.bodyMedium?.copyWith(

@@ -565,7 +565,16 @@ class _PlanSections extends ConsumerWidget {
           initiallyExpanded: true,
           title: Text(l.planInputs),
           children: [
-            FactRow(l.planEntryType, Text(plan.entryType)),
+            // The form's names, not the wire value ("LIMIT", release check).
+            FactRow(
+              l.planEntryType,
+              Text(switch (plan.entryType) {
+                'LIMIT' => l.planFormEntryLimit,
+                'MARKET' => l.planFormEntryMarket,
+                'STOP' => l.planFormEntryStop,
+                final other => other,
+              }),
+            ),
             FactRow(l.planEntry, Text(price(plan.entryPrice))),
             FactRow(l.planStopLoss, Text(price(plan.stopLoss))),
             FactRow(l.planTakeProfit, Text(price(plan.takeProfit))),
@@ -810,6 +819,7 @@ class _ActionBar extends ConsumerWidget {
   Future<void> _setLevels(BuildContext context, PlanDetail plan) =>
       showModalBottomSheet<void>(
         context: context,
+        useRootNavigator: true,
         isScrollControlled: true,
         showDragHandle: true,
         builder: (_) => SetLevelsSheet(plan: plan),
@@ -818,6 +828,7 @@ class _ActionBar extends ConsumerWidget {
   Future<void> _close(BuildContext context, PlanDetail plan) =>
       showModalBottomSheet<void>(
         context: context,
+        useRootNavigator: true,
         isScrollControlled: true,
         showDragHandle: true,
         builder: (_) => ClosePositionSheet(plan: plan),

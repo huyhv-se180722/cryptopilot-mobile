@@ -77,7 +77,8 @@ Direction directionOf(String? value) {
   return parsed > Decimal.zero ? Direction.up : Direction.down;
 }
 
-/// A percent that is already in percent units ("1.2345" → "+1.23%"); the
+/// A percent that is already in percent units ("1.2345" → "+1.23%",
+/// "-1070.756" → "−1,070.76%"); the
 /// sign is always shown, so the change never relies on colour alone.
 String formatSignedPercent(String? value, {int places = 2}) {
   final parsed = value == null ? null : Decimal.tryParse(value.trim());
@@ -85,7 +86,7 @@ String formatSignedPercent(String? value, {int places = 2}) {
   final text = parsed.abs().toStringAsFixed(places);
   final zero = Decimal.parse(text) == Decimal.zero;
   final sign = zero ? '' : (parsed > Decimal.zero ? '+' : '−');
-  return '$sign$text%';
+  return '$sign${groupThousands(text)}%';
 }
 
 /// A fraction shown as a percent: the funding rate "0.0001" → "+0.0100%".
@@ -130,6 +131,22 @@ String formatSignedDecimal(String? value, {int places = 2}) {
   final zero =
       Decimal.parse(parsed.abs().toStringAsFixed(places)) == Decimal.zero;
   if (zero) return text;
+  return '${parsed > Decimal.zero ? '+' : '−'}$text';
+}
+
+/// [formatTrimmed] with its sign always shown: − and +, none at zero
+/// ("-0.500000000000" → "−0.50", "12.345000" → "+12.345").
+String formatSignedTrimmed(String? value, {int keep = 2}) {
+  final parsed = value == null ? null : Decimal.tryParse(value.trim());
+  if (parsed == null) return '--';
+  // The string itself, not the parsed value: Decimal drops the zeros that
+  // [keep] holds ("0.500" → "0.5").
+  final raw = value!.trim();
+  final text = formatTrimmed(
+    raw.startsWith('-') || raw.startsWith('+') ? raw.substring(1) : raw,
+    keep: keep,
+  );
+  if (parsed == Decimal.zero) return text;
   return '${parsed > Decimal.zero ? '+' : '−'}$text';
 }
 

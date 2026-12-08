@@ -29,6 +29,26 @@ String? orderReasonText(AppLocalizations l, String? reason) => switch (reason) {
   _ => null,
 };
 
+/// A ledger entry type in words, as the web's wallet history (release
+/// check 2026-12-08).
+String ledgerTypeText(AppLocalizations l, LedgerType type) => switch (type) {
+  LedgerType.initialGrant => l.historyLedgerInitialGrant,
+  LedgerType.trade => l.historyLedgerTrade,
+  LedgerType.fee => l.historyLedgerFee,
+  LedgerType.realizedPnl => l.historyLedgerRealizedPnl,
+  LedgerType.fundingFee => l.historyLedgerFundingFee,
+  LedgerType.transfer => l.historyLedgerTransfer,
+  LedgerType.liquidationFee => l.historyLedgerLiquidationFee,
+  LedgerType.insuranceCover => l.historyLedgerInsuranceCover,
+  LedgerType.reset => l.historyLedgerReset,
+};
+
+/// A wallet by its name, as the web: Spot or Futures.
+String walletText(AppLocalizations l, PaperWallet wallet) => switch (wallet) {
+  PaperWallet.spot => l.tradeSpot,
+  PaperWallet.futures => l.tradeFutures,
+};
+
 /// A Spot order type in words; an unknown one as the backend spells it.
 String spotTypeText(AppLocalizations l, SpotOrderType type) => switch (type) {
   SpotOrderType.market => l.tradeKindMarket,

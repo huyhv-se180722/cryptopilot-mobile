@@ -28,6 +28,7 @@ Future<void> showReportSheet(
   final messenger = ScaffoldMessenger.of(context);
   final outcome = await showModalBottomSheet<ReportOutcome>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     showDragHandle: true,
     builder: (_) => _ReportForm(comment: comment, submit: submit),

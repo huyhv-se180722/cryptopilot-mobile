@@ -19,6 +19,7 @@ Future<void> showFuturesCalculator(BuildContext context, MarketPair pair) {
   ScaffoldMessenger.of(context).hideCurrentSnackBar();
   return showModalBottomSheet<void>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     showDragHandle: true,
     builder: (_) => FractionallySizedBox(

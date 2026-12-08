@@ -3844,6 +3844,33 @@ class AppLocalizationsVi extends AppLocalizations {
   String get historyLedger => 'Sổ cái';
 
   @override
+  String get historyLedgerInitialGrant => 'Cấp vốn ban đầu';
+
+  @override
+  String get historyLedgerTrade => 'Giao dịch';
+
+  @override
+  String get historyLedgerFee => 'Phí';
+
+  @override
+  String get historyLedgerRealizedPnl => 'Lãi/lỗ đã chốt';
+
+  @override
+  String get historyLedgerFundingFee => 'Phí funding';
+
+  @override
+  String get historyLedgerTransfer => 'Chuyển ví';
+
+  @override
+  String get historyLedgerLiquidationFee => 'Phí thanh lý';
+
+  @override
+  String get historyLedgerInsuranceCover => 'Quỹ bảo hiểm bù lỗ';
+
+  @override
+  String get historyLedgerReset => 'Đặt lại ví';
+
+  @override
   String get historyTransfers => 'Chuyển ví';
 
   @override

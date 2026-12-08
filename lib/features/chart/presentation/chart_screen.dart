@@ -236,6 +236,7 @@ class _DrawingScreen extends ConsumerWidget {
   Future<void> _showCopies(BuildContext context, WidgetRef ref) =>
       showModalBottomSheet<void>(
         context: context,
+        useRootNavigator: true,
         showDragHandle: true,
         isScrollControlled: true,
         builder: (_) => _CopiesSheet(pair: pair),

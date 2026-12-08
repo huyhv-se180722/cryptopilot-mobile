@@ -114,6 +114,7 @@ class AiConversationsScreen extends ConsumerWidget {
   Future<void> _new(BuildContext context) async {
     final topic = await showModalBottomSheet<ConversationTopic>(
       context: context,
+      useRootNavigator: true,
       showDragHandle: true,
       builder: (_) => const AiModeSheet(),
     );

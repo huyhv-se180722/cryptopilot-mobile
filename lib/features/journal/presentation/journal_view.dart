@@ -49,6 +49,7 @@ class JournalView extends ConsumerWidget {
     final current = ref.read(journalControllerProvider).filter;
     final next = await showModalBottomSheet<JournalFilter>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       showDragHandle: true,
       builder: (_) => JournalFilterSheet(initial: current),

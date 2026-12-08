@@ -95,7 +95,7 @@ void main() {
       'and available, hidden with the other amounts', (tester) async {
     await open(tester);
     await show(tester, find.byKey(const Key('futures-available')));
-    expect(trailingOf(tester, 'futures-pnl'), '-12.40');
+    expect(trailingOf(tester, 'futures-pnl'), '−12.40');
     expect(trailingOf(tester, 'futures-margin-balance'), '4,987.60');
     expect(trailingOf(tester, 'futures-available'), '4,900.00');
 

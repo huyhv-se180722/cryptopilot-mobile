@@ -168,7 +168,7 @@ class _History extends ConsumerWidget {
               DropdownMenuItem(
                 value: type,
                 child: Text(
-                  type.wire,
+                  ledgerTypeText(l, type),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -274,10 +274,14 @@ class _Row extends StatelessWidget {
         key: Key('history-ledger-${e.entryId}'),
         contentPadding: EdgeInsets.zero,
         dense: true,
-        title: Text('${e.type.wire} · ${e.wallet.wire}'),
+        // In words, as the web (release check 2026-12-08).
+        title: Text(
+          '${ledgerTypeText(l, e.type)} · ${walletText(l, e.wallet)}',
+        ),
         subtitle: Text(_when(e.createdAt)),
         trailing: Text(
-          '${e.amount.startsWith('-') ? '' : '+'}${formatTrimmed(e.amount, keep: 2)} '
+          // − and + (release check 2026-12-08).
+          '${formatSignedTrimmed(e.amount)} '
           '${e.asset}',
           style: TextStyle(
             color: e.amount.startsWith('-')
@@ -290,7 +294,7 @@ class _Row extends StatelessWidget {
         key: Key('history-transfer-${t.transferId}'),
         contentPadding: EdgeInsets.zero,
         dense: true,
-        title: Text('${t.from.wire} → ${t.to.wire}'),
+        title: Text('${walletText(l, t.from)} → ${walletText(l, t.to)}'),
         subtitle: Text(_when(t.transferredAt)),
         trailing: Text('${formatTrimmed(t.amount, keep: 2)} ${t.asset}'),
       ),

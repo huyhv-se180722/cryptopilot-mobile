@@ -13,6 +13,7 @@ import '../application/watchlist_controller.dart';
 Future<void> showAddPairSheet(BuildContext context) =>
     showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       showDragHandle: true,
       builder: (_) =>

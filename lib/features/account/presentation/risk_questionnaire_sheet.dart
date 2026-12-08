@@ -15,6 +15,7 @@ import 'profile_labels.dart';
 Future<RiskProfile?> showRiskQuestionnaire(BuildContext context) =>
     showModalBottomSheet<RiskProfile>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,

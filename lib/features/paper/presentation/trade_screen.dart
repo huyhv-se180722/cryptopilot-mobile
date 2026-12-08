@@ -19,6 +19,7 @@ import '../domain/paper.dart';
 import '../domain/paper_refusal.dart';
 import 'futures_trade.dart';
 import 'order_book_panel.dart';
+import 'order_labels.dart';
 import 'paper_text.dart';
 import '../../../core/widgets/empty_state.dart';
 import 'trade_widgets.dart';
@@ -102,9 +103,17 @@ class _SpotTrade extends ConsumerWidget {
           content: Text(
             l.tradeFilled(
               fill.side == OrderSide.buy ? l.tradeBuy : l.tradeSell,
-              fill.quantity,
+              // The server's 12 decimals trimmed; the price at the pair's
+              // tick (release check 2026-12-08).
+              formatTrimmed(fill.quantity),
               fill.symbol,
-              groupThousands(fill.price),
+              switch (pairs
+                  ?.where((p) => p.symbol == fill.symbol)
+                  .firstOrNull
+                  ?.tickSize) {
+                final tick? => formatPrice(fill.price, tick),
+                null => formatTrimmed(fill.price),
+              },
             ),
           ),
         ),
@@ -248,6 +257,7 @@ class _PairHeader extends ConsumerWidget {
         const <MarketPair>[];
     final chosen = await showModalBottomSheet<String>(
       context: context,
+      useRootNavigator: true,
       showDragHandle: true,
       isScrollControlled: true,
       builder: (context) => SafeArea(
@@ -311,19 +321,7 @@ class _SpotForm extends ConsumerWidget {
     // D-159: closed market or a pair whose data is lost (E5).
     final blocked = watchTradingBlock(ref, l, Market.spot, pair.symbol);
 
-    String label(SpotField field) => switch (field) {
-      SpotField.price => l.tradePrice,
-      SpotField.amount => '${l.tradeAmount} (${pair.baseAsset})',
-      SpotField.total => '${l.tradeTotal} ($quote)',
-      SpotField.stop =>
-        state.kind == SpotKind.oco || state.kind == SpotKind.limitTpSl
-            ? l.tradeStopLoss
-            : l.tradeStop,
-      SpotField.takeProfit => l.tradeTakeProfit,
-      SpotField.stopLimit => l.tradeStopLimit,
-      SpotField.trailing => l.tradeTrailing,
-      SpotField.pendingPrice => l.tradePendingPrice,
-    };
+    String label(SpotField field) => spotFieldLabel(l, pair, state, field);
 
     final side = buy ? context.cp.positive : context.cp.negative;
     final onSide = buy ? context.cp.onPositive : context.cp.onNegative;
@@ -514,8 +512,12 @@ class _SpotForm extends ConsumerWidget {
       // A snack bar still showing (the last order's) would cover the confirm
       // button, as on Futures; it goes first (emulator trade flow check).
       ScaffoldMessenger.of(context).hideCurrentSnackBar();
+      // The field typed in last would take the focus back, and the keyboard
+      // with it, when the sheet closes (release check 2026-12-08).
+      FocusManager.instance.primaryFocus?.unfocus();
       final go = await showModalBottomSheet<bool>(
         context: context,
+        useRootNavigator: true,
         showDragHandle: true,
         builder: (context) => _ConfirmSheet(pair: pair, state: state),
       );
@@ -553,6 +555,26 @@ class _ShareSlider extends StatelessWidget {
   );
 }
 
+/// The name of a Spot form field, the same in the form and the confirm sheet.
+String spotFieldLabel(
+  AppLocalizations l,
+  MarketPair pair,
+  SpotFormState state,
+  SpotField field,
+) => switch (field) {
+  SpotField.price => l.tradePrice,
+  SpotField.amount => '${l.tradeAmount} (${pair.baseAsset})',
+  SpotField.total => '${l.tradeTotal} (${pair.quoteAsset})',
+  SpotField.stop =>
+    state.kind == SpotKind.oco || state.kind == SpotKind.limitTpSl
+        ? l.tradeStopLoss
+        : l.tradeStop,
+  SpotField.takeProfit => l.tradeTakeProfit,
+  SpotField.stopLimit => l.tradeStopLimit,
+  SpotField.trailing => l.tradeTrailing,
+  SpotField.pendingPrice => l.tradePendingPrice,
+};
+
 class _ConfirmSheet extends StatelessWidget {
   const _ConfirmSheet({required this.pair, required this.state});
 
@@ -584,7 +606,10 @@ class _ConfirmSheet extends StatelessWidget {
             ),
             for (final field in state.fields)
               if (inputs.of(field).isNotEmpty)
-                Text('${field.name}: ${groupThousands(inputs.of(field))}'),
+                Text(
+                  '${spotFieldLabel(l, pair, state, field)}: '
+                  '${groupThousands(inputs.of(field))}',
+                ),
             const SizedBox(height: 12),
             FilledButton(
               key: const Key('trade-confirm'),
@@ -668,6 +693,9 @@ class _NumberFieldState extends State<_NumberField> {
     decoration: InputDecoration(
       isDense: true,
       labelText: widget.label,
+      // Above the field at all times: between − and + a resting label was
+      // cut ("Amount (B…", release check 2026-12-08).
+      floatingLabelBehavior: FloatingLabelBehavior.always,
       errorText: widget.error,
       errorMaxLines: 3,
       prefixIcon: _stepButton(up: false),
@@ -761,8 +789,9 @@ class _OrdersAndTradesState extends ConsumerState<_OrdersAndTrades> {
               contentPadding: EdgeInsets.zero,
               dense: true,
               title: Text(
+                // The type in words, as History (release check 2026-12-08).
                 '${order.side == OrderSide.buy ? l.tradeBuy : l.tradeSell} · '
-                '${order.type.wire}',
+                '${spotTypeText(l, order.type)}',
                 style: TextStyle(
                   color: order.side == OrderSide.buy
                       ? context.cp.positive

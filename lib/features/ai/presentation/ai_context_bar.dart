@@ -76,6 +76,7 @@ class AiContextBar extends ConsumerWidget {
               onPressed: () async {
                 final pair = await showModalBottomSheet<MarketPair>(
                   context: context,
+                  useRootNavigator: true,
                   isScrollControlled: true,
                   showDragHandle: true,
                   builder: (_) => AiPairSheet(market: value.market),
@@ -150,6 +151,7 @@ class AiContextBar extends ConsumerWidget {
               onPressed: () async {
                 final picked = await showModalBottomSheet<_PlanChoice>(
                   context: context,
+                  useRootNavigator: true,
                   isScrollControlled: true,
                   showDragHandle: true,
                   builder: (_) => AiPlanSheet(selected: plan?.id),

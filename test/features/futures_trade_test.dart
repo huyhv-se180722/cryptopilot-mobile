@@ -27,6 +27,7 @@ void main() {
   Future<void> open(
     WidgetTester tester, {
     Brightness brightness = Brightness.light,
+    String locale = 'en',
   }) async {
     transport = FakeTransport();
     await tester.pumpWidget(
@@ -37,6 +38,7 @@ void main() {
           transport: transport,
           futures: futures,
           settings: MemorySettingsStore(),
+          locale: locale,
         ),
         retry: (_, _) => null,
         child: const CryptoPilotApp(),
@@ -375,4 +377,93 @@ void main() {
       await unmount(tester);
     });
   }
+
+  testWidgets('a Cross position card: margin of its type, prices at the '
+      'tick, size trimmed, − and grouped PnL and ROI (release check)', (
+    tester,
+  ) async {
+    futures.positionList = [
+      const FuturesPosition(
+        symbol: 'BTCUSDT',
+        side: PositionSide.both,
+        amount: '0.074000000000',
+        entryPrice: '72224.056756756756',
+        markPrice: '47039.900000000000',
+        unrealizedProfit: '-1863.630000000000',
+        marginType: MarginType.crossed,
+        isolatedMargin: '0',
+        positionInitialMargin: '38.05',
+        liquidationPrice: '25119.100000000000',
+        marginRatio: '0.0085',
+      ),
+    ];
+    await open(tester);
+    const key = 'BTCUSDT-BOTH';
+    await show(tester, find.byKey(const Key('position-$key')));
+    Text text(String k) => tester.widget<Text>(find.byKey(Key(k)));
+    expect(text('position-pnl-$key').data, '−1,863.63');
+    expect(text('position-roi-$key').data, '−4,897.84%');
+    for (final shown in ['0.074', '38.05', '72,224.06', '47,039.90']) {
+      expect(find.text(shown), findsOneWidget, reason: shown);
+    }
+    expect(find.text('0.00'), findsNothing);
+    await unmount(tester);
+  });
+
+  testWidgets('a liquidation price of 0 is none: "--", as the web (release '
+      'check)', (tester) async {
+    futures.positionList = [
+      const FuturesPosition(
+        symbol: 'BTCUSDT',
+        side: PositionSide.both,
+        amount: '0.002',
+        entryPrice: '47356.3',
+        markPrice: '47357.1',
+        unrealizedProfit: '0.0016',
+        marginType: MarginType.crossed,
+        positionInitialMargin: '4.74',
+        liquidationPrice: '0',
+        marginRatio: '0.0002',
+      ),
+    ];
+    await open(tester);
+    await show(tester, find.byKey(const Key('position-BTCUSDT-BOTH')));
+    expect(find.text('0.0'), findsNothing);
+    expect(find.text('0.00'), findsNWidgets(1)); // the PnL only
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('position-BTCUSDT-BOTH')),
+        matching: find.text('--'),
+      ),
+      findsOneWidget,
+    );
+    await unmount(tester);
+  });
+
+  testWidgets('the review names a warning by its code in Vietnamese, not the '
+      "server's English sentence (release check)", (tester) async {
+    futures.warningsAnswer = const OrderWarnings(
+      warnings: [
+        OrderWarning(
+          type: 'HIGH_LEVERAGE',
+          severity: WarningSeverity.warning,
+          message: 'Leverage 20x is high for this pair.',
+        ),
+      ],
+    );
+    await open(tester, locale: 'vi');
+    await type(tester, 'price', '75000.00');
+    await type(tester, 'size', '0.01');
+    await show(tester, find.byKey(const Key('futures-BUY')));
+    await tester.tap(find.byKey(const Key('futures-BUY')));
+    await frames(tester);
+    final warning = find.byKey(const Key('warning-HIGH_LEVERAGE'));
+    expect(warning, findsOneWidget);
+    expect(
+      find.descendant(of: warning, matching: find.text('Đòn bẩy cao')),
+      findsOneWidget,
+    );
+    expect(find.text('Leverage 20x is high for this pair.'), findsNothing);
+    await unmount(tester);
+  });
 }
