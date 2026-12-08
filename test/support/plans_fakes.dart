@@ -19,6 +19,7 @@ PlanPosition positionOf({
   String? unrealizedPnl = '6.150000000000',
   String? netPnl,
   CloseReason? closeReason,
+  bool onDemoAccount = false,
 }) => PlanPosition(
   status: status,
   fillPrice: '66800.000000000000',
@@ -40,6 +41,7 @@ PlanPosition positionOf({
   originalStopLoss: '65800.000000000000',
   originalTakeProfit: '69000.000000000000',
   breakevenPrice: '66870.000000000000',
+  onDemoAccount: onDemoAccount,
 );
 
 PlanDetail planDetailOf(

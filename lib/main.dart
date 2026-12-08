@@ -47,6 +47,7 @@ Future<void> main() async {
           ),
         ),
         askAiOnPairProvider.overrideWithValue(askAiOnPair),
+        openTradeOnPairProvider.overrideWithValue(openTradeOn),
         ownAvatarUrlProvider.overrideWith(
           (ref) => ref.watch(ownAvatarProvider).value,
         ),

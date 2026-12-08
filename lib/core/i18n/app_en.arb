@@ -885,6 +885,7 @@
   "planInvalidStopLoss": "Invalidated: stop loss reached before the entry",
   "planInvalidPrice": "Invalidated: the invalidation price was reached",
   "planUnrealized": "Unrealized P/L",
+  "planManageOnTrade": "Manage on the trading screen",
   "planUnrealizedHint": "By the current price; fees and funding not included.",
   "planNetPnl": "Net P/L",
   "planProvisional": "provisional",

@@ -24,6 +24,15 @@ typedef AskAiOnPair =
 
 final askAiOnPairProvider = Provider<AskAiOnPair?>((ref) => null);
 
+/// Opens the Trade tab on a pair, in its market (RF-33: "Manage on the
+/// trading screen" of a plan held on the demo account); composed in
+/// `main.dart`, so a plan never imports paper trading
+/// (cp-paper-trading-boundary). Absent when not offered.
+typedef OpenTradeOnPair =
+    void Function(BuildContext context, WidgetRef ref, MarketPair pair);
+
+final openTradeOnPairProvider = Provider<OpenTradeOnPair?>((ref) => null);
+
 /// The location of a pair's analysis screen (SCR-10 Spot, SCR-11 Futures).
 String analysisLocation(Market market, String symbol) =>
     '/analysis/${market.path}/$symbol';

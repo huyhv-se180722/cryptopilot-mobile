@@ -516,6 +516,7 @@
   "planInvalidStopLoss": "Vô hiệu: giá chạm cắt lỗ trước khi vào lệnh",
   "planInvalidPrice": "Vô hiệu: giá đã chạm mức vô hiệu",
   "planUnrealized": "P/L chưa chốt",
+  "planManageOnTrade": "Quản lý ở màn hình giao dịch",
   "planUnrealizedHint": "Theo giá hiện tại; chưa tính phí và funding.",
   "planNetPnl": "Lãi/lỗ ròng",
   "planProvisional": "tạm tính",

@@ -1752,6 +1752,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get planUnrealized => 'P/L chưa chốt';
 
   @override
+  String get planManageOnTrade => 'Quản lý ở màn hình giao dịch';
+
+  @override
   String get planUnrealizedHint =>
       'Theo giá hiện tại; chưa tính phí và funding.';
 

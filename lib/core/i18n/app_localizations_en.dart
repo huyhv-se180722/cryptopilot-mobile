@@ -1758,6 +1758,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planUnrealized => 'Unrealized P/L';
 
   @override
+  String get planManageOnTrade => 'Manage on the trading screen';
+
+  @override
   String get planUnrealizedHint =>
       'By the current price; fees and funding not included.';
 

@@ -3194,6 +3194,12 @@ abstract class AppLocalizations {
   /// **'Unrealized P/L'**
   String get planUnrealized;
 
+  /// No description provided for @planManageOnTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage on the trading screen'**
+  String get planManageOnTrade;
+
   /// No description provided for @planUnrealizedHint.
   ///
   /// In en, this message translates to:
