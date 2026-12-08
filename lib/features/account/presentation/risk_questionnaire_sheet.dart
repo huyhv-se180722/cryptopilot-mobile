@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
@@ -58,7 +59,7 @@ class _QuestionnaireSheet extends ConsumerWidget {
         decoration: BoxDecoration(
           color: cp.primary.withValues(alpha: 0.08),
           border: Border.all(color: cp.primary.withValues(alpha: 0.4)),
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(CpRadius.chip),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -180,7 +181,12 @@ class _QuestionnaireSheet extends ConsumerWidget {
       maxChildSize: 0.95,
       builder: (context, scroll) => ListView(
         controller: scroll,
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+        padding: const EdgeInsets.fromLTRB(
+          CpSpace.page,
+          0,
+          CpSpace.page,
+          CpSpace.xl,
+        ),
         children: [
           Text(l.profileQuestionnaireTitle, style: text.titleLarge),
           const SizedBox(height: 4),

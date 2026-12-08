@@ -160,6 +160,10 @@ void main() {
         100,
         scrollable: find.byType(Scrollable).last,
       );
+      // With the v4 tab bar (T-167) the row can stop half under it, and a
+      // tap at its centre would open Trade through the Trade tab instead.
+      await tester.ensureVisible(find.byKey(const Key('trade-BTC')));
+      await tester.pump();
       await tester.tap(find.byKey(const Key('trade-BTC')));
       await frames(tester);
       expect(find.byType(TradeScreen), findsOneWidget);

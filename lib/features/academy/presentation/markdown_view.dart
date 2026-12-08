@@ -56,7 +56,7 @@ class _MarkdownViewState extends State<MarkdownView> {
         StrongInline(:final children) => TextSpan(
           children: _spans(
             children,
-            style.copyWith(fontWeight: FontWeight.w700),
+            style.copyWith(fontWeight: FontWeight.w600),
             link,
           ),
         ),
@@ -162,7 +162,7 @@ class _MarkdownViewState extends State<MarkdownView> {
                           _cell(
                             _rich(
                               cell,
-                              body.copyWith(fontWeight: FontWeight.w700),
+                              body.copyWith(fontWeight: FontWeight.w600),
                             ),
                           ),
                       ],

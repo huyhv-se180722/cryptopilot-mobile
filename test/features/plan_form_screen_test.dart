@@ -440,6 +440,10 @@ void main() {
         200,
         scrollable: find.byType(Scrollable).first,
       );
+      // The v4 Home (T-167) can stop with the button half under the tab
+      // bar: bring all of it into view before the tap.
+      await tester.ensureVisible(find.byKey(const Key('home-create-plan')));
+      await tester.pump();
       await tester.tap(find.byKey(const Key('home-create-plan')));
       await frames(tester);
       expect(find.byType(PlanFormScreen), findsOneWidget);

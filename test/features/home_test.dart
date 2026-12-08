@@ -7,18 +7,24 @@ import 'package:cryptopilot_mobile/core/i18n/app_localizations.dart';
 import 'package:cryptopilot_mobile/core/json/json_read.dart';
 import 'package:cryptopilot_mobile/core/theme/app_theme.dart';
 import 'package:cryptopilot_mobile/core/widgets/cp_tag.dart';
-import 'package:cryptopilot_mobile/core/widgets/price_ladder.dart';
+import 'package:cryptopilot_mobile/core/widgets/brand_surfaces.dart';
+import 'package:cryptopilot_mobile/core/widgets/plan_track.dart';
 import 'package:cryptopilot_mobile/features/home/presentation/home_screen.dart';
-import 'package:cryptopilot_mobile/features/journal/domain/performance.dart';
+import 'package:cryptopilot_mobile/features/journal/domain/performance.dart'
+    hide EquityPoint;
 import 'package:cryptopilot_mobile/features/market/domain/market.dart';
 import 'package:cryptopilot_mobile/features/news/domain/news.dart';
+import 'package:cryptopilot_mobile/features/paper/domain/paper.dart'
+    show EquityPoint, PaperEquity;
 import 'package:cryptopilot_mobile/features/plans/domain/plan.dart';
+import 'package:cryptopilot_mobile/core/theme/cp_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../support/fakes.dart';
+import '../support/paper_fakes.dart';
 import '../support/realtime_fakes.dart';
 
 void main() {
@@ -122,6 +128,7 @@ void main() {
     late FakePerformanceApi performance;
     late FakeNewsApi news;
     late FakeWebLinks web;
+    late FakePaperApi paper;
 
     Future<void> pump(
       WidgetTester tester, {
@@ -133,6 +140,7 @@ void main() {
       performance = FakePerformanceApi();
       news = FakeNewsApi();
       web = FakeWebLinks();
+      paper = FakePaperApi();
       setUp?.call();
       final router = GoRouter(
         routes: [
@@ -155,6 +163,18 @@ void main() {
             builder: (_, state) =>
                 Scaffold(body: Text('SCR-28 ${state.pathParameters['id']}')),
           ),
+          GoRoute(
+            path: '/trade',
+            builder: (_, _) => const Scaffold(body: Text('TRADE TAB')),
+          ),
+          GoRoute(
+            path: '/assets',
+            builder: (_, _) => const Scaffold(body: Text('ASSETS TAB')),
+          ),
+          GoRoute(
+            path: '/assets/pnl',
+            builder: (_, _) => const Scaffold(body: Text('PNL PAGE')),
+          ),
         ],
       );
       await tester.pumpWidget(
@@ -167,6 +187,7 @@ void main() {
             performance: performance,
             news: news,
             web: web,
+            paper: paper,
           ),
           retry: (_, _) => null,
           child: MaterialApp.router(
@@ -305,14 +326,15 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('a block still reading shows its progress bar', (tester) async {
+    // v4 (T-167): a skeleton in the shape of a row, no progress bar.
+    testWidgets('a block still reading shows its skeleton', (tester) async {
       final gate = Completer<void>();
       await pump(tester, setUp: () => plans.hold = gate.future);
       await scrollTo(tester, find.byKey(const Key('home-plans')));
       expect(
         find.descendant(
           of: find.byKey(const Key('home-plans')),
-          matching: find.byType(LinearProgressIndicator),
+          matching: find.byType(SkeletonBlock),
         ),
         findsWidgets,
       );
@@ -324,7 +346,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byKey(const Key('home-plans')),
-          matching: find.byType(LinearProgressIndicator),
+          matching: find.byType(SkeletonBlock),
         ),
         findsNothing,
       );
@@ -347,8 +369,10 @@ void main() {
       );
       await scrollTo(tester, find.byKey(const Key('home-plans')));
       expect(find.text('No active plans.'), findsOneWidget);
-      await scrollTo(tester, find.byKey(const Key('home-news')));
+      // The v4 blocks (T-167) are taller: each one is checked where it is.
+      await scrollTo(tester, find.byKey(const Key('home-performance')));
       expect(find.text('No closed trades yet.'), findsOneWidget);
+      await scrollTo(tester, find.byKey(const Key('home-news')));
       expect(find.text('No news in the last 7 days.'), findsOneWidget);
       await unmount(tester);
     });
@@ -365,7 +389,7 @@ void main() {
     });
 
     testWidgets('T-151 (D-163): sections without a card frame, a plan with '
-        'its price ladder, the news sentiment as a tag', (tester) async {
+        'its track (v4, T-167), the news sentiment as a tag', (tester) async {
       await pump(tester);
       expect(
         find.descendant(
@@ -379,7 +403,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byKey(const Key('home-plan-p1')),
-          matching: find.byType(PriceLadder),
+          matching: find.byType(PlanTrack),
         ),
         findsOneWidget,
       );
@@ -393,6 +417,146 @@ void main() {
       );
       await unmount(tester);
     });
+
+    // ---- v4 (T-167 P3.1, D-168) ----
+
+    void openDemo() {
+      paper
+        ..opened = true
+        ..equityAnswer = PaperEquity(
+          totalEquity: '12480.32',
+          todayPnl: '412.18',
+          todayPnlPercent: '3.42',
+          history: [
+            for (final (i, worth) in [
+              '11900',
+              '12010',
+              '11980',
+              '12150',
+              '12068.14',
+              '12300',
+              '12480.32',
+            ].indexed)
+              EquityPoint(
+                date: DateTime.utc(2026, 12, 1 + i),
+                totalEquity: worth,
+              ),
+          ],
+        );
+    }
+
+    testWidgets('the Demo card: worth, today with its percent, the week as '
+        'a line, and three ways on', (tester) async {
+      await pump(tester, setUp: openDemo);
+      expect(paper.calls, contains('equity days=7'));
+      expect(
+        find.textContaining('12,480.32 USDT', findRichText: true),
+        findsOneWidget,
+      );
+      expect(find.text('Today +412.18 (+3.42%)'), findsOneWidget);
+      expect(find.byKey(const Key('home-demo-line')), findsOneWidget);
+      // Across the card: on the device it had no width and the week drew
+      // as one upright stroke.
+      expect(
+        tester.getSize(find.byKey(const Key('home-demo-line'))).width,
+        greaterThan(200),
+      );
+      // Every word on the blue in the card's own colour: " USDT" took the
+      // theme's dark text colour in the light theme (device check).
+      final worth = tester.widget<RichText>(
+        find.textContaining('12,480.32 USDT', findRichText: true),
+      );
+      final onBrand = Theme.of(
+        tester.element(find.byKey(const Key('home-demo'))),
+      ).extension<CpColors>()!.onBrandFill;
+      void check(InlineSpan span, Color? inherited) {
+        if (span is! TextSpan) return;
+        final color = span.style?.color ?? inherited;
+        if (span.text case final words?) {
+          expect(color, onBrand, reason: words);
+        }
+        for (final child in span.children ?? const <InlineSpan>[]) {
+          check(child, color);
+        }
+      }
+
+      check(worth.text, null);
+
+      for (final (key, page) in [
+        ('home-demo-trade', 'TRADE TAB'),
+        ('home-demo-plan', 'SCR-18 new'),
+        ('home-demo-pnl', 'PNL PAGE'),
+        ('home-demo', 'ASSETS TAB'),
+      ]) {
+        await tester.tap(find.byKey(Key(key)));
+        await tester.pumpAndSettle();
+        expect(find.text(page), findsOneWidget, reason: key);
+        GoRouter.of(tester.element(find.text(page))).go('/');
+        await tester.pumpAndSettle();
+      }
+      await unmount(tester);
+    });
+
+    testWidgets('the Demo card before the account opens: the invitation, no '
+        'line and no buttons', (tester) async {
+      await pump(tester);
+      expect(find.text('Practise trading with virtual funds'), findsOneWidget);
+      expect(find.byKey(const Key('home-demo-line')), findsNothing);
+      expect(find.byKey(const Key('home-demo-trade')), findsNothing);
+      await unmount(tester);
+    });
+
+    testWidgets('setup scores of the watched pairs as rings a screen reader '
+        'reads', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pump(tester);
+      await scrollTo(tester, find.byKey(const Key('home-scores')));
+      expect(find.byKey(const Key('home-score-BTCUSDT')), findsOneWidget);
+      expect(find.text('72'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(RegExp('Setup score 72 out of 100')),
+        findsOneWidget,
+      );
+      // ETH and SOL have fewer than 200 candles: a dashed ring each.
+      expect(
+        find.bySemanticsLabel(RegExp('Score: insufficient data')),
+        findsNWidgets(2),
+      );
+      handle.dispose();
+      await unmount(tester);
+    });
+
+    for (final brightness in Brightness.values) {
+      testWidgets('v4: 360 dp at 130 % text in the ${brightness.name} theme, '
+          'top to bottom, with 48 dp labelled targets', (tester) async {
+        tester.view
+          ..physicalSize = const Size(360 * 3, 760 * 3)
+          ..devicePixelRatio = 3;
+        tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearAllTestValues);
+        final handle = tester.ensureSemantics();
+        await pump(
+          tester,
+          brightness: brightness,
+          setUp: () {
+            openDemo();
+            plans.active = [
+              planOf('wide', market: Market.futures, leverage: 125),
+            ];
+          },
+        );
+        expect(tester.takeException(), isNull);
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await scrollTo(tester, find.byKey(const Key('home-disclaimer')));
+        expect(tester.takeException(), isNull);
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        handle.dispose();
+        await unmount(tester);
+      });
+    }
 
     for (final brightness in Brightness.values) {
       testWidgets('fits 360 dp in the ${brightness.name} theme', (

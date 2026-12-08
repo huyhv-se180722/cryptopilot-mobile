@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
@@ -40,7 +41,7 @@ class NewsArticleScreen extends ConsumerWidget {
       AsyncValue(:final value?) => _Article(detail: value),
       AsyncValue(:final error?) when _gone(error) => ListView(
         key: const Key('news-article-gone'),
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(CpSpace.lg),
         children: [
           EmptyState(
             icon: Icons.search_off,
@@ -58,7 +59,7 @@ class NewsArticleScreen extends ConsumerWidget {
       ),
       AsyncValue(:final error?) => ListView(
         key: const Key('news-article-failure'),
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(CpSpace.lg),
         children: [
           NewsFailure(
             failure: error,
@@ -95,7 +96,7 @@ class _Article extends ConsumerWidget {
     final note = text.bodySmall?.copyWith(color: cp.muted);
     return ListView(
       key: const Key('news-article'),
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+      padding: const EdgeInsets.fromLTRB(CpSpace.page, 8, CpSpace.page, 32),
       children: [
         Wrap(
           spacing: 6,
@@ -119,7 +120,7 @@ class _Article extends ConsumerWidget {
           header: true,
           child: Text(
             article.title,
-            style: text.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+            style: text.titleLarge?.copyWith(fontWeight: FontWeight.w600),
           ),
         ),
         if (article.translated) ...[
@@ -143,7 +144,7 @@ class _Article extends ConsumerWidget {
         ],
         const SizedBox(height: 12),
         ClipRRect(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(CpRadius.group),
           child: AspectRatio(
             aspectRatio: 16 / 9,
             child: NewsCover(url: article.imageUrl),
@@ -175,7 +176,7 @@ class _Article extends ConsumerWidget {
         Card(
           margin: EdgeInsets.zero,
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(CpSpace.lg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

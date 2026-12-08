@@ -9,6 +9,7 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
 import '../../market/data/market_repository.dart';
 import '../../market/domain/market.dart';
 import '../../watchlist/application/watchlist_controller.dart';
@@ -271,7 +272,12 @@ class _AlertSheetState extends ConsumerState<AlertSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            padding: const EdgeInsets.fromLTRB(
+              CpSpace.page,
+              0,
+              CpSpace.page,
+              8,
+            ),
             child: Text(
               [_editing ? l.alertEdit : l.alertCreate, ?symbol].join(' · '),
               style: text.titleLarge,
@@ -300,7 +306,7 @@ class _AlertSheetState extends ConsumerState<AlertSheet> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+          padding: const EdgeInsets.fromLTRB(CpSpace.page, 4, CpSpace.page, 8),
           child: TextField(
             key: const Key('alert-pair-search'),
             onChanged: (value) => setState(() => _query = value),
@@ -364,7 +370,7 @@ class _AlertSheetState extends ConsumerState<AlertSheet> {
     };
 
     final fields = ListView(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      padding: const EdgeInsets.fromLTRB(CpSpace.page, 0, CpSpace.page, 8),
       children: [
         if (!watched)
           Padding(
@@ -575,7 +581,7 @@ class _AlertSheetState extends ConsumerState<AlertSheet> {
       children: [
         Expanded(child: fields),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+          padding: const EdgeInsets.fromLTRB(CpSpace.page, 8, CpSpace.page, 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -743,8 +749,9 @@ Future<bool> openAlertSheetFor(BuildContext context, MarketPair pair) =>
     showAlertSheet(context, pair: alertPairOf(pair), market: pair.market);
 
 /// "Create alert" in the bar of a pair's analysis screen (SRS 3.4.2: from
-/// SCR-10, SCR-11, SCR-12 and SCR-13): "Alert" there, the full words as the
-/// tooltip.
+/// SCR-10, SCR-11, SCR-12 and SCR-13): an icon as its neighbours, the words
+/// as the tooltip and the label. With the word "Alert" beside it the bar
+/// left "Create plan" about 37 dp, cut to "Cre…" (device check, T-167).
 class CreateAlertButton extends StatelessWidget {
   const CreateAlertButton({required this.pair, super.key});
 
@@ -753,14 +760,11 @@ class CreateAlertButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return Tooltip(
-      message: l.alertCreate,
-      child: OutlinedButton.icon(
-        key: const Key('create-alert'),
-        onPressed: () => openAlertSheetFor(context, pair),
-        icon: const Icon(Icons.alarm_add, size: 18),
-        label: Text(l.alertShort),
-      ),
+    return IconButton.outlined(
+      key: const Key('create-alert'),
+      tooltip: l.alertCreate,
+      onPressed: () => openAlertSheetFor(context, pair),
+      icon: const Icon(Icons.alarm_add),
     );
   }
 }

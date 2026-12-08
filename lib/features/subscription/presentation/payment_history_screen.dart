@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
 import '../../../core/widgets/cp_tag.dart';
@@ -60,7 +61,7 @@ class PaymentHistoryScreen extends ConsumerWidget {
               margin: const EdgeInsets.only(bottom: 12),
               decoration: BoxDecoration(
                 color: cp.raised,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(CpRadius.group),
               ),
             ),
         ],
@@ -87,7 +88,7 @@ class PaymentHistoryScreen extends ConsumerWidget {
         child: ListView.builder(
           key: const Key('billing-history-list'),
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          padding: const EdgeInsets.fromLTRB(CpSpace.page, 0, CpSpace.page, 24),
           itemCount: items.length + 1,
           itemBuilder: (context, index) {
             if (index < items.length) return OrderCard(order: items[index]);
@@ -127,7 +128,12 @@ class PaymentHistoryScreen extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+            padding: const EdgeInsets.fromLTRB(
+              CpSpace.page,
+              4,
+              CpSpace.page,
+              8,
+            ),
             child: Text(
               l.billingHistorySubtitle,
               style: text.bodySmall?.copyWith(color: cp.muted),
@@ -210,11 +216,11 @@ class OrderCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: cp.surface,
         border: Border.all(color: cp.border),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(CpRadius.group),
       ),
       child: o.status == OrderStatus.pending
           ? InkWell(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(CpRadius.group),
               onTap: () =>
                   unawaited(context.push(BillingRoutes.resultOf(o.orderCode))),
               child: card,

@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
+import '../../../core/widgets/underline_tab.dart';
 import '../../market/data/market_repository.dart';
 import '../../market/domain/candle.dart';
 import '../../market/domain/market.dart';
@@ -348,7 +350,12 @@ class _CopiesSheet extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            padding: const EdgeInsets.fromLTRB(
+              CpSpace.page,
+              0,
+              CpSpace.page,
+              8,
+            ),
             child: Text(
               l.drawingCopies(pair.symbol),
               style: Theme.of(context).textTheme.titleMedium,
@@ -505,7 +512,20 @@ Future<bool> _confirm(
 /// The sixteen intervals of TR-35 in one row that scrolls sideways (as an
 /// exchange's chart), the chosen one brought into view when the screen
 /// opens.
-class _TimeframeBar extends StatefulWidget {
+/// The quick timeframes of the web's `TimeframePicker`: buttons; every other
+/// one is in the list beside them.
+const _quick = [
+  ChartTimeframe.m1,
+  ChartTimeframe.m15,
+  ChartTimeframe.h1,
+  ChartTimeframe.h4,
+  ChartTimeframe.d1,
+];
+
+/// The chart's timeframe as the web picks it (TR-35): the common ones as
+/// underlined tabs, all of them in the list, which names the chosen one
+/// when it is not a tab.
+class _TimeframeBar extends StatelessWidget {
   const _TimeframeBar({
     required this.timeframes,
     required this.selected,
@@ -517,48 +537,85 @@ class _TimeframeBar extends StatefulWidget {
   final ValueChanged<ChartTimeframe> onSelected;
 
   @override
-  State<_TimeframeBar> createState() => _TimeframeBarState();
-}
-
-class _TimeframeBarState extends State<_TimeframeBar> {
-  final _chosen = GlobalKey();
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final chosen = _chosen.currentContext;
-      if (mounted && chosen != null) {
-        unawaited(
-          Scrollable.ensureVisible(
-            chosen,
-            alignment: 0.5,
-            duration: Duration.zero,
-          ),
-        );
-      }
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-    key: const Key('chart-timeframes'),
-    scrollDirection: Axis.horizontal,
-    padding: const EdgeInsets.fromLTRB(8, 4, 2, 4),
-    child: Row(
-      children: [
-        for (final tf in widget.timeframes)
-          Padding(
-            padding: const EdgeInsets.only(right: 6),
-            child: ChoiceChip(
-              key: tf == widget.selected ? _chosen : Key('chart-tf-${tf.wire}'),
-              label: Text(tf.wire),
-              showCheckmark: false,
-              selected: tf == widget.selected,
-              onSelected: (_) => widget.onSelected(tf),
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final cp = context.cp;
+    final quick = [
+      for (final tf in _quick)
+        if (timeframes.contains(tf)) tf,
+    ];
+    final other = !quick.contains(selected);
+    final text = Theme.of(context).textTheme;
+    return DecoratedBox(
+      key: const Key('chart-timeframes'),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: cp.border)),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.only(left: CpSpace.md),
+              child: Row(
+                children: [
+                  for (final tf in quick)
+                    UnderlineTab(
+                      key: Key('chart-tf-${tf.wire}'),
+                      label: tf.wire,
+                      selected: tf == selected,
+                      onTap: () => onSelected(tf),
+                    ),
+                ],
+              ),
             ),
           ),
-      ],
-    ),
-  );
+          PopupMenuButton<ChartTimeframe>(
+            key: const Key('chart-tf-more'),
+            tooltip: l.chartMoreTimeframes,
+            initialValue: selected,
+            onSelected: onSelected,
+            itemBuilder: (_) => [
+              for (final tf in timeframes)
+                CheckedPopupMenuItem(
+                  key: Key('chart-tf-menu-${tf.wire}'),
+                  value: tf,
+                  checked: tf == selected,
+                  child: Text(tf.wire),
+                ),
+            ],
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+              padding: const EdgeInsets.symmetric(horizontal: CpSpace.md),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    color: other ? cp.primary : CpOverlay.clear,
+                    width: 2,
+                  ),
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    other ? selected.wire : l.chartMoreTimeframes,
+                    style: text.labelLarge?.copyWith(
+                      color: other ? cp.primary : cp.muted,
+                      fontWeight: other ? FontWeight.w600 : FontWeight.w500,
+                    ),
+                  ),
+                  Icon(
+                    Icons.arrow_drop_down,
+                    color: other ? cp.primary : cp.muted,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

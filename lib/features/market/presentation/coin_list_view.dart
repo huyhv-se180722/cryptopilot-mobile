@@ -1,4 +1,3 @@
-import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,6 +6,9 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
+import '../../../core/widgets/change_chip.dart';
+import '../../../core/widgets/empty_state.dart';
 import '../application/market_board.dart';
 import '../application/market_overview.dart';
 import '../data/market_repository.dart';
@@ -14,7 +16,6 @@ import '../domain/coin_market.dart';
 import '../domain/market.dart';
 import 'market_widgets.dart';
 import 'pair_actions.dart';
-import '../../../core/widgets/empty_state.dart';
 
 enum CoinSort { top, gainers, losers }
 
@@ -31,62 +32,65 @@ class CoinListView extends ConsumerStatefulWidget {
 class _CoinListViewState extends ConsumerState<CoinListView> {
   CoinSort _sort = CoinSort.top;
 
-  static int _byChange(Decimal? x, Decimal? y, {required bool up}) {
-    // A coin without a change goes last.
-    if (x == null || y == null) {
-      return (x == null ? 1 : 0) - (y == null ? 1 : 0);
-    }
-    return up ? y.compareTo(x) : x.compareTo(y);
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final cp = context.cp;
     final overview = ref.watch(marketOverviewProvider);
-    // The Spot tickers stream while the list shows.
-    final tickers = ref.watch(
+    // The Spot and Futures tickers stream while the list shows: a coin
+    // listed on Futures only takes its mark price, as on the web.
+    final spot = ref.watch(
       marketBoardProvider(Market.spot).select((s) => s.tickers),
     );
-    final pairs =
+    final futures = ref.watch(
+      marketBoardProvider(Market.futures).select((s) => s.tickers),
+    );
+    final spotPairs =
         ref.watch(
           marketRepositoryProvider(Market.spot).select((s) => s.pairs),
         ) ??
         const <MarketPair>[];
+    final futuresPairs =
+        ref.watch(
+          marketRepositoryProvider(Market.futures).select((s) => s.pairs),
+        ) ??
+        const <MarketPair>[];
+    // Where a row leads: its Spot pair's analysis, else its Futures one.
+    MarketPair? pairOf(CoinRow coin) =>
+        spotPairs.where((p) => p.symbol == coin.spotSymbol).firstOrNull ??
+        futuresPairs.where((p) => p.symbol == coin.futuresSymbol).firstOrNull;
 
     final Widget body;
     if (overview case AsyncValue(:final error?, hasValue: false)) {
       body = ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.only(top: CpSpace.xl * 2),
         children: [
-          const SizedBox(height: 96),
-          Center(
-            child: Text(
-              error is ApiFailure ? failureText(l, error) : l.msg41,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Center(
-            child: TextButton(
-              onPressed: () => ref.invalidate(marketOverviewProvider),
-              child: Text(l.commonRetry),
-            ),
+          ErrorState(
+            message: error is ApiFailure ? failureText(l, error) : l.msg41,
+            onRetry: () => ref.invalidate(marketOverviewProvider),
           ),
         ],
       );
     } else if (overview.value case final o?) {
-      final rows = [
-        for (final coin in o.coins)
-          (coin, coinFigures(coin, tickers[coin.spotSymbol])),
-      ];
-      if (_sort != CoinSort.top) {
-        // Each change parsed once, not on every comparison (T-138).
-        final change = {
-          for (final row in rows)
-            row.$1: Decimal.tryParse(row.$2.change24h ?? ''),
-        };
-        final up = _sort == CoinSort.gainers;
-        rows.sort((a, b) => _byChange(change[a.$1], change[b.$1], up: up));
-      }
+      final rows = orderCoins(
+        [
+          for (final coin in o.coins)
+            (
+              coin,
+              coinFigures(
+                coin,
+                spot[coin.spotSymbol],
+                futures[coin.futuresSymbol],
+              ),
+            ),
+        ],
+        gainers: switch (_sort) {
+          CoinSort.top => null,
+          CoinSort.gainers => true,
+          CoinSort.losers => false,
+        },
+      );
       body = rows.isEmpty
           ? ListView(
               children: [
@@ -101,21 +105,19 @@ class _CoinListViewState extends ConsumerState<CoinListView> {
               separatorBuilder: (_, _) => Divider(height: 1, color: cp.border),
               itemBuilder: (_, i) => i == rows.length
                   ? Padding(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(CpSpace.page),
                       child: Text(
                         l.coinsSource,
                         textAlign: TextAlign.center,
                         style: Theme.of(
                           context,
-                        ).textTheme.bodySmall?.copyWith(color: cp.muted),
+                        ).textTheme.bodySmall?.copyWith(color: cp.faint),
                       ),
                     )
                   : _CoinRow(
                       coin: rows[i].$1,
                       figures: rows[i].$2,
-                      pair: pairs
-                          .where((p) => p.symbol == rows[i].$1.spotSymbol)
-                          .firstOrNull,
+                      pair: pairOf(rows[i].$1),
                     ),
             );
     } else {
@@ -128,9 +130,14 @@ class _CoinListViewState extends ConsumerState<CoinListView> {
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+            padding: const EdgeInsets.fromLTRB(
+              CpSpace.page,
+              CpSpace.sm,
+              CpSpace.page,
+              CpSpace.xs,
+            ),
             child: Wrap(
-              spacing: 6,
+              spacing: CpSpace.sm,
               children: [
                 for (final (sort, label) in [
                   (CoinSort.top, l.coinsTop),
@@ -174,11 +181,11 @@ class _ColumnHeader extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final style = Theme.of(
       context,
-    ).textTheme.labelSmall?.copyWith(color: context.cp.muted);
+    ).textTheme.labelSmall?.copyWith(color: context.cp.faint);
     return ExcludeSemantics(
       child: Padding(
         key: const Key('coins-header'),
-        padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
+        padding: const EdgeInsets.fromLTRB(CpSpace.lg, 4, CpSpace.lg, 4),
         child: Row(
           children: [
             SizedBox(width: 26, child: Text('#', style: style)),
@@ -230,8 +237,10 @@ class _CoinRow extends StatelessWidget {
     return InkWell(
       key: Key('coin-${coin.symbol}'),
       onTap: pair == null ? null : () => openPairAnalysis(context, pair),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      // v4 (D-168): at least 60 dp, the change on a quiet tint.
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 60),
+        padding: const EdgeInsets.fromLTRB(CpSpace.lg, 10, CpSpace.lg, 10),
         child: Row(
           children: [
             SizedBox(
@@ -241,8 +250,8 @@ class _CoinRow extends StatelessWidget {
                 style: text.labelSmall?.copyWith(color: cp.muted),
               ),
             ),
-            CoinLogo(symbol: coin.symbol, url: coin.logoUrl),
-            const SizedBox(width: 8),
+            CoinLogo(symbol: coin.symbol, url: coin.logoUrl, size: 32),
+            const SizedBox(width: CpSpace.sm + 2),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -250,7 +259,7 @@ class _CoinRow extends StatelessWidget {
                   Text(
                     coin.symbol,
                     style: text.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   Text.rich(
@@ -295,13 +304,12 @@ class _CoinRow extends StatelessWidget {
               children: [
                 Text(
                   formatPrice(f.price, pair?.tickSize),
-                  style: text.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    fontFeatures: const [FontFeature.tabularFigures()],
+                  style: CpText.numbers(
+                    text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
                   ),
                 ),
-                const SizedBox(height: 2),
-                ChangeText(percent: f.change24h),
+                const SizedBox(height: CpSpace.xs),
+                ChangeChip.percent(f.change24h, minWidth: 64),
               ],
             ),
           ],

@@ -91,7 +91,13 @@ class PasswordRulesList extends StatelessWidget {
                   color: met ? context.cp.positive : context.cp.muted,
                 ),
                 const SizedBox(width: 8),
-                Text(label, style: Theme.of(context).textTheme.bodySmall),
+                // A long rule wraps at a large text size (T-167).
+                Flexible(
+                  child: Text(
+                    label,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
               ],
             ),
           ),

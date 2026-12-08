@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
 
 /// "● Live" / "● Delayed" (CR-09).
 class LiveBadge extends StatelessWidget {
@@ -55,7 +56,7 @@ class ChangePill extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(CpRadius.tag),
       ),
       alignment: Alignment.center,
       child: Text(
@@ -216,7 +217,7 @@ class ListSkeleton extends StatelessWidget {
     height: 16,
     decoration: BoxDecoration(
       color: context.cp.raised,
-      borderRadius: BorderRadius.circular(4),
+      borderRadius: BorderRadius.circular(CpRadius.tag),
     ),
   );
 }

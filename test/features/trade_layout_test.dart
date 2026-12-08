@@ -97,8 +97,10 @@ void main() {
     futures = FakeFuturesApi();
   });
 
+  // v4 (D-168, T-167): the chosen one is semibold and underlined, the
+  // other muted at medium weight (v4 type stops at 600).
   testWidgets('Spot and Futures are text tabs in the app bar, the chosen one '
-      'bold; no segmented row is left', (tester) async {
+      'stronger; no segmented row is left', (tester) async {
     await open(tester);
     final tabs = find.byKey(const Key('trade-segment'));
     expect(
@@ -110,12 +112,12 @@ void main() {
         .widget<Text>(find.descendant(of: tabs, matching: find.text(label)))
         .style
         ?.fontWeight;
-    expect(weight('Spot'), FontWeight.w700);
+    expect(weight('Spot'), FontWeight.w600);
     expect(weight('Futures'), FontWeight.w500);
     await tester.tap(find.descendant(of: tabs, matching: find.text('Futures')));
     await frames(tester);
     expect(find.byKey(const Key('trade-futures')), findsOneWidget);
-    expect(weight('Futures'), FontWeight.w700);
+    expect(weight('Futures'), FontWeight.w600);
     await unmount(tester);
   });
 

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
@@ -195,7 +196,7 @@ class JournalRow extends ConsumerWidget {
       key: Key('journal-row-${entry.id}'),
       onTap: () => context.push(journalEntryLocation(entry.id)),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+        padding: const EdgeInsets.fromLTRB(CpSpace.page, 10, CpSpace.page, 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -396,7 +397,7 @@ class _JournalFilterSheetState extends ConsumerState<JournalFilterSheet> {
     final strategies = ref.watch(strategiesProvider).value ?? const [];
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        padding: const EdgeInsets.fromLTRB(CpSpace.page, 0, CpSpace.page, 16),
         child: Column(
           key: const Key('journal-filter-sheet'),
           crossAxisAlignment: CrossAxisAlignment.start,

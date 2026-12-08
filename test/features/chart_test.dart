@@ -5,6 +5,7 @@ import 'package:cryptopilot_mobile/core/i18n/app_localizations.dart';
 import 'package:cryptopilot_mobile/core/json/json_read.dart';
 import 'package:cryptopilot_mobile/core/settings/settings.dart';
 import 'package:cryptopilot_mobile/core/theme/app_theme.dart';
+import 'package:cryptopilot_mobile/core/theme/cp_colors.dart';
 import 'package:cryptopilot_mobile/features/chart/application/candles_controller.dart';
 import 'package:cryptopilot_mobile/features/chart/data/candle_cache.dart';
 import 'package:cryptopilot_mobile/features/chart/domain/chart_indicators.dart';
@@ -619,7 +620,9 @@ void main() {
 
     testWidgets('the dark theme reaches the page', (tester) async {
       await pump(tester, brightness: Brightness.dark);
-      expect(surface.theme!.bg, contains('13,20,36'));
+      // The dark tokens, not the light ones (the values changed in D-168).
+      expect(surface.theme!.bg, ChartTheme.of(CpColors.dark).bg);
+      expect(surface.theme!.bg, isNot(ChartTheme.of(CpColors.light).bg));
       await unmount(tester);
     });
   });

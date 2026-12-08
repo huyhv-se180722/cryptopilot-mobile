@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
@@ -197,7 +198,12 @@ class _AiPairSheetState extends ConsumerState<AiPairSheet> {
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            padding: const EdgeInsets.fromLTRB(
+              CpSpace.page,
+              0,
+              CpSpace.page,
+              8,
+            ),
             child: SegmentedButton<Market>(
               key: const Key('ai-pair-market'),
               segments: [
@@ -214,7 +220,12 @@ class _AiPairSheetState extends ConsumerState<AiPairSheet> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            padding: const EdgeInsets.fromLTRB(
+              CpSpace.page,
+              0,
+              CpSpace.page,
+              8,
+            ),
             child: TextField(
               key: const Key('ai-pair-search'),
               decoration: InputDecoration(

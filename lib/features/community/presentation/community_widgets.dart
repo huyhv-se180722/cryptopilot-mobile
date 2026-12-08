@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/auth/session_controller.dart';
 import '../../../core/format/age_format.dart';
 import '../../../core/i18n/app_localizations.dart';
@@ -54,7 +55,7 @@ class MemberAvatar extends StatelessWidget {
         initialsOf(author.displayName),
         style: TextStyle(
           fontSize: size * 0.38,
-          fontWeight: FontWeight.w700,
+          fontWeight: FontWeight.w600,
           color: cp.muted,
         ),
       ),
@@ -115,7 +116,7 @@ class AuthorLine extends ConsumerWidget {
         Expanded(
           child: InkWell(
             key: Key('author-${author.userId}'),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(CpRadius.chip),
             onTap: () => context.push(memberLocation(author.userId)),
             // 48 dp high, a whole tap target (T-155).
             child: ConstrainedBox(
@@ -170,7 +171,7 @@ class OfficialBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(CpRadius.tag),
         border: Border.all(color: primary),
       ),
       child: Text(
@@ -243,7 +244,7 @@ class ReactionButton extends StatelessWidget {
         message: tooltip,
         child: InkWell(
           onTap: onPressed,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(CpRadius.pill),
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
             child: Padding(
@@ -308,7 +309,7 @@ class PostCard extends StatelessWidget {
       key: Key('post-${post.id}'),
       onTap: () => context.push(postLocation(post.id)),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
+        padding: const EdgeInsets.fromLTRB(CpSpace.page, 12, 8, 4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -346,7 +347,7 @@ class PostCard extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: text.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   if (post.text.isNotEmpty) ...[
@@ -427,7 +428,7 @@ class MediaFrame extends StatelessWidget {
     final cp = context.cp;
     final placeholder = ColoredBox(color: cp.raised);
     return ClipRRect(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(CpRadius.chip),
       child: AspectRatio(
         aspectRatio: aspectRatio,
         child: Stack(
@@ -446,8 +447,8 @@ class MediaFrame extends StatelessWidget {
               const Center(
                 child: CircleAvatar(
                   radius: 22,
-                  backgroundColor: Colors.black54,
-                  child: Icon(Icons.play_arrow, color: Colors.white),
+                  backgroundColor: CpOverlay.control,
+                  child: Icon(Icons.play_arrow, color: CpOverlay.onOverlay),
                 ),
               ),
           ],

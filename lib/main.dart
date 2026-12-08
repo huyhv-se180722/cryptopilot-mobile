@@ -27,6 +27,12 @@ Future<void> main() async {
       'TradingView Lightweight Charts',
     ], await rootBundle.loadString('assets/chart/LICENSE.txt'));
   });
+  // The app font (D-168): SIL Open Font License 1.1 asks for its notice.
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(const [
+      'Inter',
+    ], await rootBundle.loadString('assets/fonts/Inter-OFL.txt'));
+  });
   runApp(
     // Failed calls are retried by the user ("Try again"), never silently.
     ProviderScope(
@@ -39,9 +45,9 @@ Future<void> main() async {
             mainAxisSize: MainAxisSize.min,
             children: [
               WatchToggle(pair: pair),
-              const SizedBox(width: 8),
+              const SizedBox(width: 4),
               CreateAlertButton(pair: pair),
-              const SizedBox(width: 8),
+              const SizedBox(width: 4),
               TradeDemoButton(pair: pair),
             ],
           ),

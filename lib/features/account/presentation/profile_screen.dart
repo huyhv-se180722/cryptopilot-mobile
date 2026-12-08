@@ -5,6 +5,7 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
 import '../../community/domain/community.dart' show Author;
 import '../../community/presentation/community_widgets.dart' show MemberAvatar;
 import '../application/profile_controller.dart';
@@ -74,37 +75,57 @@ class _ProfileTab extends ConsumerWidget {
       return const Center(child: CircularProgressIndicator());
     }
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+      padding: const EdgeInsets.fromLTRB(
+        CpSpace.page,
+        CpSpace.lg,
+        CpSpace.page,
+        CpSpace.xl + 8,
+      ),
       children: [
         _ProfileForm(profile: profile),
-        const SizedBox(height: 24),
         _RiskSection(risk: risk),
       ],
     );
   }
 }
 
+/// The title of a group of the form (v4, D-168): a hairline above every
+/// group but the first, the title, and its hint in the quiet colour.
 class _Heading extends StatelessWidget {
-  const _Heading({required this.title, this.hint});
+  const _Heading({required this.title, this.hint, this.divided = false});
 
   final String title;
   final String? hint;
+  final bool divided;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+    final cp = context.cp;
+    return Container(
+      margin: EdgeInsets.only(
+        top: divided ? CpSpace.xl : 0,
+        bottom: CpSpace.md,
+      ),
+      padding: EdgeInsets.only(top: divided ? CpSpace.xl : 0),
+      decoration: divided
+          ? BoxDecoration(
+              border: Border(top: BorderSide(color: cp.border)),
+            )
+          : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: text.titleMedium),
-          if (hint case final hint?) ...[
-            const SizedBox(height: 4),
-            Text(
-              hint,
-              style: text.bodySmall?.copyWith(color: context.cp.muted),
+          Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: text.titleMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
+          ),
+          if (hint case final hint?) ...[
+            const SizedBox(height: CpSpace.xs),
+            Text(hint, style: text.bodySmall?.copyWith(color: cp.muted)),
           ],
         ],
       ),
@@ -356,8 +377,11 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
             fillColor: cp.raised,
           ),
         ),
-        const SizedBox(height: 24),
-        _Heading(title: l.profileDefaultsTitle, hint: l.profileDefaultsHint),
+        _Heading(
+          title: l.profileDefaultsTitle,
+          hint: l.profileDefaultsHint,
+          divided: true,
+        ),
         TextField(
           key: const Key('profile-capital'),
           controller: _capital,
@@ -510,14 +534,18 @@ class _RiskSectionState extends ConsumerState<_RiskSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Heading(title: l.profileRiskTitle, hint: l.profileRiskHint),
+        _Heading(
+          title: l.profileRiskTitle,
+          hint: l.profileRiskHint,
+          divided: true,
+        ),
         if (state.riskFailure case final failure?)
           _Failure(message: failureText(l, failure)),
         Container(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(CpSpace.md),
           decoration: BoxDecoration(
             border: Border.all(color: cp.border),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(CpRadius.group),
           ),
           child: Column(
             children: [

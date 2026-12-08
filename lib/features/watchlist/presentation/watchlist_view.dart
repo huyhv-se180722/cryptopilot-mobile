@@ -9,6 +9,11 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
+import '../../../core/widgets/change_chip.dart';
+import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/pair_label.dart';
+import '../../../core/widgets/section_header.dart';
 import '../../market/data/market_repository.dart';
 import '../../market/domain/market.dart';
 import '../../market/presentation/market_widgets.dart';
@@ -90,25 +95,36 @@ class _WatchlistViewState extends ConsumerState<WatchlistView> {
     if (reorder) {
       body = _ReorderList(state: state, onMove: _move);
     } else if (watchlist == null && state.failure != null) {
-      body = _Centered(
-        icon: Icons.cloud_off,
-        title: failureText(l, state.failure!),
-        action: TextButton(
-          onPressed: controller.load,
-          child: Text(l.commonRetry),
+      body = _Scrollable(
+        child: ErrorState(
+          message: failureText(l, state.failure!),
+          onRetry: controller.load,
         ),
       );
     } else if (watchlist == null) {
       body = const ListSkeleton();
     } else if (watchlist.items.isEmpty) {
-      body = _Centered(
-        icon: Icons.star_border,
-        title: l.watchEmptyTitle,
-        body: l.watchEmptyBody,
-        action: FilledButton.icon(
-          onPressed: () => showAddPairSheet(context),
-          icon: const Icon(Icons.add),
-          label: Text(l.watchAddPair),
+      body = _Scrollable(
+        child: EmptyState(
+          message: l.watchEmptyTitle,
+          icon: Icons.star_border,
+          action: Column(
+            children: [
+              Text(
+                l.watchEmptyBody,
+                textAlign: TextAlign.center,
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: context.cp.muted),
+              ),
+              const SizedBox(height: CpSpace.lg),
+              FilledButton.icon(
+                onPressed: () => showAddPairSheet(context),
+                icon: const Icon(Icons.add),
+                label: Text(l.watchAddPair),
+              ),
+            ],
+          ),
         ),
       );
     } else {
@@ -116,18 +132,21 @@ class _WatchlistViewState extends ConsumerState<WatchlistView> {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.only(bottom: 88),
         children: [
-          for (final (label, items) in state.groups) ...[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-              child: Text(
-                (label ?? l.watchUnlabelled).toUpperCase(),
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: context.cp.muted,
-                  letterSpacing: 0.8,
-                ),
+          // v4 (D-168): each label group under its section label, parted by
+          // a band.
+          for (final (g, (label, items)) in state.groups.indexed) ...[
+            if (g > 0) const SectionBand(),
+            SectionHeader(
+              label ?? l.watchUnlabelled,
+              padding: const EdgeInsets.fromLTRB(
+                CpSpace.page,
+                CpSpace.lg,
+                CpSpace.page,
+                CpSpace.xs,
               ),
             ),
-            for (final item in items) WatchRow(item: item),
+            for (final (i, item) in items.indexed)
+              WatchRow(item: item, divider: i < items.length - 1),
           ],
         ],
       );
@@ -140,7 +159,7 @@ class _WatchlistViewState extends ConsumerState<WatchlistView> {
         children: [
           if (reorder)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 4, 0),
+              padding: const EdgeInsets.fromLTRB(CpSpace.page, 4, 4, 0),
               child: Row(
                 children: [
                   Expanded(
@@ -159,16 +178,25 @@ class _WatchlistViewState extends ConsumerState<WatchlistView> {
             )
           else if (watchlist != null && watchlist.items.isNotEmpty)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 4, 0),
+              padding: const EdgeInsets.fromLTRB(CpSpace.page, 4, 4, 0),
               child: Row(
                 children: [
-                  Text(
-                    limit == null
-                        ? l.watchCountNoLimit(count)
-                        : l.watchCount(count, limit),
-                    style: Theme.of(context).textTheme.bodySmall,
+                  // Shrinks first, so a long language at a large text
+                  // size keeps the badge and the reorder button.
+                  Expanded(
+                    child: Text(
+                      limit == null
+                          ? l.watchCountNoLimit(count)
+                          : l.watchCount(count, limit),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: CpText.numbers(
+                        Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: context.cp.muted,
+                        ),
+                      ),
+                    ),
                   ),
-                  const Spacer(),
                   LiveBadge(
                     delayed: ref.watch(
                       marketRepositoryProvider(
@@ -229,14 +257,13 @@ class _ReorderList extends ConsumerWidget {
       slivers: [
         for (var g = 0; g < groups.length; g++) ...[
           SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-              child: Text(
-                (groups[g].$1 ?? l.watchUnlabelled).toUpperCase(),
-                style: text.labelSmall?.copyWith(
-                  color: context.cp.muted,
-                  letterSpacing: 0.8,
-                ),
+            child: SectionHeader(
+              groups[g].$1 ?? l.watchUnlabelled,
+              padding: const EdgeInsets.fromLTRB(
+                CpSpace.page,
+                CpSpace.lg,
+                CpSpace.page,
+                CpSpace.xs,
               ),
             ),
           ),
@@ -259,37 +286,28 @@ class _ReorderList extends ConsumerWidget {
                         unawaited(onMove(g, i, i + 1)),
                 },
                 child: Material(
-                  color: Theme.of(context).colorScheme.surface,
+                  color: context.cp.bg,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 4, 4, 4),
+                    padding: const EdgeInsets.fromLTRB(CpSpace.page, 4, 4, 4),
                     child: Row(
                       children: [
                         CoinLogo(
                           symbol: pair?.baseAsset ?? item.symbol,
                           url: pair?.logoUrl,
-                          size: 24,
+                          size: 32,
                         ),
-                        const SizedBox(width: 10),
+                        const SizedBox(width: CpSpace.md),
                         Expanded(
-                          child: Text.rich(
-                            TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: pair?.baseAsset ?? item.symbol,
-                                  style: text.titleSmall?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                  ),
+                          child: pair == null
+                              ? PairLabel.symbol(
+                                  item.symbol,
+                                  style: text.titleSmall,
+                                )
+                              : PairLabel(
+                                  base: pair.baseAsset,
+                                  quote: pair.quoteAsset,
+                                  style: text.titleSmall,
                                 ),
-                                if (pair != null)
-                                  TextSpan(
-                                    text: '/${pair.quoteAsset}',
-                                    style: text.bodySmall?.copyWith(
-                                      color: context.cp.muted,
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
                         ),
                         ReorderableDragStartListener(
                           index: i,
@@ -320,9 +338,12 @@ class _ReorderList extends ConsumerWidget {
 }
 
 class WatchRow extends ConsumerWidget {
-  const WatchRow({required this.item, super.key});
+  const WatchRow({required this.item, this.divider = true, super.key});
 
   final WatchItem item;
+
+  /// The hairline under the row; off for the last row of a group.
+  final bool divider;
 
   Future<bool> _remove(BuildContext context, WidgetRef ref) =>
       removeWatchItem(context, ref, item);
@@ -400,99 +421,134 @@ class WatchRow extends ConsumerWidget {
       l.watchAlerts(item.activeAlerts),
     ].join(' · ');
 
+    final note = item.note?.trim();
+    final cp = context.cp;
     return Dismissible(
       key: ValueKey('watch-${item.id}'),
       direction: DismissDirection.endToStart,
       confirmDismiss: (_) => _remove(context, ref),
       background: Container(
-        color: context.cp.negative,
+        color: cp.negative,
         alignment: Alignment.centerRight,
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: const Icon(Icons.delete_outline, color: Colors.white),
+        padding: const EdgeInsets.symmetric(horizontal: CpSpace.xl),
+        child: Icon(Icons.delete_outline, color: cp.onNegative),
       ),
       child: InkWell(
         key: Key('watch-row-${item.symbol}'),
         onTap: pair == null ? null : () => openPairAnalysis(context, pair),
+        // v4 (D-168): a 60 dp row under a hairline, as the market rows.
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 10, 4, 10),
-          child: Row(
-            children: [
-              CoinLogo(
-                symbol: pair?.baseAsset ?? item.symbol,
-                url: pair?.logoUrl,
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          padding: const EdgeInsets.only(left: CpSpace.page),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              border: divider
+                  ? Border(bottom: BorderSide(color: cp.border))
+                  : null,
+            ),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 60),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(0, 10, 4, 10),
+                child: Row(
                   children: [
-                    Text.rich(
-                      TextSpan(
+                    CoinLogo(
+                      symbol: pair?.baseAsset ?? item.symbol,
+                      url: pair?.logoUrl,
+                      size: 32,
+                    ),
+                    const SizedBox(width: CpSpace.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          TextSpan(
-                            text: pair?.baseAsset ?? item.symbol,
-                            style: text.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
+                          pair == null
+                              ? PairLabel.symbol(
+                                  item.symbol,
+                                  style: text.titleSmall,
+                                )
+                              : PairLabel(
+                                  base: pair.baseAsset,
+                                  quote: pair.quoteAsset,
+                                  style: text.titleSmall,
+                                ),
+                          const SizedBox(height: 2),
+                          // One line at 360 dp: the price column takes less.
+                          Text(
+                            details,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: text.bodySmall?.copyWith(color: cp.muted),
                           ),
-                          if (pair != null)
-                            TextSpan(
-                              text: '/${pair.quoteAsset}',
+                          // The Trader's note, as the web shows it.
+                          if (note != null && note.isNotEmpty)
+                            Text(
+                              note,
+                              key: Key('watch-note-${item.symbol}'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: text.bodySmall?.copyWith(
-                                color: context.cp.muted,
+                                color: cp.faint,
+                                fontStyle: FontStyle.italic,
                               ),
                             ),
                         ],
                       ),
                     ),
-                    const SizedBox(height: 2),
-                    // One line at 360 dp: the price column takes less now.
-                    Text(
-                      details,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: text.bodySmall?.copyWith(color: context.cp.muted),
+                    const SizedBox(width: CpSpace.sm),
+                    // Price over its 24 h change. As the web, the change is a
+                    // Spot figure: a Futures-only pair reads "--".
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          formatPrice(ticker?.displayPrice, pair?.tickSize),
+                          style: CpText.numbers(
+                            text.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: CpSpace.xs),
+                        ChangeChip.percent(
+                          market == Market.spot
+                              ? ticker?.changePercent24h
+                              : null,
+                          minWidth: 72,
+                        ),
+                      ],
+                    ),
+                    PopupMenuButton<String>(
+                      key: Key('watch-menu-${item.symbol}'),
+                      onSelected: (action) {
+                        for (final extra in extras) {
+                          if (extra.id == action) {
+                            return extra.run(context, pair!);
+                          }
+                        }
+                        switch (action) {
+                          case 'edit':
+                            _edit(context, ref);
+                          default:
+                            _remove(context, ref);
+                        }
+                      },
+                      itemBuilder: (_) => [
+                        for (final extra in extras)
+                          PopupMenuItem(
+                            value: extra.id,
+                            child: Text(extra.label),
+                          ),
+                        PopupMenuItem(value: 'edit', child: Text(l.watchEdit)),
+                        PopupMenuItem(
+                          value: 'remove',
+                          child: Text(l.watchRemove),
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
-              // Price over its 24 h change (D-163).
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    formatPrice(ticker?.displayPrice, pair?.tickSize),
-                    style: text.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  ChangeText(percent: ticker?.changePercent24h),
-                ],
-              ),
-              PopupMenuButton<String>(
-                key: Key('watch-menu-${item.symbol}'),
-                onSelected: (action) {
-                  for (final extra in extras) {
-                    if (extra.id == action) return extra.run(context, pair!);
-                  }
-                  switch (action) {
-                    case 'edit':
-                      _edit(context, ref);
-                    default:
-                      _remove(context, ref);
-                  }
-                },
-                itemBuilder: (_) => [
-                  for (final extra in extras)
-                    PopupMenuItem(value: extra.id, child: Text(extra.label)),
-                  PopupMenuItem(value: 'edit', child: Text(l.watchEdit)),
-                  PopupMenuItem(value: 'remove', child: Text(l.watchRemove)),
-                ],
-              ),
-            ],
+            ),
           ),
         ),
       ),
@@ -500,43 +556,17 @@ class WatchRow extends ConsumerWidget {
   }
 }
 
-class _Centered extends StatelessWidget {
-  const _Centered({
-    required this.icon,
-    required this.title,
-    this.body,
-    this.action,
-  });
+/// A state (empty, failed) that still pulls to refresh.
+class _Scrollable extends StatelessWidget {
+  const _Scrollable({required this.child});
 
-  final IconData icon;
-  final String title;
-  final String? body;
-  final Widget? action;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) => ListView(
     physics: const AlwaysScrollableScrollPhysics(),
-    children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(32, 64, 32, 32),
-        child: Column(
-          children: [
-            Icon(icon, size: 36, color: context.cp.muted),
-            const SizedBox(height: 12),
-            Text(
-              title,
-              style: Theme.of(context).textTheme.titleMedium,
-              textAlign: TextAlign.center,
-            ),
-            if (body != null) ...[
-              const SizedBox(height: 4),
-              Text(body!, textAlign: TextAlign.center),
-            ],
-            if (action != null) ...[const SizedBox(height: 16), action!],
-          ],
-        ),
-      ),
-    ],
+    padding: const EdgeInsets.only(top: CpSpace.xl * 2),
+    children: [child],
   );
 }
 

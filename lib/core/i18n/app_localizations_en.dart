@@ -1050,9 +1050,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get alertShort => 'Alert';
-
-  @override
   String msg25(String pair) {
     return '$pair added to watchlist.';
   }
@@ -4569,6 +4566,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get drawingOpenChart => 'Draw on the chart';
+
+  @override
+  String get chartMoreTimeframes => 'More timeframes';
 
   @override
   String drawingChartTitle(String symbol) {

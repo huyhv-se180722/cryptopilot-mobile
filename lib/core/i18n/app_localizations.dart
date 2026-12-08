@@ -1922,12 +1922,6 @@ abstract class AppLocalizations {
   /// **'Every 5 minutes · latest {time}'**
   String metricsUpdated(String time);
 
-  /// No description provided for @alertShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Alert'**
-  String get alertShort;
-
   /// No description provided for @msg25.
   ///
   /// In en, this message translates to:
@@ -8071,6 +8065,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Draw on the chart'**
   String get drawingOpenChart;
+
+  /// Chart screen: the list of every timeframe beside the quick ones, as the web's TimeframePicker (T-167).
+  ///
+  /// In en, this message translates to:
+  /// **'More timeframes'**
+  String get chartMoreTimeframes;
 
   /// No description provided for @drawingChartTitle.
   ///

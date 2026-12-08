@@ -9,6 +9,11 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/format/age_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
+import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/plan_track.dart';
+import '../../../core/widgets/section_header.dart';
+import '../../market/data/market_repository.dart';
 import '../../market/presentation/market_status_banner.dart';
 import '../../market/presentation/market_widgets.dart';
 import '../application/plan_lists.dart';
@@ -116,7 +121,12 @@ class _HistoryViewState extends State<_HistoryView> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          padding: const EdgeInsets.fromLTRB(
+            CpSpace.page,
+            CpSpace.sm,
+            CpSpace.page,
+            0,
+          ),
           child: Row(
             children: [
               ChoiceChip(
@@ -177,14 +187,9 @@ class _PlanListView extends ConsumerWidget {
     if (first.items == null && first.failure != null) {
       body = ListView(
         physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.only(top: CpSpace.xl * 2),
         children: [
-          const SizedBox(height: 96),
-          Icon(Icons.cloud_off, size: 40, color: cp.muted),
-          const SizedBox(height: 12),
-          Center(child: Text(failureText(l, first.failure!))),
-          Center(
-            child: TextButton(onPressed: reload, child: Text(l.commonRetry)),
-          ),
+          ErrorState(message: failureText(l, first.failure!), onRetry: reload),
         ],
       );
     } else if (first.items == null) {
@@ -193,17 +198,20 @@ class _PlanListView extends ConsumerWidget {
       body = ListView(
         key: Key('plans-empty-${lists.first.name}'),
         physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.only(top: CpSpace.xl * 2),
         children: [
-          const SizedBox(height: 96),
-          Icon(emptyIcon, size: 48, color: cp.muted),
-          const SizedBox(height: 12),
-          Center(child: Text(l.planEmpty)),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(32, 4, 32, 0),
-            child: Text(
-              l.planEmptyHint,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: cp.muted),
+          EmptyState(
+            message: l.planEmpty,
+            icon: emptyIcon,
+            action: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: CpSpace.xl),
+              child: Text(
+                l.planEmptyHint,
+                textAlign: TextAlign.center,
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: cp.muted),
+              ),
             ),
           ),
         ],
@@ -213,20 +221,12 @@ class _PlanListView extends ConsumerWidget {
       for (var i = 0; i < lists.length; i++) {
         final items = states[i].items ?? const <PlanSummary>[];
         if (i > 0 && items.isNotEmpty) {
-          rows.add(
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-              child: Text(
-                l.planDrafts,
-                style: Theme.of(
-                  context,
-                ).textTheme.labelMedium?.copyWith(color: cp.muted),
-              ),
-            ),
-          );
+          rows
+            ..add(const SectionBand())
+            ..add(SectionHeader(l.planDrafts));
         }
-        for (final plan in items) {
-          rows.add(PlanRow(plan: plan));
+        for (final (j, plan) in items.indexed) {
+          rows.add(PlanRow(plan: plan, divider: j < items.length - 1));
         }
       }
       final last = states.last;
@@ -259,11 +259,16 @@ class _PlanListView extends ConsumerWidget {
   }
 }
 
-/// A plan of the lists; opens SCR-18.
+/// A plan of the lists; opens SCR-18. v4 (D-168): its coin, headline and
+/// state, the track from SL through the entry to TP with the last price,
+/// the levels and the kind and age under it, over a hairline.
 class PlanRow extends ConsumerWidget {
-  const PlanRow({required this.plan, super.key});
+  const PlanRow({required this.plan, this.divider = true, super.key});
 
   final PlanSummary plan;
+
+  /// The hairline under the row; off for the last one of a list.
+  final bool divider;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -272,51 +277,99 @@ class PlanRow extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final pair = pairOf(ref, plan.market, plan.pairId);
     final now = ref.read(clockProvider)();
+    // The last price for the track's marker, read one way from Market.
+    final last = pair == null
+        ? null
+        : ref.watch(
+            marketRepositoryProvider(
+              plan.market,
+            ).select((s) => s.tickers[pair.symbol]?.displayPrice),
+          );
     final position = plan.positionState;
     final (label, tone) = position == null
         ? (statusName(l, plan.status), cp.muted)
         : position == PositionState.open
         ? (l.planPositionOpen, cp.primary)
         : (l.planPositionClosed, cp.muted);
+    final track = planTrackPlacement(
+      stop: plan.stopLoss,
+      entry: plan.entryPrice,
+      target: plan.takeProfit,
+      now: last,
+      short: plan.direction == PlanDirection.short,
+    );
     return InkWell(
       key: Key('plan-row-${plan.id}'),
       onTap: () => context.push(planLocation(plan.id)),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+        padding: const EdgeInsets.symmetric(horizontal: CpSpace.page),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            border: divider
+                ? Border(bottom: BorderSide(color: cp.border))
+                : null,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: CpSpace.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: PlanHeadline(
-                    pairId: plan.pairId,
-                    market: plan.market,
-                    direction: plan.direction,
-                    leverage: plan.leverage,
+                Row(
+                  children: [
+                    CoinLogo(
+                      symbol: pair?.baseAsset ?? '…',
+                      url: pair?.logoUrl,
+                      size: 32,
+                    ),
+                    const SizedBox(width: CpSpace.md),
+                    Expanded(
+                      child: PlanHeadline(
+                        pairId: plan.pairId,
+                        market: plan.market,
+                        direction: plan.direction,
+                        leverage: plan.leverage,
+                      ),
+                    ),
+                    const SizedBox(width: CpSpace.sm),
+                    StatusChip(label, tone: tone),
+                  ],
+                ),
+                if (track != null) ...[
+                  const SizedBox(height: CpSpace.md),
+                  PlanTrack(
+                    position: track.position,
+                    short: track.short,
+                    lossZone: track.loss,
+                    profitZone: track.profit,
+                    semanticLabel: l.planLadderLabel(
+                      priceText(pair, plan.stopLoss),
+                      priceText(pair, plan.entryPrice),
+                      priceText(pair, plan.takeProfit),
+                      priceText(pair, last),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: CpSpace.sm - 2),
+                Text(
+                  [
+                    '${l.planEntry} ${priceText(pair, plan.entryPrice)}',
+                    '${l.planStopLoss} ${priceText(pair, plan.stopLoss)}',
+                    '${l.planTakeProfit} ${priceText(pair, plan.takeProfit)}',
+                  ].join(' · '),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: CpText.numbers(
+                    text.bodySmall?.copyWith(color: cp.muted),
                   ),
                 ),
-                const SizedBox(width: 8),
-                StatusChip(label, tone: tone),
+                const SizedBox(height: 2),
+                Text(
+                  '${plan.entryType} · ${formatAge(l, plan.createdAt, now)}',
+                  style: text.bodySmall?.copyWith(color: cp.faint),
+                ),
               ],
             ),
-            const SizedBox(height: 4),
-            Text(
-              [
-                '${l.planEntry} ${priceText(pair, plan.entryPrice)}',
-                '${l.planStopLoss} ${priceText(pair, plan.stopLoss)}',
-                '${l.planTakeProfit} ${priceText(pair, plan.takeProfit)}',
-              ].join(' · '),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: text.bodySmall?.copyWith(color: cp.muted),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              '${plan.entryType} · ${formatAge(l, plan.createdAt, now)}',
-              style: text.bodySmall?.copyWith(color: cp.muted),
-            ),
-          ],
+          ),
         ),
       ),
     );

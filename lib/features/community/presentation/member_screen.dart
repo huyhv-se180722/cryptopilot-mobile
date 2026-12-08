@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/auth/session_controller.dart';
 import '../../../core/widgets/sign_in_prompt.dart';
 import '../../../core/errors/api_failure.dart';
@@ -277,7 +278,7 @@ class _Head extends ConsumerWidget {
             ? child
             : InkWell(
                 key: Key('member-$list'),
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(CpRadius.chip),
                 onTap: () => context.push('${memberLocation(id)}/$list'),
                 child: child,
               ),
@@ -300,7 +301,7 @@ class _Head extends ConsumerWidget {
               : ColoredBox(color: cp.raised),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+          padding: const EdgeInsets.fromLTRB(CpSpace.page, 12, CpSpace.page, 8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

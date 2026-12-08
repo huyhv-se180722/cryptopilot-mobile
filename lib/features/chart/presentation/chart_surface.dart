@@ -11,6 +11,7 @@ import '../../../core/theme/cp_colors.dart';
 import '../../market/domain/candle.dart';
 import '../domain/drawing.dart';
 import '../domain/drawing_tools.dart';
+import '../../../core/theme/cp_tokens.dart';
 
 /// A horizontal line on the price axis: BR-14 support and resistance now;
 /// plan entry, stop loss and take profit later (cp-paper-trading-boundary:
@@ -55,7 +56,8 @@ class ChartTheme {
   /// [locale] is the app language (D-169): dates on the time scale and
   /// the crosshair read in it, never in the device's.
   factory ChartTheme.of(CpColors cp, {String locale = 'en'}) => ChartTheme(
-    bg: _rgba(cp.surface),
+    // v4 (D-168): the chart runs edge to edge on the screen's own ground.
+    bg: _rgba(cp.bg),
     text: _rgba(cp.muted),
     grid: _rgba(cp.border),
     up: _hex(cp.positive),
@@ -308,7 +310,7 @@ class WebViewChartSurface implements ChartSurface {
     final loaded = Completer<void>();
     final web = WebViewController();
     await web.setJavaScriptMode(JavaScriptMode.unrestricted);
-    await web.setBackgroundColor(const Color(0x00000000));
+    await web.setBackgroundColor(CpOverlay.clear);
     await web.addJavaScriptChannel('Host', onMessageReceived: _onMessage);
     await web.setNavigationDelegate(
       NavigationDelegate(

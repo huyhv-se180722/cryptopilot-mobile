@@ -8,6 +8,11 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
+import '../../../core/widgets/change_chip.dart';
+import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/pair_label.dart';
+import '../../../core/widgets/underline_tab.dart';
 import '../../chart/application/chart_prefs.dart';
 import '../../chart/presentation/chart_screen.dart';
 import '../../chart/presentation/chart_surface.dart';
@@ -116,17 +121,20 @@ class _AnalysisScreenState extends ConsumerState<AnalysisScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        titleSpacing: 0,
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
+            CoinLogo(symbol: pair.baseAsset, url: pair.logoUrl, size: 26),
+            const SizedBox(width: CpSpace.sm),
             Flexible(
-              child: Text(
-                '${pair.baseAsset}/${pair.quoteAsset}',
-                overflow: TextOverflow.ellipsis,
+              child: PairLabel(
+                base: pair.baseAsset,
+                quote: pair.quoteAsset,
+                tag: futures ? l.marketFutures : l.marketSpot,
+                style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
-            const SizedBox(width: 8),
-            _MarketTag(futures ? l.marketFutures : l.marketSpot),
           ],
         ),
       ),
@@ -134,18 +142,23 @@ class _AnalysisScreenState extends ConsumerState<AnalysisScreen> {
           ? _Message(l.analysisPairGone)
           : SingleChildScrollView(
               key: const Key('analysis-scroll'),
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+              padding: const EdgeInsets.only(bottom: CpSpace.lg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _Header(pair: pair, ticker: ticker, delayed: delayed),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: CpSpace.sm),
                   if (state.notInPlan)
                     _NotInPlan(state: state)
                   else ...[
                     if (futures) ...[
-                      FuturesStrip(pair: pair, ticker: ticker),
-                      const SizedBox(height: 8),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: CpSpace.page,
+                        ),
+                        child: FuturesStrip(pair: pair, ticker: ticker),
+                      ),
+                      const SizedBox(height: CpSpace.sm),
                     ],
                     _ChartBlock(
                       pair: pair,
@@ -153,7 +166,6 @@ class _AnalysisScreenState extends ConsumerState<AnalysisScreen> {
                       state: state,
                       onTimeframe: (tf) => setState(() => _tf = tf),
                     ),
-                    const SizedBox(height: 12),
                     ScoreCard(
                       state: state,
                       onRetry: () => ref
@@ -207,27 +219,6 @@ class _Message extends StatelessWidget {
   );
 }
 
-class _MarketTag extends StatelessWidget {
-  const _MarketTag(this.label);
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-    decoration: BoxDecoration(
-      color: context.cp.raised,
-      borderRadius: BorderRadius.circular(6),
-    ),
-    child: Text(
-      label,
-      style: Theme.of(
-        context,
-      ).textTheme.labelMedium?.copyWith(color: context.cp.muted),
-    ),
-  );
-}
-
 /// The price, its 24 h change with a sign, Live / Delayed (CR-09) and the
 /// day's range.
 class _Header extends StatelessWidget {
@@ -247,54 +238,63 @@ class _Header extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final ticker = this.ticker;
     final hasRange = ticker?.high24h != null || ticker?.low24h != null;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  formatPrice(ticker?.displayPrice, pair.tickSize),
-                  key: const Key('analysis-price'),
-                  style: text.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    fontFeatures: const [FontFeature.tabularFigures()],
+    // v4 (D-168): the screen's one large figure, the change on a quiet
+    // tint beside it.
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        CpSpace.page,
+        CpSpace.xs,
+        CpSpace.page,
+        0,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    formatPrice(ticker?.displayPrice, pair.tickSize),
+                    key: const Key('analysis-price'),
+                    style: CpText.display.copyWith(
+                      fontSize: 32,
+                      color: context.cp.text,
+                    ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(width: 10),
-            // Futures has no 24 h change (Q-91): nothing rather than "--".
-            if (ticker?.changePercent24h != null)
-              SignedPercentText(
-                ticker!.changePercent24h,
-                key: const Key('analysis-change'),
-                style: text.titleMedium,
-              ),
-            const Spacer(),
-            LiveBadge(delayed: delayed),
-          ],
-        ),
-        if (hasRange)
-          Padding(
-            padding: const EdgeInsets.only(top: 2),
-            child: Text(
-              l.analysisDayRange(
-                formatPrice(ticker?.high24h, pair.tickSize),
-                formatPrice(ticker?.low24h, pair.tickSize),
-                formatCompact(ticker?.quoteVolume24h),
-              ),
-              style: text.bodySmall?.copyWith(
-                color: context.cp.muted,
-                fontFeatures: const [FontFeature.tabularFigures()],
-              ),
-            ),
+              const SizedBox(width: CpSpace.md),
+              // Futures has no 24 h change (Q-91): nothing rather than "--".
+              if (ticker?.changePercent24h != null)
+                ChangeChip.percent(
+                  ticker!.changePercent24h,
+                  key: const Key('analysis-change'),
+                  minWidth: 0,
+                ),
+              const Spacer(),
+              LiveBadge(delayed: delayed),
+            ],
           ),
-      ],
+          if (hasRange)
+            Padding(
+              padding: const EdgeInsets.only(top: CpSpace.xs + 2),
+              child: Text(
+                l.analysisDayRange(
+                  formatPrice(ticker?.high24h, pair.tickSize),
+                  formatPrice(ticker?.low24h, pair.tickSize),
+                  formatCompact(ticker?.quoteVolume24h),
+                ),
+                style: CpText.numbers(
+                  text.bodySmall?.copyWith(color: context.cp.muted),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -336,71 +336,155 @@ class _ChartBlock extends ConsumerWidget {
     ];
     // SRS 3.3.2: fewer than 200 closed candles.
     final short = analysis != null && analysis.indicators['ema200'] == null;
+    String price(String? value) => formatPrice(value, pair.tickSize);
+    final text = Theme.of(context).textTheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: SegmentedButton<Timeframe>(
-                  key: const Key('analysis-timeframes'),
-                  showSelectedIcon: false,
-                  segments: [
-                    for (final tf in chartTimeframes)
-                      ButtonSegment(value: tf, label: Text(tf.wire)),
-                  ],
-                  selected: {timeframe},
-                  onSelectionChanged: (picked) => onTimeframe(picked.first),
+        // v4 (D-168): underlined timeframe tabs over a hairline, the chart
+        // tools at the right.
+        DecoratedBox(
+          decoration: BoxDecoration(
+            border: Border(bottom: BorderSide(color: cp.border)),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.only(left: CpSpace.md),
+            child: Row(
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      key: const Key('analysis-timeframes'),
+                      children: [
+                        for (final tf in chartTimeframes)
+                          UnderlineTab(
+                            label: tf.wire,
+                            selected: tf == timeframe,
+                            onTap: () => onTimeframe(tf),
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
-            ),
-            IconButton(
-              key: const Key('open-indicators'),
-              tooltip: l.analysisIndicators,
-              icon: const Icon(Icons.tune),
-              onPressed: () => unawaited(showIndicatorSheet(context)),
-            ),
-            IconButton(
-              key: const Key('open-chart'),
-              tooltip: l.drawingOpenChart,
-              icon: const Icon(Icons.draw_outlined),
-              onPressed: () => unawaited(
-                context.push(
-                  chartLocation(pair.market, pair.symbol, timeframe),
+                IconButton(
+                  key: const Key('open-indicators'),
+                  tooltip: l.analysisIndicators,
+                  icon: const Icon(Icons.tune),
+                  onPressed: () => unawaited(showIndicatorSheet(context)),
                 ),
-              ),
+                IconButton(
+                  key: const Key('open-chart'),
+                  tooltip: l.drawingOpenChart,
+                  icon: const Icon(Icons.draw_outlined),
+                  onPressed: () => unawaited(
+                    context.push(
+                      chartLocation(pair.market, pair.symbol, timeframe),
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
-        const SizedBox(height: 4),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: ChartView(
-            candleKey: (
-              market: pair.market,
-              symbol: pair.symbol,
-              tf: ChartTimeframe.ofStored(timeframe),
-            ),
-            precision: decimalsOf(pair.tickSize),
-            indicators: ref.watch(chartIndicatorsProvider),
-            lines: lines,
-            // Read-only here; the Chart screen draws (T-153).
-            drawingPairId: pair.pairId,
           ),
         ),
+        // Edge to edge on the screen's ground (P1.5).
+        ChartView(
+          candleKey: (
+            market: pair.market,
+            symbol: pair.symbol,
+            tf: ChartTimeframe.ofStored(timeframe),
+          ),
+          precision: decimalsOf(pair.tickSize),
+          indicators: ref.watch(chartIndicatorsProvider),
+          lines: lines,
+          // Read-only here; the Chart screen draws (T-153).
+          drawingPairId: pair.pairId,
+        ),
+        // BR-14's levels as figures too, as the web's key levels.
+        if (analysis != null)
+          Padding(
+            key: const Key('analysis-levels'),
+            padding: const EdgeInsets.fromLTRB(
+              CpSpace.page,
+              CpSpace.sm,
+              CpSpace.page,
+              0,
+            ),
+            child: Row(
+              children: [
+                for (final (id, label, value, color) in [
+                  (
+                    'resistance',
+                    l.analysisResistance,
+                    analysis.nearestResistance,
+                    cp.negative,
+                  ),
+                  (
+                    'support',
+                    l.analysisSupport,
+                    analysis.nearestSupport,
+                    cp.positive,
+                  ),
+                ])
+                  Expanded(
+                    child: MergeSemantics(
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 3,
+                            height: 14,
+                            margin: const EdgeInsets.only(right: CpSpace.sm),
+                            color: color,
+                          ),
+                          Flexible(
+                            child: Text(
+                              label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: text.bodySmall?.copyWith(color: cp.muted),
+                            ),
+                          ),
+                          const SizedBox(width: CpSpace.xs + 2),
+                          // A long price shrinks to its half of the row.
+                          Flexible(
+                            flex: 2,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: AlignmentDirectional.centerStart,
+                              child: Text(
+                                value == null ? '--' : price(value),
+                                key: Key('level-$id'),
+                                style: CpText.numbers(
+                                  text.bodySmall?.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                    color: cp.text,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
         if (short)
           Padding(
-            padding: const EdgeInsets.only(top: 8),
+            padding: const EdgeInsets.fromLTRB(
+              CpSpace.page,
+              CpSpace.sm,
+              CpSpace.page,
+              0,
+            ),
             child: Text(
               l.analysisInsufficientNotice,
               key: const Key('analysis-insufficient'),
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: cp.muted),
+              style: text.bodySmall?.copyWith(color: cp.muted),
             ),
           ),
+        const SizedBox(height: CpSpace.md),
       ],
     );
   }
@@ -416,22 +500,16 @@ class _NotInPlan extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    return Card(
+    return Padding(
       key: const Key('analysis-not-in-plan'),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Icon(Icons.lock_outline, color: context.cp.muted),
-            const SizedBox(height: 8),
-            Text(failureText(l, state.failure!), textAlign: TextAlign.center),
-            const SizedBox(height: 8),
-            FilledButton(
-              key: const Key('upgrade-open-web'),
-              onPressed: () => context.push<void>('/subscription'),
-              child: Text(l.upgradeViewPlans),
-            ),
-          ],
+      padding: const EdgeInsets.symmetric(horizontal: CpSpace.page),
+      child: EmptyState(
+        message: failureText(l, state.failure!),
+        icon: Icons.lock_outline,
+        action: FilledButton(
+          key: const Key('upgrade-open-web'),
+          onPressed: () => context.push<void>('/subscription'),
+          child: Text(l.upgradeViewPlans),
         ),
       ),
     );
@@ -456,7 +534,7 @@ class _ActionBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Material(
-      color: context.cp.surface,
+      color: context.cp.bg,
       child: SafeArea(
         top: false,
         child: Container(
@@ -464,12 +542,20 @@ class _ActionBar extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border(top: BorderSide(color: context.cp.border)),
           ),
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          padding: const EdgeInsets.fromLTRB(
+            CpSpace.page,
+            CpSpace.sm,
+            CpSpace.page,
+            CpSpace.sm,
+          ),
           child: Row(
             children: [
+              // Icons 4 dp apart and the plan button's words shrunk to fit
+              // rather than cut: on a 411 dp phone "Create plan" read
+              // "Cre…" (device check, T-167).
               if (pairActions case final actions?) ...[
                 actions,
-                const SizedBox(width: 8),
+                const SizedBox(width: CpSpace.xs),
               ],
               if (onAskAi case final ask?) ...[
                 IconButton.outlined(
@@ -478,19 +564,23 @@ class _ActionBar extends StatelessWidget {
                   onPressed: ask,
                   icon: const Icon(Icons.auto_awesome),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: CpSpace.xs),
               ],
               Expanded(
                 child: Tooltip(
                   message: l.analysisCreatePlanHint,
-                  child: FilledButton.icon(
+                  // In the app since T-157: no "opens elsewhere" mark.
+                  child: FilledButton(
                     key: const Key('create-plan'),
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: CpSpace.md,
+                      ),
+                    ),
                     onPressed: onCreatePlan,
-                    icon: const Icon(Icons.open_in_new, size: 18),
-                    label: Text(
-                      l.analysisCreatePlan,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(l.analysisCreatePlan, maxLines: 1),
                     ),
                   ),
                 ),

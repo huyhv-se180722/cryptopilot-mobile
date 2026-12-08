@@ -79,7 +79,9 @@ void main() {
     );
     expect(
       (box.decoration! as BoxDecoration).color,
-      CpColors.light.positive.withValues(alpha: 0.14),
+      // 10 % in the light theme so the brand blue word keeps 4.5:1 on its
+      // tint (T-167; was 14 %).
+      CpColors.light.positive.withValues(alpha: 0.10),
     );
     expect(
       tester.widget<Text>(find.text('Active')).style!.color,

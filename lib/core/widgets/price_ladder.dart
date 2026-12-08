@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../theme/cp_colors.dart';
+import '../theme/cp_tokens.dart';
 
 /// The plan's prices on one line (D-163, as the web `PriceLadder`): the
 /// stop-to-entry part red, the entry-to-target part green, a tick at the
@@ -69,7 +70,7 @@ class PriceLadder extends StatelessWidget {
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       color: cp.raised,
-                      borderRadius: BorderRadius.circular(3),
+                      borderRadius: BorderRadius.circular(CpRadius.bar),
                     ),
                   ),
                 ),

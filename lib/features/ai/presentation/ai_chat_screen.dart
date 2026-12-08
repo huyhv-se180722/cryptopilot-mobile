@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
@@ -355,7 +356,7 @@ class _Question extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
                 color: cp.primary.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(CpRadius.group),
               ),
               child: SelectableText(
                 message.content,
@@ -412,7 +413,7 @@ class _AnswerBubble extends StatelessWidget {
           decoration: BoxDecoration(
             color: cp.surface,
             border: Border.all(color: cp.border),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(CpRadius.group),
           ),
           child: AiAnswer(message: message),
         ),
@@ -484,11 +485,11 @@ class _Composer extends ConsumerWidget {
           key: const Key('ai-upgrade'),
           width: double.infinity,
           margin: const EdgeInsets.all(12),
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(CpSpace.lg),
           decoration: BoxDecoration(
             color: cp.raised,
             border: Border.all(color: cp.border),
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(CpRadius.group),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

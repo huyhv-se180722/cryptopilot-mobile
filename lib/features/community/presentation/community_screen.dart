@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/auth/session_controller.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
@@ -175,7 +176,12 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
                 _search.text.trim().isNotEmpty &&
                 filter.search == null)
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+                padding: const EdgeInsets.fromLTRB(
+                  CpSpace.page,
+                  0,
+                  CpSpace.page,
+                  4,
+                ),
                 child: Text(
                   l.communitySearchShort,
                   style: Theme.of(context).textTheme.bodySmall,
@@ -352,7 +358,7 @@ class _FeedBody extends StatelessWidget {
         itemBuilder: (_, i) => i < rows.length
             ? rows[i]
             : const Padding(
-                padding: EdgeInsets.all(16),
+                padding: EdgeInsets.all(CpSpace.lg),
                 child: Center(child: CircularProgressIndicator()),
               ),
       ),

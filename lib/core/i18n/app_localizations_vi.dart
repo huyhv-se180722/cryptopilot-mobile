@@ -1050,9 +1050,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get alertShort => 'Cảnh báo';
-
-  @override
   String msg25(String pair) {
     return 'Đã thêm $pair vào watchlist.';
   }
@@ -4555,6 +4552,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get drawingOpenChart => 'Vẽ trên chart';
+
+  @override
+  String get chartMoreTimeframes => 'Khung khác';
 
   @override
   String drawingChartTitle(String symbol) {

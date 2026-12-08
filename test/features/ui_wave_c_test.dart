@@ -2,6 +2,7 @@ import 'package:cryptopilot_mobile/core/auth/token_store.dart';
 import 'package:cryptopilot_mobile/core/i18n/app_localizations.dart';
 import 'package:cryptopilot_mobile/core/theme/app_theme.dart';
 import 'package:cryptopilot_mobile/core/theme/cp_colors.dart';
+import 'package:cryptopilot_mobile/core/widgets/change_chip.dart';
 import 'package:cryptopilot_mobile/features/market/domain/coin_market.dart';
 import 'package:cryptopilot_mobile/features/market/presentation/market_widgets.dart';
 import 'package:cryptopilot_mobile/features/market/presentation/markets_screen.dart';
@@ -130,14 +131,22 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('Spot rows write the change as text, no pill; Coins has its '
-        'column names', (tester) async {
+    // v4 (D-168, T-167): the change sits on a quiet tint (ChangeChip),
+    // still never the solid pill D-163 removed.
+    testWidgets('Spot rows show the change on a tint, no solid pill; Coins '
+        'has its column names', (tester) async {
       api.overviewValue = MarketOverview(
         asOf: DateTime.utc(2026, 11, 20),
         coins: const [CoinRow(symbol: 'BTC', name: 'Bitcoin', rank: 1)],
       );
       await render(tester);
-      expect(find.byType(ChangeText), findsWidgets);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('row-spot-BTCUSDT')),
+          matching: find.byType(ChangeChip),
+        ),
+        findsOneWidget,
+      );
       expect(find.byType(ChangePill), findsNothing);
       await tester.tap(find.byKey(const Key('markets-coins')));
       await tester.pump();

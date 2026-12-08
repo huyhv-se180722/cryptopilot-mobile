@@ -56,6 +56,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     };
 
     return AuthScaffold(
+      // The brand moment of the app (D-168).
+      brand: true,
       title: l.authLoginTitle,
       subtitle: l.authLoginSubtitle,
       child: AutofillGroup(

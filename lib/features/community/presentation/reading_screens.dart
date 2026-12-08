@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/auth/session_controller.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
@@ -101,7 +102,7 @@ class _Subtitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+    padding: const EdgeInsets.fromLTRB(CpSpace.page, 12, CpSpace.page, 8),
     child: Text(
       text,
       style: Theme.of(
@@ -183,12 +184,12 @@ class _TopicCard extends ConsumerWidget {
     final now = ref.watch(clockProvider)();
     final last = coin.lastPostAt;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      padding: const EdgeInsets.fromLTRB(CpSpace.page, 4, CpSpace.page, 8),
       child: Material(
         color: cp.surface,
         shape: RoundedRectangleBorder(
           side: BorderSide(color: cp.border),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(CpRadius.group),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -291,7 +292,7 @@ class _Stat extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
         decoration: BoxDecoration(
           color: cp.raised,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(CpRadius.chip),
         ),
         child: Column(
           children: [
@@ -360,7 +361,7 @@ class ArticlesScreen extends ConsumerWidget {
     final chips = SingleChildScrollView(
       key: const Key('articles-categories'),
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      padding: const EdgeInsets.fromLTRB(CpSpace.page, 0, CpSpace.page, 8),
       child: Row(
         children: [
           for (final category in [null, ..._categories])
@@ -411,7 +412,7 @@ class ArticlesScreen extends ConsumerWidget {
           itemBuilder: (_, i) {
             if (i == items.length) {
               return const Padding(
-                padding: EdgeInsets.all(16),
+                padding: EdgeInsets.all(CpSpace.lg),
                 child: Center(child: CircularProgressIndicator()),
               );
             }
@@ -484,7 +485,7 @@ class RulesScreen extends StatelessWidget {
       appBar: AppBar(title: Text(l.communityNavRules)),
       body: ListView(
         key: const Key('rules'),
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+        padding: const EdgeInsets.fromLTRB(CpSpace.page, 16, CpSpace.page, 32),
         children: [
           Row(
             children: [
@@ -544,10 +545,10 @@ class RulesScreen extends StatelessWidget {
           const SizedBox(height: 28),
           Container(
             key: const Key('rules-report'),
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(CpSpace.lg),
             decoration: BoxDecoration(
               color: cp.raised,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(CpRadius.group),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -622,7 +623,7 @@ class _Notice extends StatelessWidget {
       decoration: BoxDecoration(
         color: cp.warning.withValues(alpha: 0.12),
         border: Border.all(color: cp.warning.withValues(alpha: 0.5)),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(CpRadius.input),
       ),
       child: Text(
         text,

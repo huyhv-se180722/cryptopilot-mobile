@@ -539,14 +539,17 @@ class _ShareSlider extends StatelessWidget {
   final ValueChanged<double> onChanged;
 
   @override
-  Widget build(BuildContext context) => Slider(
-    key: const Key('trade-share'),
-    // Compact, its ends on the 0 % and 100 % marks below.
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-    value: share,
-    divisions: 4,
-    label: '${(share * 100).round()}%',
-    onChanged: onChanged,
+  Widget build(BuildContext context) => ShareSliderTheme(
+    child: Slider(
+      key: const Key('trade-share'),
+      // Compact, its ends on the 0 % and 100 % marks below.
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      value: share,
+      // By 1 %, as the web's ShareSlider (was 25 % steps).
+      divisions: 100,
+      label: '${(share * 100).round()}%',
+      onChanged: onChanged,
+    ),
   );
 }
 

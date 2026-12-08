@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
 import '../application/glossary_controller.dart';
@@ -77,7 +78,7 @@ class GlossaryScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.academyGlossary)),
       body: ListView(
         key: const Key('glossary-list'),
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        padding: const EdgeInsets.fromLTRB(CpSpace.page, 8, CpSpace.page, 24),
         children: [
           Text(
             l.academyGlossarySubtitle,
@@ -109,7 +110,9 @@ class GlossaryScreen extends ConsumerWidget {
                     key: Key('letter-${letter ?? 'all'}'),
                     label: Text(letter ?? l.academyAllLetters),
                     selected: state.letter == letter,
-                    visualDensity: VisualDensity.compact,
+                    // A 48 dp touch: the compact density took 8 dp off it
+                    // (40 dp, T-167).
+                    materialTapTargetSize: MaterialTapTargetSize.padded,
                     onSelected: (_) => controller.selectLetter(letter),
                   ),
                 );

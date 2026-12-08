@@ -5,6 +5,7 @@ import '../../../core/errors/message_text.dart';
 import '../../../core/format/decimal_format.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
 import '../application/futures_history_controller.dart';
 import '../application/history_controller.dart';
 import '../domain/paper.dart';
@@ -49,7 +50,12 @@ class HistoryScreen extends ConsumerWidget {
           children: [
             const DemoBanner(),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              padding: const EdgeInsets.fromLTRB(
+                CpSpace.page,
+                CpSpace.sm,
+                CpSpace.page,
+                0,
+              ),
               child: SegmentedButton<bool>(
                 showSelectedIcon: false,
                 key: const Key('history-market'),
@@ -128,6 +134,9 @@ class _History extends ConsumerWidget {
       if (kind == HistoryKind.orders)
         DropdownButton<OrderStatus?>(
           key: const Key('history-status'),
+          // The row's width, the longest status cut rather than past it
+          // ("Partially filled" at 130 % text, T-167).
+          isExpanded: true,
           value: state.status,
           hint: Text(l.historyAllStatuses),
           onChanged: controller.selectStatus,
@@ -136,20 +145,34 @@ class _History extends ConsumerWidget {
             for (final status in OrderStatus.values)
               DropdownMenuItem(
                 value: status,
-                child: Text(orderStatusText(l, status)),
+                child: Text(
+                  orderStatusText(l, status),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
           ],
         ),
       if (kind == HistoryKind.ledger)
         DropdownButton<LedgerType?>(
           key: const Key('history-type'),
+          // The row's width, the longest status cut rather than past it
+          // ("Partially filled" at 130 % text, T-167).
+          isExpanded: true,
           value: state.ledgerType,
           hint: Text(l.historyAllTypes),
           onChanged: controller.selectLedgerType,
           items: [
             DropdownMenuItem(child: Text(l.historyAllTypes)),
             for (final type in LedgerType.values)
-              DropdownMenuItem(value: type, child: Text(type.wire)),
+              DropdownMenuItem(
+                value: type,
+                child: Text(
+                  type.wire,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
           ],
         ),
     ];
@@ -187,7 +210,7 @@ class _History extends ConsumerWidget {
       },
       child: ListView(
         key: Key('history-${kind.name}'),
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        padding: const EdgeInsets.fromLTRB(CpSpace.page, 8, CpSpace.page, 24),
         children: [
           ...filters,
           list,

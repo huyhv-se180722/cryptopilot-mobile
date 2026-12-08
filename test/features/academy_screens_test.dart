@@ -459,6 +459,9 @@ void main() {
         300,
         scrollable: homeList(),
       );
+      // The v4 Home (T-167) builds the row only on the last scroll step;
+      // its progress loads after the build.
+      await frames(tester);
       expect(find.text('Beginner path 1/3'), findsOneWidget);
       await tester.tap(find.byKey(const Key('home-academy')));
       await frames(tester);

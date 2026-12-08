@@ -9,6 +9,7 @@ import '../../../core/theme/cp_colors.dart';
 import '../application/market_overview.dart';
 import '../domain/coin_market.dart';
 import 'market_widgets.dart';
+import '../../../core/theme/cp_tokens.dart';
 
 String fearGreedLabel(AppLocalizations l, FearGreedBand band) => switch (band) {
   FearGreedBand.extremeFear => l.overviewFgExtremeFear,
@@ -38,7 +39,8 @@ class MarketOverviewStrip extends ConsumerWidget {
         : _cards(context, l, cp, o);
     return SizedBox(
       key: const Key('market-overview'),
-      height: height,
+      // Grows with the system text size, so 130 % text still fits (T-167).
+      height: MediaQuery.textScalerOf(context).scale(height),
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 2),
@@ -160,7 +162,7 @@ class MarketOverviewStrip extends ConsumerWidget {
             const Spacer(),
             if (season != null) ...[
               ClipRRect(
-                borderRadius: BorderRadius.circular(2),
+                borderRadius: BorderRadius.circular(CpRadius.bar),
                 child: LinearProgressIndicator(
                   value: season.index / 100,
                   minHeight: 4,
@@ -212,7 +214,7 @@ class _CardFrame extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
       decoration: BoxDecoration(
         color: cp.surface,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(CpRadius.input),
         border: Border.all(color: cp.border),
       ),
       child: child,
@@ -257,9 +259,14 @@ class _Stat extends StatelessWidget {
           const Spacer(),
           // The change with its arrow (D-163).
           if (percent != null)
-            ChangeText(
-              percent: change,
-              style: Theme.of(context).textTheme.labelMedium,
+            // A large text size shrinks it rather than overflowing the card.
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: ChangeText(
+                percent: change,
+                style: Theme.of(context).textTheme.labelMedium,
+              ),
             ),
         ],
       ),

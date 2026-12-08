@@ -8,6 +8,7 @@ import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/i18n/app_localizations.dart';
 import '../../../core/theme/cp_colors.dart';
+import '../../../core/theme/cp_tokens.dart';
 import '../../market/presentation/market_widgets.dart';
 import '../application/notifications_controller.dart';
 import '../domain/notification.dart';
@@ -92,11 +93,16 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         child: ListView.separated(
           physics: const AlwaysScrollableScrollPhysics(),
           itemCount: items.length + (state.hasMore ? 1 : 0),
-          separatorBuilder: (_, _) => const Divider(height: 1),
+          // Hairlines at the page margin (v4, D-168).
+          separatorBuilder: (_, _) => const Divider(
+            height: 1,
+            indent: CpSpace.page,
+            endIndent: CpSpace.page,
+          ),
           itemBuilder: (context, index) {
             if (index == items.length) {
               return const Padding(
-                padding: EdgeInsets.all(16),
+                padding: EdgeInsets.all(CpSpace.lg),
                 child: Center(child: CircularProgressIndicator()),
               );
             }
@@ -125,7 +131,12 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            padding: const EdgeInsets.fromLTRB(
+              CpSpace.page,
+              CpSpace.sm,
+              CpSpace.page,
+              CpSpace.sm,
+            ),
             child: SegmentedButton<bool>(
               key: const Key('notification-filter'),
               segments: [
@@ -140,7 +151,12 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           ),
           if (items != null && state.failure != null)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+              padding: const EdgeInsets.fromLTRB(
+                CpSpace.page,
+                0,
+                CpSpace.page,
+                CpSpace.xs,
+              ),
               child: Text(
                 failureText(l, state.failure!),
                 style: TextStyle(color: context.cp.negative),
@@ -166,7 +182,12 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
 class NotificationRow extends ConsumerWidget {
   const NotificationRow({
     required this.notification,
-    this.padding = const EdgeInsets.fromLTRB(16, 12, 16, 12),
+    this.padding = const EdgeInsets.fromLTRB(
+      CpSpace.page,
+      CpSpace.md,
+      CpSpace.page,
+      CpSpace.md,
+    ),
     super.key,
   });
 
@@ -190,8 +211,21 @@ class NotificationRow extends ConsumerWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(notificationIcon(notification.type), color: cp.muted),
-            const SizedBox(width: 12),
+            // The kind's icon on a quiet disc (v4, D-168).
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: cp.raised,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                notificationIcon(notification.type),
+                size: 20,
+                color: cp.muted,
+              ),
+            ),
+            const SizedBox(width: CpSpace.md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -203,7 +237,7 @@ class NotificationRow extends ConsumerWidget {
                           notification.title,
                           style: text.titleSmall?.copyWith(
                             fontWeight: unread
-                                ? FontWeight.w700
+                                ? FontWeight.w600
                                 : FontWeight.w500,
                           ),
                         ),
@@ -234,10 +268,10 @@ class NotificationRow extends ConsumerWidget {
                 width: 8,
                 height: 8,
                 margin: const EdgeInsets.only(top: 6),
-                decoration: BoxDecoration(
-                  color: unread ? cp.primary : Colors.transparent,
-                  shape: BoxShape.circle,
-                ),
+                // Drawn only while unread; the space stays so the rows align.
+                decoration: unread
+                    ? BoxDecoration(color: cp.primary, shape: BoxShape.circle)
+                    : null,
               ),
             ),
           ],

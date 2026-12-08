@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/cp_tokens.dart';
 import '../../../core/errors/api_failure.dart';
 import '../../../core/errors/message_text.dart';
 import '../../../core/format/age_format.dart';
@@ -97,12 +98,15 @@ class NewsCard extends StatelessWidget {
       key: Key('news-card-${article.id}'),
       onTap: () => context.push(newsArticleLocation(article.id)),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        padding: const EdgeInsets.symmetric(
+          horizontal: CpSpace.page,
+          vertical: 10,
+        ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(CpRadius.chip),
               child: SizedBox(
                 width: 96,
                 height: 72,
@@ -191,14 +195,17 @@ class NewsSkeleton extends StatelessWidget {
       height: height,
       decoration: BoxDecoration(
         color: grey,
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(CpRadius.tag),
       ),
     );
     return ListView.builder(
       physics: const NeverScrollableScrollPhysics(),
       itemCount: 6,
       itemBuilder: (_, _) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        padding: const EdgeInsets.symmetric(
+          horizontal: CpSpace.page,
+          vertical: 10,
+        ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

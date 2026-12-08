@@ -83,30 +83,84 @@ class CoinFigures {
 
 String? _changeSince(Decimal price, String? before) {
   final then = before == null ? null : Decimal.tryParse(before);
-  if (then == null || then == Decimal.zero) return null;
+  // As the web: no change from a price at or under zero.
+  if (then == null || then <= Decimal.zero) return null;
   final change = ((price - then) * Decimal.fromInt(100) / then).toDecimal(
     scaleOnInfinitePrecision: 6,
   );
   return change.toStringAsFixed(2);
 }
 
-CoinFigures coinFigures(CoinRow coin, Ticker? ticker) {
-  final price = Decimal.tryParse(ticker?.displayPrice ?? '');
+/// A coin's live figures, as the web's `coinView` (`coin-market.ts`): the
+/// price is the Spot last price, else the Futures mark price; the 24 h
+/// change comes from the Spot ticker, else the Futures one; the volume from
+/// Spot, else Futures; the market cap and the 1 h and 7 d changes move with
+/// the live price.
+CoinFigures coinFigures(CoinRow coin, Ticker? spot, [Ticker? futures]) {
+  final ticker = spot ?? futures;
+  final latest = spot?.displayPrice ?? futures?.displayPrice;
+  final volume = spot?.quoteVolume24h ?? futures?.quoteVolume24h;
+  final price = Decimal.tryParse(latest ?? '');
   if (price == null) {
-    return CoinFigures(
-      change24h: ticker?.changePercent24h,
-      volume24h: ticker?.quoteVolume24h,
-    );
+    return CoinFigures(change24h: ticker?.changePercent24h, volume24h: volume);
   }
   final supply = Decimal.tryParse(coin.circulatingSupply ?? '');
   return CoinFigures(
-    price: ticker!.displayPrice,
+    price: latest,
     change1h: _changeSince(price, coin.price1hAgo),
-    change24h: ticker.changePercent24h,
+    change24h: ticker?.changePercent24h,
     change7d: _changeSince(price, coin.price7dAgo),
     marketCap: supply == null ? null : (price * supply).toString(),
-    volume24h: ticker.quoteVolume24h,
+    volume24h: volume,
   );
+}
+
+/// The web's `byMarketCap`: the live market cap, largest first; coins
+/// without one after those with one, by rank, then by symbol.
+int compareByMarketCap(
+  (CoinRow, CoinFigures) a,
+  (CoinRow, CoinFigures) b, [
+  Map<String, Decimal?>? caps,
+]) {
+  Decimal? cap((CoinRow, CoinFigures) row) => caps != null
+      ? caps[row.$1.symbol]
+      : Decimal.tryParse(row.$2.marketCap ?? '');
+  final x = cap(a), y = cap(b);
+  if (x != null && y != null) return y.compareTo(x);
+  if (x != null) return -1;
+  if (y != null) return 1;
+  const last = 1 << 30;
+  final byRank = (a.$1.rank ?? last) - (b.$1.rank ?? last);
+  return byRank != 0 ? byRank : a.$1.symbol.compareTo(b.$1.symbol);
+}
+
+/// The web's `sortCoins` for the coin list views: Top by the live market
+/// cap ([gainers] null); Gainers (true) and Losers (false) by the 24 h
+/// change, coins without one last, ties by market cap. Each figure is
+/// parsed once, not on every comparison (T-138).
+List<(CoinRow, CoinFigures)> orderCoins(
+  List<(CoinRow, CoinFigures)> rows, {
+  bool? gainers,
+}) {
+  final caps = {
+    for (final row in rows)
+      row.$1.symbol: Decimal.tryParse(row.$2.marketCap ?? ''),
+  };
+  final changes = {
+    for (final row in rows)
+      row.$1.symbol: Decimal.tryParse(row.$2.change24h ?? ''),
+  };
+  int byCap((CoinRow, CoinFigures) a, (CoinRow, CoinFigures) b) =>
+      compareByMarketCap(a, b, caps);
+  return [...rows]..sort((a, b) {
+    if (gainers == null) return byCap(a, b);
+    final x = changes[a.$1.symbol], y = changes[b.$1.symbol];
+    if (x == null && y == null) return byCap(a, b);
+    if (x == null) return 1;
+    if (y == null) return -1;
+    final c = gainers ? y.compareTo(x) : x.compareTo(y);
+    return c != 0 ? c : byCap(a, b);
+  });
 }
 
 /// The whole crypto market, from CoinPaprika (US dollars, percents).
