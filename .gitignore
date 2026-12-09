@@ -52,3 +52,16 @@ docs/plan/
 *.jks
 *.keystore
 android/key.properties
+
+# Markdown stays local (owner rule, as in the web client): plans, notes and agent files
+*.md
+*.mdx
+# The one exception: the repository README for the team (owner 2026-11-22)
+!/README.md
+
+# Test evidence of T-154 (D-165): kept as CI artifacts or exported, never committed
+/test-evidence/
+
+# Firebase settings of the app (D-167): passed with --dart-define-from-file, never committed
+/firebase.local.json
+android/app/google-services.json

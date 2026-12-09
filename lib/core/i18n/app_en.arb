@@ -1,0 +1,3071 @@
+{
+  "@@locale": "en",
+  "productName": "CryptoPilot",
+  "productTagline": "Crypto Trading Support System",
+  "commonLoading": "Loading…",
+  "commonRetry": "Try again",
+  "commonCancel": "Cancel",
+  "commonClose": "Close",
+  "msg01": "The {field} field is required.",
+  "@msg01": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "msg02": "Please enter a valid email address.",
+  "msg03": "Password must be 8-64 characters and include uppercase, lowercase letters and a digit.",
+  "msg04": "This email is already registered.",
+  "msg05": "Account created. Please check {email} to verify your account.",
+  "@msg05": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "msg07": "This link is invalid or has expired.",
+  "msg08": "Incorrect email or password. Please check again.",
+  "msg09": "Too many failed attempts. Please try again after {minutes} minutes.",
+  "@msg09": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "msg10": "Your account has been {status}. Please contact support.",
+  "@msg10": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "msg11": "Please verify your email before logging in. Resend verification email?",
+  "msg12": "If the email is registered, a reset link has been sent.",
+  "msg13": "Your password has been changed. Please log in again.",
+  "msg14": "Saved successfully.",
+  "msg46": "Please wait {time} before requesting another verification email.",
+  "@msg46": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "msg48": "The Aggressive profile allows higher risk per trade and higher leverage and can lead to large losses. Continue?",
+  "msg15": "{field} must be between {min} and {max}.",
+  "@msg15": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "msg41": "No results found.",
+  "msg32": "File type or size is not supported (maximum {size}).",
+  "@msg32": {"placeholders": {"size": {"type": "String"}}},
+  "msg33": "Your post has been published.",
+  "msg34": "Thank you, your report has been submitted.",
+  "msg42": "Information on CryptoPilot is for reference and education only and is not investment advice.",
+  "msg43": "Something went wrong. Please try again. (Ref: {code})",
+  "@msg43": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "msg44": "Your session has expired. Please log in again.",
+  "msg50": "Too many requests. Please try again in {seconds} seconds.",
+  "@msg50": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "errorNetwork": "Unable to reach the server. Check your connection and try again.",
+  "errorTimeout": "The server took too long to respond. Please try again.",
+  "errorUnknownReference": "—",
+  "errorInvalidRequest": "The server could not accept this request: a value is missing or not valid.",
+  "errorDemoFundsShort": "Not enough available balance on your demo account for this.",
+  "msg58": "This pair is already in use on your demo account: close its open position or orders, or end the other plan on it, then activate again.",
+  "statusLocked": "locked",
+  "statusBanned": "banned",
+  "authEmailLabel": "Email address",
+  "authEmailField": "email",
+  "authPasswordLabel": "Password",
+  "authPasswordField": "password",
+  "authNewPasswordLabel": "New password",
+  "authNewPasswordField": "new password",
+  "authConfirmPasswordLabel": "Confirm password",
+  "authConfirmPasswordField": "confirm password",
+  "authShowPassword": "Show password",
+  "authHidePassword": "Hide password",
+  "authRememberMe": "Keep me signed in for 30 days",
+  "authForgotLink": "Forgot password?",
+  "authLoginTitle": "Sign in",
+  "authLoginSubtitle": "Welcome back. Sign in to continue to your workspace.",
+  "authLoginSubmit": "Sign in",
+  "authNoAccount": "New to CryptoPilot?",
+  "authCreateAccountLink": "Create a free account",
+  "authRegisterTitle": "Create your account",
+  "authRegisterSubtitle": "Free forever. No credit card required.",
+  "authDisplayNameLabel": "Display name",
+  "authDisplayNameField": "display name",
+  "authDisclaimerConsent": "I understand that CryptoPilot provides trading decision support only and does not execute trades or provide financial advice.",
+  "authDisclaimerField": "confirmation",
+  "authRegisterSubmit": "Create free account",
+  "authHaveAccount": "Already have an account?",
+  "authSignInLink": "Sign in",
+  "authCheckMailTitle": "Check your mailbox",
+  "authCheckMailBody": "The verification link was sent to {email}. It is valid for 24 hours.",
+  "@authCheckMailBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "authCheckMailHint": "Open the link in the email on any device, then sign in here.",
+  "authGoToSignIn": "Go to sign in",
+  "authResendVerification": "Resend verification email",
+  "authResendSent": "If the address is registered and unverified, a new link is on its way.",
+  "authResendIn": "Resend in {seconds}s",
+  "@authResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "waitSeconds": "{count, plural, =1{1 second} other{{count} seconds}}",
+  "@waitSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "waitMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@waitMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "waitHours": "{count, plural, =1{1 hour} other{{count} hours}}",
+  "@waitHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "authRulesTitle": "Password requirements",
+  "authRuleLength": "8–64 characters",
+  "authRuleLowercase": "A lowercase letter",
+  "authRuleUppercase": "An uppercase letter",
+  "authRuleDigit": "A digit",
+  "authPasswordsDiffer": "The passwords do not match.",
+  "authForgotTitle": "Forgot password",
+  "authForgotSubtitle": "Enter the email of your account and we will send you a reset link.",
+  "authForgotSubmit": "Send reset link",
+  "authForgotSentTitle": "Check your email",
+  "authForgotSentBody": "Open the link in the email to choose a new password. It is valid for 30 minutes.",
+  "authBackToSignIn": "Back to sign in",
+  "authResetTitle": "Reset password",
+  "authResetSubtitle": "Choose a new password for your account.",
+  "authResetSubmit": "Set new password",
+  "authRequestNewLink": "Request a new link",
+  "authSessionExpiredTitle": "Session expired",
+  "splashUnavailableTitle": "Cannot reach CryptoPilot",
+  "adminTitle": "The administration console is on the web",
+  "adminBody": "This app is for Traders. Open the console in your browser to manage CryptoPilot.",
+  "adminOpenConsole": "Open the web console",
+  "navHome": "Home",
+  "navMarkets": "Markets",
+  "navAlerts": "Alerts",
+  "navPlans": "Plans",
+  "navJournal": "Journal",
+  "navAccount": "Account",
+  "tabComingTitle": "Coming in the next build",
+  "tabComingBody": "This tab is being built. Use the CryptoPilot website meanwhile.",
+  "openOnWeb": "Open on the web",
+  "accountTitle": "Account",
+  "accountNotifications": "Notifications",
+  "accountNotificationsHint": "In-app notifications are always on.",
+  "accountNotifyEmail": "Email",
+  "accountNotifyPush": "Push",
+  "accountAppearance": "Appearance",
+  "accountDemoTrading": "Demo trading",
+  "accountLearnShare": "Learn and share",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "accountLanguage": "Language",
+  "@accountLanguage": {"description": "Account and sign-in: the interface language switch (D-169)."},
+  "profileTitle": "Profile and security",
+  "profileTabProfile": "Profile",
+  "profileTabSecurity": "Security",
+  "profileIdentityTitle": "Account",
+  "communityMyPage": "My Page",
+  "memberEditProfile": "Edit profile",
+  "editProfileTitle": "Edit profile",
+  "editProfileDescription": "What the community sees on your page.",
+  "editProfileAvatar": "Avatar",
+  "editProfileBanner": "Banner",
+  "editProfileBio": "Bio",
+  "editProfileBioHint": "A few words about you and how you trade",
+  "editProfileLink": "Link",
+  "editProfileLinkHint": "https://x.com/yourname",
+  "editProfileLinkInvalid": "Enter one link starting with https://",
+  "editProfileNameElsewhere": "Your display name is changed in",
+  "editProfileSettings": "Profile settings",
+  "profileAvatar": "Avatar",
+  "profileAvatarUpload": "Upload",
+  "profileAvatarChange": "Change",
+  "profileAvatarRemove": "Remove",
+  "profileAvatarFormats": "JPG, PNG or WEBP.",
+  "profileAvatarSaved": "Avatar updated.",
+  "profileAvatarRemoved": "Avatar removed.",
+  "profileAvatarUploading": "Uploading… {percent}%",
+  "@profileAvatarUploading": {"placeholders": {"percent": {"type": "int"}}},
+  "profileEmailHint": "The sign-in email cannot be changed here.",
+  "profileDefaultsTitle": "Trading defaults",
+  "profileDefaultsHint": "Default capital and risk % pre-fill new trading plans.",
+  "profileCapitalLabel": "Default capital (USDT)",
+  "profileCapitalField": "Default capital",
+  "profileRiskPercentLabel": "Default risk per trade (%)",
+  "profileRiskPercentField": "Default risk per trade",
+  "profileRiskPercentHint": "Between 0.1 and 10 %. Empty uses the risk profile value.",
+  "profileStyleLabel": "Trading style",
+  "profileStyleHint": "Selects the setup score preset of the analysis screens.",
+  "profileStyleNone": "Not set",
+  "profileStyleScalping": "Scalping",
+  "profileStyleDay": "Day trading",
+  "profileStyleSwing": "Swing",
+  "profileStylePosition": "Position",
+  "profileSave": "Save changes",
+  "profileRiskTitle": "Risk profile",
+  "profileRiskHint": "Used for money management and plan warnings only, never for the setup score.",
+  "profileRiskCurrent": "Current profile",
+  "profileRiskConservative": "Conservative",
+  "profileRiskBalanced": "Balanced",
+  "profileRiskAggressive": "Aggressive",
+  "profileRiskPerTrade": "Risk per trade",
+  "profileMaxLeverage": "Max futures leverage",
+  "profileMaxOpenRisk": "Max total open risk",
+  "profileRiskSave": "Save risk profile",
+  "profileRiskConfirmTitle": "Aggressive risk profile",
+  "profileRiskConfirmAction": "Use Aggressive",
+  "profileQuestionnaireOpen": "Take the risk questionnaire",
+  "profileQuestionnaireTitle": "Risk questionnaire",
+  "profileQuestionnaireIntro": "Six questions on your capacity to bear losses and your attitude to risk. The result is a suggestion only; nothing is saved.",
+  "profileGroupCapacity": "Capacity for loss",
+  "profileGroupAttitude": "Attitude to risk",
+  "profileQuestionnaireAnswerAll": "Answer every question to see a suggestion.",
+  "profileQuestionnaireSubmit": "See suggestion",
+  "profileQuestionnaireRetake": "Answer again",
+  "profileSuggestionTitle": "Suggested profile",
+  "profileSuggestionUse": "Select this profile",
+  "profileSuggestionNote": "The profile changes only after you select it and save the risk profile.",
+  "profileSecurityTitle": "Change password",
+  "profileSecuritySubtitle": "After the change, every other signed-in session is signed out.",
+  "profileCurrentPasswordLabel": "Current password",
+  "profileCurrentPasswordField": "current password",
+  "profilePasswordSave": "Change password",
+  "profileSuggestionScores": "Capacity score {capacity} · Attitude score {attitude}",
+  "@profileSuggestionScores": {
+    "placeholders": {
+      "capacity": {
+        "type": "int"
+      },
+      "attitude": {
+        "type": "int"
+      }
+    }
+  },
+  "profileLeverageValue": "{value}x",
+  "@profileLeverageValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "profilePercentValue": "{value} %",
+  "@profilePercentValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "accountOnWeb": "On the website",
+  "accountProfileLink": "Profile and security",
+  "accountSubscriptionLink": "Subscription",
+  "accountAbout": "About",
+  "accountLicences": "Open-source licenses",
+  "accountSignOut": "Sign out",
+  "accountSignOutConfirm": "Sign out of CryptoPilot on this device?",
+  "marketLive": "Live",
+  "marketDelayed": "Delayed",
+  "marketWatchlist": "Watchlist",
+  "marketSpot": "Spot",
+  "marketFutures": "Futures",
+  "marketCoins": "Coins",
+  "coinsHeadCoin": "Coin / Market cap",
+  "coinsHead7d": "7d",
+  "coinsHeadPrice": "Price / 24h",
+  "coinsTop": "Top",
+  "coinsGainers": "Gainers",
+  "coinsLosers": "Losers",
+  "coinsCap": "Mkt cap {cap}",
+  "@coinsCap": {"placeholders": {"cap": {"type": "String"}}},
+  "coins7d": "7d {change}",
+  "@coins7d": {"placeholders": {"change": {"type": "String"}}},
+  "coinsChart": "{symbol} over the last 7 days",
+  "@coinsChart": {"placeholders": {"symbol": {"type": "String"}}},
+  "coinsSource": "Prices: live tickers · Market cap and supply: CoinPaprika",
+  "marketSearch": "Search pair or coin",
+  "overviewMarketCap": "Market Cap",
+  "overviewVolume": "24h volume",
+  "overviewDominance": "BTC Dominance",
+  "overviewFearGreed": "Fear & Greed",
+  "overviewAltcoinSeason": "Altcoin Season",
+  "overviewOpenInterest": "Open Interest",
+  "overviewSeasonBitcoin": "Bitcoin",
+  "overviewSeasonAltcoin": "Altcoin",
+  "overviewSeasonHint": "{count} listed altcoins against Bitcoin over {days} days; 75 or more is an altcoin season",
+  "@overviewSeasonHint": {"placeholders": {"count": {"type": "int"}, "days": {"type": "int"}}},
+  "overviewOpenInterestHint": "Listed Futures pairs together",
+  "overviewSourcePaprika": "Market cap and volume: CoinPaprika",
+  "overviewSourceFearGreed": "Fear & Greed: alternative.me",
+  "overviewFgExtremeFear": "Extreme fear",
+  "overviewFgFear": "Fear",
+  "overviewFgNeutral": "Neutral",
+  "overviewFgGreed": "Greed",
+  "overviewFgExtremeGreed": "Extreme greed",
+  "marketSortVolume": "Pair / Vol",
+  "marketSortPrice": "Last price",
+  "marketSortChange": "24h chg",
+  "marketPerpetual": "Perp",
+  "marketVolumeShort": "Vol {value}",
+  "@marketVolumeShort": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "marketFundingShort": "Funding {rate}",
+  "@marketFundingShort": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "marketHigh24h": "24h high",
+  "marketLow24h": "24h low",
+  "marketVolume24h": "24h volume ({asset})",
+  "@marketVolume24h": {
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
+  "marketTurnover24h": "24h turnover ({asset})",
+  "@marketTurnover24h": {
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
+  "marketBestBid": "Best bid",
+  "marketBestAsk": "Best ask",
+  "marketMarkPrice": "Mark price",
+  "marketIndexPrice": "Index price",
+  "marketFundingRate": "Funding rate",
+  "marketNextFunding": "Next funding in",
+  "analysisPairGone": "This pair is no longer available.",
+  "analysisDayRange": "H {high} · L {low} · Vol {volume}",
+  "@analysisDayRange": {
+    "placeholders": {
+      "high": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      },
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "chartTimeZone": "Times in {zone}",
+  "@chartTimeZone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "analysisIndicators": "Indicators",
+  "analysisOverlays": "Overlays",
+  "analysisPanels": "Panels",
+  "indicatorSma20": "SMA 20",
+  "indicatorEma20": "EMA 20",
+  "indicatorEma50": "EMA 50",
+  "indicatorEma200": "EMA 200",
+  "indicatorBollinger": "Bollinger Bands (20, 2)",
+  "indicatorVolume": "Volume with Volume SMA 20",
+  "indicatorRsi": "RSI 14",
+  "indicatorMacd": "MACD (12, 26, 9)",
+  "analysisSupport": "Support",
+  "analysisResistance": "Resistance",
+  "analysisInsufficient": "Insufficient data",
+  "analysisInsufficientNotice": "Fewer than 200 closed candles: some indicators and the setup score cannot be computed yet.",
+  "analysisScoreTitle": "Setup score",
+  "analysisScoreOutOf": "/ 100",
+  "analysisScoreLabel": "Setup score {score} out of 100",
+  "@analysisScoreLabel": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "analysisPresetLine": "{preset} {version} · {timeframe}",
+  "@analysisPresetLine": {
+    "placeholders": {
+      "preset": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      },
+      "timeframe": {
+        "type": "String"
+      }
+    }
+  },
+  "presetScalping": "Scalping",
+  "presetDayTrading": "Day trading",
+  "presetSwing": "Swing",
+  "analysisScoreCapped": "Score capped: little room to the next level.",
+  "analysisComponents": "Components",
+  "componentTrend": "Trend",
+  "componentMomentum": "Momentum",
+  "componentVolume": "Volume",
+  "componentLevel": "Level",
+  "componentDerivatives": "Derivatives",
+  "analysisStatsTitle": "Market statistics",
+  "statLastPrice": "Last price",
+  "statSpread": "Spread",
+  "statChange24h": "24h change",
+  "analysisNewsTitle": "Latest {coin} news",
+  "@analysisNewsTitle": {
+    "placeholders": {
+      "coin": {
+        "type": "String"
+      }
+    }
+  },
+  "analysisNewsEmpty": "No {coin} news in the last 7 days.",
+  "@analysisNewsEmpty": {
+    "placeholders": {
+      "coin": {
+        "type": "String"
+      }
+    }
+  },
+  "analysisCreatePlan": "Create plan",
+  "analysisCreatePlanHint": "Create a trading plan for this pair",
+  "analysisScoredSide": "Scored side",
+  "analysisDominantSide": "Dominant side",
+  "sideLong": "Long",
+  "sideShort": "Short",
+  "sideNeutral": "Neutral",
+  "analysisSidesNote": "Sides describe the score. They are not a trade recommendation.",
+  "metricsTitle": "Futures data",
+  "metricOpenInterest": "Open interest",
+  "metricLongShort": "Long/short ratio",
+  "metricRange": "{days}D",
+  "@metricRange": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "metricOiContracts": "Open interest ({asset})",
+  "@metricOiContracts": {
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
+  "metricOiValue": "Open interest value ({asset})",
+  "@metricOiValue": {
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
+  "metricLsRatio": "Long/short account ratio",
+  "metricLongAccounts": "Long accounts",
+  "metricShortAccounts": "Short accounts",
+  "metricsChartLabel": "{symbol} {metric}, last {days, plural, =1{day} other{{days} days}}",
+  "@metricsChartLabel": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      },
+      "metric": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "metricsPartial": "Data is stored from {from} only, a shorter period than the one selected.",
+  "@metricsPartial": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "metricsEmpty": "No data stored for this period yet.",
+  "metricsUpdated": "Every 5 minutes · latest {time}",
+  "@metricsUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "msg25": "{pair} added to watchlist.",
+  "@msg25": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
+  "msg26": "Removing {pair} will also delete {n} alerts. Continue?",
+  "@msg26": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "msg27": "You have reached the limit of {max} {items} of the {plan} plan. Upgrade to increase the limit?",
+  "@msg27": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      },
+      "items": {
+        "type": "String"
+      },
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "msg29": "This feature is available on the {plan} plan or higher. View plans?",
+  "@msg29": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "msg30": "You have used today's {quota} questions. Quota resets at 00:00.",
+  "@msg30": {
+    "placeholders": {
+      "quota": {
+        "type": "String"
+      }
+    }
+  },
+  "msg31": "The AI Assistant is temporarily unavailable. Please try again.",
+  "aiTitle": "AI assistant",
+  "aiAskAi": "Ask AI",
+  "aiNewConversation": "New conversation",
+  "aiUntitled": "New conversation",
+  "aiFilterAll": "All",
+  "aiTopicMarket": "Market analysis",
+  "aiTopicMine": "My plan & performance",
+  "aiTopicGeneral": "General question",
+  "aiTopicMarketHint": "The assistant reads the current price, indicators and setup score of the coin you pick.",
+  "aiTopicMineHint": "The assistant reads your plan (with the state of its coin) and your trading statistics.",
+  "aiTopicGeneralHint": "General question — the assistant reads no market data.",
+  "aiChooseMode": "What shall we look at?",
+  "aiNoConversations": "No conversations yet.",
+  "aiNoConversationsHint": "Start one and ask your first question.",
+  "aiGroupToday": "Today",
+  "aiGroupYesterday": "Yesterday",
+  "aiGroupWeek": "Last 7 days",
+  "aiGroupOlder": "Older",
+  "aiRename": "Rename",
+  "aiRenameTitle": "Rename conversation",
+  "aiRenameLabel": "Title",
+  "aiSave": "Save",
+  "aiDelete": "Delete",
+  "aiDeleteTitle": "Delete this conversation?",
+  "aiDeleteBody": "It disappears from your list. Questions already asked today still count toward your quota.",
+  "aiDeleted": "Conversation deleted.",
+  "aiEmptyChat": "Ask a question to start.",
+  "aiThinking": "The assistant is writing…",
+  "aiTryAgain": "Try again",
+  "aiSend": "Send",
+  "aiCounter": "{count}/1000",
+  "@aiCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiQuota": "{remaining}/{limit} today",
+  "@aiQuota": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "aiQuotaUnlimited": "Unlimited",
+  "aiUpgradeTitle": "The AI assistant is on PRO and PREMIUM",
+  "aiUpgradeBody": "Your conversations stay readable. Upgrade to ask new questions.",
+  "aiPickPair": "Pick a coin",
+  "aiSearchPairs": "Search pairs",
+  "aiTimeframe": "Timeframe",
+  "aiPairChip": "{symbol} · {market} · {timeframe}",
+  "@aiPairChip": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      },
+      "timeframe": {
+        "type": "String"
+      }
+    }
+  },
+  "aiPlan": "One of my plans",
+  "aiNoPlan": "No plan",
+  "aiNoPlans": "You have no plan to ask about yet.",
+  "aiPlanChip": "Plan {symbol} {direction}",
+  "@aiPlanChip": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "aiLong": "Long",
+  "aiShort": "Short",
+  "aiPerformance": "My trading performance",
+  "aiPerformanceLocked": "Trading performance: PREMIUM only",
+  "aiPairNeedsChoice": "Pick a coin for the assistant to analyse.",
+  "aiMineNeedsChoice": "Pick a plan or tick the performance to ask.",
+  "aiPrivacy": "Your email, name and capital are never sent.",
+  "communityTitle": "Community",
+  "communityTabLatest": "Latest",
+  "communityTabTrending": "For You",
+  "communityTabMostLiked": "Most liked",
+  "communityTabSaved": "Saved",
+  "communityTabMine": "My posts",
+  "communityTabFollowing": "Following",
+  "communityEmptyFollowing": "Posts of the members you follow appear here.",
+  "communityCoinAll": "All coins",
+  "communityCoinPick": "Coin",
+  "communityMarketAll": "All markets",
+  "communitySearch": "Search titles and texts",
+  "communitySearchShort": "Type at least 2 characters to search.",
+  "communityClearFilters": "Clear filters",
+  "communityEmpty": "No posts yet",
+  "communityEmptyFiltered": "No posts match these filters.",
+  "communityEmptySaved": "Posts you save appear here.",
+  "communityEmptyMine": "You have not posted yet.",
+  "communityPinned": "Pinned",
+  "communityOfficial": "Official",
+  "communityEdited": "edited",
+  "communityLike": "Like",
+  "communityUnlike": "Remove like",
+  "communitySave": "Save",
+  "communityUnsave": "Remove from saved",
+  "communityComments": "Comments",
+  "communityCommentsCount": "Comments ({n})",
+  "@communityCommentsCount": {"placeholders": {"n": {"type": "int"}}},
+  "communityBullish": "Bullish",
+  "communityBearish": "Bearish",
+  "communityVoteBullish": "Vote bullish",
+  "communityVoteBearish": "Vote bearish",
+  "communityVideo": "Video",
+  "communityWatchVideo": "Watch the video",
+  "communityOpenImage": "Open the image",
+  "communityUnknownAuthor": "Member",
+  "communityMenu": "More",
+  "communityReport": "Report",
+  "communityDelete": "Delete",
+  "communityDeleteTitle": "Delete this post?",
+  "communityDeleted": "Post deleted.",
+  "communityCommentPlaceholder": "Write a comment",
+  "communityReplyPlaceholder": "Write a reply",
+  "communitySend": "Comment",
+  "communitySendReply": "Reply",
+  "communityReply": "Reply",
+  "communityReplyingTo": "Replying to {name}",
+  "@communityReplyingTo": {"placeholders": {"name": {"type": "String"}}},
+  "communityCancelReply": "Cancel reply",
+  "communityCommentDeleted": "Comment deleted",
+  "communityCommentDeleteTitle": "Delete this comment?",
+  "communityCommentDeleteBody": "If it has replies, it stays in the thread as \"Comment deleted\".",
+  "communityEditComment": "Edit comment",
+  "communitySaveChanges": "Save changes",
+  "communityCommentTooLong": "A comment holds at most 2,000 characters.",
+  "communityNoComments": "No comments yet. Start the discussion.",
+  "communityReportPost": "Report post",
+  "communityReportComment": "Report comment",
+  "communityReportReason": "Reason",
+  "communityReasonSpam": "Spam",
+  "communityReasonScam": "Scam or fraud",
+  "communityReasonAbuse": "Abuse or harassment",
+  "communityReasonMisleading": "Misleading information",
+  "communityReasonOther": "Other",
+  "communityReportDetails": "Details",
+  "communityReportDetailsHint": "Required for Other, up to 500 characters",
+  "communityReportDetailsRequired": "Describe the problem when you choose Other.",
+  "communityReportSubmit": "Submit report",
+  "communityAlreadyReportedPost": "You have already reported this post.",
+  "communityAlreadyReportedComment": "You have already reported this comment.",
+  "communityLoadMore": "Load more",
+  "composerNew": "New post",
+  "composerEdit": "Edit post",
+  "composerPublish": "Publish",
+  "composerTitle": "Title",
+  "composerTitleHint": "Give your post a title (5 to 150 characters)",
+  "composerContent": "What do you want to share?",
+  "composerCoins": "Coins (up to 5)",
+  "composerAddCoin": "Add a coin",
+  "composerRemoveCoin": "Remove {coin}",
+  "@composerRemoveCoin": {"placeholders": {"coin": {"type": "String"}}},
+  "composerMarket": "Market",
+  "composerNoMarket": "None",
+  "composerStance": "Your stance",
+  "composerNoStance": "None",
+  "composerMediaHint": "Up to 4 images (JPG, PNG, WEBP) or 1 video (MP4, WEBM).",
+  "composerAddImages": "Add images",
+  "composerAddVideo": "Add video",
+  "composerUploading": "Uploading {percent}%",
+  "@composerUploading": {"placeholders": {"percent": {"type": "int"}}},
+  "composerRemove": "Remove",
+  "composerFieldInvalid": "Check this field.",
+  "composerSaved": "Your changes are saved.",
+  "memberFollow": "Follow",
+  "memberFollowingButton": "Following",
+  "memberBlock": "Block {name}",
+  "@memberBlock": {"placeholders": {"name": {"type": "String"}}},
+  "memberUnblock": "Unblock",
+  "memberBlockTitle": "Block {name}?",
+  "@memberBlockTitle": {"placeholders": {"name": {"type": "String"}}},
+  "memberBlockBody": "You will no longer see their posts and comments, and they will not see yours.",
+  "memberBlocked": "{name} is blocked. You no longer see their posts and comments.",
+  "@memberBlocked": {"placeholders": {"name": {"type": "String"}}},
+  "memberUnblocked": "{name} is no longer blocked.",
+  "@memberUnblocked": {"placeholders": {"name": {"type": "String"}}},
+  "memberJoined": "Joined {date}",
+  "@memberJoined": {"placeholders": {"date": {"type": "String"}}},
+  "memberPosts": "Posts",
+  "memberLikes": "Likes received",
+  "memberFollowers": "Followers",
+  "memberFollowing": "Following",
+  "memberYou": "You",
+  "memberInfluence": "{score} Influence Score",
+  "@memberInfluence": {"placeholders": {"score": {"type": "String"}}},
+  "memberDepth": "{score} Analytical Depth",
+  "@memberDepth": {"placeholders": {"score": {"type": "String"}}},
+  "memberCoins": "Coins they post about",
+  "memberTabPosts": "Posts",
+  "memberTabComments": "Comments",
+  "memberTabReactions": "Reactions",
+  "memberEmptyPosts": "No posts yet.",
+  "memberEmptyComments": "No comments yet.",
+  "memberEmptyReactions": "No reactions yet.",
+  "memberCommentedOn": "Commented on {title}",
+  "@memberCommentedOn": {"placeholders": {"title": {"type": "String"}}},
+  "memberBlockedList": "Blocked members",
+  "memberNoPeople": "No one here yet.",
+  "memberMore": "More actions",
+  "memberMention": "Mention a member",
+  "memberMentionSearch": "Search members",
+  "memberMentionNone": "No member matches.",
+  "communityLikesCount": "{n} likes",
+  "@communityLikesCount": {"placeholders": {"n": {"type": "String"}}},
+  "communityCommentsShort": "{n} comments",
+  "@communityCommentsShort": {"placeholders": {"n": {"type": "String"}}},
+  "aiStyleChip": "Style: {style} · {risk}",
+  "@aiStyleChip": {
+    "placeholders": {
+      "style": {"type": "String"},
+      "risk": {"type": "String"}
+    }
+  },
+  "aiStyleNotSet": "Set your trading style",
+  "aiStyleHint": "The assistant explains things for the way you trade.",
+  "aiStyleScalping": "Scalping",
+  "aiStyleDay": "Day trading",
+  "aiStyleSwing": "Swing",
+  "aiStylePosition": "Position",
+  "aiRiskConservative": "Conservative",
+  "aiRiskBalanced": "Balanced",
+  "aiRiskAggressive": "Aggressive",
+  "aiPlaceholderGeneral": "Ask anything about trading…",
+  "aiPlaceholderNoPair": "Ask about a coin…",
+  "aiPlaceholderPair": "Ask about {symbol}…",
+  "@aiPlaceholderPair": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "aiPlaceholderMine": "Ask about your plan or your trading performance…",
+  "aiDisclaimer": "For reference only, not investment advice.",
+  "aiSources": "Sources",
+  "aiCopy": "Copy",
+  "aiCopied": "Answer copied.",
+  "aiYou": "You",
+  "aiAssistant": "Assistant",
+  "aiLoadOlder": "Load earlier messages",
+  "aiDone": "Done",
+  "planJournalEntry": "Journal entry",
+  "planMarkPrice": "Mark price",
+  "journalPair": "Pair",
+  "planTabPositions": "Positions",
+  "planTabActive": "Active",
+  "planTabHistory": "History",
+  "planTabJournal": "Journal",
+  "planDrafts": "Drafts",
+  "planEmpty": "Nothing here yet.",
+  "planEmptyHint": "Create a plan with the + button; it shows here once saved.",
+  "planHistoryExecuted": "Executed",
+  "planHistoryCancelled": "Cancelled · Expired",
+  "planPositionOpen": "Open",
+  "planPositionClosed": "Closed",
+  "planLong": "LONG",
+  "planShort": "SHORT",
+  "planEntry": "Entry",
+  "planStopLoss": "SL",
+  "planTakeProfit": "TP",
+  "planDetailTitle": "Trading plan",
+  "planSimulatedPosition": "Simulated position",
+  "planInvalidTakeProfit": "Invalidated: take profit reached before the entry",
+  "planInvalidStopLoss": "Invalidated: stop loss reached before the entry",
+  "planInvalidPrice": "Invalidated: the invalidation price was reached",
+  "planUnrealized": "Unrealized P/L",
+  "planManageOnTrade": "Manage on the trading screen",
+  "planUnrealizedHint": "By the current price; fees and funding not included.",
+  "planNetPnl": "Net P/L",
+  "planProvisional": "provisional",
+  "planEntryFill": "Entry fill",
+  "planQuantity": "Quantity",
+  "planCurrentPrice": "Current price",
+  "planLiquidation": "Liquidation",
+  "planBreakeven": "Breakeven",
+  "planExit": "Exit",
+  "planExitTime": "Exit time",
+  "planRealized": "Realized P/L",
+  "planFees": "Fees",
+  "planFunding": "Funding",
+  "planEntryTime": "Entry time",
+  "planCloseTakeProfit": "Take profit",
+  "planCloseStopLoss": "Stop loss",
+  "planCloseManual": "Closed manually",
+  "planCloseLiquidation": "Liquidation",
+  "planSeverityBlocking": "BLOCKING",
+  "planSeverityWarning": "WARNING",
+  "planSeverityInfo": "INFO",
+  "planInputs": "Plan inputs",
+  "planEntryType": "Entry type",
+  "planCapital": "Capital (USDT)",
+  "planRiskPercent": "Risk per trade",
+  "planLeverage": "Leverage",
+  "planTimeframe": "Timeframe",
+  "planExpires": "Expires",
+  "planNote": "Note",
+  "planSnapshot": "Calculation snapshot",
+  "planRiskAmount": "Risk (USDT)",
+  "planRewardAmount": "Reward (USDT)",
+  "planRiskReward": "Risk/reward",
+  "planNetRiskReward": "Risk/reward after fees",
+  "planSummaryRr": "Risk : reward",
+  "planLossAtSl": "Loss at stop",
+  "planNow": "Now",
+  "planGridStop": "Stop loss",
+  "planGridTake": "Take profit",
+  "planGridMargin": "Margin (USDT)",
+  "planLadderLabel": "Price ladder: stop loss {stop}, entry {entry}, take profit {target}, last price {now}",
+  "@planLadderLabel": {
+    "placeholders": {
+      "stop": {
+        "type": "String"
+      },
+      "entry": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "planStatusHistory": "Status history",
+  "planActivate": "Activate",
+  "planCancel": "Cancel plan",
+  "planKeep": "Keep it",
+  "planSetLevels": "Set SL/TP",
+  "planClosePosition": "Close position",
+  "planConfirmClose": "Confirm close",
+  "planClosed": "Position closed.",
+  "planExitEstimate": "Estimated exit price",
+  "planPriceResult": "Price result",
+  "planEntryFeeLine": "Entry fee",
+  "planExitFee": "Exit fee (taker)",
+  "planNetEstimate": "Estimated net P/L",
+  "planRuleLong": "stop loss below the last price, take profit above it",
+  "planRuleShort": "stop loss above the last price, take profit below it",
+  "planSave": "Save",
+  "journalAll": "All",
+  "journalAllTime": "All time",
+  "journalApply": "Apply",
+  "journalReset": "Reset",
+  "journalWin": "Win",
+  "journalLoss": "Loss",
+  "journalBreakeven": "Breakeven",
+  "journalTo": "to",
+  "journalOpen": "Open",
+  "journalClosed": "Closed",
+  "journalSimulated": "Simulated",
+  "journalManual": "Manual",
+  "journalDemoOrder": "Demo order",
+  "journalPeriod": "Period",
+  "journalMarket": "Market",
+  "journalSource": "Source",
+  "journalResult": "Result",
+  "journalStatus": "Status",
+  "journalStrategy": "Strategy",
+  "journalNoStrategy": "No strategy",
+  "journalEmpty": "No trades in this period.",
+  "journalEntryTitle": "Trade",
+  "journalOpenPlan": "Open its trading plan",
+  "journalReview": "Review",
+  "journalReviewImageNote": "This trade has a chart image; its review is edited on the web so the image is kept.",
+  "journalSetup": "Setup description",
+  "journalLessons": "Lessons learned",
+  "journalMistakes": "Mistakes",
+  "journalImageFailed": "The chart image could not be loaded.",
+  "journalImageOnWeb": "Chart image on the web",
+  "journalImageTitle": "Chart image",
+  "journalImageHint": "One image: JPG, PNG or WEBP, up to 5 MB.",
+  "journalAddImage": "Add chart image",
+  "journalReplaceImage": "Replace image",
+  "journalRemoveImage": "Remove image",
+  "journalUploading": "Uploading {percent}%",
+  "@journalUploading": {"placeholders": {"percent": {"type": "int"}}},
+  "journalDelete": "Delete",
+  "journalDeleteTitle": "Delete this trade?",
+  "journalDeleteBody": "This manual trade and its review are removed from your journal and statistics.",
+  "journalDeleted": "Trade deleted.",
+  "manualTitle": "Record a manual trade",
+  "manualEditTitle": "Edit a manual trade",
+  "manualSubtitle": "A trade made outside CryptoPilot, for your journal and statistics. Its P/L is worked out from the prices.",
+  "manualNotManual": "Only a manual trade can be edited.",
+  "manualSectionInstrument": "Instrument",
+  "manualSectionEntry": "Entry",
+  "manualSectionExit": "Exit (leave empty while the trade is open)",
+  "manualSectionCosts": "Costs",
+  "manualChoosePair": "Choose a pair",
+  "manualDirection": "Direction",
+  "manualSpotLongOnly": "Spot trades are long only.",
+  "manualEntryPrice": "Entry price",
+  "manualExitPrice": "Exit price",
+  "manualLeverageHint": "Whole number, e.g. 5 for 5x.",
+  "manualExitHint": "With the exit time, the trade is closed.",
+  "manualFeeHint": "Every fee paid, in USDT; 0 when left empty on a closed trade.",
+  "manualFundingHint": "In USDT: + received, - paid.",
+  "manualRecord": "Record trade",
+  "manualSave": "Save trade",
+  "manualTimeNotSet": "Not set",
+  "manualClearTime": "Clear the exit time",
+  "manualRuleSpotLong": "a Spot trade can only be Long",
+  "manualRuleLong": "stop loss below the entry price, take profit above it",
+  "manualRuleShort": "stop loss above the entry price, take profit below it",
+  "manualDirectionLong": "long",
+  "manualDirectionShort": "short",
+  "manualErrEntryFuture": "The entry time cannot be in the future.",
+  "manualErrExitOrder": "The exit time must be after the entry time and not in the future.",
+  "manualErrUnknown": "Choose one from the list.",
+  "journalRecordTrade": "Record trade",
+  "journalEditTrade": "Edit trade",
+  "perfTitle": "Performance",
+  "perfSubtitle": "Statistics of your closed trades, by day of exit (UTC+7).",
+  "perfOpenJournal": "Journal",
+  "perfPeriod7d": "7D",
+  "perfPeriod30d": "30D",
+  "perfPeriod90d": "90D",
+  "perfPeriod1y": "1Y",
+  "perfPeriodCustom": "Custom",
+  "perfFrom": "From",
+  "perfTo": "To (included)",
+  "perfErrPeriod": "Choose a valid day.",
+  "perfMarketAll": "All",
+  "perfSourcePlan": "Plan",
+  "perfSourceAll": "All sources",
+  "perfPairAll": "All pairs",
+  "perfStrategyAll": "All strategies",
+  "perfUnassigned": "Unassigned",
+  "perfProvisionalHint": "Funding of these trades may still arrive, so the totals can change.",
+  "perfTotalNetPnl": "Total net P/L",
+  "perfNetNote": "After fees and funding",
+  "perfTradesWinRate": "Trades · win rate",
+  "perfProfitFactor": "Profit factor",
+  "perfMaxDrawdown": "Max drawdown",
+  "perfCosts": "Fees · funding",
+  "perfAdvancedTitle": "Advanced metrics",
+  "perfLockedList": "The equity curve, the advanced metrics and the breakdowns by coin, strategy and market.",
+  "perfCurveTitle": "Equity curve",
+  "perfCurveCumulative": "Cumulative net P/L",
+  "perfCurveDrawdown": "Drawdown",
+  "perfCurveDays": "Each point is a day with an exit · days in UTC+7",
+  "perfAverageWin": "Average win",
+  "perfAverageLoss": "Average loss",
+  "perfPlannedRr": "Average planned R:R",
+  "perfRealizedR": "Average realized R",
+  "perfLargestWin": "Largest win",
+  "perfLargestLoss": "Largest loss",
+  "perfMaxLosses": "Max consecutive losses",
+  "perfEntryDeviation": "Average entry deviation",
+  "perfLateEntry": "Cost of late entry",
+  "perfMae": "Average MAE",
+  "perfMfe": "Average MFE",
+  "perfBreakdownTitle": "Breakdowns",
+  "perfByCoin": "By coin",
+  "perfByStrategy": "By strategy",
+  "perfByMarket": "By market",
+  "manualErrLeverage": "{field} must be a whole number from 1 to {max}.",
+  "@manualErrLeverage": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "manualErrNumber": "{field} must be a number.",
+  "@manualErrNumber": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "manualErrPositive": "{field} must be greater than 0.",
+  "@manualErrPositive": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "manualErrRange": "{field} is out of range.",
+  "@manualErrRange": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "perfProvisional": "Includes provisional trades: {count}.",
+  "@perfProvisional": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "perfSplit": "Wins {wins} · Losses {losses} · Breakeven {breakeven}",
+  "@perfSplit": {
+    "placeholders": {
+      "wins": {
+        "type": "int"
+      },
+      "losses": {
+        "type": "int"
+      },
+      "breakeven": {
+        "type": "int"
+      }
+    }
+  },
+  "perfFactorNote": "Average realized R {r} · average planned R:R {rr}",
+  "@perfFactorNote": {
+    "placeholders": {
+      "r": {
+        "type": "String"
+      },
+      "rr": {
+        "type": "String"
+      }
+    }
+  },
+  "perfDrawdownNote": "Longest losing streak {count}",
+  "@perfDrawdownNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "perfFundingNote": "Funding {value} (+ received, − paid)",
+  "@perfFundingNote": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "perfCurveLabel": "Cumulative net P/L and drawdown per day, ending at {value} USDT",
+  "@perfCurveLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "perfTradesWithR": "{count} trades with a stop loss",
+  "@perfTradesWithR": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "perfRowLine": "{trades} trades · W/L/B {split} · win {winRate} · PF {factor} · avg R {r}",
+  "@perfRowLine": {
+    "placeholders": {
+      "trades": {
+        "type": "int"
+      },
+      "split": {
+        "type": "String"
+      },
+      "winRate": {
+        "type": "String"
+      },
+      "factor": {
+        "type": "String"
+      },
+      "r": {
+        "type": "String"
+      }
+    }
+  },
+  "journalLastDays": "Last {days} days",
+  "@journalLastDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "planLevelHistory": "Level changes ({count})",
+  "@planLevelHistory": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planWarnings": "Warnings ({count})",
+  "@planWarnings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "msg16": "For {direction} positions: {rule}.",
+  "@msg16": {
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      },
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "msg18": "This plan has blocking warnings and cannot be activated.",
+  "msg19": "Trading plan activated.",
+  "msg20": "Cancel this trading plan? This action cannot be undone.",
+  "msg21": "Close this position at about {price}? Estimated P/L: {pnl}.",
+  "@msg21": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "pnl": {
+        "type": "String"
+      }
+    }
+  },
+  "msg51": "The price has moved {deviation}R from your plan. New quantity {quantity}, risk/reward {rr}. Activate anyway?",
+  "@msg51": {
+    "placeholders": {
+      "deviation": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      },
+      "rr": {
+        "type": "String"
+      }
+    }
+  },
+  "msg52": "The price has moved {deviation}R from your plan, beyond the allowed {max}R or past the take profit. The plan was not activated.",
+  "@msg52": {
+    "placeholders": {
+      "deviation": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "msg45": "{pair} is already in your watchlist.",
+  "@msg45": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
+  "watchCount": "{count} / {limit} pairs",
+  "@watchCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "watchCountNoLimit": "{count} pairs",
+  "@watchCountNoLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "watchEmptyTitle": "No pairs watched yet",
+  "watchEmptyBody": "Add pairs to follow their price, setup score and alerts.",
+  "watchAddPair": "Add pair",
+  "watchAdded": "Added",
+  "watchAdd": "Add",
+  "watchUnlabelled": "Other",
+  "watchScore": "Score {score}",
+  "@watchScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "watchScoreInsufficient": "Score: insufficient data",
+  "watchAlerts": "{count, plural, =0{No alerts} =1{1 alert} other{{count} alerts}}",
+  "@watchAlerts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "watchUnlisted": "Not available now",
+  "watchEdit": "Edit label and note",
+  "watchRemove": "Remove",
+  "watchLabel": "Label",
+  "watchNote": "Note",
+  "watchSave": "Save",
+  "watchSearchPairs": "Search pair or coin",
+  "upgradeViewPlans": "View plans",
+  "watchAddToWatchlist": "Add to watchlist",
+  "watchWatching": "Watching",
+  "watchReorder": "Reorder",
+  "watchReorderHint": "Drag ≡ to change the order",
+  "watchReorderDone": "Done",
+  "watchReorderHandle": "Drag to reorder",
+  "watchMoveUp": "Move up",
+  "watchMoveDown": "Move down",
+  "alertsTitle": "Alerts",
+  "alertsNew": "New alert",
+  "alertCreate": "Create alert",
+  "alertEdit": "Edit alert",
+  "alertsAll": "All",
+  "alertStatusACTIVE": "Active",
+  "alertStatusPAUSED": "Paused",
+  "alertStatusTRIGGERED": "Triggered",
+  "alertStatusEXPIRED": "Expired",
+  "alertTypeAll": "All types",
+  "alertTypePRICE": "Price",
+  "alertTypeINDICATOR": "Indicator",
+  "alertsEmpty": "No alerts yet.",
+  "alertsEmptyBody": "Create one from a pair in Markets, or here.",
+  "alertsEmptyFiltered": "No alerts match these filters.",
+  "alertTriggerCount": "{count, plural, =0{Never triggered} =1{Triggered once} other{Triggered {count}×}}",
+  "@alertTriggerCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "alertLastTriggered": "last {time}",
+  "@alertLastTriggered": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "alertExpires": "Expires {date}",
+  "@alertExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "alertNoExpiry": "No expiry",
+  "alertPause": "Pause",
+  "alertResume": "Resume",
+  "alertDelete": "Delete",
+  "alertDeleteTitle": "Delete alert",
+  "alertDeleteConfirm": "Delete the {condition} alert on {pair}? This cannot be undone.",
+  "@alertDeleteConfirm": {
+    "placeholders": {
+      "condition": {
+        "type": "String"
+      },
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
+  "alertDeleted": "Alert deleted.",
+  "alertPaused": "Alert paused.",
+  "alertResumed": "Alert resumed.",
+  "alertResumeExpired": "This alert has expired. Edit it to set a new expiry.",
+  "alertIndicatorRSI_14": "RSI (14)",
+  "alertIndicatorMACD_CROSS": "MACD cross",
+  "alertIndicatorEMA_CROSS": "EMA 20 / EMA 50 cross",
+  "alertIndicatorFUNDING_RATE": "Funding rate",
+  "alertIndicatorOPEN_INTEREST_CHANGE": "Open interest change (1h)",
+  "alertConditionCROSS_ABOVE": "Crosses above",
+  "alertConditionCROSS_BELOW": "Crosses below",
+  "alertConditionGREATER_THAN": "Greater than",
+  "alertConditionLESS_THAN": "Less than",
+  "alertCrossMACD_ABOVE": "MACD crosses above signal",
+  "alertCrossMACD_BELOW": "MACD crosses below signal",
+  "alertCrossEMA_ABOVE": "EMA 20 crosses above EMA 50",
+  "alertCrossEMA_BELOW": "EMA 20 crosses below EMA 50",
+  "alertModeONCE": "Once",
+  "alertModeONCE_PER_BAR": "Once per bar",
+  "alertModeEVERY_TIME": "Every time",
+  "alertModeHint": "Once stops after the first trigger; once per bar triggers at most once per candle (1h for price); every time waits for the cooldown.",
+  "alertPairField": "Pair",
+  "alertPairSearch": "Search pair or coin",
+  "alertAddsToWatchlist": "This pair is added to your watchlist with the alert.",
+  "alertMarketField": "Market",
+  "alertTypeField": "Alert type",
+  "alertIndicatorField": "Indicator",
+  "alertTimeframeField": "Timeframe",
+  "alertConditionField": "Condition",
+  "alertPriceField": "Target price",
+  "alertPriceHint": "Rounded to the pair’s tick size.",
+  "alertRsiField": "RSI level",
+  "alertPercentField": "Change over 1 hour (%)",
+  "alertFundingField": "Funding rate (%)",
+  "alertLastPrice": "Last {price}",
+  "@alertLastPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "alertMarkPrice": "Mark {price}",
+  "@alertMarkPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "alertTriggerField": "Trigger",
+  "alertCooldownField": "Cooldown (minutes)",
+  "alertChannelsField": "Channels",
+  "alertInApp": "In-app (always on)",
+  "alertEmail": "Email",
+  "alertPush": "Push",
+  "alertExpiryField": "Expiry",
+  "alertExpiryDays": "{days, plural, =1{1 day} other{{days} days}}",
+  "@alertExpiryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "alertExpiryKeep": "Keep current",
+  "alertSave": "Save alert",
+  "alertNotListed": "This pair is not listed on the selected market.",
+  "alertFuturesOnly": "Funding rate and open interest alerts are on Futures only.",
+  "alertErrPositive": "{field} must be greater than 0.",
+  "@alertErrPositive": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "alertErrCooldown": "{field} must be at least 1 minute.",
+  "@alertErrCooldown": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "alertErrExpiry": "The expiry must be in the future and within 90 days.",
+  "alertErrNumber": "{field} must be a number.",
+  "@alertErrNumber": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsTitle": "Notifications",
+  "notificationsAll": "All",
+  "notificationsUnread": "Unread",
+  "notificationsMarkAll": "Mark all as read",
+  "notificationsAllRead": "All notifications marked as read.",
+  "notificationsEmpty": "No notifications yet.",
+  "notificationsEmptyUnread": "You're all caught up.",
+  "notificationsView": "View",
+  "notificationsUnreadCount": "{count, plural, =1{1 unread notification} other{{count} unread notifications}}",
+  "@notificationsUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationAgeNow": "now",
+  "notificationAgeMinutes": "{n}m ago",
+  "@notificationAgeMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationAgeHours": "{n}h ago",
+  "@notificationAgeHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationAgeDays": "{n}d ago",
+  "@notificationAgeDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSearch": "Search pairs",
+  "homeSeeAll": "See all",
+  "homeWatchlist": "Watchlist",
+  "homeWatchlistEmpty": "No pairs watched yet.",
+  "homePlans": "Plans and positions",
+  "homePlansActive": "Active",
+  "homePlansActiveCount": "Active ({count})",
+  "@homePlansActiveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homePlansExecuted": "Executed",
+  "homeOpenPositions": "{count, plural, =0{No open positions} =1{1 open position} other{{count} open positions}}",
+  "@homeOpenPositions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeOpenPositionsMore": "{count}+ open positions",
+  "@homeOpenPositionsMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homePlansEmptyActive": "No active plans.",
+  "homePlansEmptyExecuted": "No executed plans.",
+  "homePlanLevels": "Entry {entry} · SL {stop} · TP {target}",
+  "@homePlanLevels": {
+    "placeholders": {
+      "entry": {
+        "type": "String"
+      },
+      "stop": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDirectionLong": "Long",
+  "homeDirectionShort": "Short",
+  "homePositionOpen": "Position open",
+  "homePositionClosed": "Position closed",
+  "planCreate": "New plan",
+  "planEdit": "Edit plan",
+  "homeCreatePlan": "Create a plan",
+  "planFormCreateTitle": "New trading plan",
+  "planFormBackToPlan": "Back to plan",
+  "planFormSectionPair": "Pair and market",
+  "planFormSectionEntry": "Entry",
+  "planFormSectionExits": "Exits",
+  "planFormSectionValidity": "Validity",
+  "planFormSectionSizing": "Sizing",
+  "planFormSectionExpiry": "Expiry and note",
+  "planFormPair": "Pair",
+  "planFormChoosePair": "Choose a pair",
+  "planFormSearchPair": "Search a coin",
+  "planFormNoPairs": "No pair is enabled on this market, so no plan can be created on it.",
+  "planFormMarket": "Market",
+  "planFormDirection": "Direction",
+  "planFormSpotLongOnly": "Spot plans are long only.",
+  "planFormTimeframe": "Analysis timeframe",
+  "planFormTimeframeStyle": "Your trading style’s default",
+  "planFormTimeframeHint": "The timeframe the plan is analysed on. The setup score uses your style’s own timeframe.",
+  "planFormEntryLimit": "Limit",
+  "planFormEntryMarket": "Market",
+  "planFormEntryStop": "Stop",
+  "planFormEntryPrice": "Entry price",
+  "planFormStopPrice": "Stop price",
+  "planFormStopHint": "Enters at market once the price reaches this level: above the current price for a long, below it for a short. It fills at the stop price, or worse when the price gaps past it.",
+  "planFormMarketPrice": "Current last price",
+  "planFormMarketNote": "A market entry uses the current last price; it is shown in the risk panel.",
+  "planFormExpectedFill": "Estimated fill (with slippage)",
+  "planFormExpectedFillNote": "The current price moved by the configured slippage; the position is sized on it. The order fills on your demo account at the market price then, which may differ.",
+  "planFormInvalidation": "Invalidation price (optional)",
+  "planFormInvalidationName": "Invalidation price",
+  "planFormInvalidationHint": "If the price reaches it before the entry, the plan becomes invalid. Set it beyond the current price, on the far side from the entry.",
+  "planFormInvalidationMarket": "A market entry has no invalidation price.",
+  "planFormDeviation": "Max entry deviation (R, optional)",
+  "planFormDeviationName": "Max entry deviation",
+  "planFormDeviationHint": "Your own limit on a worse market entry, above 0 and up to 0.75 R. Leave empty for 0.75 R.",
+  "planFormCapital": "Account capital",
+  "planFormCapitalHint": "Your default capital from Profile & Settings; every plan is sized on it.",
+  "planFormCapitalMissing": "Set a default capital in Profile & Settings first: every plan is sized on it.",
+  "planFormCapitalSet": "Set it in Profile & Settings",
+  "planFormCapitalChange": "Change in Profile & Settings",
+  "planFormRisk": "Risk per trade (%)",
+  "planFormRiskHint": "From 0.1 to 10 %. Leave empty to use your default.",
+  "planFormLeverageHint": "A whole number from 1 to the maximum for the position size. Empty uses 1x.",
+  "planFormMargin": "Margin mode",
+  "planFormIsolated": "Isolated",
+  "planFormIsolatedHint": "Plans use isolated margin: the margin of this position alone can be lost.",
+  "planFormExpiry": "Expiry (optional)",
+  "planFormExpiryHint": "Leave empty for 7 days on a limit or stop entry.",
+  "planFormExpiryNone": "Not set",
+  "planFormExpiryClear": "Clear the expiry",
+  "planFormNoteHint": "Up to 1000 characters.",
+  "planFormRiskTitle": "Risk calculation",
+  "planFormRiskUpdating": "Updating…",
+  "planFormRiskIdle": "Fill in the fields to see the risk calculation.",
+  "planFormRiskStale": "Fix the highlighted fields; the last calculation is shown.",
+  "planFormRiskQuantity": "The risk budget buys less than the pair’s minimum quantity.",
+  "planFormRiskNotional": "The position is outside the pair’s notional limits (minimum notional or the largest leverage bracket).",
+  "planFormPriceUnavailable": "The current price is not available. Try again in a moment.",
+  "planFormNotional": "Notional (USDT)",
+  "planFormMaintenance": "Maintenance margin rate",
+  "planFormCostsTitle": "Fees and slippage (est.)",
+  "planFormEntryFee": "Entry fee (USDT)",
+  "planFormSlExitFee": "Exit fee at stop loss (USDT)",
+  "planFormTpExitFee": "Exit fee at take profit (USDT)",
+  "planFormSlippage": "Slippage (USDT)",
+  "planFormFeeShare": "Share of the risk",
+  "planFormCostsNote": "The real loss and the reward / risk after fees include the fees of the entry and of the exit at the stop loss (or the take profit) and the configured slippage. Funding and the liquidation fee are not included.",
+  "planFormWarningsTitle": "Warnings",
+  "planFormNoWarnings": "No warnings for this plan.",
+  "planFormBlockedHint": "Resolve the blocking warnings by editing the plan.",
+  "planFormSaveDraft": "Save as draft",
+  "planFormSaveActivate": "Save and activate",
+  "planFormFuturesMarginNote": "Activating sets this pair to isolated margin at the plan’s leverage on your demo account.",
+  "planFormDeviationTitle": "The entry has moved",
+  "planFormDeviationActivate": "Activate anyway",
+  "planFormDeviationLimit": "Your deviation limit",
+  "planFormDeviationRiskKept": "The risk stays the one you planned: the quantity is re-sized to the new price.",
+  "planFormDeviationPastTarget": "The price has reached your take profit since the plan was saved. The plan was not activated.",
+  "planFormErrLeverageMax": "Leverage is above the maximum for this position size, or the pair has no leverage brackets yet.",
+  "planFormErrFuture": "The expiry must be in the future.",
+  "planFormRuleLong": "stop loss < entry price < take profit",
+  "planFormRuleShort": "take profit < entry price < stop loss",
+  "planFormRuleLevelsLong": "stop loss < entry price < take profit, with neither level already reached by the current price",
+  "planFormRuleLevelsShort": "take profit < entry price < stop loss, with neither level already reached by the current price",
+  "planFormRuleInvalidation": "the invalidation price must lie beyond the current price, on the far side from the entry",
+  "planFormRuleStopLong": "a stop entry must be above the current price; it has been reached, so use a market entry",
+  "planFormRuleStopShort": "a stop entry must be below the current price; it has been reached, so use a market entry",
+  "planFormDirectionLong": "long",
+  "planFormDirectionShort": "short",
+  "planFormEditTitle": "Edit plan {pair}",
+  "@planFormEditTitle": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
+  "planFormNotEditable": "Only draft plans can be edited. This plan is {status}.",
+  "@planFormNotEditable": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "planFormCapitalValue": "{amount} USDT",
+  "@planFormCapitalValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planFormFeeShareValue": "Fees and slippage are {share}% of the risk",
+  "@planFormFeeShareValue": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "planFormDeviationValue": "{value} R",
+  "@planFormDeviationValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "planFormErrNumber": "{field} must be a number.",
+  "@planFormErrNumber": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "planFormErrPositive": "{field} must be greater than 0.",
+  "@planFormErrPositive": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "planFormErrLeverage": "{field} must be a whole number of at least 1.",
+  "@planFormErrLeverage": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "planFormErrTooLong": "{field} can be at most {max} characters.",
+  "@planFormErrTooLong": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "planFormErrDeviation": "{field} must be above 0 and at most {max} R.",
+  "@planFormErrDeviation": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "planStatusDraft": "Draft",
+  "planStatusActive": "Active",
+  "planStatusExecuted": "Executed",
+  "planStatusCancelled": "Cancelled",
+  "planStatusExpired": "Expired",
+  "planStatusInvalidated": "Invalidated",
+  "homePerformance": "Performance",
+  "homePerformanceTrades": "Trades",
+  "homePerformanceWinRate": "Win rate",
+  "homePerformanceNetPnl": "Net P/L (USDT)",
+  "homePerformanceEmpty": "No closed trades yet.",
+  "homePerformanceUnavailable": "Performance is not available yet.",
+  "homeNews": "Latest news",
+  "homeNewsEmpty": "No news in the last 7 days.",
+  "newsBullish": "Bullish",
+  "newsNeutral": "Neutral",
+  "newsBearish": "Bearish",
+  "homeAcademy": "Academy",
+  "homeAcademyPath": "Beginner path {done}/{total}",
+  "@homeAcademyPath": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAcademyStart": "Learn crypto step by step",
+  "accountAcademy": "Academy",
+  "academyTitle": "Học viện Crypto",
+  "academySubtitle": "Kiến thức crypto giải thích dễ hiểu, từ đồng coin đầu tiên đến quản lý rủi ro.",
+  "academyPathTitle": "Lộ trình cho người mới",
+  "academyPathProgress": "Đã học {done}/{total} bài của lộ trình",
+  "@academyPathProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "academyReadProgress": "Bạn đã đọc {done}/{total} bài",
+  "@academyReadProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "academyLessons": "Bài học",
+  "academyAllTopics": "Tất cả chủ đề",
+  "academyAllLevels": "Mọi trình độ",
+  "academyLevelBeginner": "Cơ bản",
+  "academyLevelIntermediate": "Trung cấp",
+  "academyLevelAdvanced": "Nâng cao",
+  "academySearch": "Tìm bài học…",
+  "academyNoLessons": "Không có bài học nào khớp với bộ lọc.",
+  "academyReadingTime": "{minutes} phút đọc",
+  "@academyReadingTime": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "academyGlossary": "Thuật ngữ",
+  "academyGlossarySubtitle": "Định nghĩa ngắn gọn các thuật ngữ thường gặp trong crypto.",
+  "academyGlossaryTeaser": "Gặp một từ chưa hiểu?",
+  "academyOpenGlossary": "Mở bảng thuật ngữ",
+  "academySearchTerms": "Tìm thuật ngữ…",
+  "academyAllLetters": "Tất cả",
+  "academyNoTerms": "Không có thuật ngữ nào khớp.",
+  "academyReadLesson": "Đọc bài học",
+  "academySummary": "Tóm tắt nhanh",
+  "academyTryInApp": "Thử ngay trong ứng dụng",
+  "academyPrevious": "Bài trước",
+  "academyNext": "Bài tiếp theo",
+  "academyRelated": "Bài liên quan",
+  "academyUpdated": "Cập nhật {date}",
+  "@academyUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "academyPhotoCredit": "Ảnh: {credit}",
+  "@academyPhotoCredit": {
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "academyNotFound": "Bài học không tồn tại hoặc chưa được xuất bản.",
+  "academyBack": "Quay lại Học viện",
+  "academyDisclaimer": "Nội dung chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư.",
+  "academyMarkLearned": "Đánh dấu đã học",
+  "academyLearned": "Đã học",
+  "academyUnmarkHint": "Bấm lần nữa để bỏ đánh dấu.",
+  "academyRetry": "Thử lại",
+  "navTrade": "Trade",
+  "navAssets": "Assets",
+  "paperDemoBanner": "Demo · virtual funds. Orders never reach an exchange.",
+  "tradeSpot": "Spot",
+  "tradeFutures": "Futures",
+  "tradeChoosePair": "Choose a pair",
+  "tradeBuy": "Buy",
+  "tradeSell": "Sell",
+  "tradeBuyAsset": "Buy {asset}",
+  "@tradeBuyAsset": {
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeSellAsset": "Sell {asset}",
+  "@tradeSellAsset": {
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeKindLimit": "Limit",
+  "tradeKindMarket": "Market",
+  "tradeKindStopLimit": "Stop Limit",
+  "tradeKindStopMarket": "Stop Market",
+  "tradeKindOco": "OCO",
+  "tradeKindLimitTpSl": "Limit TP/SL",
+  "tradeKindPostOnly": "Post-only",
+  "tradeKindOto": "OTO",
+  "tradeTrailing": "Trailing % (optional)",
+  "tradePendingPrice": "Then the other way at",
+  "tradeTifGtc": "GTC · good till cancelled",
+  "tradeTifIoc": "IOC · fill now, cancel the rest",
+  "tradeTifFok": "FOK · fill all now or cancel",
+  "tradePrice": "Price",
+  "tradeAmount": "Amount",
+  "tradeTotal": "Total",
+  "tradeStop": "Stop",
+  "tradeTakeProfit": "Take profit",
+  "tradeStopLoss": "Stop loss",
+  "tradeStopLimit": "Stop limit (optional)",
+  "tradeByAmount": "By amount",
+  "tradeByTotal": "By total",
+  "tradeAvailable": "Avbl {amount} {asset}",
+  "@tradeAvailable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeConfirmTitle": "Confirm the demo order",
+  "tradeConfirm": "Confirm",
+  "tradePlaced": "Demo order placed.",
+  "tradeOpenOrders": "Open orders ({count})",
+  "@tradeOpenOrders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tradeMarketTrades": "Market trades",
+  "tradeCancel": "Cancel",
+  "tradeCancelAll": "Cancel all",
+  "tradeCanceled": "Order canceled.",
+  "tradeNoOpenOrders": "No open orders on this pair.",
+  "tradeNoTrades": "No trades yet.",
+  "tradeTick": "Tick {size}",
+  "@tradeTick": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeBookPrice": "Price",
+  "tradeBookAmount": "Amount",
+  "accountConfirmOrders": "Confirm demo orders before they go",
+  "paperErrRequired": "Required.",
+  "paperErrPositive": "Enter a number above 0.",
+  "paperErrStep": "Enter a multiple of {limit}.",
+  "@paperErrStep": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "paperErrAtLeast": "Enter at least {limit}.",
+  "@paperErrAtLeast": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "paperErrAtMost": "Enter at most {limit}.",
+  "@paperErrAtMost": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "paperErrMinNotional": "The order value must be at least {limit} {asset}.",
+  "@paperErrMinNotional": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
+  "paperErrMaxNotional": "The order value must be at most {limit} {asset}.",
+  "@paperErrMaxNotional": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
+  "paperErrPercentBelow": "Too far below the last price: enter at least {limit}.",
+  "@paperErrPercentBelow": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "paperErrPercentAbove": "Too far above the last price: enter at most {limit}.",
+  "@paperErrPercentAbove": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "paperErrStopSide": "The stop is on the wrong side of the price.",
+  "paperErrTakeProfitSide": "The take profit is on the wrong side of the price.",
+  "paperErrInsufficient": "Not enough available balance for this order.",
+  "paperErrNotOpen": "This order is no longer open.",
+  "paperErrWouldTake": "A maker-only order would trade at once.",
+  "paperErrWouldTrigger": "The stop is already met at the last price.",
+  "paperErrTooManyOrders": "Too many open orders on this pair (at most {limit}).",
+  "@paperErrTooManyOrders": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "paperErrTooManyStops": "Too many open stops on this pair (at most {limit}).",
+  "@paperErrTooManyStops": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "paperErrNotValued": "This pair cannot be valued in USDT right now.",
+  "assetsTotal": "Estimated total",
+  "assetsUsdt": "{amount} USDT",
+  "@assetsUsdt": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "assetsHidden": "••••••",
+  "assetsShowBalances": "Show balances",
+  "assetsHideBalances": "Hide balances",
+  "assetsSpot": "Spot wallet",
+  "assetsFutures": "Futures wallet",
+  "assetsHideSmall": "Hide coins under 1 USDT",
+  "assetsIncomplete": "Some coins have no price now and are left out of the total.",
+  "assetsFree": "Available {amount}",
+  "@assetsFree": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "assetsLocked": "In orders {amount}",
+  "@assetsLocked": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "assetsNoCoins": "No coins to show.",
+  "assetsTransfer": "Transfer",
+  "assetsHistory": "History",
+  "assetsTradeDemo": "Trade (demo)",
+  "assetsSevenDay": "7-day change",
+  "assetsActionTrade": "Trade",
+  "assetsActionPnl": "PnL",
+  "assetsApprox": "≈ {amount} USDT",
+  "@assetsApprox": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "assetsEquity": "Equity",
+  "assetsEquityDays": "{days}D",
+  "@assetsEquityDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "assetsEquityChart": "Demo account equity, last {days} days",
+  "@assetsEquityChart": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "assetsEquityEmpty": "The equity history starts after the first day.",
+  "assetsCoinPnl": "Avg cost {cost} · PnL {pnl}",
+  "@assetsCoinPnl": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      },
+      "pnl": {
+        "type": "String"
+      }
+    }
+  },
+  "assetsSpotUpnl": "Spot unrealized PnL {amount} USDT",
+  "@assetsSpotUpnl": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "assetsPnlIncomplete": "Some coins have no cost or price yet; the totals leave them out.",
+  "assetsFuturesPnl": "Unrealized PnL",
+  "assetsFuturesMargin": "Margin balance",
+  "assetsFuturesAvailable": "Available",
+  "transferTitle": "Transfer USDT",
+  "transferFrom": "From {wallet}",
+  "@transferFrom": {
+    "placeholders": {
+      "wallet": {
+        "type": "String"
+      }
+    }
+  },
+  "transferTo": "To {wallet}",
+  "@transferTo": {
+    "placeholders": {
+      "wallet": {
+        "type": "String"
+      }
+    }
+  },
+  "transferSwap": "Swap",
+  "transferAmount": "Amount (USDT)",
+  "transferMax": "Max",
+  "transferSend": "Transfer",
+  "transferDone": "Transferred.",
+  "transferOver": "More than the wallet holds.",
+  "transferTooPrecise": "At most 8 decimals.",
+  "transferOverFutures": "More than can leave Futures: margin in use and unrealized profit stay.",
+  "historyOrders": "Orders",
+  "historyFills": "Fills",
+  "historyLedger": "Ledger",
+  "historyLedgerInitialGrant": "Initial grant",
+  "historyLedgerTrade": "Trade",
+  "historyLedgerFee": "Fee",
+  "historyLedgerRealizedPnl": "Realized P/L",
+  "historyLedgerFundingFee": "Funding fee",
+  "historyLedgerTransfer": "Transfer",
+  "historyLedgerLiquidationFee": "Liquidation fee",
+  "historyLedgerInsuranceCover": "Insurance fund cover",
+  "historyLedgerReset": "Wallet reset",
+  "historyTransfers": "Transfers",
+  "futHistPositions": "Positions",
+  "futHistIncome": "Income",
+  "futHistConditional": "Conditional",
+  "futHistLiquidations": "Liquidations",
+  "futHistMargin": "Margin",
+  "futHistAllPairs": "All pairs",
+  "futHistAdded": "Added",
+  "futHistReduced": "Reduced",
+  "futHistClosed": "Closed {quantity}",
+  "@futHistClosed": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "historyAll": "All",
+  "historyDay": "1D",
+  "historyWeek": "1W",
+  "historyMonth": "1M",
+  "historyQuarter": "3M",
+  "historyEmpty": "Nothing in this period.",
+  "historyAllStatuses": "Any status",
+  "historyAllTypes": "Any type",
+  "orderStatusNew": "Open",
+  "orderStatusPendingNew": "Pending",
+  "orderStatusPartiallyFilled": "Partially filled",
+  "orderStatusFilled": "Filled",
+  "orderStatusCanceled": "Cancelled",
+  "orderStatusExpired": "Expired",
+  "orderStatusRejected": "Rejected",
+  "orderTypeLimitMaker": "Limit maker",
+  "orderTypeStopLoss": "Stop loss",
+  "orderTypeStopLossLimit": "Stop limit",
+  "orderTypeTakeProfit": "Take profit",
+  "orderTypeTakeProfitLimit": "Take profit limit",
+  "orderReasonOcoOtherExecuted": "The other order of the OCO executed.",
+  "orderReasonPairNotTrading": "Cancelled: the pair stopped trading on the exchange.",
+  "orderReasonNotFillableOnArrival": "It could not fill when it arrived, so it expired.",
+  "orderReasonPostOnlyWouldTake": "Post only: at its price it would have filled at once as a taker.",
+  "orderReasonInsufficientBalance": "Not enough available balance when it was to be placed.",
+  "orderReasonDepthExhausted": "Part of it filled beyond the visible order book, at its last price.",
+  "homeDemo": "Demo account",
+  "homeDemoToday": "Today {pnl}",
+  "@homeDemoToday": {
+    "placeholders": {
+      "pnl": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDemoStart": "Practise trading with virtual funds",
+  "tradeFilled": "Demo fill: {side} {quantity} {symbol} at {price}",
+  "@tradeFilled": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      },
+      "symbol": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paperErrInsufficientMargin": "Not enough available margin for this order.",
+  "paperErrReduceOnly": "A reduce-only order cannot open or grow a position.",
+  "paperErrMaxPosition": "This position is larger than the leverage allows. Lower the leverage or the size.",
+  "paperErrLeverageMargin": "The leverage cannot change with the margin this position holds.",
+  "paperErrMarginTypeLocked": "The margin mode cannot change while a position or an order is open.",
+  "paperErrPositionModeLocked": "Close every Futures position and cancel every order to change the position mode.",
+  "futModeOneWay": "One-way",
+  "futModeHedge": "Hedge",
+  "futModeTitle": "Position mode",
+  "futModeOneWayHint": "One position per pair, Long or Short.",
+  "futModeHedgeHint": "A Long and a Short position per pair at once.",
+  "futOpen": "Open",
+  "futCloseTab": "Close",
+  "futCloseLong": "Close Long",
+  "futCloseShort": "Close Short",
+  "paperErrInLiquidation": "The account is being liquidated. Try again in a moment.",
+  "paperErrPositionMargin": "The margin cannot change by that amount.",
+  "futBuyLong": "Buy / Long",
+  "futSellShort": "Sell / Short",
+  "futCross": "Cross",
+  "futIsolated": "Isolated",
+  "futLeverage": "{value}x",
+  "@futLeverage": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "futLeverageTitle": "Leverage (max {max}x)",
+  "@futLeverageTitle": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "futMarginTitle": "Margin mode",
+  "futSave": "Save",
+  "futKindLimit": "Limit",
+  "futKindMarket": "Market",
+  "futKindStopLimit": "Stop Limit",
+  "futKindStopMarket": "Stop Market",
+  "futKindTakeProfitLimit": "Take Profit Limit",
+  "futKindTakeProfitMarket": "Take Profit Market",
+  "futKindTrailingStop": "Trailing Stop",
+  "futCallback": "Callback %",
+  "futActivation": "Activation price (optional)",
+  "futErrCallback": "Enter 0.1 to 20.",
+  "futTifGtx": "GTX · post-only",
+  "futTifGtd": "GTD · good till a date",
+  "futGtdHour": "1 hour",
+  "futGtdDay": "1 day",
+  "futGtdWeek": "7 days",
+  "futAmend": "Edit",
+  "calcOpen": "Calculator",
+  "calcTitle": "{symbol} calculator",
+  "@calcTitle": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "calcPnl": "PnL",
+  "calcTarget": "Target price",
+  "calcLiquidation": "Liquidation price",
+  "calcMaxOpen": "Max open",
+  "calcOpenPrice": "Open price",
+  "calcEntry": "Entry price",
+  "calcExit": "Exit price",
+  "calcRoe": "ROE % (negative for a loss)",
+  "calcWallet": "Wallet balance (USDT)",
+  "calcWalletIsolated": "Isolated margin (USDT, optional)",
+  "calcAddLot": "Add a part",
+  "calcRemoveLot": "Remove this part",
+  "calcLotsMissing": "Enter at least one price and quantity.",
+  "calcCalculate": "Calculate",
+  "calcInitialMargin": "Initial margin",
+  "calcPnlResult": "PnL (USDT)",
+  "calcRoeResult": "ROE",
+  "calcTargetResult": "Target price",
+  "calcLiquidationResult": "Liquidation price",
+  "calcMaxQuantity": "Max quantity",
+  "calcMaxNotional": "Max value (USDT)",
+  "calcOpenPriceResult": "Average open price",
+  "calcTotalQuantity": "Total quantity",
+  "futAmendTitle": "Edit the demo order",
+  "futTrigger": "Trigger price",
+  "futSize": "Size",
+  "futSizeCoin": "{asset}",
+  "@futSizeCoin": {
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
+  "futSizeUsdt": "USDT",
+  "futMark": "Mark",
+  "futLast": "Last",
+  "futReduceOnly": "Reduce-only",
+  "futTpSl": "TP/SL",
+  "futAvailable": "Avbl {amount} USDT",
+  "@futAvailable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "futCost": "Cost {amount} USDT",
+  "@futCost": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "futLiq": "Est. liq. price {price}",
+  "@futLiq": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "futConfirmTitle": "Confirm the demo order",
+  "futBlocked": "This order cannot go: fix what is marked.",
+  "futPositions": "Positions ({count})",
+  "@futPositions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "futOrders": "Open orders ({count})",
+  "@futOrders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "futNoPositions": "No open positions.",
+  "futNoOrders": "No open orders.",
+  "futLong": "Long",
+  "futShort": "Short",
+  "futEntry": "Entry {price}",
+  "@futEntry": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "futMarkPrice": "Mark {price}",
+  "@futMarkPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "futLiqShort": "Liq. {price}",
+  "@futLiqShort": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "futPnl": "PnL {amount}",
+  "@futPnl": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "futClose": "Close",
+  "futMarketClose": "Market close",
+  "futCloseAll": "Close all",
+  "futCostMax": "Cost {cost} · Max {max}",
+  "@futCostMax": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "futCostOnly": "Cost {cost}",
+  "@futCostOnly": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "futMaxOnly": "Max {max}",
+  "@futMaxOnly": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "futStepUp": "One step up",
+  "futStepDown": "One step down",
+  "futTpSlLine": "TP {tp} · SL {sl}",
+  "@futTpSlLine": {
+    "placeholders": {
+      "tp": {
+        "type": "String"
+      },
+      "sl": {
+        "type": "String"
+      }
+    }
+  },
+  "futWarnInsufficientMargin": "Insufficient margin",
+  "futWarnSlBeyondLiquidation": "Stop loss past liquidation",
+  "futWarnHighLeverage": "High leverage",
+  "futWarnOversizedPosition": "Oversized position",
+  "futWarnLowRr": "Low reward to risk",
+  "futWarnHighFundingRate": "High funding rate",
+  "futWarnWideStopLoss": "Wide stop loss",
+  "futCloseAllAsk": "Close every demo position at market?",
+  "futMarketCloseAsk": "Close the whole {symbol} demo position at market?",
+  "@futMarketCloseAsk": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "futCardPnl": "Unrealized PnL (USDT)",
+  "futCardRoi": "ROI",
+  "futCardSize": "Size ({asset})",
+  "@futCardSize": {
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
+  "futCardMargin": "Margin (USDT)",
+  "futCardMarginRatio": "Margin ratio",
+  "futCardEntry": "Entry price",
+  "futCardMark": "Mark price",
+  "futCardLiq": "Liq. price",
+  "futMarginOf": "Margin {amount}",
+  "@futMarginOf": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "futMarginRatio": "Margin ratio {percent}",
+  "@futMarginRatio": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "futCloseTitle": "Close the position",
+  "futCloseLimit": "Limit price (empty: Market)",
+  "futMargin": "Margin",
+  "futMarginAdd": "Add",
+  "futMarginRemove": "Remove",
+  "futAmountUsdt": "Amount (USDT)",
+  "futTakeProfit": "Take profit",
+  "futStopLoss": "Stop loss",
+  "futDone": "Done.",
+  "futMarginCall": "Margin call on {symbol}: margin ratio {ratio}. Add margin or reduce the position.",
+  "@futMarginCall": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      },
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "futErrTpSlReduceOnly": "TP/SL cannot go with reduce-only.",
+  "msg61": "You already have an order awaiting payment ({orderCode}). Finish it or wait until it expires.",
+  "@msg61": {
+    "placeholders": {
+      "orderCode": {
+        "type": "String"
+      }
+    }
+  },
+  "msg62": "An administrator account cannot be banned from a moderation decision.",
+  "msg63": "Trading on {market} is paused since {since} ({state}). Try again when it reopens.",
+  "@msg63": {
+    "placeholders": {
+      "market": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "msg64": "This account status change is not allowed.",
+  "mktSpot": "Spot",
+  "mktFutures": "Futures",
+  "mktPausedTitle": "{market} trading is paused",
+  "@mktPausedTitle": {
+    "placeholders": {
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "mktPausedBody": "Exchange data has been unavailable since {since}. Your orders, positions and plans are kept; nothing is filled, liquidated or charged until the data is back.",
+  "@mktPausedBody": {
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
+  },
+  "mktMaintenanceTitle": "{market} is under maintenance",
+  "@mktMaintenanceTitle": {
+    "placeholders": {
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "mktMaintenanceBody": "Trading is closed. Your orders, positions and plans are kept.",
+  "mktExpectedEnd": "Expected to end at {time}.",
+  "@mktExpectedEnd": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mktRetryAt": "The exchange accepts calls again at about {time}.",
+  "@mktRetryAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mktRecoveringTitle": "{market} is catching up",
+  "@mktRecoveringTitle": {
+    "placeholders": {
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "mktRecoveringBody": "Exchange data is back. The missed period is being applied as the exchange traded; trading reopens when it is done.",
+  "mktProgress": "{done} of {total} pairs caught up",
+  "@mktProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "mktResumedTitle": "{market} trading has reopened",
+  "@mktResumedTitle": {
+    "placeholders": {
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "mktResumedBody": "The period from {since} to {resumed} was applied at the exchange's prices. Check your notifications for what changed.",
+  "@mktResumedBody": {
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "resumed": {
+        "type": "String"
+      }
+    }
+  },
+  "mktReferenceOkx": "Reference prices from OKX, for display only.",
+  "mktReferenceNone": "No reference price is available.",
+  "mktDismiss": "Dismiss",
+  "mktReasonStreamLost": "The exchange stream sends nothing.",
+  "mktReasonRestUnavailable": "The exchange does not answer.",
+  "mktReasonRateLimited": "The exchange limits our calls.",
+  "mktReasonIpBanned": "The exchange blocked the server.",
+  "mktReasonMaintenance": "Maintenance.",
+  "mktBlocked": "{market} trading is paused: orders cannot be placed, changed or cancelled now.",
+  "@mktBlocked": {
+    "placeholders": {
+      "market": {
+        "type": "String"
+      }
+    }
+  },
+  "mktPairBlocked": "Data for {symbol} is unavailable: trading this pair is paused.",
+  "@mktPairBlocked": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "mktReferencePrice": "Reference price {price}",
+  "@mktReferencePrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "mktSourceAsOf": "Source: OKX (reference), as of {time}",
+  "@mktSourceAsOf": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mktDiverged": "This reference price may differ markedly from the exchange.",
+  "mktNoReference": "No reference price for this pair.",
+  "mktBookPaused": "Paused: the order book and trades return when exchange data is back.",
+  "drawingOpenChart": "Draw on the chart",
+  "chartMoreTimeframes": "More timeframes",
+  "@chartMoreTimeframes": {"description": "Chart screen: the list of every timeframe beside the quick ones, as the web's TimeframePicker (T-167)."},
+  "drawingChartTitle": "{symbol} chart",
+  "@drawingChartTitle": {"placeholders": {"symbol": {"type": "String"}}},
+  "drawingTools": "Drawing tools",
+  "drawingGroupLines": "Lines",
+  "drawingGroupFibonacci": "Fibonacci",
+  "drawingGroupShapes": "Shapes",
+  "drawingGroupPositions": "Positions",
+  "drawingGroupMeasure": "Measure",
+  "drawingGroupPatterns": "Patterns",
+  "drawingGroupElliott": "Elliott waves",
+  "drawingGroupAnnotation": "Text",
+  "drawingToolTrendLine": "Trend line",
+  "drawingToolRay": "Ray",
+  "drawingToolExtendedLine": "Extended line",
+  "drawingToolHorizontalLine": "Horizontal line",
+  "drawingToolHorizontalRay": "Horizontal ray",
+  "drawingToolVerticalLine": "Vertical line",
+  "drawingToolParallelChannel": "Parallel channel",
+  "drawingToolArrow": "Arrow",
+  "drawingToolFibRetracement": "Fib retracement",
+  "drawingToolFibExtension": "Fib extension",
+  "drawingToolRectangle": "Rectangle",
+  "drawingToolLongPosition": "Long position",
+  "drawingToolShortPosition": "Short position",
+  "drawingToolPriceRange": "Price range",
+  "drawingToolDateRange": "Date range",
+  "drawingToolText": "Text",
+  "drawingToolXabcd": "XABCD pattern",
+  "drawingToolCypher": "Cypher pattern",
+  "drawingToolAbcd": "ABCD pattern",
+  "drawingToolThreeDrives": "Three drives pattern",
+  "drawingToolHeadAndShoulders": "Head and shoulders",
+  "drawingToolTrianglePattern": "Triangle pattern",
+  "drawingToolElliottImpulse": "Elliott impulse wave (12345)",
+  "drawingToolElliottCorrection": "Elliott correction wave (ABC)",
+  "drawingToolElliottTriangle": "Elliott triangle wave (ABCDE)",
+  "drawingToolElliottDoubleCombo": "Elliott double combo wave (WXY)",
+  "drawingToolElliottTripleCombo": "Elliott triple combo wave (WXYXZ)",
+  "drawingPlaceHint": "{tool}: touch where each point goes and lift your finger.",
+  "@drawingPlaceHint": {"placeholders": {"tool": {"type": "String"}}},
+  "drawingCancel": "Cancel",
+  "drawingUndo": "Undo",
+  "drawingRedo": "Redo",
+  "drawingMore": "Drawing options",
+  "drawingMagnet": "Magnet: snap to open, high, low or close",
+  "drawingStayInDrawing": "Stay in drawing mode",
+  "drawingLockAll": "Lock all drawings",
+  "drawingHideAll": "Hide all drawings",
+  "drawingShowHidden": "Show {count} hidden drawings",
+  "@drawingShowHidden": {"placeholders": {"count": {"type": "int"}}},
+  "drawingRemoveAll": "Remove all drawings",
+  "drawingRemoveAllTitle": "Remove all drawings?",
+  "drawingRemoveAllBody": "Every drawing of \"{layout}\" on {symbol} is removed, locked ones included, from both the Spot and the Futures chart. This cannot be undone.",
+  "@drawingRemoveAllBody": {"placeholders": {"layout": {"type": "String"}, "symbol": {"type": "String"}}},
+  "drawingRemoveAllConfirm": "Remove all",
+  "drawingSelected": "Selected drawing",
+  "drawingColor": "Colour",
+  "drawingWidth": "Line width",
+  "drawingWidthOption": "{width} px",
+  "@drawingWidthOption": {"placeholders": {"width": {"type": "int"}}},
+  "drawingLineStyle": "Line style",
+  "drawingLineSolid": "Solid",
+  "drawingLineDashed": "Dashed",
+  "drawingLineDotted": "Dotted",
+  "drawingSettings": "Settings",
+  "drawingLock": "Lock",
+  "drawingUnlock": "Unlock",
+  "drawingHide": "Hide",
+  "drawingRemove": "Remove",
+  "drawingSettingsTitle": "{tool} settings",
+  "@drawingSettingsTitle": {"placeholders": {"tool": {"type": "String"}}},
+  "drawingFill": "Fill",
+  "drawingExtendLeft": "Extend left",
+  "drawingExtendRight": "Extend right",
+  "drawingText": "Text",
+  "drawingTextPlaceholder": "Your note",
+  "drawingFontSize": "Font size",
+  "drawingPointPrice": "Point {n} price",
+  "@drawingPointPrice": {"placeholders": {"n": {"type": "int"}}},
+  "drawingEntryPrice": "Entry price",
+  "drawingStopPrice": "Stop price",
+  "drawingTargetPrice": "Target price",
+  "drawingInvalidPrice": "Enter a price greater than 0.",
+  "drawingInvalidPosition": "The stop and the target must lie on their sides of the entry.",
+  "drawingSave": "Save",
+  "drawingTextTitle": "Add text",
+  "drawingAdd": "Add",
+  "drawingSaveFailed": "The drawing could not be saved. Your drawings were loaded again.",
+  "drawingLimitReached": "This copy already holds the most drawings allowed (200). Remove one to add another.",
+  "drawingLoadFailed": "The drawings could not be loaded.",
+  "drawingCopies": "Chart copies of {symbol}",
+  "@drawingCopies": {"placeholders": {"symbol": {"type": "String"}}},
+  "drawingCopyName": "Copy {n}",
+  "@drawingCopyName": {"placeholders": {"n": {"type": "int"}}},
+  "drawingCopyCount": "{count} drawings",
+  "@drawingCopyCount": {"placeholders": {"count": {"type": "int"}}},
+  "drawingNewCopy": "New copy",
+  "drawingDuplicate": "Duplicate this copy",
+  "drawingRename": "Rename",
+  "drawingNameLabel": "Name of the copy",
+  "drawingRemoveCopy": "Remove this copy",
+  "drawingRemoveCopyTitle": "Remove \"{name}\"?",
+  "@drawingRemoveCopyTitle": {"placeholders": {"name": {"type": "String"}}},
+  "drawingRemoveCopyBody": "The copy and its {count} drawings are removed from both the Spot and the Futures chart. This cannot be undone.",
+  "@drawingRemoveCopyBody": {"placeholders": {"count": {"type": "int"}}},
+  "drawingRemoveCopyConfirm": "Remove copy",
+  "drawingCopyLimit": "A pair holds at most 10 copies.",
+  "drawingLayoutLimit": "This pair already holds the most copies allowed (10). Remove one to add another.",
+  "drawingLayoutFailed": "The copy could not be saved. Try again.",
+  "newsTitle": "News",
+  "@newsTitle": {"description": "SCR-28 title (SRS 3.8.1)."},
+  "newsSubtitle": "Aggregated crypto news, summarized in Vietnamese by AI, newest first.",
+  "newsCoin": "Coin",
+  "newsCoinHint": "Coin, e.g. BTC",
+  "newsClearFilters": "Clear filters",
+  "newsSentimentAny": "Any sentiment",
+  "newsRange24h": "24 hours",
+  "newsRange7d": "7 days",
+  "newsRange30d": "30 days",
+  "newsEmpty": "No news yet",
+  "newsEmptyHint": "Articles appear a few minutes after the sources publish them.",
+  "newsEmptyFiltered": "No article matches these filters.",
+  "newsDisclaimer": "AI summaries and sentiment describe the article; they are not advice to buy or sell.",
+  "newsGone": "This article is not available",
+  "newsGoneHint": "It may have been removed from the feed.",
+  "newsAll": "All news",
+  "newsPublished": "Published {date}",
+  "@newsPublished": {"placeholders": {"date": {"type": "String"}}},
+  "newsOriginalTitle": "Original headline: {title}",
+  "@newsOriginalTitle": {"placeholders": {"title": {"type": "String"}}},
+  "newsOfCoin": "News about {coin}",
+  "@newsOfCoin": {"description": "Tooltip of a coin tag on an article: opens that coin's news.", "placeholders": {"coin": {"type": "String"}}},
+  "newsImageCredit": "Image: {source}",
+  "@newsImageCredit": {"placeholders": {"source": {"type": "String"}}},
+  "newsBodyPending": "The full article is still being written; here is its summary for now.",
+  "newsExcerptOnly": "AI has not edited this article yet; here is the excerpt from the source. Read the original for the whole story.",
+  "newsSource": "Source",
+  "newsReadOriginal": "Read the original article",
+  "newsAiRewritten": "This article was rewritten and shortened by AI from the original. Figures and quotes come from the source; check it for details. It is not advice to buy or sell.",
+  "accountNews": "News",
+  "@accountNews": {"description": "Account menu entry that opens SCR-28."},
+  "msg35": "Payment successful. Your {plan} subscription is active from {start} until {end}.",
+  "@msg35": {"placeholders": {"plan": {"type": "String"}, "start": {"type": "String"}, "end": {"type": "String"}}},
+  "msg36": "Payment was not completed. Your subscription has not been changed.",
+  "msg37": "We are confirming your payment with {gateway}. Please wait...",
+  "@msg37": {"placeholders": {"gateway": {"type": "String"}}},
+  "billingTitle": "Plans",
+  "billingSubtitle": "Choose a plan. It changes only after the payment gateway confirms the payment.",
+  "billingCurrentTitle": "Your plan",
+  "billingCurrentFree": "You are on the Free plan.",
+  "billingCurrentPaid": "{plan}, active until {end}",
+  "@billingCurrentPaid": {"placeholders": {"plan": {"type": "String"}, "end": {"type": "String"}}},
+  "billingCurrentBonus": "Includes {days} bonus days from your previous plan",
+  "@billingCurrentBonus": {"placeholders": {"days": {"type": "String"}}},
+  "billingPeriodLabel": "Billing period",
+  "billingMonthly": "Monthly",
+  "billingYearly": "Yearly",
+  "billingPerDays": "/ {days} days",
+  "@billingPerDays": {"placeholders": {"days": {"type": "String"}}},
+  "billingFreePrice": "Free",
+  "billingChoose": "Choose",
+  "billingRenew": "Renew",
+  "billingUpgrade": "Upgrade",
+  "billingCurrentBadge": "Current plan",
+  "billingLowerTier": "Lower than your plan",
+  "billingNotForSale": "Not on sale",
+  "billingUnlimited": "Unlimited",
+  "billingLimitPlans": "Active trading plans",
+  "billingLimitWatchlist": "Watchlist pairs",
+  "billingLimitAlerts": "Active alerts",
+  "billingAiQuota": "AI questions a day",
+  "billingFeatureFuturesAnalysis": "Futures analysis",
+  "billingFeatureScoreComponents": "Setup score breakdown",
+  "billingFeatureIndicatorAlert": "Indicator alerts",
+  "billingFeatureExternalAlertChannels": "Alerts by email and push",
+  "billingFeatureAdvancedPerformance": "Advanced performance",
+  "billingFeatureAiPerformanceContext": "AI reads your performance",
+  "billingFeatureVideoPost": "Video posts",
+  "billingIncluded": "Included",
+  "billingNotIncluded": "Not included",
+  "billingNoPackages": "No plans are on sale right now.",
+  "billingQuoteTitle": "Confirm {plan}",
+  "@billingQuoteTitle": {"placeholders": {"plan": {"type": "String"}}},
+  "billingTypeNew": "New subscription",
+  "billingTypeRenew": "Renewal",
+  "billingTypeUpgrade": "Upgrade",
+  "billingPeriod": "Plan period",
+  "billingPeriodValue": "{start} → {end}",
+  "@billingPeriodValue": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "billingPeriodDays": "{days} days",
+  "@billingPeriodDays": {"placeholders": {"days": {"type": "String"}}},
+  "billingCarriedValue": "Value carried from your current plan",
+  "billingBonusDays": "Bonus days",
+  "billingBonusValue": "+{days} days",
+  "@billingBonusValue": {"placeholders": {"days": {"type": "String"}}},
+  "billingPayWith": "Pay with",
+  "billingGatewaySepay": "Bank transfer / QR",
+  "billingGatewayMomo": "MoMo e-wallet",
+  "billingGatewayVnpay": "VNPAY",
+  "billingNoGateway": "Payments are paused right now. Please try again later.",
+  "billingQuoteNote": "You will be taken to a secure payment page to finish. Stay on it until it sends you back.",
+  "billingPay": "Pay {amount}",
+  "@billingPay": {"placeholders": {"amount": {"type": "String"}}},
+  "billingRedirecting": "Opening the payment page…",
+  "billingCancel": "Cancel",
+  "billingErrorDowngrade": "You cannot buy a lower plan while yours is active.",
+  "billingErrorNotOnSale": "This package is not on sale any more.",
+  "billingErrorGatewayOff": "This payment method is turned off. Choose another one.",
+  "billingErrorGatewayDown": "The payment gateway cannot be reached. Please try again later.",
+  "billingOpenPending": "Open that order",
+  "billingPaymentTitle": "Payment",
+  "billingClosePayment": "Close the payment page",
+  "billingPageFailed": "The payment page did not load.",
+  "billingLeaveTitle": "Leave the payment?",
+  "billingLeaveBody": "If you have paid, your plan changes as soon as the gateway confirms it.",
+  "billingLeaveStay": "Keep paying",
+  "billingLeaveCheck": "Check the result",
+  "billingLeaveCancel": "Cancel the payment",
+  "billingResultTitle": "Payment result",
+  "billingResultOrder": "Order {code}",
+  "@billingResultOrder": {"placeholders": {"code": {"type": "String"}}},
+  "billingResultMissing": "This page needs an order code.",
+  "billingResultPendingTitle": "Waiting for the payment confirmation",
+  "billingResultPendingNote": "This page refreshes on its own. Do not pay the same order again.",
+  "billingResultSlowTitle": "The confirmation is taking longer than usual",
+  "billingResultSlowBody": "If you paid, the plan is activated as soon as the gateway confirms it. Check your payment history later.",
+  "billingResultCancelledTitle": "You cancelled the payment",
+  "billingResultPaidTitle": "Payment confirmed",
+  "billingResultRenewBody": "Your {plan} renewal is paid. The new period starts when the current one ends.",
+  "@billingResultRenewBody": {"placeholders": {"plan": {"type": "String"}}},
+  "billingResultFailedTitle": "Payment failed",
+  "billingResultExpiredTitle": "Order expired",
+  "billingResultExpiredBody": "The order was not paid in time. Create a new one to continue.",
+  "billingCheckAgain": "Check again",
+  "billingBackToPlans": "Back to plans",
+  "billingViewHistory": "Payment history",
+  "billingHistoryTitle": "Payment history",
+  "billingHistorySubtitle": "Paid and failed orders, newest first.",
+  "billingHistoryEmpty": "No payments yet.",
+  "billingCreatedAt": "Created {time}",
+  "@billingCreatedAt": {"placeholders": {"time": {"type": "String"}}},
+  "billingPaidAt": "Paid {time}",
+  "@billingPaidAt": {"placeholders": {"time": {"type": "String"}}},
+  "billingStatusPending": "Pending",
+  "billingStatusPaid": "Paid",
+  "billingStatusFailed": "Failed",
+  "billingStatusExpired": "Expired",
+  "accountSubscriptionFree": "Free plan",
+  "accountSubscriptionUntil": "{plan} · until {date}",
+  "@accountSubscriptionUntil": {"placeholders": {"plan": {"type": "String"}, "date": {"type": "String"}}},
+  "guestSignInTitle": "Sign in to continue",
+  "@guestSignInTitle": {"description": "Sheet shown when a guest (T-161) tries an action that needs an account."},
+  "guestSignInBody": "Reading is open to everyone. Plans, alerts, the demo exchange, the journal, AI analysis and taking part in the community need a free account.",
+  "guestSignIn": "Sign in",
+  "guestCreateAccount": "Create free account",
+  "guestBanner": "Browsing as a guest",
+  "guestBrowse": "Browse without an account",
+  "@guestBrowse": {"description": "Link on the sign-in screen that opens the guest pages (markets, community, academy)."},
+  "communityNavTopics": "Topics",
+  "communityNavArticles": "Articles",
+  "communityNavRules": "Community rules",
+  "communityTopicsSubtitle": "The coins the community talks about this week.",
+  "communityTopicsEmpty": "No coin was tagged this week.",
+  "communityTopicsOpen": "Open the {coin} feed",
+  "@communityTopicsOpen": {"placeholders": {"coin": {"type": "String"}}},
+  "communityDiscussionDay": "Posts in 24h",
+  "communityDiscussionWeek": "Posts in 7 days",
+  "communityDiscussionLast": "Latest post",
+  "communityArticlesSubtitle": "Education, platform updates and announcements from the CryptoPilot team.",
+  "communityArticlesEmpty": "No articles yet.",
+  "communityArticlesAll": "All",
+  "communityCategoryAnnouncement": "Announcement",
+  "communityCategoryPlatformUpdate": "Platform update",
+  "communityCategoryEducation": "Education",
+  "communitySignInTitle": "Sign in to join the discussion",
+  "communitySignInBody": "Reading is open to everyone. Posting, commenting, liking, saving and reporting need a free account.",
+  "communityRulesTitle": "Community Rules",
+  "communityRulesUpdated": "Updated November 2026",
+  "communityRulesIntro": "CryptoPilot Community is a place to share analysis, trading plans and questions, and to learn from one another. Everyone is welcome, as long as the discussion stays respectful, honest and free of spam. These rules say what belongs here and what does not; by posting, commenting or voting you agree to follow them.",
+  "communityRulesEnforcement": "Posts and comments that break these rules are hidden or removed by the moderators. Depending on how serious a case is and whether it repeats, a member may first be warned, then lose the ability to post and comment, and finally be banned from CryptoPilot.",
+  "communityRulesNotAdviceTitle": "Not investment advice",
+  "communityRulesNotAdviceBody": "Everything posted here is the opinion of its author. CryptoPilot trades on paper only, and nothing in the community is a recommendation to buy or sell. Do not present a post as a guaranteed signal, and always manage your own risk.",
+  "communityRulesIpTitle": "Intellectual property",
+  "communityRulesIpBody": "Only post images, logos, names and texts you have the right to use. Content that infringes someone else's rights is removed without notice, and a post must never suggest that CryptoPilot or another company endorses it.",
+  "communityRulesRespectTitle": "Respect, no abuse",
+  "communityRulesRespectBody": "Members come from many backgrounds and will often disagree. Disagree with ideas, never attack people. The following are not allowed:",
+  "communityRulesThreatsTitle": "Threats and violence",
+  "communityRulesThreatsBody": "Threatening, wishing or encouraging harm to anyone, or offering a reward for it.",
+  "communityRulesInsultsTitle": "Insults",
+  "communityRulesInsultsBody": "Insulting words or images aimed at a member or a group, whatever the reason.",
+  "communityRulesHarassmentTitle": "Harassment",
+  "communityRulesHarassmentBody": "Targeting someone for their gender, race, age, religion, origin, disability, beliefs or anything else, including unwanted sexual content or advances.",
+  "communityRulesVulgarTitle": "Vulgar content",
+  "communityRulesVulgarBody": "Obscene language or images, even when they slip past the automatic filters.",
+  "communityRulesPromotionTitle": "Promotion and referral links",
+  "communityRulesPromotionBody": "Explaining a project, a product or a technology is welcome. Advertising discounts, sales, airdrops, referral codes or paid groups is not, and such posts may be removed.",
+  "communityRulesSpamTitle": "Spam",
+  "communityRulesSpamBody": "Do not post the same or nearly the same message again and again, in one place or across many. Repeated posts make the feed harder for everyone to read.",
+  "communityRulesScamsTitle": "Scams and fraud",
+  "communityRulesScamsBody": "Fake giveaways, requests for private keys or seed phrases, impersonation and any other attempt to trick members are removed at once, and their authors may be banned.",
+  "communityRulesManipulationTitle": "Market manipulation and misleading information",
+  "communityRulesManipulationBody": "Many members look for trading ideas here, so keep information accurate. Do not spread rumours, coordinate pumps or dumps, cheerlead or bash a coin to move its price, or use several accounts to make an opinion look more popular.",
+  "communityRulesIllegalTitle": "Illegal activity",
+  "communityRulesIllegalBody": "Do not offer, buy or sell illegal goods or services, and do not describe or encourage unlawful acts.",
+  "communityRulesBotsTitle": "Bots and automation",
+  "communityRulesBotsBody": "Posting, commenting or voting with automated tools, or flooding the service with requests, is not allowed.",
+  "communityRulesSourcesTitle": "Plagiarism and sources",
+  "communityRulesSourcesBody": "Sharing someone else's chart or article is fine when you say where it comes from. Do not copy another author's work and present it as your own.",
+  "communityRulesPersonalTitle": "Personal information",
+  "communityRulesPersonalBody": "Protect yourself and others: never post email addresses, phone numbers, wallet addresses, API keys or other private details. Posts that reveal them are hidden from public view.",
+  "communityRulesReportTitle": "Reporting a post or a comment",
+  "communityRulesReportBody": "If something breaks these rules, open its “…” menu and choose Report, with the reason that fits best: spam, scam, abuse, misleading information or another reason. Reports go to the moderators and are never shown to the author.",
+  "communityRulesNextTitle": "What happens next",
+  "communityRulesRelated": "Related",
+  "communityRulesRelatedArticles": "Announcements and guides from the team",
+  "communityRulesRelatedTopics": "Coins the community talks about",
+  "communityRulesRelatedAcademy": "Crypto Academy: learn the basics",
+  "communityRulesRelatedGlossary": "Crypto glossary: the terms you will meet",
+  "guestTrackProgress": "Sign in to track your progress",
+  "@guestTrackProgress": {"description": "Academy lesson: a guest's progress is not kept (T-161)."},
+  "guestAcademy": "Academy",
+  "@guestAcademy": {"description": "Tab of the guest pages (T-161) that opens the Academy."},
+  "paperResetTitle": "Reset the demo wallets",
+  "paperResetIntro": "The Spot and Futures wallets both go back to the funds the demo account opened with, as one reset. Your orders, trades, positions and journal stay in the history.",
+  "paperResetBlocked": "Cancel the working orders of both wallets and close every Futures position first.",
+  "paperResetLeft": "{remaining} of {allowed} resets left in this paid period.",
+  "@paperResetLeft": {"placeholders": {"remaining": {"type": "int"}, "allowed": {"type": "int"}}},
+  "paperResetFree": "Resetting a demo wallet comes with PRO (5 per paid period) and PREMIUM (10).",
+  "paperResetSeePlans": "See plans",
+  "paperResetSubmit": "Reset wallets",
+  "paperResetDone": "Both wallets are back to their opening funds.",
+  "paperResetOpenOrders": "The {wallet} has working orders. Cancel them first; neither wallet was reset.",
+  "@paperResetOpenOrders": {"placeholders": {"wallet": {"type": "String"}}},
+  "paperResetOpenPositions": "You have open Futures positions. Close them first.",
+  "paperResetLimit": "Every reset of this paid period is used.",
+  "paperResetNoPeriod": "Your plan was granted without a payment, so it has no paid period to count resets in.",
+  "paperResetSpotWallet": "Spot wallet",
+  "paperResetFuturesWallet": "Futures wallet",
+  "pnlPageTitle": "PnL analysis",
+  "pnlPageSubtitle": "Demo account worth and its PnL, valued at the last price. Every figure comes from the server.",
+  "pnlPageOpen": "PnL analysis",
+  "pnlPageTotal": "Account worth",
+  "pnlPageWallets": "Spot {spot} · Futures {futures}",
+  "@pnlPageWallets": {"placeholders": {"spot": {"type": "String"}, "futures": {"type": "String"}}},
+  "pnlPageToday": "Today's PnL",
+  "pnlPageTodayUnknown": "Known once today has a snapshot.",
+  "pnlPageSpotUnrealized": "Spot unrealised PnL",
+  "pnlPagePeriod": "Period",
+  "pnlPageDays": "{days}D",
+  "@pnlPageDays": {"placeholders": {"days": {"type": "int"}}},
+  "pnlPageChartTitle": "Account worth at the start of each day",
+  "pnlPageChartLabel": "Account worth over the last {days} days, in USDT",
+  "@pnlPageChartLabel": {"placeholders": {"days": {"type": "int"}}},
+  "pnlPageNoHistory": "The chart starts once two days have a snapshot.",
+  "pnlPageAnalysisTitle": "Analysis",
+  "pnlPageWallet": "Wallet",
+  "pnlPageAll": "All",
+  "pnlPageSpot": "Spot",
+  "pnlPageFutures": "Futures",
+  "pnlPageCumulative": "PnL, last {days} days",
+  "@pnlPageCumulative": {"placeholders": {"days": {"type": "int"}}},
+  "pnlPageDrawdown": "Max drawdown",
+  "pnlPageWinRate": "Win rate",
+  "pnlPageRecord": "{closed} closed: {wins} won, {losses} lost",
+  "@pnlPageRecord": {"placeholders": {"closed": {"type": "int"}, "wins": {"type": "int"}, "losses": {"type": "int"}}},
+  "pnlPageProfitFactor": "Profit factor",
+  "pnlPageAverages": "Avg win {win} · avg loss {loss}",
+  "@pnlPageAverages": {"placeholders": {"win": {"type": "String"}, "loss": {"type": "String"}}},
+  "pnlPageAnalysisChartLabel": "PnL of each day over the last {days} days as bars, and its running total as a line, in USDT",
+  "@pnlPageAnalysisChartLabel": {"placeholders": {"days": {"type": "int"}}},
+  "pnlPageNoDays": "No day of this period has its snapshots yet.",
+  "pnlPageAnalysisNote": "Days in UTC. Transfers between the wallets are not PnL. A trade is a closed Futures position or a Spot sale, counted by its net result.",
+  "pnlPageAnalysisIncomplete": "Some coins have no price yet, so today is left out.",
+  "pnlPageFuturesTitle": "Futures, last {days} days",
+  "@pnlPageFuturesTitle": {"placeholders": {"days": {"type": "int"}}},
+  "pnlPageFuturesUnrealized": "Unrealized PnL",
+  "pnlPageFuturesRealized": "Realized PnL",
+  "pnlPageFuturesFundingFees": "Funding and fees",
+  "pnlPageFuturesSplit": "Funding {funding} · fees {fees} USDT",
+  "@pnlPageFuturesSplit": {"placeholders": {"funding": {"type": "String"}, "fees": {"type": "String"}}},
+  "pnlPageFuturesNet": "Net of balance changes",
+  "pnlPageClosedPositions": "Closed positions"
+}
