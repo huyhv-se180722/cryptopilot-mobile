@@ -128,6 +128,10 @@ void main() {
       expect(await waitFor(field), isTrue, reason: '$key never showed');
       await tester.ensureVisible(field.first);
       await settle(300);
+      // Tapped first, as a Trader does: the form drops the focus before its
+      // confirm sheet, and enterText opens no keyboard for the same field twice.
+      await tester.tap(field.first);
+      await settle(300);
       await tester.enterText(field.first, text);
       await settle(500);
     }
@@ -361,8 +365,9 @@ void main() {
             .tickers['BTCUSDT']
             ?.lastPrice,
       );
-      // Half the last price on the 0.01 tick: it never fills in the test.
-      final price = (last * Decimal.parse('0.5')).floor(scale: 2);
+      // 60 % of the last price on the 0.01 tick: it never fills in the test, and
+      // stays clear of the server's floor at half the average price.
+      final price = (last * Decimal.parse('0.6')).floor(scale: 2);
       final w0 = await spotWallet();
       final ids = await orderIds();
       await chooseKind('trade-kind', 'Limit');

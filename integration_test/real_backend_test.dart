@@ -6,6 +6,7 @@
 // Uses the real secure storage and the real API; only the browser is faked.
 import 'package:cryptopilot_mobile/app.dart';
 import 'package:cryptopilot_mobile/core/auth/token_store.dart';
+import 'package:cryptopilot_mobile/core/settings/settings.dart';
 import 'package:cryptopilot_mobile/core/web/web_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,7 +25,11 @@ class NoBrowser implements WebLinks {
 }
 
 Widget app() => ProviderScope(
-  overrides: [webLinksProvider.overrideWithValue(NoBrowser())],
+  overrides: [
+    webLinksProvider.overrideWithValue(NoBrowser()),
+    // The texts below are the English ones; the app starts in Vietnamese.
+    savedLocaleProvider.overrideWithValue('en'),
+  ],
   retry: (_, _) => null,
   child: const CryptoPilotApp(),
 );
