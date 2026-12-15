@@ -634,8 +634,9 @@ class _TransferSheetState extends ConsumerState<_TransferSheet> {
                   onPressed: available == null
                       ? null
                       : () {
-                          _amount.text = available;
-                          controller.edit(available);
+                          final amount = editableDecimal(available);
+                          _amount.text = amount;
+                          controller.edit(amount);
                         },
                   child: Text(l.transferMax),
                 ),

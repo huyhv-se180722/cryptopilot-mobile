@@ -9,6 +9,15 @@ void main() {
     expect(decimalPlaces(null), 0);
   });
 
+  test('an input field gets the decimal without padding or grouping', () {
+    expect(editableDecimal('5.00000000'), '5');
+    expect(editableDecimal('1.500'), '1.5');
+    expect(editableDecimal('12345.67000000'), '12345.67');
+    expect(editableDecimal('0.000100000000'), '0.0001');
+    expect(editableDecimal(null), '');
+    expect(editableDecimal('abc'), 'abc');
+  });
+
   test('prices round half away from zero at the tick and group thousands', () {
     expect(formatPrice('67210.505', '0.01'), '67,210.51');
     expect(formatPrice('0.123456', '0.0001'), '0.1235');

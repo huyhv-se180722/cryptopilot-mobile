@@ -1626,8 +1626,12 @@ class _AmendSheet extends StatefulWidget {
 }
 
 class _AmendSheetState extends State<_AmendSheet> {
-  late final _price = TextEditingController(text: widget.order.price ?? '');
-  late final _quantity = TextEditingController(text: widget.order.origQty);
+  late final _price = TextEditingController(
+    text: editableDecimal(widget.order.price),
+  );
+  late final _quantity = TextEditingController(
+    text: editableDecimal(widget.order.origQty),
+  );
 
   @override
   void dispose() {
@@ -1728,7 +1732,8 @@ class _Orders extends ConsumerWidget {
               '${futuresTypeText(l, order.type)}',
             ),
             subtitle: Text(
-              '${groupThousands(order.price ?? '--')} · ${order.executedQty}/${order.origQty}',
+              '${order.price == null ? '--' : formatTrimmed(order.price)} · '
+              '${formatTrimmed(order.executedQty)}/${formatTrimmed(order.origQty)}',
             ),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,

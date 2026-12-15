@@ -13,6 +13,14 @@ int decimalPlaces(String? step) {
   return step.substring(point + 1).replaceFirst(RegExp(r'0+$'), '').length;
 }
 
+/// A backend decimal as an input field holds it: no scale padding and no
+/// grouping ("5.00000000" → "5", "1.500" → "1.5"); empty for null, the text
+/// itself when it is not a number.
+String editableDecimal(String? value) {
+  if (value == null) return '';
+  return Decimal.tryParse(value)?.toString() ?? value;
+}
+
 /// "1234567.5" → "1,234,567.5": groups the integer part only.
 String groupThousands(String value) {
   final negative = value.startsWith('-');

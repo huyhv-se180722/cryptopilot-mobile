@@ -162,7 +162,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const Key('transfer-send')));
     await frames(tester);
-    expect(paper.calls, contains('transfer FUTURES 3000.00'));
+    expect(paper.calls, contains('transfer FUTURES 3000'));
     await unmount(tester);
   });
 

@@ -272,10 +272,10 @@ class _ProfileForm extends ConsumerStatefulWidget {
 class _ProfileFormState extends ConsumerState<_ProfileForm> {
   late final _name = TextEditingController(text: widget.profile.displayName);
   late final _capital = TextEditingController(
-    text: widget.profile.defaultCapital ?? '',
+    text: editableDecimal(widget.profile.defaultCapital),
   );
   late final _risk = TextEditingController(
-    text: widget.profile.defaultRiskPercent ?? '',
+    text: editableDecimal(widget.profile.defaultRiskPercent),
   );
   late TradingStyle? _style = widget.profile.tradingStyle;
 
@@ -290,8 +290,8 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
   bool get _dirty {
     final p = widget.profile;
     return _name.text.trim() != p.displayName ||
-        _capital.text.trim() != (p.defaultCapital ?? '') ||
-        _risk.text.trim() != (p.defaultRiskPercent ?? '') ||
+        _capital.text.trim() != editableDecimal(p.defaultCapital) ||
+        _risk.text.trim() != editableDecimal(p.defaultRiskPercent) ||
         _style != p.tradingStyle;
   }
 
@@ -301,8 +301,8 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
     // After a save the server's values are the form's again.
     if (old.profile != widget.profile) {
       _name.text = widget.profile.displayName;
-      _capital.text = widget.profile.defaultCapital ?? '';
-      _risk.text = widget.profile.defaultRiskPercent ?? '';
+      _capital.text = editableDecimal(widget.profile.defaultCapital);
+      _risk.text = editableDecimal(widget.profile.defaultRiskPercent);
       _style = widget.profile.tradingStyle;
     }
   }
