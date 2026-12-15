@@ -225,13 +225,13 @@ void main() {
           .widget<TextField>(find.byKey(const Key('amend-quantity')))
           .controller!
           .text,
-      '0.010',
+      '0.01',
     );
     await tester.enterText(find.byKey(const Key('amend-price')), '75500.00');
     await tester.pump();
     await tester.tap(find.byKey(const Key('amend-confirm')));
     await frames();
-    expect(api.calls, contains('amend o-1 75500.00 0.010'));
+    expect(api.calls, contains('amend o-1 75500.00 0.01'));
     expect(tester.takeException(), isNull);
 
     await tester.pumpWidget(const SizedBox());

@@ -304,11 +304,13 @@ void main() {
     Future<({FakeProfileApi profile, FakePasswordApi password})> pump(
       WidgetTester tester, {
       Brightness brightness = Brightness.light,
+      Profile? stored,
     }) async {
       tester.view.physicalSize = const Size(360, 800) * 3;
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
       final profile = FakeProfileApi();
+      if (stored != null) profile.current = stored;
       final password = FakePasswordApi();
       await tester.pumpWidget(
         ProviderScope(
@@ -387,6 +389,35 @@ void main() {
 
       expect(fakes.profile.updates.single.defaultRiskPercent, '2');
       expect(find.text('Saved successfully.'), findsOneWidget);
+    });
+
+    testWidgets('stored decimals show without their scale padding', (
+      tester,
+    ) async {
+      // The backend keeps the capital at scale 8 and the risk at scale 3.
+      await pump(
+        tester,
+        stored: const Profile(
+          email: 'trader@cryptopilot.invalid',
+          displayName: 'Pro Trader',
+          notifyEmail: true,
+          notifyPush: false,
+          tradingStyle: TradingStyle.swing,
+          riskProfile: RiskProfile.balanced,
+          defaultCapital: '10000.00000000',
+          defaultRiskPercent: '1.500',
+        ),
+      );
+
+      TextField field(String key) =>
+          tester.widget<TextField>(find.byKey(Key(key)));
+      expect(field('profile-capital').controller!.text, '10000');
+      expect(field('profile-risk').controller!.text, '1.5');
+
+      // Unpadded is not a change: Save stays off.
+      final save = find.byKey(const Key('profile-save'));
+      await tester.ensureVisible(save);
+      expect(tester.widget<FilledButton>(save).onPressed, isNull);
     });
 
     testWidgets('AGGRESSIVE asks MSG48 first; Cancel saves nothing', (
