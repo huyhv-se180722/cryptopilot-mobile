@@ -30,18 +30,21 @@ String? contextSymbol(WidgetRef ref, AiContext context) {
 }
 
 /// The context selector above the input (SRS 3.9.1): chips of what the
-/// next question reads, by topic.
+/// next question reads, by topic. [leading] (the style chip) flows on the
+/// same lines as the topic's chips, so they wrap together (T-175).
 class AiContextBar extends ConsumerWidget {
   const AiContextBar({
     required this.value,
     required this.onChanged,
     required this.quota,
+    this.leading = const [],
     super.key,
   });
 
   final AiContext value;
   final ValueChanged<AiContext> onChanged;
   final AiQuota? quota;
+  final List<Widget> leading;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -50,10 +53,20 @@ class AiContextBar extends ConsumerWidget {
     final small = Theme.of(context).textTheme.bodySmall;
     switch (value.topic) {
       case ConversationTopic.general:
-        return Text(
+        final hint = Text(
           l.aiTopicGeneralHint,
           key: const Key('ai-context-general'),
           style: small?.copyWith(color: cp.muted),
+        );
+        if (leading.isEmpty) return hint;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Wrap(spacing: 8, runSpacing: 4, children: leading),
+            const SizedBox(height: 4),
+            hint,
+          ],
         );
       case ConversationTopic.market:
         final symbol = contextSymbol(ref, value);
@@ -61,9 +74,12 @@ class AiContextBar extends ConsumerWidget {
           spacing: 8,
           runSpacing: 4,
           children: [
+            ...leading,
             ActionChip(
               key: const Key('ai-context-pair'),
-              avatar: const Icon(Icons.currency_bitcoin, size: 18),
+              // Not picked yet: the chip that is missing (T-175).
+              side: value.pairId == null ? BorderSide(color: cp.warning) : null,
+              avatar: const Icon(Icons.currency_bitcoin, size: 16),
               label: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 180),
                 child: Text(
@@ -102,7 +118,7 @@ class AiContextBar extends ConsumerWidget {
                   ),
               ],
               child: Chip(
-                avatar: const Icon(Icons.schedule, size: 18),
+                avatar: const Icon(Icons.schedule, size: 16),
                 label: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -131,9 +147,12 @@ class AiContextBar extends ConsumerWidget {
           spacing: 8,
           runSpacing: 4,
           children: [
+            ...leading,
             ActionChip(
               key: const Key('ai-context-plan'),
-              avatar: const Icon(Icons.assignment_outlined, size: 18),
+              // Nothing picked yet: the chip that is missing (T-175).
+              side: value.ready ? null : BorderSide(color: cp.warning),
+              avatar: const Icon(Icons.assignment_outlined, size: 16),
               label: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 180),
                 child: Text(
@@ -161,9 +180,15 @@ class AiContextBar extends ConsumerWidget {
             ),
             FilterChip(
               key: const Key('ai-context-performance'),
-              label: Text(
-                performance ? l.aiPerformance : l.aiPerformanceLocked,
-              ),
+              avatar: performance
+                  ? null
+                  : const Icon(Icons.lock_outline, size: 16),
+              label: performance
+                  ? Text(l.aiPerformance)
+                  : Text(
+                      l.aiPerformanceLockedShort,
+                      semanticsLabel: l.aiPerformanceLocked,
+                    ),
               selected: value.includePerformance,
               onSelected: performance
                   ? (on) => onChanged(value.withPerformance(include: on))
