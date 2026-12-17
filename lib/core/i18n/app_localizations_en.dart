@@ -1242,6 +1242,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiPrivacy => 'Your email, name and capital are never sent.';
 
   @override
+  String get aiContextTitle => 'Context of the question';
+
+  @override
+  String get aiHideContext => 'Hide';
+
+  @override
+  String get aiNeedsContext => 'Choose a context to ask…';
+
+  @override
+  String get aiPerformanceLockedShort => 'Performance · PREMIUM';
+
+  @override
   String get communityTitle => 'Community';
 
   @override

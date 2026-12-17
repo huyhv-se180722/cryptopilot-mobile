@@ -42,7 +42,7 @@ class AiStyleChip extends ConsumerWidget {
       message: l.aiStyleHint,
       child: ActionChip(
         key: const Key('ai-style'),
-        visualDensity: VisualDensity.compact,
+        // Standard density: a 48 dp target like the other chips (T-175).
         avatar: const Icon(Icons.tune, size: 16),
         label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
         onPressed: () async {

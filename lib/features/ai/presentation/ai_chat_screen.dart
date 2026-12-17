@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -78,17 +80,54 @@ class AiChatScreen extends ConsumerStatefulWidget {
 
 class _AiChatScreenState extends ConsumerState<AiChatScreen> {
   final _input = TextEditingController();
+  final _focus = FocusNode();
+
+  /// The context panel above the input (T-175): open on every entry, so the
+  /// choices are seen first; it folds once a question is sent or the
+  /// messages are scrolled, and opens again when the input takes focus or
+  /// on the context button.
+  bool _panelOpen = true;
+
+  /// Folded by Hide (or the handle, or the context button) rather than by a
+  /// send or a scroll: a tap in the field then leaves it folded until the
+  /// field loses focus.
+  bool _hiddenByUser = false;
 
   @override
   void initState() {
     super.initState();
     _input.addListener(() => setState(() {}));
+    _focus.addListener(() {
+      if (!mounted) return;
+      setState(() {
+        if (_focus.hasFocus) {
+          _panelOpen = true;
+        } else {
+          _hiddenByUser = false;
+        }
+      });
+    });
   }
 
   @override
   void dispose() {
+    _focus.dispose();
     _input.dispose();
     super.dispose();
+  }
+
+  void _setPanel({required bool open, bool byUser = false}) {
+    if (_panelOpen == open) return;
+    setState(() {
+      _panelOpen = open;
+      _hiddenByUser = !open && byUser;
+    });
+  }
+
+  /// A tap in the field to ask the next question opens the panel again,
+  /// unless the Trader hid it while typing (design step 4 and 5).
+  void _tapField() {
+    if (!_hiddenByUser) _setPanel(open: true);
   }
 
   NotifierProvider<AiChatController, AiChatState> get _provider =>
@@ -99,6 +138,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
     if (!mounted) return;
     if (sent) {
       _input.clear();
+      _setPanel(open: false);
       return;
     }
     // MSG29 is a dialog (SRS 5.3); the other refusals stay in line.
@@ -184,11 +224,14 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
     } else if (messages == null) {
       body = const Center(child: CircularProgressIndicator());
     } else if (messages.isEmpty) {
+      // Scrolls when the input takes most of a short screen (T-175).
       body = Center(
         key: const Key('ai-chat-empty'),
-        child: EmptyState(
-          message: l.aiEmptyChat,
-          icon: Icons.chat_bubble_outline,
+        child: SingleChildScrollView(
+          child: EmptyState(
+            message: l.aiEmptyChat,
+            icon: Icons.chat_bubble_outline,
+          ),
         ),
       );
     } else {
@@ -269,16 +312,39 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
             ),
         ],
       ),
-      body: Column(
-        children: [
-          Expanded(child: body),
-          _Composer(
-            state: state,
-            input: _input,
-            onSend: _send,
-            onContext: controller.setContext,
-          ),
-        ],
+      // The input keeps at most 60% of the room under the bar, so a long
+      // question with the panel open on a short screen (keyboard up, large
+      // text) never pushes past the edge; the panel scrolls (T-175).
+      body: LayoutBuilder(
+        builder: (context, box) => Column(
+          children: [
+            Expanded(
+              // Reading the messages folds the context panel (T-175).
+              child: NotificationListener<UserScrollNotification>(
+                onNotification: (notification) {
+                  if (notification.direction != ScrollDirection.idle) {
+                    _setPanel(open: false);
+                  }
+                  return false;
+                },
+                child: body,
+              ),
+            ),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: box.maxHeight * 0.6),
+              child: _Composer(
+                state: state,
+                input: _input,
+                focus: _focus,
+                panelOpen: _panelOpen,
+                onPanel: (open) => _setPanel(open: open, byUser: true),
+                onFieldTap: _tapField,
+                onSend: _send,
+                onContext: controller.setContext,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -451,17 +517,26 @@ class _Typing extends StatelessWidget {
 }
 
 /// The bottom of the chat: the upgrade card on a plan without the assistant
-/// (BR-52), or the context selector, the refusal line and the input.
+/// (BR-52), or the context panel, the notice line and the input bar (T-175:
+/// one rounded bar with the context button, the field and Send).
 class _Composer extends ConsumerWidget {
   const _Composer({
     required this.state,
     required this.input,
+    required this.focus,
+    required this.panelOpen,
+    required this.onPanel,
+    required this.onFieldTap,
     required this.onSend,
     required this.onContext,
   });
 
   final AiChatState state;
   final TextEditingController input;
+  final FocusNode focus;
+  final bool panelOpen;
+  final void Function(bool open) onPanel;
+  final VoidCallback onFieldTap;
   final VoidCallback onSend;
   final ValueChanged<AiContext> onContext;
 
@@ -524,114 +599,397 @@ class _Composer extends ConsumerWidget {
         !state.sending &&
         !state.waiting;
     final symbol = contextSymbol(ref, context0);
-    final hint = switch (context0.topic) {
-      ConversationTopic.market =>
-        symbol == null ? l.aiPlaceholderNoPair : l.aiPlaceholderPair(symbol),
-      ConversationTopic.myTrading => l.aiPlaceholderMine,
-      ConversationTopic.general => l.aiPlaceholderGeneral,
-    };
+    // Short enough for one line: the panel and the dot say what is missing.
+    final hint = !context0.ready
+        ? l.aiNeedsContext
+        : switch (context0.topic) {
+            ConversationTopic.market =>
+              symbol == null
+                  ? l.aiPlaceholderNoPair
+                  : l.aiPlaceholderPair(symbol),
+            ConversationTopic.myTrading => l.aiPlaceholderMine,
+            ConversationTopic.general => l.aiPlaceholderGeneral,
+          };
     String? notice;
     if (exhausted) {
       notice = l.msg30('${quota?.limit ?? ''}');
     } else if (refused != null) {
       notice = failureText(l, refused);
-    } else if (!context0.ready) {
+    } else if (!context0.ready && text.isNotEmpty) {
+      // Typed, and Send stays off: say why.
       notice = context0.topic == ConversationTopic.market
           ? l.aiPairNeedsChoice
           : l.aiMineNeedsChoice;
     }
 
-    return Material(
-      color: cp.surface,
-      child: SafeArea(
-        top: false,
-        child: Container(
-          decoration: BoxDecoration(
-            border: Border(top: BorderSide(color: cp.border)),
-          ),
-          padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // The style chip (only on a plan with the assistant, as the
-              // web shows it) flows on the context chips' line when they fit,
-              // so the composer takes less height (T-151, inventory i02).
-              Wrap(
-                spacing: 6,
-                runSpacing: 4,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  if (quota != null) const AiStyleChip(),
-                  AiContextBar(
-                    value: context0,
-                    onChanged: onContext,
-                    quota: quota,
-                  ),
-                ],
-              ),
-              if (context0.topic == ConversationTopic.myTrading)
-                Padding(
-                  padding: const EdgeInsets.only(top: 2),
-                  child: Text(
-                    l.aiPrivacy,
-                    style: small?.copyWith(color: cp.muted),
-                  ),
-                ),
-              if (notice != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Text(
-                    notice,
-                    key: const Key('ai-notice'),
-                    style: small?.copyWith(
-                      color: exhausted || refused != null
-                          ? cp.negative
-                          : cp.muted,
+    return LayoutBuilder(
+      builder: (context, box) => Material(
+        color: cp.surface,
+        child: SafeArea(
+          top: false,
+          child: Container(
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: cp.border)),
+            ),
+            padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: AnimatedSize(
+                      duration: const Duration(milliseconds: 180),
+                      alignment: Alignment.bottomCenter,
+                      child: panelOpen
+                          ? _ContextPanel(
+                              value: context0,
+                              quota: quota,
+                              onChanged: onContext,
+                              onHide: () => onPanel(false),
+                            )
+                          : const SizedBox(width: double.infinity),
                     ),
                   ),
                 ),
-              const SizedBox(height: 6),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Expanded(
-                    child: TextField(
-                      key: const Key('ai-input'),
-                      controller: input,
-                      enabled: !exhausted,
-                      minLines: 1,
-                      maxLines: 5,
-                      textInputAction: TextInputAction.newline,
-                      decoration: InputDecoration(
-                        hintText: hint,
-                        isDense: true,
-                        counterText: '',
-                        helperText: text.isEmpty
-                            ? null
-                            : l.aiCounter(text.length),
-                        helperStyle: TextStyle(
-                          color: tooLong ? cp.negative : cp.muted,
-                        ),
+                if (notice != null)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(6, 4, 6, 0),
+                    child: Text(
+                      notice,
+                      key: const Key('ai-notice'),
+                      style: small?.copyWith(
+                        color: exhausted || refused != null
+                            ? cp.negative
+                            : cp.muted,
                       ),
                     ),
                   ),
-                  IconButton.filled(
-                    key: const Key('ai-send'),
-                    tooltip: l.aiSend,
-                    onPressed: canSend ? onSend : null,
-                    icon: state.sending
-                        ? const SizedBox.square(
-                            dimension: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.send),
+                if (text.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(6, 2, 6, 0),
+                    child: Text(
+                      l.aiCounter(text.length),
+                      key: const Key('ai-counter'),
+                      textAlign: TextAlign.end,
+                      style: small?.copyWith(
+                        color: tooLong ? cp.negative : cp.muted,
+                      ),
+                    ),
                   ),
-                ],
-              ),
-            ],
+                const SizedBox(height: 6),
+                _InputBar(
+                  input: input,
+                  focus: focus,
+                  hint: hint,
+                  enabled: !exhausted,
+                  panelOpen: panelOpen,
+                  missing: !context0.ready,
+                  onPanel: () => onPanel(!panelOpen),
+                  onFieldTap: onFieldTap,
+                  onSend: canSend ? onSend : null,
+                  sending: state.sending,
+                  maxLines: _InputBar.linesThatFit(
+                    context,
+                    box.maxHeight,
+                    notice: notice != null,
+                    counter: text.isNotEmpty,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// What the next question reads (T-175): a handle and a title with Hide
+/// above the chips of the topic, the style chip first; for MY_TRADING the
+/// privacy line under them.
+class _ContextPanel extends StatelessWidget {
+  const _ContextPanel({
+    required this.value,
+    required this.quota,
+    required this.onChanged,
+    required this.onHide,
+  });
+
+  final AiContext value;
+  final AiQuota? quota;
+  final ValueChanged<AiContext> onChanged;
+  final VoidCallback onHide;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final cp = context.cp;
+    final small = Theme.of(context).textTheme.bodySmall;
+    return Column(
+      key: const Key('ai-context-panel'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // A drag down or a tap folds it; Hide is the labelled way.
+        GestureDetector(
+          key: const Key('ai-context-handle'),
+          excludeFromSemantics: true,
+          behavior: HitTestBehavior.opaque,
+          onTap: onHide,
+          onVerticalDragUpdate: (details) {
+            if (details.delta.dy > 0) onHide();
+          },
+          child: Center(
+            child: Container(
+              margin: const EdgeInsets.symmetric(vertical: 4),
+              width: 36,
+              height: 4,
+              decoration: BoxDecoration(
+                color: cp.borderStrong,
+                borderRadius: BorderRadius.circular(CpRadius.bar),
+              ),
+            ),
+          ),
+        ),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l.aiContextTitle.toUpperCase(),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: small?.copyWith(
+                  color: cp.muted,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.6,
+                ),
+              ),
+            ),
+            IconButton(
+              key: const Key('ai-context-hide'),
+              tooltip: l.aiHideContext,
+              onPressed: onHide,
+              style: IconButton.styleFrom(
+                backgroundColor: cp.raised,
+                foregroundColor: cp.muted,
+                fixedSize: const Size.square(32),
+                minimumSize: const Size.square(32),
+                padding: EdgeInsets.zero,
+              ),
+              icon: const Icon(Icons.expand_more, size: 20),
+            ),
+          ],
+        ),
+        AiContextBar(
+          value: value,
+          onChanged: onChanged,
+          quota: quota,
+          leading: [if (quota != null) const AiStyleChip()],
+        ),
+        if (value.topic == ConversationTopic.myTrading)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Row(
+              children: [
+                Icon(Icons.shield_outlined, size: 14, color: cp.faint),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    l.aiPrivacy,
+                    key: const Key('ai-privacy'),
+                    style: small?.copyWith(color: cp.muted),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        const SizedBox(height: 4),
+      ],
+    );
+  }
+}
+
+/// One rounded bar (T-175): the context button, the field and Send. Both
+/// buttons are 40 dp circles in 48 dp targets; one line of text sits on
+/// their centre line, more lines grow the bar and keep them at its foot.
+class _InputBar extends StatelessWidget {
+  const _InputBar({
+    required this.input,
+    required this.focus,
+    required this.hint,
+    required this.enabled,
+    required this.panelOpen,
+    required this.missing,
+    required this.onPanel,
+    required this.onFieldTap,
+    required this.onSend,
+    required this.sending,
+    required this.maxLines,
+  });
+
+  final TextEditingController input;
+  final FocusNode focus;
+  final String hint;
+  final bool enabled;
+  final bool panelOpen;
+
+  /// The context is not enough to ask: a dot on the context button.
+  final bool missing;
+  final VoidCallback onPanel;
+  final VoidCallback onFieldTap;
+  final VoidCallback? onSend;
+  final bool sending;
+
+  /// Up to five, fewer when the room under a short screen (keyboard up,
+  /// large text) holds fewer; the field scrolls past them.
+  final int maxLines;
+
+  static const double _slotMin = 48;
+
+  static double _lineHeight(BuildContext context, TextStyle? style) =>
+      MediaQuery.textScalerOf(context).scale(style?.fontSize ?? 14) *
+      (style?.height ?? 1.2);
+
+  /// The lines of the field that fit in [room] with the lines above the bar;
+  /// the context panel scrolls, so it needs none of it.
+  static int linesThatFit(
+    BuildContext context,
+    double room, {
+    required bool notice,
+    required bool counter,
+  }) {
+    if (!room.isFinite) return 5;
+    final theme = Theme.of(context).textTheme;
+    final line = _lineHeight(context, theme.bodyMedium);
+    final small = _lineHeight(context, theme.bodySmall);
+    final padding = math.max(6, (_slotMin - line) / 2);
+    final reserved =
+        12 + // the composer's padding
+        6 + // the gap above the bar
+        3 + // the bar's border
+        2 * padding +
+        MediaQuery.paddingOf(context).bottom +
+        (notice ? 2 * small + 4 : 0) +
+        (counter ? small + 2 : 0) +
+        small; // a margin for what the estimate leaves out
+    return ((room - reserved) / line).floor().clamp(1, 5);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final cp = context.cp;
+    // The composer's size, as the design (T-175): 14, like its other lines.
+    final style = Theme.of(context).textTheme.bodyMedium!;
+    final lineHeight = _lineHeight(context, style);
+    final padding = math.max(6, (_slotMin - lineHeight) / 2).toDouble();
+    final slot = math.max(_slotMin, lineHeight + 2 * padding);
+    final focused = focus.hasFocus;
+    const none = InputBorder.none;
+
+    Widget tune = const Icon(Icons.tune, size: 20);
+    if (missing) {
+      tune = Badge(
+        key: const Key('ai-context-missing'),
+        smallSize: 8,
+        backgroundColor: cp.warning,
+        child: tune,
+      );
+    }
+
+    return Container(
+      key: const Key('ai-input-bar'),
+      decoration: BoxDecoration(
+        color: cp.bg,
+        borderRadius: BorderRadius.circular(slot / 2),
+        border: Border.all(
+          color: focused ? cp.primary : cp.borderStrong,
+          width: focused ? 1.5 : 1,
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          SizedBox(
+            height: slot,
+            child: Center(
+              child: IconButton(
+                key: const Key('ai-context-toggle'),
+                tooltip: l.aiContextTitle,
+                isSelected: panelOpen,
+                onPressed: onPanel,
+                style: IconButton.styleFrom(
+                  backgroundColor: panelOpen
+                      ? cp.primary.withValues(alpha: 0.16)
+                      : cp.raised,
+                  foregroundColor: panelOpen ? cp.primary : cp.muted,
+                  fixedSize: const Size.square(40),
+                  minimumSize: const Size.square(40),
+                  padding: EdgeInsets.zero,
+                ),
+                icon: tune,
+              ),
+            ),
+          ),
+          Expanded(
+            child: TextField(
+              key: const Key('ai-input'),
+              controller: input,
+              focusNode: focus,
+              enabled: enabled,
+              onTap: onFieldTap,
+              minLines: 1,
+              maxLines: maxLines,
+              style: style,
+              textInputAction: TextInputAction.newline,
+              decoration: InputDecoration(
+                hintText: hint,
+                hintMaxLines: 1,
+                filled: false,
+                isDense: true,
+                counterText: '',
+                border: none,
+                enabledBorder: none,
+                focusedBorder: none,
+                disabledBorder: none,
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: 4,
+                  vertical: padding,
+                ),
+              ),
+            ),
+          ),
+          SizedBox(
+            height: slot,
+            child: Center(
+              child: IconButton.filled(
+                key: const Key('ai-send'),
+                tooltip: l.aiSend,
+                onPressed: onSend,
+                style: IconButton.styleFrom(
+                  backgroundColor: cp.primary,
+                  foregroundColor: cp.onPrimary,
+                  disabledBackgroundColor: cp.raised,
+                  disabledForegroundColor: cp.faint,
+                  fixedSize: const Size.square(40),
+                  minimumSize: const Size.square(40),
+                  padding: EdgeInsets.zero,
+                ),
+                icon: sending
+                    ? const SizedBox.square(
+                        dimension: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    // The glyph leans right: one point back to the centre.
+                    : Transform.translate(
+                        offset: const Offset(1, 0),
+                        child: const Icon(Icons.send, size: 20),
+                      ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

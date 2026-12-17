@@ -190,11 +190,14 @@ void main() {
       await frames(tester);
       expect(find.byType(AiChatScreen), findsOneWidget);
       expect(find.byKey(const Key('ai-chat-empty')), findsOneWidget);
+      // T-175: empty, the input's hint asks for a context; typed, the line
+      // says which one.
+      expect(find.text('Choose a context to ask…'), findsOneWidget);
+      await type(tester, 'How is it doing?');
       expect(
         find.text('Pick a coin for the assistant to analyse.'),
         findsOneWidget,
       );
-      await type(tester, 'How is it doing?');
       expect(sendEnabled(tester), isFalse);
 
       await tester.tap(find.byKey(const Key('ai-context-pair')));
@@ -433,7 +436,11 @@ void main() {
     testWidgets('My plan & performance: a plan from the picker; performance '
         'locked below PREMIUM', (tester) async {
       await open(tester, aiNewLocationFor(ConversationTopic.myTrading));
-      expect(find.text('Trading performance: PREMIUM only'), findsOneWidget);
+      // T-175: a short label, the full one read out.
+      expect(
+        tester.widget<Text>(find.text('Performance · PREMIUM')).semanticsLabel,
+        'Trading performance: PREMIUM only',
+      );
       expect(
         tester
             .widget<FilterChip>(find.byKey(const Key('ai-context-performance')))
