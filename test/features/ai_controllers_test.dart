@@ -8,6 +8,7 @@ import 'package:cryptopilot_mobile/features/ai/data/ai_api.dart';
 import 'package:cryptopilot_mobile/features/ai/domain/ai.dart';
 import 'package:cryptopilot_mobile/features/market/domain/candle.dart';
 import 'package:cryptopilot_mobile/features/market/domain/market.dart';
+import 'package:cryptopilot_mobile/features/plans/data/plan_api.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -24,8 +25,9 @@ void main() {
 
   Future<void> pump(
     WidgetTester tester,
-    List<ProviderListenable<Object?>> watched,
-  ) async {
+    List<ProviderListenable<Object?>> watched, {
+    PlanApi? plans,
+  }) async {
     transport = FakeTransport();
     await tester.pumpWidget(
       ProviderScope(
@@ -34,6 +36,7 @@ void main() {
             store: MemoryTokenStore(storedFor('saved')),
             tokens: FakeAuthTokenApi(),
             transport: transport,
+            plans: plans,
           ),
           aiApiProvider.overrideWithValue(api),
         ],
@@ -314,7 +317,8 @@ void main() {
         AiContext(topic: ConversationTopic.myTrading),
       );
       final provider = aiChatControllerProvider(mine);
-      await pump(tester, [provider]);
+      // No plan to fill in (T-176), so nothing is chosen until the Trader does.
+      await pump(tester, [provider], plans: FakePlanApi()..active = []);
       final chat = container.read(provider.notifier);
       expect(container.read(provider).context.ready, isFalse);
       chat.setContext(
@@ -325,7 +329,12 @@ void main() {
             .withPerformance(include: true),
       );
       expect(await chat.send('Risks?'), isTrue);
-      expect(api.calls.first, startsWith('start MY_TRADING null'));
+      // The chat also reads the quota now (T-176): the one start carries no
+      // pair.
+      expect(
+        api.calls.where((call) => call.startsWith('start')).single,
+        startsWith('start MY_TRADING null'),
+      );
       expect(api.asked.single.toJson(), {
         'question': 'Risks?',
         'planId': 'plan-1',

@@ -8,6 +8,7 @@ import 'package:cryptopilot_mobile/core/theme/cp_colors.dart';
 import 'package:cryptopilot_mobile/features/ai/data/ai_api.dart';
 import 'package:cryptopilot_mobile/features/ai/domain/ai.dart';
 import 'package:cryptopilot_mobile/features/ai/presentation/ai_chat_screen.dart';
+import 'package:cryptopilot_mobile/features/plans/data/plan_api.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -38,6 +39,7 @@ void main() {
     Object? extra,
     Brightness brightness = Brightness.light,
     String locale = 'en',
+    PlanApi? plans,
   }) async {
     transport = FakeTransport();
     await tester.pumpWidget(
@@ -49,6 +51,7 @@ void main() {
             transport: transport,
             web: FakeWebLinks(),
             locale: locale,
+            plans: plans,
           ),
           aiApiProvider.overrideWithValue(api),
         ],
@@ -162,9 +165,15 @@ void main() {
     await unmount(tester);
   });
 
-  testWidgets('My plan & performance: the missing plan is marked; the '
-      'privacy line is in the panel; sending folds it', (tester) async {
-    await open(tester, '/ai/new?topic=${ConversationTopic.myTrading.wire}');
+  // T-176: a Trader with no plan and no performance (below PREMIUM) is the
+  // one left with nothing to ask about; otherwise the context is filled in.
+  testWidgets('My plan & performance with nothing to pick: the missing plan '
+      'is marked; the privacy line is in the panel', (tester) async {
+    await open(
+      tester,
+      '/ai/new?topic=${ConversationTopic.myTrading.wire}',
+      plans: FakePlanApi()..active = [],
+    );
     expect(panel(), findsOneWidget);
     expect(find.byKey(const Key('ai-privacy')), findsOneWidget);
     expect(missing(), findsOneWidget);
@@ -186,12 +195,18 @@ void main() {
       findsOneWidget,
     );
     expect(sendEnabled(tester), isFalse);
+    await unmount(tester);
+  });
 
-    await tester.tap(find.byKey(const Key('ai-context-plan')));
-    await frames(tester);
-    await tester.tap(find.byKey(const Key('ai-plan-p1')));
-    await frames(tester);
+  testWidgets('My plan & performance: sending folds the panel; a tap in the '
+      'field opens it again unless it was hidden while typing', (tester) async {
+    await open(tester, '/ai/new?topic=${ConversationTopic.myTrading.wire}');
+    // The Trader's ACTIVE plan is filled in (T-176, as the web).
+    expect(find.text('Plan BTCUSDT Long'), findsOneWidget);
     expect(missing(), findsNothing);
+    expect(find.byKey(const Key('ai-privacy')), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('ai-input')), 'Risks?');
+    await frames(tester);
     expect(find.byKey(const Key('ai-notice')), findsNothing);
     expect(sendEnabled(tester), isTrue);
 
