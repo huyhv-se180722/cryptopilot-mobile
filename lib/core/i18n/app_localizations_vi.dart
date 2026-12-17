@@ -1242,6 +1242,18 @@ class AppLocalizationsVi extends AppLocalizations {
   String get aiPrivacy => 'Không bao giờ gửi email, tên hay số vốn của bạn.';
 
   @override
+  String get aiContextTitle => 'Ngữ cảnh câu hỏi';
+
+  @override
+  String get aiHideContext => 'Ẩn';
+
+  @override
+  String get aiNeedsContext => 'Chọn ngữ cảnh để hỏi…';
+
+  @override
+  String get aiPerformanceLockedShort => 'Hiệu suất · PREMIUM';
+
+  @override
   String get communityTitle => 'Cộng đồng';
 
   @override

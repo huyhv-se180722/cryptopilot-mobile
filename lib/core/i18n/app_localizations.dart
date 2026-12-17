@@ -2258,6 +2258,30 @@ abstract class AppLocalizations {
   /// **'Your email, name and capital are never sent.'**
   String get aiPrivacy;
 
+  /// No description provided for @aiContextTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Context of the question'**
+  String get aiContextTitle;
+
+  /// No description provided for @aiHideContext.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get aiHideContext;
+
+  /// No description provided for @aiNeedsContext.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a context to ask…'**
+  String get aiNeedsContext;
+
+  /// No description provided for @aiPerformanceLockedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance · PREMIUM'**
+  String get aiPerformanceLockedShort;
+
   /// No description provided for @communityTitle.
   ///
   /// In en, this message translates to:
